@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v171-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v174-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -585,7 +585,8 @@
       .ups-fab-label{ font-size:.64rem; font-weight:800; letter-spacing:.05em; white-space:nowrap; text-align:center; color:var(--score-muted); line-height:1.1; }
       .ups-fab-value{ font-size:1.3rem; font-weight:800; line-height:1.1; font-family:"IBM Plex Mono", ui-monospace, monospace; }
       .ups-fab-meta{ font-size:.68rem; font-weight:700; color:var(--score-muted); line-height:1.15; text-align:center; }
-            .ups-fab.meta-done{ border-color:#4ade80; }
+      /* (V173) Flutuante com a linha azul sempre, mesmo com a meta
+         batida: sem verde no meta-done e a % na cor normal. */
       /* (V52-7, ajustado na V53) Com um campo em foco (digitando), o botão
          flutuante apenas se recolhe — encolhe e fica discreto, sem cobrir
          o campo focado nem o teclado — mas NUNCA some da tela: continua
@@ -651,7 +652,6 @@
         .score{ padding:14px 16px; }
         .score-big{ font-size:2.6rem; }
       }
-      .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
 
       /* ---------- Placar limpo: destaques + "ver detalhes" (V32) ---------- */
       .score-details-btn{ margin-top:14px; width:100%; background:rgba(255,255,255,.12); color:var(--score-ink);
@@ -1350,7 +1350,9 @@
          (volta so pela seta no topo); linha do total enxuta, em px
          fixo, sem ocupar espaco a toa. */
       .basic-launched-foot{ padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
-      #basicLaunchedScreen .basic-launched-foot-line{ margin:0; font-size:15px; line-height:1.3; }
+      /* (V174) Rodape dos lancados em duas linhas: respiro maior
+         entre o total e a linha da meta. */
+      #basicLaunchedScreen .basic-launched-foot-line{ margin:0; font-size:15px; line-height:1.45; }
       /* (V148) Item 4: textos do "Ver detalhes" do placar do avancado
          no mesmo espirito do item 3: px fixo, compactos, alinhados e
          legiveis mesmo com a letra grande, combinando com o placar
@@ -1650,9 +1652,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v171-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v171-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v171-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v174-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v174-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v174-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2838,6 +2840,96 @@
       @media (min-width:700px) and (max-width:1099px){
         #basicStep2 .basic-score{ font-size:.95em; }
       }
+      /* (V172) Servicos por audio, so no Passo 2 do basico (teste):
+         botao de microfone ao lado da busca, do jeito da previa
+         aprovada, medindo em em sobre a escala do Passo 2 (16px na
+         letra normal, 18px na maior) para crescer junto sem
+         desalinhar. O cartao de voz (ouvindo / entendi assim /
+         opcoes / erro) mora logo abaixo da busca. */
+      #basicStep2 .basic-search-row{ display:flex; gap:.556em; align-items:stretch; }
+      #basicStep2 .basic-search-row .basic-search{ flex:1 1 auto; min-width:0; width:auto; }
+      #basicStep2 .basic-voice-btn{ flex:0 0 2.231em; width:2.231em; min-height:0;
+        margin:0; padding:0; border:2px solid #22c55e; border-radius:.778em;
+        background:#14532d; color:#fff; font:inherit; font-size:1.444em; line-height:1;
+        display:flex; align-items:center; justify-content:center; cursor:pointer;
+        box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+      html[data-basic-theme="claro"] #basicStep2 .basic-voice-btn{ border-color:#15803d; }
+      #basicStep2 .basic-voice-btn.listening{ background:#7f1d1d; border-color:#ef4444;
+        animation:basicVoicePulse 1s ease-in-out infinite; }
+      @keyframes basicVoicePulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+      #basicStep2 .basic-voice-card{ margin-top:.667em; border:1px solid var(--line);
+        border-radius:.889em; background:var(--surface2, var(--surface)); color:var(--ink);
+        padding:.778em .889em; box-sizing:border-box; }
+      #basicStep2 .basic-voice-card[hidden]{ display:none; }
+      #basicStep2 .basic-voice-card.listening{ border:2px solid #22c55e; }
+      html[data-basic-theme="claro"] #basicStep2 .basic-voice-card.listening{ border-color:#15803d; }
+      #basicStep2 .basic-voice-head{ display:flex; align-items:flex-start; gap:.556em; }
+      #basicStep2 .basic-voice-title{ flex:1 1 auto; min-width:0; font-size:.833em;
+        font-weight:700; color:var(--muted); line-height:1.3; }
+      #basicStep2 .basic-voice-card.listening .basic-voice-title{ color:#22c55e;
+        font-size:.944em; font-weight:800; }
+      html[data-basic-theme="claro"] #basicStep2 .basic-voice-card.listening .basic-voice-title{ color:#15803d; }
+      #basicStep2 .basic-voice-close{ flex:0 0 2.222em; width:2.222em; height:2.222em;
+        min-height:2.222em; margin:-.333em -.333em 0 0; padding:0; border:0;
+        border-radius:50%; background:rgba(127,127,127,.16); color:inherit;
+        font:inherit; font-size:1.111em; font-weight:800; line-height:1; cursor:pointer; }
+      #basicStep2 .basic-voice-heard{ margin-top:.333em; font-size:1.167em;
+        font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+      #basicStep2 .basic-voice-svc{ margin-top:.222em; font-size:1.111em;
+        font-weight:800; line-height:1.3; overflow-wrap:anywhere; }
+      #basicStep2 .basic-voice-msg{ margin-top:.333em; font-size:.944em;
+        font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
+      #basicStep2 .basic-voice-opts{ display:flex; flex-direction:column; gap:.5em;
+        margin-top:.667em; }
+      #basicStep2 .basic-voice-opt{ width:100%; min-height:2.778em; margin:0;
+        padding:.556em .722em; border:1px solid var(--line); border-radius:.667em;
+        background:var(--surface); color:var(--ink); font:inherit; font-size:1em;
+        font-weight:800; line-height:1.3; text-align:left; cursor:pointer;
+        box-sizing:border-box; overflow-wrap:anywhere; }
+      #basicStep2 .basic-voice-btns{ display:flex; gap:.556em; margin-top:.667em; }
+      #basicStep2 .basic-voice-btns button{ flex:1 1 0; min-width:0; min-height:2.778em;
+        margin:0; padding:.556em .444em; border:0; border-radius:.667em; font:inherit;
+        font-size:.944em; font-weight:800; line-height:1.25; cursor:pointer;
+        box-sizing:border-box; }
+      #basicStep2 .basic-voice-launch{ background:#22c55e; color:#052e16; }
+      html[data-basic-theme="claro"] #basicStep2 .basic-voice-launch{ background:#16a34a; color:#fff; }
+      #basicStep2 .basic-voice-again{ background:rgba(127,127,127,.28); color:var(--ink); }
+      /* (V173) Correcoes aprovadas nos prints. (a) Texto da meta
+         do placar do basico em duas linhas: faltando, "faltam
+         X UPS" / "aprox. tempo"; meta batida, "Meta batida!" /
+         "+X UPS a mais aprox. tempo de producao" (o texto vem do
+         renderBasicScore). As margens em em encolhem na mesma
+         medida da linha nova, entao o placar fica no mesmo
+         tamanho (237px a 390px com letra maior) e nada vaza na
+         horizontal. (b) Servicos lancados (tela cheia do basico)
+         com a largura travada na tela: lista e cartoes com
+         min-width:0 e largura maxima, para os botoes
+         -/quantidade/+ nao cortarem no aparelho; layout e
+         tamanhos iguais aos de antes (no computador continua
+         em duas colunas, tambem travadas). */
+      #basicStep2 .basic-score-meta-line{ flex-direction:column;
+        align-items:flex-start; flex-wrap:nowrap; white-space:normal;
+        margin-top:.889em; gap:.111em; line-height:1.25; }
+      #basicStep2 .basic-score-meta-line .basic-remain{ white-space:nowrap; }
+      #basicStep2 .basic-score-meta-line .basic-score-time{ white-space:nowrap; }
+      #basicStep2 .basic-score-meta-line .basic-over{ color:#15803d; }
+      body.basic-mode #basicStep2 .basic-score-meta-line .basic-over{ color:#4ade80; }
+      html[data-basic-theme="claro"] body.basic-mode #basicStep2 .basic-score-meta-line .basic-over{ color:#15803d; }
+      html[data-basic-theme="escuro"] body.basic-mode #basicStep2 .basic-score-meta-line .basic-over{ color:#4ade80; }
+      #basicStep2 .basic-score-pct-row{ margin-top:.222em; }
+      #basicStep2 .basic-score-bar{ margin-top:.278em; }
+      #basicStep2 .basic-score-below-bar{ margin-top:.278em; }
+      #basicStep2 .basic-launched-toggle{ margin-top:.278em; }
+      #basicLaunchedScreen .basic-launched-body-inner{ width:100%; min-width:0; }
+      #basicLaunchedScreen #basicLaunchedList{ grid-template-columns:minmax(0,1fr);
+        width:100%; max-width:100%; min-width:0; }
+      #basicLaunchedScreen #basicLaunchedList .svc{ width:100%;
+        max-width:100%; min-width:0; }
+      #basicLaunchedScreen #basicLaunchedList .svc-meta{ min-width:0; }
+      @media (min-width:1100px){
+        #basicLaunchedScreen #basicLaunchedList{
+          grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+      }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -3075,8 +3167,16 @@
                  rola sozinha (overscroll-behavior) sem empurrar a página. -->
             <div class="basic-search-sticky">
               <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
-              <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço…" aria-label="Buscar serviço" autocomplete="off" />
+              <!-- (V172) Servicos por audio (teste): botao de microfone
+                   ao lado da busca, so no Passo 2 do basico. Tocar
+                   ouve a fala; nada lanca sem confirmar no cartao
+                   "Entendi assim" logo abaixo. -->
+              <div class="basic-search-row">
+                <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço…" aria-label="Buscar serviço" autocomplete="off" />
+                <button type="button" class="basic-voice-btn" id="basicVoiceBtn" aria-label="Adicionar serviço por áudio" title="Adicionar serviço por áudio">🎤</button>
+              </div>
             </div>
+            <div class="basic-voice-card" id="basicVoiceCard" hidden role="status" aria-live="polite"></div>
             <!-- (V149) Caixa "Planos de manobra" no Passo 2, abaixo
                  da pesquisa: mesma lista do avancado. -->
             <div class="manobra-box" id="bManobraBox">
@@ -3164,8 +3264,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v171-ask-overlay" hidden>
-          <div class="v171-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v174-ask-overlay" hidden>
+          <div class="v174-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3183,7 +3283,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v171-ask-btns">
+            <div class="v174-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3504,7 +3604,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V171</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V174</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3789,7 +3889,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V171</b></div>
+            <div class="chip"><span>Versão</span><b>V174</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3964,7 +4064,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade<br>Versão V171 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
+      <footer>Calculadora de Produtividade<br>Versão V174 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4202,8 +4302,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V171";
-        var APP_VERSION_FILE = "v171";
+        var APP_VERSION = "V174";
+        var APP_VERSION_FILE = "v174";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4691,12 +4791,12 @@
            Mais abas. Excecao aprovada: a busca continua em lista
            direta. Turno/Ajustes/Instalar continuam cartoes sempre
            abertos (sem redesenho). */
-        function v171CloseScoreDetails(){
+        function v174CloseScoreDetails(){
           var box = $("scoreDetails"), btn = $("scoreDetailsToggle");
           if (box) box.hidden = true;
           if (btn){ btn.setAttribute("aria-expanded", "false"); btn.textContent = "Ver detalhes ▾"; }
         }
-        function v171CloseManobra(exceptBodyId){
+        function v174CloseManobra(exceptBodyId){
           [["manobraBody", "manobraHead", "manobraArrow"],
            ["bManobraBody", "bManobraHead", "bManobraArrow"]].forEach(function(ids){
             if (ids[0] === exceptBodyId) return;
@@ -4706,7 +4806,7 @@
             if (arrow) arrow.textContent = "▾";
           });
         }
-        function v171CloseGroups(exceptGroupEl, persist){
+        function v174CloseGroups(exceptGroupEl, persist){
           var had = false;
           SVC_GROUPS.forEach(function(g){ if (openGroups[g]) had = true; openGroups[g] = false; });
           document.querySelectorAll(".svc-group.open").forEach(function(gr){
@@ -4719,7 +4819,7 @@
         }
         /* (V171) Item 3: a sanfona de Servicos do basico tambem entra
            na regra de uma secao aberta por vez. */
-        function v171CloseBasicServices(){
+        function v174CloseBasicServices(){
           if (typeof basicSvcAccOpen !== "undefined") basicSvcAccOpen = false;
           var body = $("basicSvcAccBody"), head = $("basicSvcAccHead"), arrow = $("basicSvcAccArrow");
           var searching = false;
@@ -4729,12 +4829,12 @@
           if (head) head.setAttribute("aria-expanded", searching ? "true" : "false");
           if (arrow) arrow.textContent = searching ? "▲" : "▾";
         }
-        function v171Accordion(except, exceptEl){
-          if (except !== "basicServices") v171CloseBasicServices();
-          if (except !== "details") v171CloseScoreDetails();
-          v171CloseManobra(except === "manobraAdv" ? "manobraBody"
+        function v174Accordion(except, exceptEl){
+          if (except !== "basicServices") v174CloseBasicServices();
+          if (except !== "details") v174CloseScoreDetails();
+          v174CloseManobra(except === "manobraAdv" ? "manobraBody"
             : except === "manobraBasic" ? "bManobraBody" : null);
-          v171CloseGroups(except === "group" ? exceptEl : null, !!except);
+          v174CloseGroups(except === "group" ? exceptEl : null, !!except);
           if (except !== "more") closeMoreMenus(null);
           document.querySelectorAll("details.more-info[open]").forEach(function(d){
             if (d !== exceptEl) d.removeAttribute("open");
@@ -4745,7 +4845,7 @@
           btn.addEventListener("click", function(){
             var menu = $(btn.getAttribute("data-menu")); if (!menu) return;
             var willOpen = menu.hidden;
-            if (willOpen) v171Accordion("more");
+            if (willOpen) v174Accordion("more");
             closeMoreMenus(menu);
             menu.hidden = !willOpen;
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -5996,7 +6096,7 @@
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
               if (nowOpen){
-                if (typeof v171Accordion === "function") v171Accordion("group", group);
+                if (typeof v174Accordion === "function") v174Accordion("group", group);
                 accordionOpenGroup(gname);
                 /* (Sanfona) Fecha os outros grupos na tela. Durante a
                    busca nao mexe na tela: a busca mantem abertos todos os
@@ -6372,8 +6472,8 @@
           manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
           if (head && body) head.addEventListener("click", function(){
             var open = body.hidden;
-            if (open && typeof v171Accordion === "function")
-              v171Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
+            if (open && typeof v174Accordion === "function")
+              v174Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
             body.hidden = !open;
             head.setAttribute("aria-expanded", open ? "true" : "false");
             if (arrow) arrow.textContent = open ? "▲" : "▾";
@@ -7824,7 +7924,7 @@
         if (moreTabsBtn && moreTabsBox){
           moreTabsBtn.addEventListener("click", function(){
             var willOpen = moreTabsBox.hidden;
-            if (willOpen && typeof v171Accordion === "function") v171Accordion("moreTabs");
+            if (willOpen && typeof v174Accordion === "function") v174Accordion("moreTabs");
             setMoreTabs(willOpen);
           });
         }
@@ -7840,7 +7940,7 @@
             if (!body) return;
             var willOpen = body.hidden;
             if (willOpen){
-              if (typeof v171Accordion === "function") v171Accordion("card");
+              if (typeof v174Accordion === "function") v174Accordion("card");
               var view = card.closest("section.view");
               if (view){
                 view.querySelectorAll(".card.collapsible").forEach(function(other){
@@ -7870,7 +7970,7 @@
           if (!d.open) return;
           /* (V170) Item 7: um textinho por vez no programa inteiro,
              fechando tambem as outras secoes abertas. */
-          if (typeof v171Accordion === "function") v171Accordion("moreInfo", d);
+          if (typeof v174Accordion === "function") v174Accordion("moreInfo", d);
           else document.querySelectorAll("details.more-info[open]").forEach(function(other){
             if (other !== d) other.removeAttribute("open");
           });
@@ -7894,7 +7994,7 @@
           /* (V170) Item 7: o reset (troca de aba e toque no flutuante)
              fecha tambem Ver detalhes, Planos de manobra, menus
              "Ver mais" e o menu Mais abas. */
-          if (typeof v171Accordion === "function") v171Accordion(null);
+          if (typeof v174Accordion === "function") v174Accordion(null);
           document.querySelectorAll("details[open]").forEach(function(d){ d.removeAttribute("open"); });
           SVC_GROUPS.forEach(function(g){ openGroups[g] = false; });
           openGroupsBeforeField = null;
@@ -13239,7 +13339,7 @@
           if (step !== 1 && step !== 2) return;
           /* (V171) Item 3: entrar no Passo 2 fecha a sanfona de
              Servicos (sempre fechada ao abrir; so abre ao tocar). */
-          if (step === 2 && typeof v171CloseBasicServices === "function") v171CloseBasicServices();
+          if (step === 2 && typeof v174CloseBasicServices === "function") v174CloseBasicServices();
           basicStep = step; basicViewName = "step"; basicRender();
           if (step === 1 && typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
           window.scrollTo(0, 0);
@@ -13928,7 +14028,10 @@
             var fb = document.createElement("b");
             fb.textContent = fmtTot(c.totalUps) + " UPS";
             foot.appendChild(fb);
-            foot.appendChild(document.createTextNode(" · "));
+            /* (V174) Rodape em duas linhas, do jeito do print
+               aprovado: "Total: X UPS" e embaixo a linha da meta
+               (batida ou quanto falta), sem o separador. */
+            foot.appendChild(document.createElement("br"));
             var remain = document.createElement("span");
             remain.className = "basic-launched-foot-remain";
             remain.textContent = c.dispMetaDone ? metaDoneText(c)
@@ -13939,7 +14042,7 @@
         function basicLaunchedOpen(){
           /* (V170) Item 7: abrir os Servicos lancados fecha a caixa
              de Planos de manobra do basico (e as outras secoes). */
-          if (typeof v171Accordion === "function") v171Accordion("basicLaunched");
+          if (typeof v174Accordion === "function") v174Accordion("basicLaunched");
           basicLaunchedScreenOpen = true;
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
@@ -13962,11 +14065,31 @@
           var mbar = $("basicMetaBarFill");
           if (mbar) mbar.style.width = Math.min(100, Math.max(0, c.dispMetaPct)) + "%";
           var done = c.dispMetaDone;
+          /* (V173) Texto da meta em duas linhas, do jeito do print
+             aprovado: faltando, "faltam X UPS" e embaixo o tempo;
+             meta batida, "Meta batida!" e embaixo quanto passou
+             ("+X UPS a mais", em verde) com o tempo de producao.
+             Exatamente na meta nao mostra sobra. */
           var mr = $("basicMetaRemain");
-          if (mr){ mr.textContent = done ? metaDoneText(c) : "faltam " + fmt(c.dispMetaRemaining) + " UPS"; mr.classList.toggle("meta-done", done); }
+          if (mr){ mr.textContent = done ? "🎉 Meta batida!" : "faltam " + fmt(c.dispMetaRemaining) + " UPS"; mr.classList.toggle("meta-done", done); }
           var tl = $("basicTimeLine");
-          if (tl) tl.textContent = done ? ("≈ " + fmtMin(c.totalMin) + " de produção")
-                                         : ("≈ " + fmtMin(c.dispMetaRemaining * 10));
+          if (tl){
+            if (!done){
+              tl.textContent = "≈ " + fmtMin(c.dispMetaRemaining * 10);
+            } else {
+              var overUps = (c.dispUps || 0) - (c.metaUps || 0);
+              tl.textContent = "";
+              if (overUps > 0.000001){
+                var overB = document.createElement("b");
+                overB.className = "basic-over";
+                overB.textContent = "+" + fmtTot(overUps) + " UPS a mais";
+                tl.appendChild(overB);
+                tl.appendChild(document.createTextNode(" "));
+              }
+              tl.appendChild(document.createTextNode(
+                "≈ " + fmtMin(c.totalMin) + " de produção"));
+            }
+          }
           /* (V145) Item 9: ontem acima do hoje. O "ontem" soma todas
              as equipes do dia anterior a data da tela; sem dados de
              ontem, a linha some e a diferenca tambem. */
@@ -14562,7 +14685,7 @@
             se.value = ""; basicSvcAccOpen = false; renderBasicSvcList(); return;
           }
           basicSvcAccOpen = !basicSvcAccOpen;
-          if (basicSvcAccOpen && typeof v171Accordion === "function") v171Accordion("basicServices");
+          if (basicSvcAccOpen && typeof v174Accordion === "function") v174Accordion("basicServices");
           basicSvcAccSync();
           if (basicSvcAccOpen) syncBasicListScroll($("basicSvcList"));
         });
@@ -14578,6 +14701,345 @@
              confirma a quantidade antes (o teclado do aparelho não abre
              junto com o teclado numérico — os dois brigavam e a tela pulava). */
           if (basicKeypadOpen) basicConfirmKeypad();
+        });
+        /* (V172) Servicos por audio, so no Passo 2 do basico (teste).
+           Contrato da ponte com o APK (a parte Android ainda sera
+           criada): tocar no microfone chama Android.startVoice()
+           (sem argumentos) quando esse metodo existe; o Android ouve
+           em portugues e chama de volta UMA destas funcoes globais:
+             window.__voiceResult(texto)  - fala reconhecida (texto)
+             window.__voicePartial(texto) - opcional, texto parcial
+                                            enquanto a pessoa fala
+             window.__voiceError(codigo)  - erro; codigo conhecido
+               ("network", "no-speech", "not-allowed",
+               "service-not-allowed", "audio-capture",
+               "language-not-supported", "recognizer-busy",
+               "speech-timeout", "client", "server") ou mensagem
+               pronta para mostrar.
+           Cancelar (x do cartao ou tocar no microfone de novo) chama
+           Android.stopVoice() quando existe. Sem Android.startVoice
+           (computador/Chrome), usa SpeechRecognition ou
+           webkitSpeechRecognition em pt-BR; sem nenhum dos dois, o
+           botao avisa e a busca digitada continua normal.
+           A fala vira quantidade (um, dois, tres... ate cinquenta e
+           nove, ou numero falado) + casamento com os servicos pela
+           busca por palavras existente (sem acento, qualquer ordem).
+           NUNCA lanca sozinho: o cartao "Entendi assim" confirma
+           antes (servico x quantidade e UPS), duvida mostra opcoes
+           para tocar, e depois de lancar da para Desfazer. */
+        var basicVoiceState = { listening:false, cancelled:false, gotResult:false,
+          rec:null, timer:null, heard:"" };
+        var BASIC_VOICE_NUMS = { zero:0, um:1, uma:1, dois:2, duas:2, tres:3,
+          quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10,
+          onze:11, doze:12, treze:13, catorze:14, quatorze:14, quinze:15,
+          dezesseis:16, dezasseis:16, dezessete:17, dezassete:17,
+          dezoito:18, dezenove:19, vinte:20, trinta:30, quarenta:40,
+          cinquenta:50 };
+        var BASIC_VOICE_FILLER = { lancar:1, lanca:1, lance:1, adicionar:1,
+          adiciona:1, adicione:1, colocar:1, coloca:1, coloque:1, por:1,
+          favor:1, servico:1, servicos:1, quantidade:1, vezes:1, x:1,
+          quero:1, queria:1, mais:1 };
+        var BASIC_VOICE_STOP = { de:1, do:1, da:1, dos:1, das:1, no:1,
+          na:1, nos:1, nas:1, em:1, e:1, o:1, a:1, os:1, as:1, um:1,
+          uma:1, para:1, pra:1 };
+        function basicVoiceCardEl(){ return $("basicVoiceCard"); }
+        function basicVoiceSetBtn(){
+          var b = $("basicVoiceBtn");
+          if (b) b.classList.toggle("listening", !!basicVoiceState.listening);
+        }
+        function basicVoiceStopTimer(){
+          if (basicVoiceState.timer){ clearTimeout(basicVoiceState.timer); basicVoiceState.timer = null; }
+        }
+        function basicVoiceHide(){
+          basicVoiceStopTimer();
+          basicVoiceState.listening = false;
+          basicVoiceSetBtn();
+          var card = basicVoiceCardEl();
+          if (card){ card.hidden = true; card.innerHTML = ""; card.classList.remove("listening"); }
+        }
+        function basicVoiceCancel(){
+          basicVoiceState.cancelled = true;
+          var rec = basicVoiceState.rec; basicVoiceState.rec = null;
+          if (rec){ try { rec.abort(); } catch(e){} }
+          try {
+            if (window.Android && typeof window.Android.stopVoice === "function") window.Android.stopVoice();
+          } catch(e){}
+          basicVoiceHide();
+        }
+        function basicVoiceShell(title){
+          var card = basicVoiceCardEl();
+          if (!card) return null;
+          card.innerHTML = "";
+          card.hidden = false;
+          var head = document.createElement("div"); head.className = "basic-voice-head";
+          var t = document.createElement("div"); t.className = "basic-voice-title";
+          t.textContent = title;
+          var close = document.createElement("button"); close.type = "button";
+          close.className = "basic-voice-close"; close.textContent = "×";
+          close.setAttribute("aria-label", "Cancelar");
+          close.addEventListener("click", basicVoiceCancel);
+          head.appendChild(t); head.appendChild(close);
+          card.appendChild(head);
+          return card;
+        }
+        function basicVoiceBtns(card, launchSvc, qty){
+          var btns = document.createElement("div"); btns.className = "basic-voice-btns";
+          if (launchSvc){
+            var ok = document.createElement("button"); ok.type = "button";
+            ok.className = "basic-voice-launch"; ok.textContent = "✓ Lançar";
+            ok.addEventListener("click", function(){ basicVoiceLaunch(launchSvc, qty); });
+            btns.appendChild(ok);
+          }
+          var again = document.createElement("button"); again.type = "button";
+          again.className = "basic-voice-again"; again.textContent = "Falar de novo";
+          again.addEventListener("click", function(){ basicVoiceStart(); });
+          btns.appendChild(again);
+          card.appendChild(btns);
+        }
+        function basicVoiceShowListening(partial){
+          var card = basicVoiceShell("● Ouvindo… fale o serviço");
+          if (!card) return;
+          card.classList.add("listening");
+          var heard = document.createElement("div"); heard.className = "basic-voice-heard";
+          heard.textContent = partial ? ("“" + partial + "”") : "Ex.: “corte no poste, dois”";
+          card.appendChild(heard);
+        }
+        function basicVoiceShowError(msg){
+          basicVoiceStopTimer();
+          basicVoiceState.listening = false;
+          basicVoiceSetBtn();
+          var card = basicVoiceShell("Não deu para usar o áudio");
+          if (!card) return;
+          card.classList.remove("listening");
+          var p = document.createElement("div"); p.className = "basic-voice-msg";
+          p.textContent = msg + " Você pode falar de novo ou usar a busca digitada, que continua normal.";
+          card.appendChild(p);
+          basicVoiceBtns(card, null, 0);
+        }
+        function basicVoiceSvcLine(s, qty){
+          return s.name + " × " + qty + "  ·  " + fmt(s.ups * qty) + " UPS";
+        }
+        function basicVoiceShowConfirm(s, qty, heard){
+          basicVoiceStopTimer();
+          basicVoiceState.listening = false;
+          basicVoiceSetBtn();
+          var card = basicVoiceShell("Entendi assim — confirma?");
+          if (!card) return;
+          card.classList.remove("listening");
+          if (heard){
+            var h = document.createElement("div"); h.className = "basic-voice-msg";
+            h.textContent = "Você falou: “" + heard + "”";
+            card.appendChild(h);
+          }
+          var line = document.createElement("div"); line.className = "basic-voice-svc";
+          line.textContent = basicVoiceSvcLine(s, qty);
+          card.appendChild(line);
+          basicVoiceBtns(card, s, qty);
+        }
+        function basicVoiceShowOptions(list, qty, heard){
+          basicVoiceStopTimer();
+          basicVoiceState.listening = false;
+          basicVoiceSetBtn();
+          var card = basicVoiceShell("Qual serviço é? Toque no certo:");
+          if (!card) return;
+          card.classList.remove("listening");
+          if (heard){
+            var h = document.createElement("div"); h.className = "basic-voice-msg";
+            h.textContent = "Você falou: “" + heard + "”";
+            card.appendChild(h);
+          }
+          var opts = document.createElement("div"); opts.className = "basic-voice-opts";
+          list.slice(0, 6).forEach(function(s){
+            var b = document.createElement("button"); b.type = "button";
+            b.className = "basic-voice-opt";
+            b.textContent = basicVoiceSvcLine(s, qty);
+            b.addEventListener("click", function(){ basicVoiceShowConfirm(s, qty, heard); });
+            opts.appendChild(b);
+          });
+          card.appendChild(opts);
+          basicVoiceBtns(card, null, 0);
+        }
+        function basicVoiceLaunch(s, qty){
+          var prev = s.qty || 0;
+          basicUndoRunSvc = null;
+          s.qty = prev + qty;
+          afterQtyChange(s);
+          basicVoiceHide();
+          showUndo("Lançado: " + s.name + " × " + qty + ".", function(){
+            s.qty = prev;
+            afterQtyChange(s);
+          });
+        }
+        /* Fala -> { qty, words }: tira a quantidade (palavra ou numero,
+           composta com "e": "vinte e tres") e as palavras de enchimento;
+           o resto casa com o nome do servico. Sem quantidade falada,
+           vale 1. */
+        function basicVoiceParse(text){
+          var tokens = searchNorm(text).replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(Boolean);
+          var qty = null, qtyAt = -1, qtyLen = 0;
+          for (var i = 0; i < tokens.length; i++){
+            var tok = tokens[i], val = null, len = 1;
+            if (/^\d+$/.test(tok)) val = parseInt(tok, 10);
+            else if (Object.prototype.hasOwnProperty.call(BASIC_VOICE_NUMS, tok)){
+              val = BASIC_VOICE_NUMS[tok];
+              if (val >= 20 && tokens[i + 1] === "e" &&
+                  Object.prototype.hasOwnProperty.call(BASIC_VOICE_NUMS, tokens[i + 2] || "") &&
+                  BASIC_VOICE_NUMS[tokens[i + 2]] >= 1 && BASIC_VOICE_NUMS[tokens[i + 2]] <= 9){
+                val += BASIC_VOICE_NUMS[tokens[i + 2]];
+                len = 3;
+              }
+            }
+            if (val != null){ qty = val; qtyAt = i; qtyLen = len; i += len - 1; }
+          }
+          var words = tokens.filter(function(tok, idx){
+            if (idx >= qtyAt && idx < qtyAt + qtyLen) return false;
+            return !BASIC_VOICE_FILLER[tok];
+          });
+          return { qty: qty, words: words };
+        }
+        function basicVoiceMatch(words){
+          var content = words.filter(function(w){ return !BASIC_VOICE_STOP[w]; });
+          var phrase = (content.length ? content : words).join(" ");
+          if (!phrase) return { kind: "none", list: [] };
+          var strong = services.filter(function(s){ return searchHit(s.name, phrase); });
+          if (strong.length === 1) return { kind: "one", list: strong };
+          if (strong.length > 1){
+            var exact = strong.filter(function(s){
+              var nameWords = searchNorm(s.name).replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+                .filter(function(w){ return w && !BASIC_VOICE_STOP[w]; });
+              return nameWords.length === content.length &&
+                nameWords.every(function(w){ return content.indexOf(w) > -1; });
+            });
+            if (exact.length === 1) return { kind: "one", list: exact };
+            return { kind: "many", list: strong };
+          }
+          /* Sem casamento de todas as palavras: vale quem casa mais
+             palavras do que foi falado (fala cortada/ouvida torto);
+             empate no topo vira opcoes para tocar. */
+          var scored = services.map(function(s){
+            var nameNorm = searchNorm(s.name);
+            var hits = content.filter(function(w){ return nameNorm.indexOf(w) > -1; }).length;
+            return { s: s, hits: hits };
+          }).filter(function(x){ return x.hits > 0; });
+          if (!scored.length) return { kind: "none", list: [] };
+          scored.sort(function(a, b){ return b.hits - a.hits; });
+          var top = scored[0].hits;
+          if (content.length > 1 && top < Math.ceil(content.length / 2)) return { kind: "none", list: [] };
+          var best = scored.filter(function(x){ return x.hits === top; })
+            .map(function(x){ return x.s; });
+          if (best.length === 1) return { kind: "one", list: best };
+          return { kind: "many", list: best };
+        }
+        function basicVoiceHandleText(text){
+          var heard = String(text == null ? "" : text).trim();
+          basicVoiceState.gotResult = true;
+          basicVoiceState.listening = false;
+          basicVoiceSetBtn();
+          if (!heard){
+            basicVoiceShowError("Não ouvi nada.");
+            return;
+          }
+          var parsed = basicVoiceParse(heard);
+          var qty = parsed.qty == null ? 1 : parsed.qty;
+          if (!(qty >= 1) || qty > 999){
+            basicVoiceShowError("Ouvi “" + heard + "”, mas a quantidade não ficou clara.");
+            return;
+          }
+          var m = basicVoiceMatch(parsed.words);
+          if (m.kind === "one") basicVoiceShowConfirm(m.list[0], qty, heard);
+          else if (m.kind === "many") basicVoiceShowOptions(m.list, qty, heard);
+          else basicVoiceShowError("Não achei esse serviço na lista: “" + heard + "”.");
+        }
+        function basicVoiceErrorMessage(code){
+          var c = searchNorm(code);
+          if (c === "network" || c === "server")
+            return "Sem internet para reconhecer a voz. Confira a conexão e tente de novo.";
+          if (c === "no-speech" || c === "speech-timeout")
+            return "Não ouvi nada. Fale perto do celular e tente de novo.";
+          if (c === "not-allowed" || c === "service-not-allowed" || c === "insufficient-permissions")
+            return "O microfone não foi liberado. Permita o microfone para o programa e tente de novo.";
+          if (c === "audio-capture")
+            return "Não achei o microfone do aparelho.";
+          if (c === "language-not-supported")
+            return "O aparelho não tem o pacote de voz em português instalado.";
+          if (c === "recognizer-busy")
+            return "O reconhecimento de voz está ocupado. Espere um instante e tente de novo.";
+          if (c === "aborted") return "";
+          var raw = String(code == null ? "" : code).trim();
+          return raw ? ("A voz não funcionou: " + raw + ".") : "A voz não funcionou agora.";
+        }
+        function basicVoiceStart(){
+          if (basicKeypadOpen) basicConfirmKeypad();
+          basicVoiceState.cancelled = false;
+          basicVoiceState.gotResult = false;
+          basicVoiceState.heard = "";
+          basicVoiceState.listening = true;
+          basicVoiceSetBtn();
+          basicVoiceShowListening("");
+          basicVoiceStopTimer();
+          basicVoiceState.timer = setTimeout(function(){
+            if (basicVoiceState.listening && !basicVoiceState.gotResult)
+              basicVoiceShowError("Demorou e não ouvi o serviço.");
+          }, 60000);
+          try {
+            if (window.Android && typeof window.Android.startVoice === "function"){
+              window.Android.startVoice();
+              return;
+            }
+          } catch(e){
+            basicVoiceShowError("A voz não funcionou neste aparelho.");
+            return;
+          }
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR){
+            basicVoiceShowError("Este aparelho/navegador não tem reconhecimento de voz.");
+            return;
+          }
+          try {
+            var rec = new SR();
+            basicVoiceState.rec = rec;
+            rec.lang = "pt-BR";
+            rec.interimResults = true;
+            rec.continuous = false;
+            rec.maxAlternatives = 1;
+            rec.onresult = function(ev){
+              var finalText = "", partial = "";
+              for (var i = ev.resultIndex || 0; i < ev.results.length; i++){
+                var r = ev.results[i];
+                if (r.isFinal) finalText += r[0].transcript;
+                else partial += r[0].transcript;
+              }
+              if (finalText.trim()) window.__voiceResult(finalText);
+              else if (partial.trim()) window.__voicePartial(partial);
+            };
+            rec.onerror = function(ev){ window.__voiceError(ev && ev.error ? ev.error : "client"); };
+            rec.onend = function(){
+              if (basicVoiceState.rec === rec) basicVoiceState.rec = null;
+            };
+            rec.start();
+          } catch(e){
+            basicVoiceShowError("A voz não funcionou neste aparelho.");
+          }
+        }
+        window.__voiceResult = function(text){
+          if (basicVoiceState.cancelled) return;
+          basicVoiceHandleText(text);
+        };
+        window.__voicePartial = function(text){
+          if (basicVoiceState.cancelled || basicVoiceState.gotResult) return;
+          if (!basicVoiceState.listening) return;
+          basicVoiceShowListening(String(text == null ? "" : text).trim());
+        };
+        window.__voiceError = function(code){
+          if (basicVoiceState.cancelled || basicVoiceState.gotResult) return;
+          var msg = basicVoiceErrorMessage(code);
+          if (!msg){ basicVoiceHide(); return; }
+          basicVoiceShowError(msg);
+        };
+        var basicVoiceBtnEl = $("basicVoiceBtn");
+        if (basicVoiceBtnEl) basicVoiceBtnEl.addEventListener("click", function(){
+          if (basicVoiceState.listening) basicVoiceCancel();
+          else basicVoiceStart();
         });
         var basicLaunchedToggleEl = $("basicLaunchedToggle");
         if (basicLaunchedToggleEl) basicLaunchedToggleEl.addEventListener("click", basicLaunchedOpen);
@@ -15815,7 +16277,7 @@
         if (scoreDetailsBtn && scoreDetailsBox){
           scoreDetailsBtn.addEventListener("click", function(){
             var open = scoreDetailsBox.hidden;
-            if (open && typeof v171Accordion === "function") v171Accordion("details");
+            if (open && typeof v174Accordion === "function") v174Accordion("details");
             scoreDetailsBox.hidden = !open;
             scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
             scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
