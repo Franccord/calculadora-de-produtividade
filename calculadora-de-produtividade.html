@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v169-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v170-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1650,9 +1650,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v169-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v169-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v169-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v170-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v170-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v170-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2616,6 +2616,104 @@
       .score .score-side .k{ grid-column:2; grid-row:1; align-self:start; }
       .score .score-big{ grid-column:1; grid-row:2; }
       .score .score-side .v{ grid-column:2; grid-row:2; }
+      /* (V170) Lista de 7 itens aprovada nos prints. Item 1: botao
+         "Modo basico" inteiro dentro do placar azul (168x42, fonte
+         15px — no aparelho dele o "o" final cortava com 150px/16px).
+         Item 2: calendario e Aa azul junto dele no topo direito,
+         mesma linha, 42x42, 8px entre eles (calendario a 236px da
+         direita, Aa a 186px, Modo basico a 10px). Computador
+         (1100px+): fileira a 24px do topo, como aprovado. */
+      .score #modeToggleAdv{ width:168px; box-sizing:border-box;
+        padding:7px 10px; font-size:15px; text-align:center; }
+      .score .adv-cal-btn, .score .adv-aa-wrap{ position:absolute;
+        top:10px; z-index:3; }
+      .score .adv-cal-btn{ right:236px; width:42px; height:42px;
+        min-width:42px; min-height:42px; border-radius:50%;
+        border:2px solid #60a5fa; background:rgba(96,165,250,.16);
+        color:#fff; font:inherit; font-size:16px; line-height:1;
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; padding:0; }
+      .score .adv-aa-wrap{ right:186px; }
+      .score .adv-aa-btn{ width:42px; height:42px; min-width:42px;
+        min-height:42px; border:2px solid #60a5fa; border-radius:50%;
+        background:rgba(96,165,250,.16); color:#fff; font-size:15px;
+        box-shadow:none; }
+      .score .adv-aa-menu{ top:calc(100% + 8px); right:-178px; z-index:70; }
+      body.field-mode .score .adv-cal-btn,
+      body.field-mode .score .adv-aa-wrap{ display:none; }
+      @media (min-width:1100px){
+        .score .adv-cal-btn, .score .adv-aa-wrap{ top:24px; }
+      }
+      /* Celular deitado: o placar e estreito (232-340px) e a fileira
+         de 268px nao cabe numa linha — calendario/Aa ficam no topo e
+         o Modo basico desce para a linha de baixo, inteiro. */
+      @media (orientation:landscape) and (max-width:1099px){
+        .score{ padding-top:106px; }
+        .score #modeToggleAdv{ top:58px; }
+        body.field-mode .score{ padding-top:14px; }
+      }
+      /* (V170) Itens 3 e 5: abas ajustadas e Mais abas alinhado —
+         Turno/Calculadora iguais, Mais abas na largura toda (sem Aa
+         espremido ao lado) e, aberto, grade de 6 colunas: Tabelas/
+         Relatorios/Historico iguais, Ajustes + Instalar no Android
+         fechando as bordas, todos com 48px de altura. */
+      body:not(.basic-mode):not(.field-mode) nav.tabs{ gap:8px; }
+      body:not(.basic-mode):not(.field-mode) .tabs-primary{
+        display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:8px; width:100%; }
+      body:not(.basic-mode):not(.field-mode) .tab-primary{
+        width:100%; height:48px; min-height:48px; border-radius:14px;
+        font-size:16px; padding:9px 8px; box-sizing:border-box; }
+      body:not(.basic-mode):not(.field-mode) .tabs-more-row{
+        display:block; width:100%; }
+      body:not(.basic-mode):not(.field-mode) .more-tabs-btn{
+        width:100%; height:48px; min-height:48px; border-radius:14px;
+        font-size:16px; padding:9px 8px; box-sizing:border-box; }
+      body:not(.basic-mode):not(.field-mode) .tabs-more{
+        display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+        gap:8px; width:100%; box-sizing:border-box; }
+      body:not(.basic-mode):not(.field-mode) .tabs-more[hidden]{ display:none; }
+      body:not(.basic-mode):not(.field-mode) .tabs-more .tab{
+        grid-column:span 2; width:100%; min-width:0; height:48px;
+        min-height:48px; margin:0; border-radius:14px; font-size:15px;
+        padding:9px 6px; box-sizing:border-box; white-space:nowrap;
+        display:flex; align-items:center; justify-content:center;
+        text-align:center; }
+      body:not(.basic-mode):not(.field-mode) .tabs-more .tab[data-view="install"]{
+        grid-column:span 4; margin-right:0; }
+      /* (V170) Item 4: flutuante menor (94px no computador, 86px no
+         celular), sem a escala antiga, texto longe da borda e linha
+         azul combinando com o placar. Continua arrastavel e nunca
+         some; com campo em foco continua se recolhendo. */
+      .ups-fab{ width:94px; height:94px; min-width:94px; min-height:94px;
+        transform:none; padding:10px 8px; gap:1px; box-sizing:border-box;
+        border:2.5px solid #60a5fa;
+        box-shadow:0 6px 18px rgba(96,165,250,.35); }
+      body[data-view="relatorios"] .ups-fab{ transform:none; }
+      .ups-fab-label{ font-size:9px; font-weight:800; letter-spacing:.02em;
+        line-height:1.1; margin:0; }
+      .ups-fab-value{ font-size:28px; font-weight:900; line-height:.95;
+        margin:1px 0; }
+      .ups-fab-meta{ font-size:9.5px; font-weight:700; line-height:1.1;
+        white-space:nowrap; margin:0; }
+      .ups-fab-meta-pct{ display:block; font-size:11px; font-weight:800;
+        line-height:1.05; }
+      .ups-fab-meta-txt{ display:block; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-label{ font-size:9px; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-value{ font-size:28px; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-meta{ font-size:9.5px; }
+      @media (max-width:620px){
+        .ups-fab{ width:86px; height:86px; min-width:86px; min-height:86px; }
+        .ups-fab-label{ font-size:8.5px; }
+        .ups-fab-value{ font-size:26px; }
+        .ups-fab-meta{ font-size:9px; }
+        .ups-fab-meta-pct{ font-size:10.5px; }
+        html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-label{ font-size:8.5px; }
+        html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-value{ font-size:26px; }
+        html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-meta{ font-size:9px; }
+      }
+      /* (V170) Item 6: rodape enxuto, 4 linhas centradas. */
+      footer{ text-align:center; line-height:1.5; }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -2928,8 +3026,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v169-ask-overlay" hidden>
-          <div class="v169-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v170-ask-overlay" hidden>
+          <div class="v170-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2947,7 +3045,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v169-ask-btns">
+            <div class="v170-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2994,6 +3092,18 @@
              placar azul, como nos prints aprovados; saiu da barra
              de abas. No basico o placar inteiro some e vale o
              #modeToggle do topo, como antes. -->
+        <!-- (V170) Calendario e Aa junto do Modo basico no topo
+             direito do placar azul, como nos prints aprovados. O
+             calendario abre a aba Historico (o calendario de dias);
+             o Aa e o mesmo menu de letra/tema de sempre. -->
+        <button type="button" class="adv-cal-btn" id="advCalBtn" aria-label="Ver meus dias (calendário)" title="Calendário">📅</button>
+          <div class="adv-aa-wrap" id="advAaWrap">
+            <button type="button" class="adv-aa-btn" id="advAaBtn" aria-label="Opções de exibição: letra maior e tema" aria-haspopup="true" aria-expanded="false" title="Letra maior e tema">Aa</button>
+            <div class="adv-aa-menu" id="advAaMenu" hidden>
+              <button type="button" class="adv-aa-item" id="advAaFontBtn" aria-pressed="false"><span>A+ Letra maior</span><span class="adv-aa-item-state" id="advAaFontState" aria-hidden="true"></span></button>
+              <button type="button" class="adv-aa-item" id="advAaThemeBtn"><span id="advAaThemeLabel">Tema: Automático</span><span class="adv-aa-item-state" id="advAaThemeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="advClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="advClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#advClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#advClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></span></button>
+            </div>
+          </div>
         <button type="button" class="mode-toggle-adv" id="modeToggleAdv">⇄ Modo básico</button>
         <div class="score-who">
           <div class="score-who-items" id="scoreWhoItems">
@@ -3050,13 +3160,6 @@
                inteiro). O botao e redondo, 48px, no mesmo estilo do "Aa"
                do basico; a linha nao aperta Turno/Calculadora nem o
                "Mais abas"; a nav e sticky, entao ele nao some ao rolar. -->
-          <div class="adv-aa-wrap" id="advAaWrap">
-            <button type="button" class="adv-aa-btn" id="advAaBtn" aria-label="Opções de exibição: letra maior e tema" aria-haspopup="true" aria-expanded="false" title="Letra maior e tema">Aa</button>
-            <div class="adv-aa-menu" id="advAaMenu" hidden>
-              <button type="button" class="adv-aa-item" id="advAaFontBtn" aria-pressed="false"><span>A+ Letra maior</span><span class="adv-aa-item-state" id="advAaFontState" aria-hidden="true"></span></button>
-              <button type="button" class="adv-aa-item" id="advAaThemeBtn"><span id="advAaThemeLabel">Tema: Automático</span><span class="adv-aa-item-state" id="advAaThemeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="advClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="advClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#advClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#advClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></span></button>
-            </div>
-          </div>
         </div>
         <div class="tabs-more" id="moreTabs" role="tablist" aria-label="Mais abas" hidden>
           <button class="tab" role="tab" aria-selected="false" data-view="tabelas">Tabelas</button>
@@ -3263,7 +3366,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V169</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V170</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3548,7 +3651,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V169</b></div>
+            <div class="chip"><span>Versão</span><b>V170</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3723,7 +3826,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V169 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v169.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade<br>Versão V170 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3961,8 +4064,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V169";
-        var APP_VERSION_FILE = "v169";
+        var APP_VERSION = "V170";
+        var APP_VERSION_FILE = "v170";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4443,10 +4546,55 @@
             btn.setAttribute("aria-expanded", menu && !menu.hidden ? "true" : "false");
           });
         }
+        /* (V170) Item 7: uma secao aberta por vez em todo o programa,
+           nos dois modos. Abrir uma fecha as outras: Ver detalhes do
+           placar, Planos de manobra (avancado e basico), grupo de
+           servicos, menus "Ver mais", textinhos de ajuda e o menu
+           Mais abas. Excecao aprovada: a busca continua em lista
+           direta. Turno/Ajustes/Instalar continuam cartoes sempre
+           abertos (sem redesenho). */
+        function v170CloseScoreDetails(){
+          var box = $("scoreDetails"), btn = $("scoreDetailsToggle");
+          if (box) box.hidden = true;
+          if (btn){ btn.setAttribute("aria-expanded", "false"); btn.textContent = "Ver detalhes ▾"; }
+        }
+        function v170CloseManobra(exceptBodyId){
+          [["manobraBody", "manobraHead", "manobraArrow"],
+           ["bManobraBody", "bManobraHead", "bManobraArrow"]].forEach(function(ids){
+            if (ids[0] === exceptBodyId) return;
+            var body = $(ids[0]), head = $(ids[1]), arrow = $(ids[2]);
+            if (body) body.hidden = true;
+            if (head) head.setAttribute("aria-expanded", "false");
+            if (arrow) arrow.textContent = "▾";
+          });
+        }
+        function v170CloseGroups(exceptGroupEl, persist){
+          var had = false;
+          SVC_GROUPS.forEach(function(g){ if (openGroups[g]) had = true; openGroups[g] = false; });
+          document.querySelectorAll(".svc-group.open").forEach(function(gr){
+            if (gr === exceptGroupEl) return;
+            gr.classList.remove("open");
+            var gh = gr.querySelector(".svc-group-head");
+            if (gh) gh.setAttribute("aria-expanded", "false");
+          });
+          if (had && persist && typeof scheduleSyncSeed === "function") scheduleSyncSeed();
+        }
+        function v170Accordion(except, exceptEl){
+          if (except !== "details") v170CloseScoreDetails();
+          v170CloseManobra(except === "manobraAdv" ? "manobraBody"
+            : except === "manobraBasic" ? "bManobraBody" : null);
+          v170CloseGroups(except === "group" ? exceptEl : null, !!except);
+          if (except !== "more") closeMoreMenus(null);
+          document.querySelectorAll("details.more-info[open]").forEach(function(d){
+            if (d !== exceptEl) d.removeAttribute("open");
+          });
+          if (except !== "moreTabs" && typeof setMoreTabs === "function") setMoreTabs(false);
+        }
         document.querySelectorAll(".more-toggle").forEach(function(btn){
           btn.addEventListener("click", function(){
             var menu = $(btn.getAttribute("data-menu")); if (!menu) return;
             var willOpen = menu.hidden;
+            if (willOpen) v170Accordion("more");
             closeMoreMenus(menu);
             menu.hidden = !willOpen;
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -5697,6 +5845,7 @@
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
               if (nowOpen){
+                if (typeof v170Accordion === "function") v170Accordion("group", group);
                 accordionOpenGroup(gname);
                 /* (Sanfona) Fecha os outros grupos na tela. Durante a
                    busca nao mexe na tela: a busca mantem abertos todos os
@@ -6072,6 +6221,8 @@
           manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
           if (head && body) head.addEventListener("click", function(){
             var open = body.hidden;
+            if (open && typeof v170Accordion === "function")
+              v170Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
             body.hidden = !open;
             head.setAttribute("aria-expanded", open ? "true" : "false");
             if (arrow) arrow.textContent = open ? "▲" : "▾";
@@ -6618,7 +6769,7 @@
           var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmtTot(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS · ≈ " + fmtMin(c.dispMetaRemaining * MIN_POR_UPS) + " de produção");
           /* Botão flutuante de UPS: mesmo total do placar, sempre visível. */
           var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmtTot(c.totalUps);
-          var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.textContent = fmt(metaPct,1) + "% da meta";
+          var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.innerHTML = '<span class="ups-fab-meta-pct">' + fmt(metaPct,1) + '%</span><span class="ups-fab-meta-txt">da meta</span>';
           var fabEl = $("upsFab"); if (fabEl) fabEl.classList.toggle("meta-done", metaDone);
           if (typeof renderBasicScore === "function") renderBasicScore();
           renderRanking(c);
@@ -7514,11 +7665,16 @@
              para a pessoa ver qual aba está selecionada. */
           /* (V120) Ao voltar para Turno ou Calculadora, o menu fecha
              sozinho. */
-          if (isMore) setMoreTabs(true); else setMoreTabs(false);
+          /* (V170) Item 7: escolher a aba fecha o menu Mais abas,
+             mesmo sendo uma das escondidas (o pontinho continua
+             marcando que a aba ativa esta la dentro). */
+          setMoreTabs(false);
         }
         if (moreTabsBtn && moreTabsBox){
           moreTabsBtn.addEventListener("click", function(){
-            setMoreTabs(moreTabsBox.hidden);
+            var willOpen = moreTabsBox.hidden;
+            if (willOpen && typeof v170Accordion === "function") v170Accordion("moreTabs");
+            setMoreTabs(willOpen);
           });
         }
         /* ---------- (V88) Tabelas recolhíveis: tocar no título do cartão
@@ -7533,6 +7689,7 @@
             if (!body) return;
             var willOpen = body.hidden;
             if (willOpen){
+              if (typeof v170Accordion === "function") v170Accordion("card");
               var view = card.closest("section.view");
               if (view){
                 view.querySelectorAll(".card.collapsible").forEach(function(other){
@@ -7560,9 +7717,10 @@
           var d = e.target;
           if (!d || d.tagName !== "DETAILS" || !d.classList.contains("more-info")) return;
           if (!d.open) return;
-          var view = d.closest("section.view");
-          if (!view) return;
-          view.querySelectorAll("details.more-info[open]").forEach(function(other){
+          /* (V170) Item 7: um textinho por vez no programa inteiro,
+             fechando tambem as outras secoes abertas. */
+          if (typeof v170Accordion === "function") v170Accordion("moreInfo", d);
+          else document.querySelectorAll("details.more-info[open]").forEach(function(other){
             if (other !== d) other.removeAttribute("open");
           });
         }, true);
@@ -7582,6 +7740,10 @@
            abrindo a seção certa depois do reset (isOpen = !!q || ... em
            renderServices; relGoTo abre o cartão do destino). */
         function collapseAllSections(){
+          /* (V170) Item 7: o reset (troca de aba e toque no flutuante)
+             fecha tambem Ver detalhes, Planos de manobra, menus
+             "Ver mais" e o menu Mais abas. */
+          if (typeof v170Accordion === "function") v170Accordion(null);
           document.querySelectorAll("details[open]").forEach(function(d){ d.removeAttribute("open"); });
           SVC_GROUPS.forEach(function(g){ openGroups[g] = false; });
           openGroupsBeforeField = null;
@@ -13320,6 +13482,16 @@
         }
         var advAaBtnEl = $("advAaBtn");
         if (advAaBtnEl) advAaBtnEl.addEventListener("click", function(){ advAaMenuToggle(); });
+        /* (V170) Item 2: calendario no topo do placar azul — abre a
+           aba Historico, onde fica o calendario de dias, e rola ate
+           ele. O menu Mais abas fecha na escolha (item 7). */
+        var advCalBtnEl = $("advCalBtn");
+        if (advCalBtnEl) advCalBtnEl.addEventListener("click", function(){
+          var histTab = document.querySelector('.tab[data-view="hist"]');
+          if (histTab) histTab.click();
+          var cal = $("histCalWrap");
+          if (cal) setTimeout(function(){ cal.scrollIntoView({ block: "start" }); }, 60);
+        });
         var advAaFontBtnEl = $("advAaFontBtn");
         if (advAaFontBtnEl) advAaFontBtnEl.addEventListener("click", function(){
           var big = !document.body.classList.contains("basic-big-font");
@@ -13611,6 +13783,9 @@
           }
         }
         function basicLaunchedOpen(){
+          /* (V170) Item 7: abrir os Servicos lancados fecha a caixa
+             de Planos de manobra do basico (e as outras secoes). */
+          if (typeof v170Accordion === "function") v170Accordion("basicLaunched");
           basicLaunchedScreenOpen = true;
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
@@ -15456,6 +15631,7 @@
         if (scoreDetailsBtn && scoreDetailsBox){
           scoreDetailsBtn.addEventListener("click", function(){
             var open = scoreDetailsBox.hidden;
+            if (open && typeof v170Accordion === "function") v170Accordion("details");
             scoreDetailsBox.hidden = !open;
             scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
             scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
