@@ -761,7 +761,12 @@
       .archive-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:8px; }
       .cal-wrap{ margin:0 0 14px; }
       .cal-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-      .cal-head b{ font-size:1rem; text-transform:capitalize; }
+      .cal-head b{ font-size:1rem; }
+      /* (V97) O rótulo do mês é um botão: tocar nele abre o seletor
+         de data do aparelho (dia, mês e ano). */
+      .cal-label-btn{ background:none; border:none; padding:4px 8px; cursor:pointer; font:inherit; color:inherit; border-radius:8px; }
+      .cal-label-btn:active{ background:var(--sky-soft); }
+      .cal-jump{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
       .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
       .cal-dow{ text-align:center; font-size:.72rem; font-weight:700; color:var(--muted); padding:2px 0; }
       .cal-day{ min-height:46px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:.8rem; line-height:1.25; padding:4px 2px; cursor:default; }
@@ -1057,7 +1062,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V96</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V97</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1202,7 +1207,8 @@
           <div class="cal-wrap" id="calWrap">
             <div class="cal-head">
               <button class="btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
-              <b id="calLabel"></b>
+              <button class="cal-label-btn" id="calLabelBtn" type="button" aria-label="Toque para escolher dia, mês e ano"><b id="calLabel"></b> ▾</button>
+              <input type="date" id="calJump" class="cal-jump" aria-label="Escolher data" />
               <button class="btn" id="calNext" type="button" aria-label="Próximo mês">›</button>
             </div>
             <div class="cal-grid" id="calGrid" role="grid" aria-label="Calendário do histórico"></div>
@@ -1313,7 +1319,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V96</b></div>
+            <div class="chip"><span>Versão</span><b>V97</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1461,7 +1467,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v96.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v97.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1709,8 +1715,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V96";
-        var APP_VERSION_FILE = "v96";
+        var APP_VERSION = "V97";
+        var APP_VERSION_FILE = "v97";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2361,7 +2367,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V96) ---------- */
+        /* ---------- serviços por grupo (V32, V97) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2377,7 +2383,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V96: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V97: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3584,10 +3590,31 @@
           calMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
           renderCalendar();
         }
+        /* (V97) Ir para uma data: muda o mês do calendário e rola até o
+           cartão do dia, piscando. Usado ao tocar num dia com UPS e ao
+           escolher a data no seletor do rótulo do mês. */
+        function calGoToDate(ds){
+          if (!ds) return;
+          calMonth = ds.slice(0, 7);
+          renderCalendar();
+          var dtTxt = new Date(ds + "T12:00:00").toLocaleDateString("pt-BR");
+          var cards = document.querySelectorAll("#histList .day");
+          for (var j = 0; j < cards.length; j++){
+            var b = cards[j].querySelector("b");
+            if (b && b.textContent.indexOf(dtTxt) === 0){
+              var card = cards[j];
+              card.scrollIntoView({ behavior:"smooth", block:"start" });
+              card.classList.add("rel-flash");
+              setTimeout(function(){ card.classList.remove("rel-flash"); }, 1800);
+              return;
+            }
+          }
+          toast("Sem lançamentos em " + dtTxt + ".");
+        }
         function renderCalendar(){
           var grid = $("calGrid"); if (!grid) return;
           var lab = $("calLabel");
-          if (lab) lab.textContent = new Date(calMonth + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+          if (lab){ var mn = new Date(calMonth + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long" }); lab.textContent = mn.charAt(0).toUpperCase() + mn.slice(1) + " de " + calMonth.slice(0, 4); }
           var totals = {};
           history.forEach(function(d){ var dt = d.date || ""; if (dt.slice(0, 7) === calMonth) totals[dt] = (totals[dt] || 0) + (d.totalUps || 0); });
           grid.innerHTML = "";
@@ -3611,20 +3638,7 @@
               var sm = document.createElement("small"); sm.textContent = fmt(tot); cell.appendChild(sm);
               cell.setAttribute("aria-label", "Dia " + key.split("-").reverse().join("/") + ": " + fmt(tot) + " UPS. Toque para ir até o dia no histórico.");
               (function(k){
-                cell.addEventListener("click", function(){
-                  var dtTxt = new Date(k + "T12:00:00").toLocaleDateString("pt-BR");
-                  var cards = document.querySelectorAll("#histList .day");
-                  for (var j = 0; j < cards.length; j++){
-                    var b = cards[j].querySelector("b");
-                    if (b && b.textContent.indexOf(dtTxt) === 0){
-                      var card = cards[j];
-                      card.scrollIntoView({ behavior:"smooth", block:"start" });
-                      card.classList.add("rel-flash");
-                      setTimeout(function(){ card.classList.remove("rel-flash"); }, 1800);
-                      return;
-                    }
-                  }
-                });
+                cell.addEventListener("click", function(){ calGoToDate(k); });
               })(key);
             } else {
               cell.disabled = true;
@@ -3637,6 +3651,14 @@
         var calPrevBtn = $("calPrev"), calNextBtn = $("calNext");
         if (calPrevBtn) calPrevBtn.addEventListener("click", function(){ calShift(-1); });
         if (calNextBtn) calNextBtn.addEventListener("click", function(){ calShift(1); });
+        /* (V97) Tocar no rótulo do mês abre o seletor de data nativo
+           do aparelho (dia, mês e ano); ao escolher, pula para a data. */
+        var calJumpInp = $("calJump"), calLabelBtn = $("calLabelBtn");
+        if (calLabelBtn && calJumpInp) calLabelBtn.addEventListener("click", function(){
+          try { if (calJumpInp.showPicker) calJumpInp.showPicker(); else calJumpInp.click(); }
+          catch (e){ try { calJumpInp.click(); } catch (e2){} }
+        });
+        if (calJumpInp) calJumpInp.addEventListener("change", function(){ if (calJumpInp.value) calGoToDate(calJumpInp.value); });
         $("repeatDay").addEventListener("click", function(){
           if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
           var d = history[history.length-1];
