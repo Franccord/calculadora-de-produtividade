@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v170-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v171-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1650,9 +1650,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v170-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v170-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v170-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v171-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v171-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v171-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2714,6 +2714,130 @@
       }
       /* (V170) Item 6: rodape enxuto, 4 linhas centradas. */
       footer{ text-align:center; line-height:1.5; }
+      /* (V171) Lista de 3 itens aprovada nos prints, so modo basico.
+         Item 1: letra maior proporcional no Passo 2 — escala unica:
+         o passo inteiro mede em em sobre 16px (normal) e 18px (letra
+         maior, +12,5%); placar, busca, manobra, lista, -/quantidade/+
+         e botoes do fim crescem juntos, bordas externas nas mesmas
+         linhas, nada sai do lugar e Voltar/Finalizar ficam lado a
+         lado nos dois tamanhos. Item 2: placar novo no mesmo tamanho
+         (237px a 390px com letra maior), textos espacados, sem o nome
+         "Hoje", numero de hoje bem maior (42px), Ontem empilhado a
+         esquerda sem barra, faltam a esquerda, % a direita acima da
+         barra, Salvo a esquerda e Meta no final embaixo da barra,
+         "Servicos lancados" com fonte menor (16px) e o cartao
+         "Continuando" embaixo do placar. Item 3: Servicos em barra
+         sanfona sempre fechada ao abrir, so abre ao tocar. */
+      #basicStep2{ font-size:16px; }
+      html.basic-big-font #basicStep2{ font-size:18px; }
+      #basicStep2 #basicLaunchedScreen, #basicStep2 #basicNewShiftFormCard{ font-size:1rem; }
+      /* Placar novo */
+      #basicStep2 .basic-score{ padding:.833em .889em .722em; margin-bottom:0; }
+      #basicStep2 .basic-score-top{ align-items:center; gap:1em; }
+      #basicStep2 .basic-score-left{ flex:0 0 auto; }
+      #basicStep2 #basicScore .basic-yesterday-row{ display:flex; flex-direction:column;
+        align-items:flex-start; gap:.056em; white-space:nowrap; font-size:1em; }
+      #basicStep2 #basicScore .basic-yesterday-row[hidden]{ display:none; }
+      #basicStep2 #basicScore .basic-yesterday-row span{ font-size:.75em; line-height:1.15;
+        letter-spacing:.02em; }
+      #basicStep2 #basicScore .basic-yesterday-row b{ font-size:1em; line-height:1.15; }
+      #basicStep2 .basic-score-today{ gap:.278em; margin-left:auto; white-space:nowrap; }
+      #basicStep2 .basic-score-today b{ font-size:2.333em; line-height:.82; letter-spacing:-.01em; }
+      #basicStep2 .basic-score-today .basic-today-diff{ font-size:.333em; line-height:1.15; }
+      #basicStep2 .basic-shifts{ font-size:.778em; }
+      #basicStep2 .basic-score-meta-line{ flex-wrap:nowrap; gap:.444em; margin-top:1.611em;
+        font-size:.917em; line-height:1.3; white-space:nowrap; }
+      #basicStep2 .basic-score-meta-line .basic-remain,
+      #basicStep2 .basic-score-meta-line .basic-remain.meta-done{ font-size:1.03em; }
+      #basicStep2 .basic-score-meta-line .basic-score-time{ font-size:1em; }
+      #basicStep2 .basic-score-pct-row{ margin-top:.444em; line-height:1.25; }
+      #basicStep2 .basic-score-pct{ font-size:.917em; }
+      #basicStep2 .basic-score-bar{ height:.5em; margin-top:.389em; }
+      #basicStep2 .basic-score-below-bar{ display:flex; justify-content:space-between;
+        align-items:baseline; gap:.667em; margin-top:.389em; line-height:1.25; }
+      #basicStep2 .basic-score-below-bar .basic-score-saved{ font-size:.75em; line-height:1.3; }
+      #basicStep2 .basic-score-below-bar #basicMetaLabel{ margin-left:auto; font-size:.861em;
+        font-weight:700; white-space:nowrap; }
+      #basicStep2 .basic-launched-toggle{ height:2.875em; min-height:2.875em; margin-top:.389em;
+        padding:.333em .111em; font-size:.889em; }
+      /* Cartao Continuando embaixo do placar */
+      #basicStep2 .basic-resume{ gap:.333em; padding:.167em .389em .167em .611em;
+        margin:.556em 0 .778em; font-size:1em; }
+      #basicStep2 .basic-resume > span{ font-size:.667em; }
+      #basicStep2 .basic-resume-btn{ font-size:.722em; min-height:2em; padding:.222em .111em; }
+      #basicStep2 .basic-resume-close{ flex-basis:2em; width:2em; height:2em;
+        min-height:2em; font-size:1em; }
+      /* Busca, manobra e sanfona de Servicos */
+      #basicStep2 .basic-card{ padding:.667em; margin-bottom:.556em; }
+      #basicStep2 .basic-search-sticky{ padding-bottom:.444em; }
+      #basicStep2 .basic-label{ font-size:1em; margin:0 0 .5em; }
+      #basicStep2 .basic-search{ min-height:2.889em; padding:.667em .722em; font-size:.944em; }
+      #basicStep2 .manobra-box{ padding:.722em .833em; margin-top:.667em; border-radius:.889em; }
+      #basicStep2 .manobra-box-head{ min-height:2.5em; gap:.444em; }
+      #basicStep2 .manobra-box-title{ font-size:1.056em; }
+      #basicStep2 .manobra-box-arrow{ font-size:.778em; }
+      #basicStep2 .manobra-box-body{ margin-top:.444em; }
+      #basicStep2 .manobra-list{ gap:.444em; }
+      #basicStep2 .manobra-row{ min-height:2.889em; padding:.222em .111em .222em .556em;
+        border-radius:.667em; gap:.444em; }
+      #basicStep2 .manobra-row-text{ font-size:.833em; }
+      #basicStep2 .manobra-remove{ width:2.444em; height:2.444em; font-size:1em; }
+      #basicStep2 .manobra-add{ gap:.444em; margin-top:.556em; }
+      #basicStep2 .manobra-add > input{ min-height:2.667em; font-size:.889em;
+        padding:.556em .667em; border-radius:.667em; }
+      #basicStep2 .manobra-add > button{ min-height:2.667em; font-size:.889em;
+        padding:.556em .667em; }
+      #basicStep2 .manobra-total{ margin:.556em 0 0; font-size:.833em; }
+      #basicStep2 .manobra-empty{ font-size:.778em; }
+      #basicStep2 .basic-svc-acc{ margin-top:.778em; border:1px solid var(--line);
+        border-radius:.889em; overflow:hidden; background:rgba(127,127,127,.04); }
+      #basicStep2 .basic-svc-acc-head{ display:flex; align-items:center;
+        justify-content:space-between; gap:.667em; width:100%; min-height:3.2em;
+        margin:0; padding:0 .889em; border:0; background:var(--surface2, var(--surface));
+        color:var(--ink); font:inherit; font-size:1.111em; font-weight:800;
+        line-height:1.2; text-align:left; cursor:pointer; box-sizing:border-box; }
+      #basicStep2 .basic-svc-acc-arrow{ flex:0 0 auto; color:#22c55e; font-size:1em; line-height:1; }
+      html[data-basic-theme="claro"] #basicStep2 .basic-svc-acc-arrow{ color:#15803d; }
+      #basicStep2 .basic-svc-acc-body[hidden]{ display:none; }
+      #basicStep2 .basic-svc-acc #basicSvcList{ margin:0; border:0; border-radius:0;
+        max-height:20em; padding:.111em .667em; }
+      #basicStep2 .basic-svc-acc #basicSvcCount{ display:none; }
+      /* Lista de servicos e -/quantidade/+ proporcionais */
+      body.basic-mode #basicStep2 #basicSvcList .svc{ gap:.389em .556em; margin:0 0 .444em;
+        padding:.611em .667em; border-radius:.889em; }
+      html.basic-big-font body.basic-mode #basicStep2 #basicSvcList .svc-name,
+      body.basic-mode #basicStep2 #basicSvcList .svc-name{ font-size:1em; line-height:1.25; }
+      html.basic-big-font body.basic-mode #basicStep2 #basicSvcList .svc-meta,
+      body.basic-mode #basicStep2 #basicSvcList .svc-meta{ font-size:.778em; line-height:1.3; }
+      html.basic-big-font body.basic-mode #basicStep2 #basicSvcList .stepper,
+      body.basic-mode #basicStep2 #basicSvcList .stepper{ gap:.333em; }
+      html.basic-big-font body.basic-mode #basicStep2 #basicSvcList .stepper button,
+      body.basic-mode #basicStep2 #basicSvcList .stepper button{ width:2.667em; height:2.667em;
+        min-width:2.667em; min-height:2.667em; font-size:1em; border-radius:.667em; }
+      html.basic-big-font body.basic-mode #basicStep2 #basicSvcList .stepper input,
+      body.basic-mode #basicStep2 #basicSvcList .stepper input{ width:2.778em; height:2.667em;
+        min-height:2.667em; font-size:1.056em; border-radius:.667em; }
+      body.basic-mode #basicStep2 #basicSvcList .svc.basic-big{ padding:.778em .667em; }
+      body.basic-mode #basicStep2 #basicSvcList .svc.basic-big .svc-name{ font-size:1.056em; }
+      body.basic-mode #basicStep2 #basicSvcList .svc.basic-big .stepper button.plus{
+        width:3em; height:3em; min-width:3em; min-height:3em; font-size:1.111em; }
+      body.basic-mode #basicStep2 #basicSvcList .svc.basic-big .stepper input{ height:3em; }
+      /* Botoes do fim lado a lado nos dois tamanhos */
+      body.basic-mode #basicStep2 .basic-step-actions{ flex-wrap:nowrap; gap:.556em; }
+      body.basic-mode.basic-big-font #basicStep2 .basic-step-actions{ flex-wrap:nowrap; }
+      #basicStep2 .basic-step-actions .basic-btn{ font-size:1.056em; min-height:3.444em;
+        padding:.778em .667em; white-space:nowrap; }
+      #basicStep2 .basic-step-actions .basic-btn:first-child{ flex:0 0 7.333em;
+        min-width:7.333em; width:auto; }
+      #basicStep2 .basic-step-actions .basic-btn:last-child{ flex:1 1 auto; min-width:0; width:auto; }
+      /* Dois paineis estreitos: o placar encolhe proporcional para caber
+         na coluna da esquerda sem cortar o numero de hoje. */
+      @media (min-width:560px) and (max-width:699px){
+        #basicStep2 .basic-score{ font-size:.78em; }
+      }
+      @media (min-width:700px) and (max-width:1099px){
+        #basicStep2 .basic-score{ font-size:.95em; }
+      }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -2878,23 +3002,29 @@
                os servicos lancados moram na tela cheia aberta pelo
                botao do placar; a secao "Lancados hoje" do Passo 2
                saiu, sem perder funcao. -->
-          <div id="basicResume" class="basic-resume" hidden title="Toque para fechar"><span>✓ <b>Continuando de onde você parou</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button><button type="button" class="basic-resume-close" id="basicResumeClose" aria-label="Fechar aviso">×</button></div>
           <div class="basic-card basic-score" id="basicScore" aria-live="polite">
-            <!-- (V145) Item 9: ontem acima do hoje; sem dados de ontem,
-                 a linha some e fica so o hoje. -->
+            <!-- (V171) Item 2: placar novo — Ontem empilhado a esquerda
+                 sem barra, numero de hoje bem maior sem o nome "Hoje",
+                 faltam a esquerda, % a direita acima da barra, Salvo a
+                 esquerda e Meta no final embaixo da barra. Sem dados de
+                 ontem, o bloco some e fica so o numero de hoje. -->
             <div class="basic-score-top">
               <div class="basic-score-left">
-                <div class="basic-yesterday-row" id="basicYesterdayLine" hidden><span>Ontem:</span> <b id="basicYesterdayUps"></b></div>
+                <div class="basic-yesterday-row" id="basicYesterdayLine" hidden><span>Ontem:</span><b id="basicYesterdayUps"></b></div>
               </div>
-              <div class="basic-score-today"><span class="basic-score-today-label">Hoje:</span><b><span id="basicTotalUps">0,00 UPS</span> <span class="basic-today-diff" id="basicTodayDiff" hidden></span></b></div>
+              <div class="basic-score-today"><b><span id="basicTotalUps">0,00 UPS</span> <span class="basic-today-diff" id="basicTodayDiff" hidden></span></b></div>
             </div><div class="basic-shifts" id="basicShifts" hidden></div>
-            <div class="basic-score-meta-line"><span id="basicMetaLabel">Meta: 42</span><span aria-hidden="true">·</span><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b><span class="basic-score-time" id="basicTimeLine">≈ 0 min</span><span class="basic-score-saved" id="basicSavedLine" hidden></span></div>
+            <div class="basic-score-meta-line"><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b><span class="basic-score-time" id="basicTimeLine">≈ 0 min</span></div>
             <div class="basic-score-pct-row"><span class="basic-score-pct" id="basicMetaPct"></span></div>
             <div class="basic-score-bar" aria-hidden="true"><div class="basic-score-bar-fill" id="basicMetaBarFill"></div></div>
+            <div class="basic-score-below-bar"><span class="basic-score-saved" id="basicSavedLine" hidden></span><span id="basicMetaLabel">Meta: 42 UPS</span></div>
             <!-- (V147) Item 2: botao que abre a tela cheia editavel dos
                  servicos lancados (previa aprovada). -->
             <button type="button" class="basic-launched-toggle" id="basicLaunchedToggle" aria-haspopup="dialog" aria-controls="basicLaunchedScreen"><span id="basicLaunchedToggleLabel">Serviços lançados (0)</span><span class="basic-launched-toggle-arrow" aria-hidden="true">▾</span></button>
           </div>
+          <!-- (V171) Item 2: o cartao "Continuando" mora embaixo do
+               placar (antes ficava acima dele). -->
+          <div id="basicResume" class="basic-resume" hidden title="Toque para fechar"><span>✓ <b>Continuando de onde você parou</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button><button type="button" class="basic-resume-close" id="basicResumeClose" aria-label="Fechar aviso">×</button></div>
           <!-- (V147) Item 2: tela cheia "Servicos lancados" — cada linha
                e a mesma linha empilhada do item 1, com -/quantidade/+ e
                teclado grande; zerar tira da lista com Desfazer. A
@@ -2945,7 +3075,7 @@
                  rola sozinha (overscroll-behavior) sem empurrar a página. -->
             <div class="basic-search-sticky">
               <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
-              <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" />
+              <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço…" aria-label="Buscar serviço" autocomplete="off" />
             </div>
             <!-- (V149) Caixa "Planos de manobra" no Passo 2, abaixo
                  da pesquisa: mesma lista do avancado. -->
@@ -2961,9 +3091,17 @@
                 <p class="manobra-total" id="bManobraTotal"></p>
               </div>
             </div>
-            <h2 class="basic-h" style="margin-top:14px">Serviços</h2>
-            <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
-            <p class="basic-sub" id="basicSvcCount"></p>
+            <!-- (V171) Item 3: Servicos em barra sanfona, sempre
+                 fechada ao abrir/entrar no Passo 2; so abre ao tocar.
+                 Buscando, os resultados aparecem em lista direta e
+                 limpar a busca volta ao estado da sanfona. -->
+            <div class="basic-svc-acc" id="basicSvcAcc">
+              <button type="button" class="basic-svc-acc-head" id="basicSvcAccHead" aria-expanded="false" aria-controls="basicSvcAccBody"><span id="basicSvcAccTitle">Serviços (50)</span><span class="basic-svc-acc-arrow" id="basicSvcAccArrow" aria-hidden="true">▾</span></button>
+              <div class="basic-svc-acc-body" id="basicSvcAccBody" hidden>
+                <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
+                <p class="basic-sub" id="basicSvcCount"></p>
+              </div>
+            </div>
           </div>
           <div class="basic-step-actions">
             <button type="button" class="basic-btn" id="basicStep2Back">← Voltar</button>
@@ -3026,8 +3164,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v170-ask-overlay" hidden>
-          <div class="v170-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v171-ask-overlay" hidden>
+          <div class="v171-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3045,7 +3183,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v170-ask-btns">
+            <div class="v171-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3366,7 +3504,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V170</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V171</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3651,7 +3789,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V170</b></div>
+            <div class="chip"><span>Versão</span><b>V171</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3826,7 +3964,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade<br>Versão V170 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
+      <footer>Calculadora de Produtividade<br>Versão V171 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4064,8 +4202,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V170";
-        var APP_VERSION_FILE = "v170";
+        var APP_VERSION = "V171";
+        var APP_VERSION_FILE = "v171";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4553,12 +4691,12 @@
            Mais abas. Excecao aprovada: a busca continua em lista
            direta. Turno/Ajustes/Instalar continuam cartoes sempre
            abertos (sem redesenho). */
-        function v170CloseScoreDetails(){
+        function v171CloseScoreDetails(){
           var box = $("scoreDetails"), btn = $("scoreDetailsToggle");
           if (box) box.hidden = true;
           if (btn){ btn.setAttribute("aria-expanded", "false"); btn.textContent = "Ver detalhes ▾"; }
         }
-        function v170CloseManobra(exceptBodyId){
+        function v171CloseManobra(exceptBodyId){
           [["manobraBody", "manobraHead", "manobraArrow"],
            ["bManobraBody", "bManobraHead", "bManobraArrow"]].forEach(function(ids){
             if (ids[0] === exceptBodyId) return;
@@ -4568,7 +4706,7 @@
             if (arrow) arrow.textContent = "▾";
           });
         }
-        function v170CloseGroups(exceptGroupEl, persist){
+        function v171CloseGroups(exceptGroupEl, persist){
           var had = false;
           SVC_GROUPS.forEach(function(g){ if (openGroups[g]) had = true; openGroups[g] = false; });
           document.querySelectorAll(".svc-group.open").forEach(function(gr){
@@ -4579,11 +4717,24 @@
           });
           if (had && persist && typeof scheduleSyncSeed === "function") scheduleSyncSeed();
         }
-        function v170Accordion(except, exceptEl){
-          if (except !== "details") v170CloseScoreDetails();
-          v170CloseManobra(except === "manobraAdv" ? "manobraBody"
+        /* (V171) Item 3: a sanfona de Servicos do basico tambem entra
+           na regra de uma secao aberta por vez. */
+        function v171CloseBasicServices(){
+          if (typeof basicSvcAccOpen !== "undefined") basicSvcAccOpen = false;
+          var body = $("basicSvcAccBody"), head = $("basicSvcAccHead"), arrow = $("basicSvcAccArrow");
+          var searching = false;
+          var se = $("basicSvcSearch");
+          if (se && typeof searchNorm === "function") searching = !!searchNorm(se.value || "");
+          if (body) body.hidden = !searching;
+          if (head) head.setAttribute("aria-expanded", searching ? "true" : "false");
+          if (arrow) arrow.textContent = searching ? "▲" : "▾";
+        }
+        function v171Accordion(except, exceptEl){
+          if (except !== "basicServices") v171CloseBasicServices();
+          if (except !== "details") v171CloseScoreDetails();
+          v171CloseManobra(except === "manobraAdv" ? "manobraBody"
             : except === "manobraBasic" ? "bManobraBody" : null);
-          v170CloseGroups(except === "group" ? exceptEl : null, !!except);
+          v171CloseGroups(except === "group" ? exceptEl : null, !!except);
           if (except !== "more") closeMoreMenus(null);
           document.querySelectorAll("details.more-info[open]").forEach(function(d){
             if (d !== exceptEl) d.removeAttribute("open");
@@ -4594,7 +4745,7 @@
           btn.addEventListener("click", function(){
             var menu = $(btn.getAttribute("data-menu")); if (!menu) return;
             var willOpen = menu.hidden;
-            if (willOpen) v170Accordion("more");
+            if (willOpen) v171Accordion("more");
             closeMoreMenus(menu);
             menu.hidden = !willOpen;
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -5845,7 +5996,7 @@
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
               if (nowOpen){
-                if (typeof v170Accordion === "function") v170Accordion("group", group);
+                if (typeof v171Accordion === "function") v171Accordion("group", group);
                 accordionOpenGroup(gname);
                 /* (Sanfona) Fecha os outros grupos na tela. Durante a
                    busca nao mexe na tela: a busca mantem abertos todos os
@@ -6221,8 +6372,8 @@
           manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
           if (head && body) head.addEventListener("click", function(){
             var open = body.hidden;
-            if (open && typeof v170Accordion === "function")
-              v170Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
+            if (open && typeof v171Accordion === "function")
+              v171Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
             body.hidden = !open;
             head.setAttribute("aria-expanded", open ? "true" : "false");
             if (arrow) arrow.textContent = open ? "▲" : "▾";
@@ -7673,7 +7824,7 @@
         if (moreTabsBtn && moreTabsBox){
           moreTabsBtn.addEventListener("click", function(){
             var willOpen = moreTabsBox.hidden;
-            if (willOpen && typeof v170Accordion === "function") v170Accordion("moreTabs");
+            if (willOpen && typeof v171Accordion === "function") v171Accordion("moreTabs");
             setMoreTabs(willOpen);
           });
         }
@@ -7689,7 +7840,7 @@
             if (!body) return;
             var willOpen = body.hidden;
             if (willOpen){
-              if (typeof v170Accordion === "function") v170Accordion("card");
+              if (typeof v171Accordion === "function") v171Accordion("card");
               var view = card.closest("section.view");
               if (view){
                 view.querySelectorAll(".card.collapsible").forEach(function(other){
@@ -7719,7 +7870,7 @@
           if (!d.open) return;
           /* (V170) Item 7: um textinho por vez no programa inteiro,
              fechando tambem as outras secoes abertas. */
-          if (typeof v170Accordion === "function") v170Accordion("moreInfo", d);
+          if (typeof v171Accordion === "function") v171Accordion("moreInfo", d);
           else document.querySelectorAll("details.more-info[open]").forEach(function(other){
             if (other !== d) other.removeAttribute("open");
           });
@@ -7743,7 +7894,7 @@
           /* (V170) Item 7: o reset (troca de aba e toque no flutuante)
              fecha tambem Ver detalhes, Planos de manobra, menus
              "Ver mais" e o menu Mais abas. */
-          if (typeof v170Accordion === "function") v170Accordion(null);
+          if (typeof v171Accordion === "function") v171Accordion(null);
           document.querySelectorAll("details[open]").forEach(function(d){ d.removeAttribute("open"); });
           SVC_GROUPS.forEach(function(g){ openGroups[g] = false; });
           openGroupsBeforeField = null;
@@ -13086,6 +13237,9 @@
         }
         function basicGoStep(step){
           if (step !== 1 && step !== 2) return;
+          /* (V171) Item 3: entrar no Passo 2 fecha a sanfona de
+             Servicos (sempre fechada ao abrir; so abre ao tocar). */
+          if (step === 2 && typeof v171CloseBasicServices === "function") v171CloseBasicServices();
           basicStep = step; basicViewName = "step"; basicRender();
           if (step === 1 && typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
           window.scrollTo(0, 0);
@@ -13785,7 +13939,7 @@
         function basicLaunchedOpen(){
           /* (V170) Item 7: abrir os Servicos lancados fecha a caixa
              de Planos de manobra do basico (e as outras secoes). */
-          if (typeof v170Accordion === "function") v170Accordion("basicLaunched");
+          if (typeof v171Accordion === "function") v171Accordion("basicLaunched");
           basicLaunchedScreenOpen = true;
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
@@ -13800,7 +13954,7 @@
           var c = calc();
           basicSyncSearchTop();
           var t = $("basicTotalUps"); if (t) t.textContent = fmtTot(c.totalUps) + " UPS";
-          var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps);
+          var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps) + " UPS"; /* (V171) Item 2 */
           /* (V147) Item 2, placar compacto: % da meta ao lado do hoje
              e barrinha de progresso. */
           var mp = $("basicMetaPct");
@@ -13887,9 +14041,26 @@
           syncBasicListScroll($("basicSvcList"));
           syncBasicListScroll($("basicLaunchedList"));
         }
+        /* (V171) Item 3: estado da sanfona de Servicos. Nasce fechada,
+           fecha de novo ao entrar no Passo 2 e so abre ao tocar na
+           barra. Buscando, o corpo aparece com os resultados (lista
+           direta, excecao aprovada); limpar volta ao estado dela. */
+        var basicSvcAccOpen = false;
+        function basicSvcAccSync(){
+          var se = $("basicSvcSearch");
+          var searching = !!(se && searchNorm(se.value || ""));
+          var body = $("basicSvcAccBody"), head = $("basicSvcAccHead"), arrow = $("basicSvcAccArrow");
+          var open = basicSvcAccOpen || searching;
+          if (body) body.hidden = !open;
+          if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
+          if (arrow) arrow.textContent = open ? "▲" : "▾";
+          var title = $("basicSvcAccTitle");
+          if (title) title.textContent = "Serviços (" + services.length + ")";
+        }
         function renderBasicSvcList(){
           var box = $("basicSvcList"); if (!box) return;
           var q = searchNorm($("basicSvcSearch").value || "");
+          basicSvcAccSync();
           /* (V152) Buscando no Passo 2: a caixa "Planos de manobra"
              some para o resultado aparecer logo abaixo do campo;
              limpou a pesquisa, ela volta no mesmo lugar, com os
@@ -14381,6 +14552,19 @@
         var basicResumeCloseBtn = $("basicResumeClose");
         if (basicResumeCloseBtn) basicResumeCloseBtn.addEventListener("click", function(e){
           e.stopPropagation(); basicResumeClose();
+        });
+        var basicSvcAccHeadEl = $("basicSvcAccHead");
+        if (basicSvcAccHeadEl) basicSvcAccHeadEl.addEventListener("click", function(){
+          var se = $("basicSvcSearch");
+          if (se && searchNorm(se.value || "")){
+            /* Buscando, a lista ja esta aberta com os resultados;
+               tocar na barra limpa a busca e fecha a sanfona. */
+            se.value = ""; basicSvcAccOpen = false; renderBasicSvcList(); return;
+          }
+          basicSvcAccOpen = !basicSvcAccOpen;
+          if (basicSvcAccOpen && typeof v171Accordion === "function") v171Accordion("basicServices");
+          basicSvcAccSync();
+          if (basicSvcAccOpen) syncBasicListScroll($("basicSvcList"));
         });
         var basicSvcSearchEl = $("basicSvcSearch");
         if (basicSvcSearchEl) basicSvcSearchEl.addEventListener("input", function(){
@@ -15631,7 +15815,7 @@
         if (scoreDetailsBtn && scoreDetailsBox){
           scoreDetailsBtn.addEventListener("click", function(){
             var open = scoreDetailsBox.hidden;
-            if (open && typeof v170Accordion === "function") v170Accordion("details");
+            if (open && typeof v171Accordion === "function") v171Accordion("details");
             scoreDetailsBox.hidden = !open;
             scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
             scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
