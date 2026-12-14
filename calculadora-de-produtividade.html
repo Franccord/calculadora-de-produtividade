@@ -312,6 +312,48 @@
         .rank-row{ grid-template-columns:1fr auto; }
         .rank-bar{ grid-column:1 / -1; order:3; }
       }
+      /* ---------- Relatório PDF A4: pré-visualização estilo comprovante ---------- */
+      .pdf-modal{ position:fixed; inset:0; z-index:90; background:rgba(4,20,32,.78); overflow-y:auto; padding:14px 10px 34px; }
+      .pdf-modal[hidden]{ display:none; }
+      .pdf-toolbar{ position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+        max-width:794px; margin:0 auto 12px; background:var(--surface); color:var(--ink); border-radius:12px; padding:10px 12px; box-shadow:0 8px 26px rgba(0,0,0,.35); }
+      .pdf-toolbar b{ font-size:.95rem; }
+      .pdf-toolbar small{ display:block; color:var(--muted); font-weight:600; }
+      .pdf-toolbar .actions{ margin-top:0; }
+      .a4-sheet{ background:#ffffff; color:#16222b; width:min(794px,100%); margin:0 auto; box-shadow:0 14px 44px rgba(0,0,0,.45);
+        font-family:"Archivo", system-ui, sans-serif; padding:0 0 34px; }
+      .rc-head{ background:#082f49; color:#f0f9ff; text-align:center; padding:22px 30px 18px; }
+      .rc-head .rc-brand{ font-size:.72rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:#7dd3fc; }
+      .rc-head h3{ font-size:1.35rem; font-weight:800; margin-top:5px; }
+      .rc-head p{ margin:4px 0 0; font-size:.82rem; color:#bae6fd; }
+      .rc-body{ padding:20px 42px 0; }
+      @media (max-width:620px){ .rc-body{ padding:16px 18px 0; } .rc-head{ padding:18px 16px 14px; } }
+      .rc-check{ width:46px; height:46px; margin:2px auto 8px; border-radius:50%; border:2px solid #16a34a; color:#16a34a;
+        display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; background:#f0fdf4; }
+      .rc-amount-label{ text-align:center; font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#5c6a63; }
+      .rc-amount{ text-align:center; font-size:2.35rem; font-weight:800; line-height:1.1; color:#082f49; }
+      .rc-amount small{ font-size:1rem; color:#5c6a63; font-weight:700; }
+      .rc-meta-line{ text-align:center; font-size:.86rem; font-weight:700; color:#0369a1; margin-top:3px; }
+      .rc-dash{ border:none; border-top:2px dashed #b9c6cd; margin:16px 0; }
+      .rc-section{ font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#082f49; margin:0 0 8px;
+        padding-bottom:5px; border-bottom:2px solid #082f49; }
+      .rc-row{ display:flex; justify-content:space-between; gap:16px; padding:5px 0; font-size:.9rem; }
+      .rc-row span{ color:#5c6a63; font-weight:600; flex:0 0 auto; }
+      .rc-row b{ text-align:right; font-weight:800; overflow-wrap:anywhere; }
+      .rc-table{ width:100%; border-collapse:collapse; font-size:.82rem; }
+      .rc-table th{ text-align:left; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:#5c6a63;
+        border-bottom:2px solid #d5dee3; padding:5px 4px; }
+      .rc-table th:last-child, .rc-table td:last-child{ text-align:right; }
+      .rc-table td{ padding:5px 4px; border-bottom:1px solid #e6ecef; vertical-align:top; }
+      .rc-table td b{ font-weight:800; }
+      .rc-total{ display:flex; justify-content:space-between; gap:14px; background:#e0f2fe; border:1px solid #7dd3fc; border-radius:8px;
+        padding:11px 13px; margin-top:12px; font-weight:800; font-size:.95rem; color:#082f49; }
+      .rc-bar{ height:10px; border:1px solid #0284c7; border-radius:99px; overflow:hidden; margin-top:8px; background:#fff; }
+      .rc-bar > div{ height:100%; background:#0284c7; }
+      .rc-bar.done > div{ background:#16a34a; }
+      .rc-auth{ text-align:center; margin-top:18px; font-size:.78rem; color:#5c6a63; }
+      .rc-auth .mono{ font-size:.82rem; color:#16222b; font-weight:600; }
+      .rc-sign{ text-align:center; margin-top:20px; font-size:.8rem; color:#5c6a63; border-top:1px solid #d5dee3; padding-top:10px; }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -454,13 +496,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v28.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v28.csv</code> — ou copiar o resumo. Versão atual: <strong>V28</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v29.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v29.csv</code> — ou copiar o resumo. Versão atual: <strong>V29</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V28)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V29)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V28)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V29)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -496,8 +538,10 @@
             <div class="chip"><span>Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
           </div>
           <div class="actions" style="margin-top:14px">
+            <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v29.pdf</code>.</p>
         </div>
 
         <div class="card">
@@ -511,6 +555,7 @@
           <div class="search-row">
             <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
             <button class="btn" id="resetUps" type="button">Restaurar valores da planilha</button>
+            <button class="btn primary" id="previewPdfUps2" type="button">📄 PDF A4 do menu UPS</button>
           </div>
           <div id="upsList"></div>
         </div>
@@ -552,13 +597,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v28.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v28.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v28.csv</code>), sempre com a versão V28 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v29.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v29.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v29.csv</code>), sempre com a versão V29 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V28)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V28)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V29)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V29)</button>
           </div>
         </div>
       </section>
@@ -567,10 +612,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v28.html</code> — o nome do arquivo já traz a versão <strong>V28</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v28.csv</code> e <code class="file">historico-produtividade-v28.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v28.html (V28)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v29.html</code> — o nome do arquivo já traz a versão <strong>V29</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v29.csv</code> e <code class="file">historico-produtividade-v29.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v29.html (V29)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V28</b></div>
+            <div class="chip"><span>Versão</span><b>V29</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -592,7 +637,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v28.html (V28)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v29.html (V29)</button>
           </div>
         </div>
 
@@ -610,7 +655,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V28 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v28.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V29 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v29.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -620,6 +665,19 @@
       <span class="ups-fab-value" id="upsFabValue">0,00</span>
       <span class="ups-fab-meta" id="upsFabMeta">0,0% da meta</span>
     </button>
+
+    <!-- Pré-visualização do relatório PDF A4 (estilo comprovante PIX de banco):
+         abre antes de salvar; o PDF só é gerado e baixado no botão Salvar PDF. -->
+    <div class="pdf-modal" id="pdfModal" hidden role="dialog" aria-modal="true" aria-label="Pré-visualização do relatório em PDF A4">
+      <div class="pdf-toolbar">
+        <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small></div>
+        <div class="actions">
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V29)</button>
+          <button class="btn" id="closePdfUps" type="button">Fechar</button>
+        </div>
+      </div>
+      <div class="a4-sheet" id="pdfPreviewSheet"></div>
+    </div>
 
     <div class="toast" id="toast" role="status"></div>
 
@@ -764,8 +822,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V28";
-        var APP_VERSION_FILE = "v28";
+        var APP_VERSION = "V29";
+        var APP_VERSION_FILE = "v29";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1571,7 +1629,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V28)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V29)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -1721,6 +1779,340 @@
            relatório completo (equipe, líder, autorizador e serviços). */
         var copyReportBtn = $("copyReportUps");
         if (copyReportBtn) copyReportBtn.addEventListener("click", function(){ $("copySummary").click(); });
+
+        /* ---------- Relatório em PDF A4 — comprovante estilo PIX de banco ---------- */
+        /* Todas as informações do menu UPS (aba Tabela UPS) num comprovante
+           em papel A4: dados do dia, serviços executados, totais, meta de
+           42 UPS e a tabela UPS completa. O botão abre primeiro a
+           PRÉ-VISUALIZAÇÃO do comprovante; o PDF só é gerado e baixado
+           quando a pessoa toca em "Salvar PDF" dentro dela.
+           O PDF é montado aqui mesmo, no aparelho, sem biblioteca externa —
+           assim funciona também no arquivo offline do Android. */
+        function pdfReportName(dateStr){ return "relatorio-ups-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".pdf"; }
+        function escHtml(v){
+          return String(v == null ? "" : v).replace(/[&<>"']/g, function(ch){
+            return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+          });
+        }
+        function receiptData(){
+          var d = dayData();
+          var c = calc();
+          var launched = services.filter(function(s){ return s.qty > 0; })
+            .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty * s.ups }; })
+            .sort(function(a, b){ return b.total - a.total; });
+          var now = new Date();
+          var generated = now.toLocaleDateString("pt-BR") + " às " +
+            String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+          var src = [d.date, d.team, d.leader, d.auth, fmt(d.totalUps), d.totalQty].join("|") +
+            launched.map(function(it){ return it.name + "x" + it.qty; }).join("|");
+          var hash = 5381;
+          for (var i = 0; i < src.length; i++) hash = ((hash * 33) ^ src.charCodeAt(i)) >>> 0;
+          var hex = ("0000000000000000" + hash.toString(16).toUpperCase()).slice(-16);
+          var code = hex.slice(0, 4) + "-" + hex.slice(4, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16);
+          return { d:d, c:c, launched:launched, generated:generated, code:code };
+        }
+        function buildPdfPreview(){
+          var r = receiptData();
+          var d = r.d, c = r.c;
+          var dateTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+          var metaDone = c.totalUps >= META_UPS;
+          var metaLine = fmt(c.metaPct, 1) + "% da meta de 42 UPS · " +
+            (metaDone ? "meta atingida" : "faltam " + fmt(c.metaRemaining) + " UPS");
+          var rows = "";
+          if (!r.launched.length && !(c.manUps > 0)){
+            rows = '<tr><td colspan="4" style="text-align:center;color:#5c6a63">Nenhum serviço lançado ainda.</td></tr>';
+          } else {
+            r.launched.forEach(function(it){
+              rows += "<tr><td>" + escHtml(it.name) + '<br><small style="color:#5c6a63">' + it.qty + " × " + fmt(it.unit) + " UPS cada</small></td>" +
+                "<td>" + it.qty + "</td><td>" + fmtMin(it.total * 10) + "</td><td><b>" + fmt(it.total) + " UPS</b></td></tr>";
+            });
+            if (c.manUps > 0){
+              rows += "<tr><td>Planos de manobra<br><small style=\"color:#5c6a63\">" + c.manCount +
+                (c.manCount === 1 ? " plano" : " planos") + " · " + fmtMin(c.manMin) + " ÷ 10</small></td><td>" + c.manCount +
+                "</td><td>" + fmtMin(c.manMin) + "</td><td><b>" + fmt(c.manUps) + " UPS</b></td></tr>";
+            }
+          }
+          var upsRows = "";
+          services.forEach(function(s){
+            var changed = Math.abs(s.ups - s.originalUps) > 1e-12;
+            upsRows += "<tr><td>" + escHtml(s.name) + (changed ? ' <b title="Valor alterado">*</b>' : "") + "</td><td>" +
+              fmt(s.ups) + "</td><td>" + fmt(s.ups * 10, 1) + " min</td><td>" +
+              (s.tabelaUps != null ? fmt(s.tabelaUps) : "—") + "</td></tr>";
+          });
+          var infoRow = function(label, value){
+            return '<div class="rc-row"><span>' + escHtml(label) + "</span><b>" + escHtml(value) + "</b></div>";
+          };
+          var html =
+            '<div class="rc-head"><div class="rc-brand">Calculadora de Produtividade</div>' +
+            "<h3>Comprovante do dia</h3><p>Relatório UPS · papel A4 · Versão " + APP_VERSION + "</p></div>" +
+            '<div class="rc-body">' +
+            '<div class="rc-check">OK</div>' +
+            '<div class="rc-amount-label">Total de produtividade do dia</div>' +
+            '<div class="rc-amount">' + fmt(c.totalUps) + " <small>UPS</small></div>" +
+            '<div class="rc-meta-line">' + escHtml(metaLine) + "</div>" +
+            '<hr class="rc-dash" />' +
+            '<p class="rc-section">Dados do dia</p>' +
+            infoRow("Data", dateTxt + (d.weekday ? " · " + d.weekday : "")) +
+            infoRow("Equipe", d.team || "— não selecionada —") +
+            infoRow("Líder da equipe", d.leader || "—") +
+            infoRow("Autorizador TAC", d.auth || "—") +
+            infoRow("Turno", (d.inTime || "—") + " às " + (d.outTime || "—")) +
+            infoRow("Intervalo", fmtMin(d.breakMin)) +
+            infoRow("TAC líquido", fmtMin(d.tacMin)) +
+            infoRow("Tempo produzido", fmtMin(c.totalMin)) +
+            infoRow("Serviços lançados", String(c.totalQty)) +
+            '<hr class="rc-dash" />' +
+            '<p class="rc-section">Serviços executados</p>' +
+            '<table class="rc-table"><thead><tr><th>Serviço</th><th>Qtd.</th><th>Tempo</th><th>UPS</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+            '<div class="rc-total"><span>Total do dia</span><span>' + fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
+            '<hr class="rc-dash" />' +
+            '<p class="rc-section">Meta UPS 42</p>' +
+            '<div class="rc-row"><span>Realizado</span><b>' + fmt(c.totalUps) + " de 42 UPS</b></div>" +
+            '<div class="rc-bar' + (metaDone ? " done" : "") + '"><div style="width:' + Math.min(100, c.metaPct) + '%"></div></div>' +
+            '<div class="rc-row"><span>Percentual da meta</span><b>' + fmt(c.metaPct, 1) + "%" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS") + "</b></div>" +
+            '<hr class="rc-dash" />' +
+            '<p class="rc-section">Tabela UPS completa</p>' +
+            '<table class="rc-table"><thead><tr><th>Serviço</th><th>UPS atual</th><th>Tempo</th><th>Ref. tabela</th></tr></thead><tbody>' + upsRows + "</tbody></table>" +
+            '<p style="font-size:.74rem;color:#5c6a63;margin:8px 0 0">* Valor de UPS alterado em relação à planilha. 1 UPS = 10 minutos.</p>' +
+            '<div class="rc-auth">Código de controle<br><span class="mono">' + r.code + "</span><br>Gerado em " + escHtml(r.generated) + "</div>" +
+            '<div class="rc-sign">Programa gerado por IA com supervisão de Francélio Furtado.</div>' +
+            "</div>";
+          $("pdfPreviewSheet").innerHTML = html;
+          return r;
+        }
+        var lastReceipt = null;
+        var pdfModal = $("pdfModal");
+        function openPdfPreview(){
+          lastReceipt = buildPdfPreview();
+          pdfModal.hidden = false;
+          pdfModal.scrollTop = 0;
+          document.body.style.overflow = "hidden";
+        }
+        function closePdfPreview(){
+          pdfModal.hidden = true;
+          document.body.style.overflow = "";
+        }
+        var previewPdfBtn = $("previewPdfUps");
+        if (previewPdfBtn) previewPdfBtn.addEventListener("click", openPdfPreview);
+        var previewPdfBtn2 = $("previewPdfUps2");
+        if (previewPdfBtn2) previewPdfBtn2.addEventListener("click", openPdfPreview);
+        var closePdfBtn = $("closePdfUps");
+        if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfPreview);
+        if (pdfModal) pdfModal.addEventListener("click", function(e){ if (e.target === pdfModal) closePdfPreview(); });
+
+        /* --- Montagem do arquivo PDF (A4), sem biblioteca externa --- */
+        function pdfNormalize(s){
+          return String(s == null ? "" : s)
+            .replace(/—/g, "-").replace(/–/g, "-").replace(/·/g, "-")
+            .replace(/•/g, "-").replace(/×/g, "x").replace(/÷/g, "/")
+            .replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+        }
+        function pdfLit(s){
+          s = pdfNormalize(s);
+          var out = "";
+          for (var i = 0; i < s.length; i++){
+            var code = s.charCodeAt(i), ch = s.charAt(i);
+            if (ch === "\\") out += "\\\\";
+            else if (ch === "(") out += "\\(";
+            else if (ch === ")") out += "\\)";
+            else if (code >= 32 && code <= 126) out += ch;
+            else if (code >= 160 && code <= 255) out += "\\" + ("00" + code.toString(8)).slice(-3);
+            else out += " ";
+          }
+          return out;
+        }
+        function generatePdfBlob(r){
+          var W = 595.28, H = 841.89, M = 42, CW = W - 2 * M;
+          var pages = [], cur = null, y = 0;
+          function newPage(){ cur = []; pages.push(cur); y = H - 52; }
+          function cmd(s){ cur.push(s); }
+          function setFill(rC, gC, bC){ cmd((rC / 255).toFixed(3) + " " + (gC / 255).toFixed(3) + " " + (bC / 255).toFixed(3) + " rg"); }
+          function setStroke(rC, gC, bC){ cmd((rC / 255).toFixed(3) + " " + (gC / 255).toFixed(3) + " " + (bC / 255).toFixed(3) + " RG"); }
+          function textW(s, size, font){ return String(s).length * size * (font === "mono" ? 0.6 : (font === "bold" ? 0.56 : 0.5)); }
+          function text(s, x, ty, size, font, align, rC, gC, bC){
+            var fname = font === "bold" ? "F2" : (font === "mono" ? "F3" : "F1");
+            var w = textW(s, size, font), tx = x;
+            if (align === "center") tx = x - w / 2;
+            else if (align === "right") tx = x - w;
+            setFill(rC, gC, bC);
+            cmd("BT /" + fname + " " + size + " Tf 1 0 0 1 " + tx.toFixed(2) + " " + ty.toFixed(2) + " Tm (" + pdfLit(s) + ") Tj ET");
+          }
+          function rectFill(x, ry, w, h, rC, gC, bC){ setFill(rC, gC, bC); cmd(x.toFixed(2) + " " + ry.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re f"); }
+          function rectStroke(x, ry, w, h, lw, rC, gC, bC){ setStroke(rC, gC, bC); cmd(lw + " w " + x.toFixed(2) + " " + ry.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re S"); }
+          function hline(x1, x2, ly, lw, rC, gC, bC, dash){
+            setStroke(rC, gC, bC); cmd(lw + " w " + (dash ? "[4 3] 0 d " : "[] 0 d ") + x1.toFixed(2) + " " + ly.toFixed(2) + " m " + x2.toFixed(2) + " " + ly.toFixed(2) + " l S [] 0 d");
+          }
+          function ensure(needed){ if (y - needed < 58) newPage(); }
+          function sectionTitle(t){
+            ensure(30); y -= 6;
+            text(t.toUpperCase(), M, y, 10, "bold", "left", 8, 47, 73);
+            y -= 5; hline(M, M + CW, y, 1.6, 8, 47, 73, false); y -= 14;
+          }
+          function infoRowPdf(label, value){
+            ensure(14);
+            text(label, M, y, 8, "bold", "left", 92, 106, 99);
+            text(value, M + CW, y, 9.5, "bold", "right", 22, 34, 43);
+            y -= 14;
+          }
+          function wrapText(s, maxChars){
+            var words = String(s).split(/\s+/), lines = [], line = "";
+            words.forEach(function(wd){
+              if ((line + " " + wd).trim().length > maxChars){ if (line) lines.push(line); line = wd; }
+              else line = (line + " " + wd).trim();
+            });
+            if (line) lines.push(line);
+            return lines.length ? lines : [""];
+          }
+          var d = r.d, c = r.c;
+          var dateTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "-";
+          var metaDone = c.totalUps >= META_UPS;
+          /* Página 1: cabeçalho do comprovante */
+          newPage();
+          rectFill(0, H - 92, W, 92, 8, 47, 73);
+          text("CALCULADORA DE PRODUTIVIDADE", W / 2, H - 36, 9, "bold", "center", 125, 211, 252);
+          text("Comprovante do dia", W / 2, H - 60, 19, "bold", "center", 240, 249, 255);
+          text("Relatorio UPS - papel A4 - Versao " + APP_VERSION, W / 2, H - 78, 8.5, "regular", "center", 186, 230, 253);
+          y = H - 122;
+          /* Selo OK, como nos comprovantes */
+          setFill(240, 253, 244); setStroke(22, 163, 74);
+          cmd("1.6 w " + (W / 2 - 17) + " " + (y - 4) + " m " + (W / 2 + 17) + " " + (y - 4) + " l " + (W / 2 + 17) + " " + (y + 30) + " l " + (W / 2 - 17) + " " + (y + 30) + " l h B");
+          text("OK", W / 2, y + 8, 10, "bold", "center", 22, 163, 74);
+          y -= 22;
+          text("TOTAL DE PRODUTIVIDADE DO DIA", W / 2, y, 8, "bold", "center", 92, 106, 99); y -= 30;
+          text(fmt(c.totalUps) + " UPS", W / 2, y, 27, "bold", "center", 8, 47, 73); y -= 17;
+          text(fmt(c.metaPct, 1) + "% da meta de 42 UPS - " + (metaDone ? "meta atingida" : "faltam " + fmt(c.metaRemaining) + " UPS"), W / 2, y, 9.5, "bold", "center", 3, 105, 161);
+          y -= 10; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+          sectionTitle("Dados do dia");
+          infoRowPdf("Data", dateTxt + (d.weekday ? " - " + d.weekday : ""));
+          infoRowPdf("Equipe", d.team || "- nao selecionada -");
+          infoRowPdf("Lider da equipe", d.leader || "-");
+          infoRowPdf("Autorizador TAC", d.auth || "-");
+          infoRowPdf("Turno", (d.inTime || "-") + " as " + (d.outTime || "-"));
+          infoRowPdf("Intervalo", fmtMin(d.breakMin));
+          infoRowPdf("TAC liquido", fmtMin(d.tacMin));
+          infoRowPdf("Tempo produzido", fmtMin(c.totalMin));
+          infoRowPdf("Servicos lancados", String(c.totalQty));
+          y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+          sectionTitle("Servicos executados");
+          function svcHead(){
+            text("SERVICO", M, y, 7.5, "bold", "left", 92, 106, 99);
+            text("QTD.", M + 330, y, 7.5, "bold", "right", 92, 106, 99);
+            text("TEMPO", M + 415, y, 7.5, "bold", "right", 92, 106, 99);
+            text("UPS", M + CW, y, 7.5, "bold", "right", 92, 106, 99);
+            y -= 4; hline(M, M + CW, y, 1, 213, 222, 227, false); y -= 12;
+          }
+          svcHead();
+          if (!r.launched.length && !(c.manUps > 0)){
+            text("Nenhum servico lancado ainda.", W / 2, y, 9, "regular", "center", 92, 106, 99); y -= 14;
+          } else {
+            r.launched.forEach(function(it){
+              var lines = wrapText(it.name, 56);
+              ensure(12 + lines.length * 10);
+              var topY = y;
+              lines.forEach(function(ln, li){ text(ln, M, y, 8.5, li === 0 ? "bold" : "regular", "left", 22, 34, 43); y -= 10; });
+              text(it.qty + " x " + fmt(it.unit) + " UPS cada", M, y + 2, 7.5, "regular", "left", 92, 106, 99);
+              text(String(it.qty), M + 330, topY, 8.5, "regular", "right", 22, 34, 43);
+              text(fmtMin(it.total * 10), M + 415, topY, 8.5, "regular", "right", 22, 34, 43);
+              text(fmt(it.total) + " UPS", M + CW, topY, 8.5, "bold", "right", 22, 34, 43);
+              y -= 6; hline(M, M + CW, y + 2, 0.6, 230, 236, 239, false); y -= 6;
+            });
+            if (c.manUps > 0){
+              ensure(24);
+              var mTop = y;
+              text("Planos de manobra", M, y, 8.5, "bold", "left", 22, 34, 43); y -= 10;
+              text(c.manCount + (c.manCount === 1 ? " plano" : " planos") + " - " + fmtMin(c.manMin) + " / 10", M, y + 2, 7.5, "regular", "left", 92, 106, 99);
+              text(String(c.manCount), M + 330, mTop, 8.5, "regular", "right", 22, 34, 43);
+              text(fmtMin(c.manMin), M + 415, mTop, 8.5, "regular", "right", 22, 34, 43);
+              text(fmt(c.manUps) + " UPS", M + CW, mTop, 8.5, "bold", "right", 22, 34, 43);
+              y -= 6; hline(M, M + CW, y + 2, 0.6, 230, 236, 239, false); y -= 6;
+            }
+          }
+          ensure(30);
+          rectFill(M, y - 16, CW, 24, 224, 242, 254);
+          rectStroke(M, y - 16, CW, 24, 0.8, 125, 211, 252);
+          text("Total do dia", M + 10, y - 8, 10, "bold", "left", 8, 47, 73);
+          text(fmt(c.totalUps) + " UPS - " + fmtMin(c.totalMin), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73);
+          y -= 34;
+          hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+          sectionTitle("Meta UPS 42");
+          infoRowPdf("Realizado", fmt(c.totalUps) + " de 42 UPS");
+          ensure(20);
+          rectStroke(M, y - 8, CW, 10, 0.9, 2, 132, 199);
+          var fillW = CW * Math.min(100, c.metaPct) / 100;
+          if (fillW > 0) rectFill(M, y - 8, fillW, 10, metaDone ? 22 : 2, metaDone ? 163 : 132, metaDone ? 74 : 199);
+          y -= 22;
+          infoRowPdf("Percentual da meta", fmt(c.metaPct, 1) + "%" + (metaDone ? " - meta atingida" : " - faltam " + fmt(c.metaRemaining) + " UPS"));
+          y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+          sectionTitle("Tabela UPS completa");
+          function upsHead(){
+            text("SERVICO", M, y, 7.5, "bold", "left", 92, 106, 99);
+            text("UPS ATUAL", M + 330, y, 7.5, "bold", "right", 92, 106, 99);
+            text("TEMPO", M + 415, y, 7.5, "bold", "right", 92, 106, 99);
+            text("REF. TABELA", M + CW, y, 7.5, "bold", "right", 92, 106, 99);
+            y -= 4; hline(M, M + CW, y, 1, 213, 222, 227, false); y -= 11;
+          }
+          upsHead();
+          services.forEach(function(s){
+            if (y - 12 < 58){ newPage(); upsHead(); }
+            var changed = Math.abs(s.ups - s.originalUps) > 1e-12;
+            var lines = wrapText(s.name + (changed ? " *" : ""), 58);
+            var topY = y;
+            lines.forEach(function(ln, li){ text(ln, M, y, 7.8, "regular", "left", 22, 34, 43); y -= 9; });
+            text(fmt(s.ups), M + 330, topY, 7.8, "regular", "right", 22, 34, 43);
+            text(fmt(s.ups * 10, 1) + " min", M + 415, topY, 7.8, "regular", "right", 22, 34, 43);
+            text(s.tabelaUps != null ? fmt(s.tabelaUps) : "-", M + CW, topY, 7.8, "regular", "right", 22, 34, 43);
+            y -= 3; hline(M, M + CW, y + 1, 0.5, 230, 236, 239, false); y -= 3;
+          });
+          ensure(52); y -= 8;
+          text("* Valor de UPS alterado em relacao a planilha. 1 UPS = 10 minutos.", M, y, 7.5, "regular", "left", 92, 106, 99); y -= 22;
+          text("Codigo de controle", W / 2, y, 7.5, "bold", "center", 92, 106, 99); y -= 12;
+          text(r.code, W / 2, y, 10, "mono", "center", 22, 34, 43); y -= 12;
+          text("Gerado em " + r.generated, W / 2, y, 8, "regular", "center", 92, 106, 99);
+          /* Rodapé de todas as páginas, com numeração */
+          var totalPages = pages.length;
+          pages.forEach(function(pg, idx){
+            cur = pg;
+            hline(M, M + CW, 44, 0.7, 213, 222, 227, false);
+            text("Programa gerado por IA com supervisao de Francelio Furtado.", W / 2, 32, 7.5, "regular", "center", 92, 106, 99);
+            text("Pagina " + (idx + 1) + " de " + totalPages, W / 2, 22, 7, "regular", "center", 92, 106, 99);
+          });
+          /* Montagem final do arquivo PDF */
+          var contents = pages.map(function(pg){ return pg.join("\n"); });
+          var objs = [];
+          objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+          var kids = contents.map(function(_, i){ return (6 + i * 2) + " 0 R"; }).join(" ");
+          objs[2] = "<< /Type /Pages /Kids [" + kids + "] /Count " + contents.length + " >>";
+          objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+          objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+          objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>";
+          contents.forEach(function(content, i){
+            objs[6 + i * 2] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + (7 + i * 2) + " 0 R >>";
+            objs[7 + i * 2] = "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream";
+          });
+          var pdf = "%PDF-1.4\n", offsets = [0], maxObj = 7 + (contents.length - 1) * 2;
+          for (var o = 1; o <= maxObj; o++){
+            offsets[o] = pdf.length;
+            pdf += o + " 0 obj\n" + objs[o] + "\nendobj\n";
+          }
+          var xrefPos = pdf.length;
+          pdf += "xref\n0 " + (maxObj + 1) + "\n0000000000 65535 f \n";
+          for (var o2 = 1; o2 <= maxObj; o2++) pdf += ("0000000000" + offsets[o2]).slice(-10) + " 00000 n \n";
+          pdf += "trailer\n<< /Size " + (maxObj + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+          var bytes = new Uint8Array(pdf.length);
+          for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 0xff;
+          return new Blob([bytes], { type:"application/pdf" });
+        }
+        var savePdfBtn = $("savePdfUps");
+        if (savePdfBtn) savePdfBtn.addEventListener("click", function(){
+          var r = lastReceipt || receiptData();
+          var blob = generatePdfBlob(r);
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = pdfReportName(r.d.date);
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+          toast("PDF gerado: " + pdfReportName(r.d.date) + " — comprovante A4 do menu UPS.");
+        });
 
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
         function downloadAppFile(msg){
