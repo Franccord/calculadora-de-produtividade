@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V10 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da versão V11 (o arquivo original da época não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -198,7 +198,6 @@
         </div>
         <div class="bar" id="tacBarWrap" role="progressbar" aria-label="Aproveitamento do TAC" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tacBar"></div></div>
         <div class="bar-row"><span id="tacDetail">0 min produzidos de 8h00 de TAC líquido</span><strong id="tacPct">0,0% do TAC</strong></div>
-        <p class="tac-warn" id="tacWarn" hidden></p>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
@@ -353,7 +352,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V10</b></div>
+            <div class="chip"><span>Versão</span><b>V11</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -393,7 +392,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V10 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V11 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -531,7 +530,7 @@
            histórico de dias salvos ficam no armazenamento do navegador
            (localStorage) e voltam ao reabrir a página. O estado embutido
            no arquivo (seedData) é a cópia de segurança baixada. */
-        var APP_VERSION = "V10";
+        var APP_VERSION = "V11";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -848,20 +847,6 @@
           $("tacPct").textContent = fmt(c.tacPct,1) + "% do TAC";
           $("tacDetail").textContent = fmtMin(c.totalMin) + " produzidos de " + fmtMin(c.tac) + " de TAC líquido";
 
-          /* Aviso do TAC: com lançamentos e tempo produzido abaixo do TAC
-             líquido, mostra quanto falta nos dois formatos. Em dia vazio,
-             o aviso não aparece. */
-          var warnEl = $("tacWarn");
-          if (warnEl){
-            var faltaMin = Math.round(c.tac - c.totalMin);
-            if (c.totalQty>0 && c.tac>0 && faltaMin>0){
-              warnEl.hidden = false;
-              warnEl.textContent = "Aviso do TAC: faltam " + fmtMin(faltaMin) + " (" + faltaMin + " min) para o TAC líquido.";
-            } else {
-              warnEl.hidden = true;
-              warnEl.textContent = "";
-            }
-          }
           renderRanking(c);
         }
         function renderRanking(pre){
