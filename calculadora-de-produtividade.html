@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v160-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v161-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1187,7 +1187,9 @@
         background:rgba(127,127,127,.35); overflow:hidden; }
       .basic-score-bar-fill{ height:100%; width:0; border-radius:999px; background:#22c55e; }
       #basicStep2 .basic-resume{ flex-wrap:nowrap; padding:7px 10px; margin-bottom:10px; font-size:.85rem; }
-      #basicStep2 .basic-resume > span{ min-width:0; }
+      /* (V161) Texto do cartao numa linha so, um check so. */
+      #basicStep2 .basic-resume > span{ min-width:0; white-space:nowrap; font-size:.64rem; }
+      #basicStep2 .basic-resume-btn{ flex:0 0 88px; }
       #basicStep2 .basic-resume-btn{ min-height:36px; padding:5px 12px; }
       html.basic-big-font #basicStep2 .basic-yesterday-row,
       html.basic-big-font #basicStep2 .basic-yesterday-row b{ font-size:.92rem; }
@@ -1547,9 +1549,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v160-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v160-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v160-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v161-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v161-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v161-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2643,7 +2645,7 @@
                os servicos lancados moram na tela cheia aberta pelo
                botao do placar; a secao "Lancados hoje" do Passo 2
                saiu, sem perder funcao. -->
-          <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou ✓</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
+          <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
           <div class="basic-card basic-score" id="basicScore" aria-live="polite">
             <!-- (V145) Item 9: ontem acima do hoje; sem dados de ontem,
                  a linha some e fica so o hoje. -->
@@ -2791,8 +2793,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v160-ask-overlay" hidden>
-          <div class="v160-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v161-ask-overlay" hidden>
+          <div class="v161-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2810,7 +2812,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v160-ask-btns">
+            <div class="v161-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3129,7 +3131,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V160</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V161</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3408,7 +3410,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V160</b></div>
+            <div class="chip"><span>Versão</span><b>V161</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3588,7 +3590,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V160 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v160.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V161 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v161.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3826,8 +3828,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V160";
-        var APP_VERSION_FILE = "v160";
+        var APP_VERSION = "V161";
+        var APP_VERSION_FILE = "v161";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -6990,27 +6992,24 @@
            la for maior que o numero do APP_VERSION desta versao,
            mostra a faixinha ambar nos dois modos com Baixar (abre o
            APK publicado; instalar por cima, sem desinstalar) e
-           fechar. Fechar guarda aquela versao neste aparelho e nao
-           avisa dela de novo; uma versao ainda maior avisa. Sem
+           fechar. (V161) Fechar esconde so nesta abertura: ao abrir
+           de novo a faixinha volta, toda vez, ate a pessoa baixar e
+           atualizar (ou ficar sem internet). A dispensa guardada
+           pelas versoes anteriores e apagada e ignorada. Sem
            internet, falha ou arquivo inesperado: silencio total, o
            programa segue igual. Nada do usuario e enviado: e so uma
            leitura do arquivo de versao. */
         var UPDATE_URL = "https://raw.githubusercontent.com/Franccord/calculadora-de-produtividade/main/versao.json";
-        var UPDATE_OFF_KEY = "calculadoraProdutividade:updateDismissed";
         var updateInfo = null;
+        var updateNagClosedThisOpen = false;
+        try { window.localStorage.removeItem("calculadoraProdutividade:updateDismissed"); } catch(e){}
         function updateCurrentCode(){
           var n = parseInt(String(APP_VERSION).replace(/\D/g, ""), 10);
           return isFinite(n) ? n : 0;
         }
-        function updateDismissedCode(){
-          try {
-            var n = parseInt(window.localStorage.getItem(UPDATE_OFF_KEY), 10);
-            return isFinite(n) ? n : 0;
-          } catch(e){ return 0; }
-        }
         function renderUpdateNag(){
           var show = !!updateInfo && updateInfo.versionCode > updateCurrentCode()
-            && updateInfo.versionCode > updateDismissedCode();
+            && !updateNagClosedThisOpen;
           [["updateNag", "updateNagText"], ["basicUpdateNag", "basicUpdateNagText"]].forEach(function(pair){
             var b = $(pair[0]); if (!b) return;
             b.hidden = !show;
@@ -7027,9 +7026,8 @@
           if (!w){ try { window.location.href = updateInfo.apk; } catch(e){} }
         }
         function updateNagDismiss(){
-          if (updateInfo){
-            try { window.localStorage.setItem(UPDATE_OFF_KEY, String(updateInfo.versionCode)); } catch(e){}
-          }
+          /* (V161) So nesta abertura; nada fica guardado. */
+          updateNagClosedThisOpen = true;
           renderUpdateNag();
         }
         [["updateNagGo", updateNagGo], ["basicUpdateNagGo", updateNagGo],
