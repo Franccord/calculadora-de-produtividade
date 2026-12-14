@@ -656,9 +656,15 @@
       .cat-row-item b{ flex:1; }
       .cat-row{ margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
       .cat-select{ max-width:230px; }
-      .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; }
+      @media (min-width:621px){ .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; } }
       /* (V87, ideia 3) Linhas da Tabela UPS nascem recolhidas: só nome e UPS à vista; restaurar, remover e categoria só aparecem na linha aberta. */
       .ups-row{ cursor:pointer; }
+      /* (V88) Cartões da aba Tabelas recolhíveis: só o título à vista;
+         tocar no título abre ou fecha o cartão. */
+      .card.collapsible > h2{ cursor:pointer; }
+      .card.collapsible > h2::after{ content:" \25B8"; color:var(--sky-muted); }
+      .card.collapsible.open > h2::after{ content:" \25BE"; }
+      .card.collapsible .card-body[hidden]{ display:none; }
       .ups-row:not(.expanded) .ups-restore-btn,
       .ups-row:not(.expanded) .btn.danger,
       .ups-row:not(.expanded) .cat-row{ display:none; }
@@ -889,11 +895,11 @@
         <div class="tabs-primary" role="tablist" aria-label="Abas principais">
           <button class="tab tab-primary" role="tab" aria-selected="true" data-view="turno">Turno</button>
           <button class="tab tab-primary" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
-          <button class="tab tab-primary" role="tab" aria-selected="false" data-view="tabelas">Tabelas</button>
-          <button class="tab tab-primary" role="tab" aria-selected="false" data-view="relatorios">Relatórios</button>
         </div>
         <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
         <div class="tabs-more" id="moreTabs" role="tablist" aria-label="Mais abas" hidden>
+          <button class="tab" role="tab" aria-selected="false" data-view="tabelas">Tabelas</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="relatorios">Relatórios</button>
           <button class="tab" role="tab" aria-selected="false" data-view="hist">Histórico</button>
           <button class="tab" role="tab" aria-selected="false" data-view="ajustes">Ajustes</button>
           <button class="tab" role="tab" aria-selected="false" data-view="install">Instalar no Android</button>
@@ -997,7 +1003,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V87</strong>.</p>
+          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V88</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1042,8 +1048,9 @@
 
       <!-- ============ TABELAS ============ -->
       <section class="view" id="view-tabelas">
-<div class="card" id="upsCard">
-          <h2>Tabela UPS editável</h2>
+<div class="card collapsible" id="upsCard">
+          <h2 class="card-toggle">Tabela UPS editável</h2>
+          <div class="card-body" hidden>
           <p class="sub">Mude a pontuação de qualquer serviço, adicione um novo ou remova um que não usa mais. Toque numa linha para abrir os botões dela.</p><details class="more-info"><summary>Ver detalhes</summary><p>O valor em laranja é o da planilha; o ponto laranja marca o que você alterou. ↺ volta um serviço só ao valor original; “Restaurar valores” volta a tabela inteira.</p></details>
           <div class="meta-ups-box" aria-live="polite">
             <div class="meta-ups-head"><span id="upsMetaGoalLabel">Meta do dia · 42 UPS</span><strong id="upsMetaPct">0,0% realizado</strong></div>
@@ -1092,10 +1099,12 @@
             <button class="btn teal" id="addService" type="button">Adicionar serviço</button>
           </div>
           <div id="upsList"></div>
-        </div>
+                  </div>
+</div>
 
-<div class="card" id="authCard">
-          <h2>Autorizador TAC</h2>
+<div class="card collapsible" id="authCard">
+          <h2 class="card-toggle">Autorizador TAC</h2>
+          <div class="card-body" hidden>
           <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, Remover para excluir ou adicione um novo no início da lista.</p>
           <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
           <div class="search-row add-row">
@@ -1103,10 +1112,12 @@
             <button class="btn teal" id="addAuth" type="button">Adicionar autorizador</button>
           </div>
           <div id="authList"></div>
-        </div>
+                  </div>
+</div>
 
-<div class="card" id="teamCard">
-          <h2>Equipes</h2>
+<div class="card collapsible" id="teamCard">
+          <h2 class="card-toggle">Equipes</h2>
+          <div class="card-body" hidden>
           <p class="sub">Prefixo e líder de cada equipe. Edite nos campos, remova ou adicione — a aba Turno atualiza na hora.</p>
           <div class="search-row">
             <input type="search" id="teamSearch" placeholder="Buscar equipe ou líder… (ex.: PA-PAP)" aria-label="Buscar equipe" />
@@ -1118,7 +1129,8 @@
           </div>
           <p class="empty" id="teamCount" style="padding-bottom:0"></p>
           <div id="teamList"></div>
-        </div>
+                  </div>
+</div>
       </section>
 
       <!-- ============ HISTÓRICO ============ -->
@@ -1225,9 +1237,9 @@
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v87.html (V86)</button>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v88.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V87</b></div>
+            <div class="chip"><span>Versão</span><b>V88</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1249,7 +1261,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v87.html (V86)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v88.html (V86)</button>
           </div>
         </div>
 
@@ -1375,7 +1387,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V87 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v87.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V88 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v88.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1622,8 +1634,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V87";
-        var APP_VERSION_FILE = "v87";
+        var APP_VERSION = "V88";
+        var APP_VERSION_FILE = "v88";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2274,7 +2286,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V87) ---------- */
+        /* ---------- serviços por grupo (V32, V88) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2290,7 +2302,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V87: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V88: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3131,7 +3143,7 @@
         var tabs = document.querySelectorAll(".tab");
         var moreTabsBtn = $("moreTabsToggle");
         var moreTabsBox = $("moreTabs");
-        var MORE_VIEWS = ["hist", "ajustes", "install"];
+        var MORE_VIEWS = ["tabelas", "relatorios", "hist", "ajustes", "install"];
         function setMoreTabs(open){
           if (!moreTabsBtn || !moreTabsBox) return;
           moreTabsBox.hidden = !open;
@@ -3151,6 +3163,18 @@
             setMoreTabs(moreTabsBox.hidden);
           });
         }
+        /* ---------- (V88) Tabelas recolhíveis: tocar no título do cartão
+           abre ou fecha; os 3 cartões da aba Tabelas nascem fechados,
+           mostrando só o título. ---------- */
+        document.querySelectorAll(".card.collapsible > h2").forEach(function(h){
+          h.addEventListener("click", function(){
+            var card = h.parentElement;
+            var body = card.querySelector(".card-body");
+            if (!body) return;
+            body.hidden = !body.hidden;
+            card.classList.toggle("open", !body.hidden);
+          });
+        });
         function ensureView(name){
           if (name === "tabelas" && !viewRendered.tabelas){ viewRendered.tabelas = true; renderUps(); renderCatManager(); renderTeamList(); renderAuthList(); }
           /* (V69) Histórico e Relatórios redesenham a CADA abertura, não
@@ -6743,6 +6767,11 @@
         function relGoTo(view, el){
           var tab = document.querySelector('.tab[data-view="' + view + '"]');
           if (tab) tab.click();
+          /* (V88) Se o destino está num cartão recolhido, abre o cartão. */
+          if (el && el.closest){
+            var card = el.closest(".card.collapsible");
+            if (card){ var body = card.querySelector(".card-body"); if (body){ body.hidden = false; card.classList.add("open"); } }
+          }
           relFlashEl(el);
         }
         function relSearchGo(inputId, msgId){
