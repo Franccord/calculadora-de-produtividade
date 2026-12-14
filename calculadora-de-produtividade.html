@@ -892,6 +892,12 @@
       @media (max-width:560px){ .close-reminder .btn{ flex:1 1 100%; margin-left:0; } }
       /* (V107) Pisca dourado no botão de destino, igual ao arrasto. */
       .flash-gold{ outline:3px solid #f5a623 !important; outline-offset:3px; }
+      /* (V108) Caixa "Usar o fim do turno como lembrete". */
+      .check-line{ display:flex; align-items:center; gap:8px; font-size:.95rem; margin-top:8px; }
+      .check-line input{ width:auto; }
+      /* (V108) Botão e campo desligados parecem desligados. */
+      .btn:disabled{ opacity:.55; cursor:not-allowed; }
+      input:disabled{ opacity:.6; }
       /* ---------- (V67) Prévia de visualização de todos os relatórios e
          dos backups, com envio por WhatsApp na própria prévia ---------- */
       .fp-sheet{ padding:0 0 26px; }
@@ -1087,7 +1093,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V107</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V108</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1161,6 +1167,8 @@
                 <label class="field"><span>Horário do lembrete para fechar o dia</span><input type="time" id="closeReminderTime" aria-label="Horário do lembrete para fechar o dia" /></label>
                 <button class="btn teal" id="saveCloseReminderTime" type="button">Salvar horário</button>
               </div>
+              <label class="check-line"><input type="checkbox" id="useShiftEndReminder" /> Usar o fim do turno como lembrete</label>
+              <p class="sub" id="shiftEndHint" hidden></p>
               <p class="goal-edit-now" id="goalNow">Meta em uso hoje: 42 UPS.</p>
             </div>
           </div>
@@ -1348,7 +1356,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V107</b></div>
+            <div class="chip"><span>Versão</span><b>V108</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1492,11 +1500,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS). Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V107 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v107.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V108 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v108.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1720,7 +1728,7 @@
            padrão. Há uma meta geral editável e, se quiser, uma meta
            diferente por equipe — a da equipe vale mais que a geral.
            Tudo fica guardado junto do restante do banco (syncSeed). */
-        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00" };
+        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: false };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -1732,6 +1740,7 @@
           if (isFinite(src.general) && src.general > 0) goalSettings.general = Number(src.general);
           if (isFinite(src.month) && src.month >= 0) goalSettings.month = Number(src.month);
           if (typeof src.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.closeReminderTime)) goalSettings.closeReminderTime = src.closeReminderTime;
+          if (typeof src.useShiftEndReminder === "boolean") goalSettings.useShiftEndReminder = src.useShiftEndReminder;
           if (src.byTeam && typeof src.byTeam === "object"){
             Object.keys(src.byTeam).forEach(function(k){
               var v = Number(src.byTeam[k]);
@@ -1747,8 +1756,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V107";
-        var APP_VERSION_FILE = "v107";
+        var APP_VERSION = "V108";
+        var APP_VERSION_FILE = "v108";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2427,7 +2436,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V107) ---------- */
+        /* ---------- serviços por grupo (V32, V108) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2443,7 +2452,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V107: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V108: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3135,11 +3144,11 @@
           });
         }
         ["fIn","fOut","fBreakIn","fBreakOut","fLastEnd"].forEach(function(id){
-          $(id).addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); });
+          $(id).addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); checkCloseReminder(); });
           /* Horários automáticos (V32): ao mudar um horário, ele fica
              guardado como o horário do último dia e já abre preenchido
              na próxima vez — só muda se precisar. */
-          $(id).addEventListener("change", function(){ scheduleSyncSeed(); scheduleAutoSaveDay(); });
+          $(id).addEventListener("change", function(){ scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder(); });
         });
         dateInput.addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); });
         function renderAll(){ renderServices(); renderTotals(); }
@@ -3550,7 +3559,7 @@
           else if (name === "hist"){ viewRendered.hist = true; renderHistory(); }
           else if (name === "relatorios"){ viewRendered.relatorios = true; renderChart(); renderMonthlyReport(); renderBackupReminder(); }
           else if (name === "fav"){ renderFavList(); }
-          else if (name === "ajustes" && !viewRendered.ajustes){ viewRendered.ajustes = true; if (typeof renderGoalUi === "function") renderGoalUi(); }
+          else if (name === "ajustes"){ viewRendered.ajustes = true; if (typeof renderGoalUi === "function") renderGoalUi(); }
         }
         tabs.forEach(function(tab){
           tab.addEventListener("click", function(){
@@ -3962,8 +3971,21 @@
           if (dayData().date === today && calc().totalQty > 0) return true;
           return history.some(function(d){ return d.date === today && teamKey(d.team) === tk; });
         }
+        /* (V108) Horário do lembrete: o fixo, ou o fim do turno (a
+           caixa "Fim do turno — Saída" da aba Turno) quando a opção está
+           marcada. Sem fim de turno preenchido, o lembrete não dispara. */
+        function shiftEndTime(){
+          var v = ($("fOut") && $("fOut").value) || "";
+          var m = /([01]\d|2[0-3]):[0-5]\d/.exec(v);
+          return m ? m[0] : "";
+        }
+        function reminderTimeStr(){
+          if (goalSettings.useShiftEndReminder) return shiftEndTime();
+          return goalSettings.closeReminderTime || "18:00";
+        }
         function closeReminderDue(){
-          var raw = goalSettings.closeReminderTime || "18:00";
+          var raw = reminderTimeStr();
+          if (!raw) return false;
           var parts = String(raw).split(":");
           var mins = Number(parts[0]) * 60 + Number(parts[1]);
           if (!isFinite(mins)) return false;
@@ -4718,6 +4740,21 @@
           if (mIn && document.activeElement !== mIn) mIn.value = goalSettings.month > 0 ? goalSettings.month : "";
           var rIn = $("closeReminderTime");
           if (rIn && document.activeElement !== rIn) rIn.value = goalSettings.closeReminderTime || "18:00";
+          /* (V108) Opção "fim do turno": marca a caixa, desliga o campo
+             do horário fixo e mostra a que horas o lembrete vai sair. */
+          var uIn = $("useShiftEndReminder");
+          if (uIn) uIn.checked = !!goalSettings.useShiftEndReminder;
+          if (rIn) rIn.disabled = !!goalSettings.useShiftEndReminder;
+          var sBtn = $("saveCloseReminderTime");
+          if (sBtn) sBtn.disabled = !!goalSettings.useShiftEndReminder;
+          var hEl = $("shiftEndHint");
+          if (hEl){
+            if (goalSettings.useShiftEndReminder){
+              var et = shiftEndTime();
+              hEl.hidden = false;
+              hEl.textContent = et ? ("Lembrete no fim do turno, às " + et + ".") : "Defina o fim do turno na aba Turno para o lembrete funcionar.";
+            } else hEl.hidden = true;
+          }
         }
         function parseGoalValue(v){
           var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
@@ -4753,6 +4790,12 @@
           goalSettings.closeReminderTime = raw;
           syncSeed(); renderGoalUi(); checkCloseReminder();
           toast("Horário do lembrete salvo: " + raw + ". Depois desse horário, se o dia tem lançamento e não foi fechado, aparece o aviso no topo.");
+        });
+        var useShiftEndBtn = $("useShiftEndReminder");
+        if (useShiftEndBtn) useShiftEndBtn.addEventListener("change", function(){
+          goalSettings.useShiftEndReminder = !!useShiftEndBtn.checked;
+          syncSeed(); renderGoalUi(); checkCloseReminder();
+          toast(goalSettings.useShiftEndReminder ? "Lembrete no fim do turno: o aviso aparece depois do horário de saída." : "Lembrete no horário fixo.");
         });
         var saveGoalTeamBtn = $("saveGoalTeam");
         if (saveGoalTeamBtn) saveGoalTeamBtn.addEventListener("click", function(){
@@ -6466,11 +6509,12 @@
                  para um arquivo estranho não apagar nem misturar os dados. */
               var newTeams = rawTeams.map(function(t){ return { prefix: String((t && t.prefix) || ""), leader: (t && t.leader) || null }; }).filter(function(t){ return t.prefix; });
               var newAuth = rawAuth.map(function(a){ return String(a || ""); }).filter(Boolean);
-              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00" };
+              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: false };
               if (src.goalSettings && typeof src.goalSettings === "object"){
                 if (isFinite(src.goalSettings.general) && src.goalSettings.general > 0) newGoals.general = Number(src.goalSettings.general);
                 if (isFinite(src.goalSettings.month) && src.goalSettings.month >= 0) newGoals.month = Number(src.goalSettings.month);
                 if (typeof src.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.goalSettings.closeReminderTime)) newGoals.closeReminderTime = src.goalSettings.closeReminderTime;
+                if (typeof src.goalSettings.useShiftEndReminder === "boolean") newGoals.useShiftEndReminder = src.goalSettings.useShiftEndReminder;
                 if (src.goalSettings.byTeam) Object.keys(src.goalSettings.byTeam).forEach(function(k){
                   var v = Number(src.goalSettings.byTeam[k]);
                   if (isFinite(v) && v > 0 && String(k || "").trim()) newGoals.byTeam[teamKey(k)] = v;
@@ -6526,6 +6570,7 @@
               goalSettings.byTeam = newGoals.byTeam;
               goalSettings.month = newGoals.month;
               goalSettings.closeReminderTime = newGoals.closeReminderTime;
+              goalSettings.useShiftEndReminder = newGoals.useShiftEndReminder;
               if (typeof src.closedDay === "string") closedDay = src.closedDay;
               favorites.length = 0; (src.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
               favOnly = (src.favOnly === true);
@@ -7087,6 +7132,7 @@
           goalSettings.byTeam = {};
           goalSettings.month = META_MONTH_UPS;
           goalSettings.closeReminderTime = "18:00";
+          goalSettings.useShiftEndReminder = false;
           closedDay = "";
           favorites.length = 0; favOnly = false;
           history = [];
@@ -7110,6 +7156,7 @@
             Object.keys(s.goalSettings.byTeam || {}).forEach(function(k){ goalSettings.byTeam[k] = s.goalSettings.byTeam[k]; });
             goalSettings.month = (s.goalSettings && isFinite(s.goalSettings.month)) ? Number(s.goalSettings.month) : META_MONTH_UPS;
             goalSettings.closeReminderTime = (s.goalSettings && typeof s.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.goalSettings.closeReminderTime)) ? s.goalSettings.closeReminderTime : "18:00";
+            goalSettings.useShiftEndReminder = !!(s.goalSettings && s.goalSettings.useShiftEndReminder);
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
