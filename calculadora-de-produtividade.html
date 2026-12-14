@@ -54,15 +54,13 @@
       :root[data-theme="original"] .btn.primary{ box-shadow:0 4px 14px rgba(228,87,11,.35); }
       :root[data-theme="original"] .btn.teal{ color:#ffffff; }
 
-      /* ---------- Escolha da cor do layout ---------- */
-      .theme-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; padding:10px 12px; box-shadow:var(--shadow); }
+      /* ---------- Escolha da cor do layout: um círculo pequeno que troca a cor ---------- */
+      .theme-bar{ display:flex; align-items:center; gap:10px; margin-top:10px; background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; padding:8px 12px; box-shadow:var(--shadow); }
       .theme-bar-label{ font-weight:800; font-size:.92rem; color:var(--ink); }
-      .theme-opts{ display:flex; gap:8px; flex-wrap:wrap; flex:1; }
-      .theme-opt{ display:flex; align-items:center; gap:8px; font:inherit; font-weight:700; font-size:.88rem; color:var(--ink); background:var(--surface2); border:2px solid var(--line); border-radius:99px; padding:8px 14px; cursor:pointer; min-height:44px; }
-      .theme-opt[aria-pressed="true"]{ border-color:var(--sky-strong); background:var(--sky-soft); color:var(--sky-dark); box-shadow:0 0 0 1px var(--sky-strong); }
-      .swatch{ width:20px; height:20px; min-width:20px; border-radius:50%; border:2px solid rgba(0,0,0,.18); }
-      .swatch-azul{ background:linear-gradient(135deg,#38bdf8 50%,#082f49 50%); }
-      .swatch-original{ background:linear-gradient(135deg,#e4570b 50%,#14231d 50%); }
+      .theme-circle{ width:34px; height:34px; min-width:34px; min-height:34px; border-radius:50%; border:2px solid rgba(0,0,0,.22); padding:0; cursor:pointer; flex:0 0 auto;
+        background:linear-gradient(135deg,#38bdf8 50%,#082f49 50%); box-shadow:0 2px 8px rgba(0,0,0,.18); }
+      .theme-circle:active{ transform:scale(.92); }
+      :root[data-theme="original"] .theme-circle{ background:linear-gradient(135deg,#e4570b 50%,#14231d 50%); }
       html{ -webkit-text-size-adjust:100%; }
       body{ margin:0; background:var(--bg); color:var(--ink);
         font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size:16px; line-height:1.45; }
@@ -357,12 +355,9 @@
         <span id="manobraUps" hidden></span>
       </div>
 
-      <div class="theme-bar" role="group" aria-label="Cor do layout">
-        <span class="theme-bar-label">Cor do layout</span>
-        <div class="theme-opts">
-          <button type="button" class="theme-opt" id="themeAzul" aria-pressed="true"><span class="swatch swatch-azul" aria-hidden="true"></span>Azul celeste · atual</button>
-          <button type="button" class="theme-opt" id="themeOriginal" aria-pressed="false"><span class="swatch swatch-original" aria-hidden="true"></span>Verde e laranja · anterior</button>
-        </div>
+      <div class="theme-bar">
+        <span class="theme-bar-label" id="themeBarLabel">Cor do layout</span>
+        <button type="button" class="theme-circle" id="themeToggle" aria-labelledby="themeBarLabel" aria-label="Cor do layout: azul celeste. Toque no círculo para trocar para verde e laranja." title="Toque para trocar a cor do layout"></button>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
@@ -459,13 +454,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v25.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v25.csv</code> — ou copiar o resumo. Versão atual: <strong>V25</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v26.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v26.csv</code> — ou copiar o resumo. Versão atual: <strong>V26</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V25)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V26)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V25)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V26)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -557,13 +552,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v25.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v25.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v25.csv</code>), sempre com a versão V25 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v26.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v26.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v26.csv</code>), sempre com a versão V26 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V25)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V25)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V26)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V26)</button>
           </div>
         </div>
       </section>
@@ -572,10 +567,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v25.html</code> — o nome do arquivo já traz a versão <strong>V25</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v25.csv</code> e <code class="file">historico-produtividade-v25.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v25.html (V25)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v26.html</code> — o nome do arquivo já traz a versão <strong>V26</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v26.csv</code> e <code class="file">historico-produtividade-v26.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v26.html (V26)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V25</b></div>
+            <div class="chip"><span>Versão</span><b>V26</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -597,7 +592,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v25.html (V25)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v26.html (V26)</button>
           </div>
         </div>
 
@@ -615,7 +610,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V25 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v25.html).</footer>
+      <footer>Calculadora de Produtividade · Versão V26 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v26.html).</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -769,8 +764,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V25";
-        var APP_VERSION_FILE = "v25";
+        var APP_VERSION = "V26";
+        var APP_VERSION_FILE = "v26";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1561,7 +1556,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V25)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V26)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -1751,17 +1746,19 @@
           toast("Formato de fábrica restaurado: UPS, equipes e autorizadores originais da planilha.");
         });
 
-        /* ---------- Cor do layout: duas opções ---------- */
-        /* "azul" é a cor desta versão (azul celeste); "original" é a cor da
-           versão anterior (verde-escuro e laranja). A escolha salva junto
-           com o restante do banco de dados local e volta ao reabrir. */
-        var themeAzulBtn = $("themeAzul"), themeOriginalBtn = $("themeOriginal");
+        /* ---------- Cor do layout: um círculo pequeno que troca a cor ---------- */
+        /* Um único círculo: cada toque nele alterna entre "azul" (azul
+           celeste, cor atual) e "original" (verde-escuro e laranja, cor da
+           versão anterior). O círculo mostra a cor ativa. A escolha salva
+           junto com o restante do banco de dados local e volta ao reabrir. */
+        var themeToggleBtn = $("themeToggle");
         function applyTheme(name, save){
           var original = name === "original";
           if (original) document.documentElement.setAttribute("data-theme", "original");
           else document.documentElement.removeAttribute("data-theme");
-          if (themeAzulBtn) themeAzulBtn.setAttribute("aria-pressed", original ? "false" : "true");
-          if (themeOriginalBtn) themeOriginalBtn.setAttribute("aria-pressed", original ? "true" : "false");
+          if (themeToggleBtn) themeToggleBtn.setAttribute("aria-label", original
+            ? "Cor do layout: verde e laranja. Toque no círculo para trocar para azul celeste."
+            : "Cor do layout: azul celeste. Toque no círculo para trocar para verde e laranja.");
           var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (metaTheme) metaTheme.setAttribute("content", original ? "#14231d" : "#082f49");
           if (save) syncSeed();
@@ -1769,13 +1766,10 @@
         var savedTheme = (stored && stored.theme) || seed.theme ||
           (document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul");
         applyTheme(savedTheme === "original" ? "original" : "azul", false);
-        if (themeAzulBtn) themeAzulBtn.addEventListener("click", function(){
-          if (document.documentElement.getAttribute("data-theme") !== "original") return;
-          applyTheme("azul", true); toast("Cor do layout: azul celeste (atual).");
-        });
-        if (themeOriginalBtn) themeOriginalBtn.addEventListener("click", function(){
-          if (document.documentElement.getAttribute("data-theme") === "original") return;
-          applyTheme("original", true); toast("Cor do layout: verde e laranja (anterior).");
+        if (themeToggleBtn) themeToggleBtn.addEventListener("click", function(){
+          var original = document.documentElement.getAttribute("data-theme") === "original";
+          applyTheme(original ? "azul" : "original", true);
+          toast(original ? "Cor do layout: azul celeste." : "Cor do layout: verde e laranja.");
         });
 
         var scoreEl = document.querySelector(".score");
