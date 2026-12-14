@@ -1062,7 +1062,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V97</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V98</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1319,7 +1319,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V97</b></div>
+            <div class="chip"><span>Versão</span><b>V98</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1467,7 +1467,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v97.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v98.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1685,11 +1685,13 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
+        /* (V98) Meta do mês padrão de fábrica: 1.140 UPS. */
+        var META_MONTH_UPS = 1140;
         /* Meta de UPS personalizável (V44): a meta de 42 UPS virou só o
            padrão. Há uma meta geral editável e, se quiser, uma meta
            diferente por equipe — a da equipe vale mais que a geral.
            Tudo fica guardado junto do restante do banco (syncSeed). */
-        var goalSettings = { general: META_UPS, byTeam: {}, month: 0 };
+        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -1699,7 +1701,7 @@
           var src = (storedG && storedG.goalSettings) || (seed && seed.goalSettings) || null;
           if (!src) return;
           if (isFinite(src.general) && src.general > 0) goalSettings.general = Number(src.general);
-          if (isFinite(src.month) && src.month > 0) goalSettings.month = Number(src.month);
+          if (isFinite(src.month) && src.month >= 0) goalSettings.month = Number(src.month);
           if (src.byTeam && typeof src.byTeam === "object"){
             Object.keys(src.byTeam).forEach(function(k){
               var v = Number(src.byTeam[k]);
@@ -1715,8 +1717,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V97";
-        var APP_VERSION_FILE = "v97";
+        var APP_VERSION = "V98";
+        var APP_VERSION_FILE = "v98";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2367,7 +2369,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V97) ---------- */
+        /* ---------- serviços por grupo (V32, V98) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2383,7 +2385,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V97: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V98: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -6665,11 +6667,12 @@
           teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
           authorizers = factory.authorizers.slice();
           /* Meta de UPS de fábrica: a meta geral volta ao padrão da
-             planilha (42 UPS) e as metas por equipe são apagadas, para
-             todas as equipes voltarem a usar os 42 UPS. */
+             planilha (42 UPS), a meta do mês volta ao padrão (1.140 UPS)
+             e as metas por equipe são apagadas, para todas as equipes
+             voltarem a usar os 42 UPS. */
           goalSettings.general = META_UPS;
           goalSettings.byTeam = {};
-          goalSettings.month = 0;
+          goalSettings.month = META_MONTH_UPS;
           history = [];
           maneuvers = [0,0,0,0,0];
           refreshManobraUi();
@@ -6689,7 +6692,7 @@
             goalSettings.general = s.goalSettings.general;
             Object.keys(goalSettings.byTeam).forEach(function(k){ delete goalSettings.byTeam[k]; });
             Object.keys(s.goalSettings.byTeam || {}).forEach(function(k){ goalSettings.byTeam[k] = s.goalSettings.byTeam[k]; });
-            goalSettings.month = s.goalSettings.month || 0;
+            goalSettings.month = (s.goalSettings && isFinite(s.goalSettings.month)) ? Number(s.goalSettings.month) : META_MONTH_UPS;
             maneuvers.length = 0; s.maneuvers.forEach(function(x){ maneuvers.push(x); });
             refreshManobraUi();
             $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
