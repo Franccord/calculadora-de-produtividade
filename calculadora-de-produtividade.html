@@ -287,6 +287,15 @@
       .chip{ background:var(--teal-soft); color:var(--ink); border-radius:10px; padding:9px 13px; font-size:.9rem; }
       .chip b{ font-size:1.02rem; }
       .chip span{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+      /* (V110) Tipos de Violação de TAC: cartão na aba Turno e no relatório do dia. */
+      .tac-vio{ margin-top:12px; border:1px solid var(--line); border-left:4px solid #08395c; border-radius:10px; padding:10px 12px; background:var(--surface); }
+      .tac-vio-title{ font-weight:800; color:var(--ink); margin-bottom:4px; }
+      .tac-row{ display:flex; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:.92rem; line-height:1.4; }
+      .tac-row:first-of-type{ border-top:0; }
+      .tac-row b{ white-space:nowrap; }
+      .tac-ok{ color:#15803d; }
+      .tac-bad{ color:#b91c1c; font-weight:700; }
+      .tac-na{ color:var(--muted); }
 
       /* ---------- Serviços ---------- */
       .search-row{ display:flex; gap:10px; flex-wrap:wrap; }
@@ -1049,6 +1058,10 @@
             <div class="chip"><span>TAC líquido</span><b class="mono" id="dTac">8h00</b></div>
             <div class="chip"><span>Descanso desde o último turno</span><b class="mono" id="dRest">—</b></div>
           </div>
+          <div class="tac-vio" id="tacVioBox">
+            <div class="tac-vio-title">Tipos de Violação de TAC</div>
+            <div id="tacVioList"></div>
+          </div>
           <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo.</p><details class="more-info"><summary>Ver detalhes</summary><p>Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades — depois ajuste os serviços na aba Calculadora.</p></details>
         </div>
       </section>
@@ -1093,7 +1106,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V109</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V110</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1169,6 +1182,7 @@
               </div>
               <label class="check-line"><input type="checkbox" id="useShiftEndReminder" /> Usar o fim do turno como lembrete</label>
               <p class="sub" id="shiftEndHint" hidden></p>
+              <label class="check-line"><input type="checkbox" id="showTacInReport" /> Mostrar violações de TAC no relatório do dia</label>
               <p class="goal-edit-now" id="goalNow">Meta em uso hoje: 42 UPS.</p>
             </div>
           </div>
@@ -1356,7 +1370,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V109</b></div>
+            <div class="chip"><span>Versão</span><b>V110</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1422,6 +1436,10 @@
             <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
             <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
             <div class="chip"><span id="repMetaLabel">Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
+          </div>
+          <div class="tac-vio" id="repTacVioBox">
+            <div class="tac-vio-title">Tipos de Violação de TAC</div>
+            <div id="repTacVioList"></div>
           </div>
           <div class="actions" style="margin-top:14px">
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
@@ -1500,11 +1518,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V109 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v109.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V110 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v110.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1728,7 +1746,7 @@
            padrão. Há uma meta geral editável e, se quiser, uma meta
            diferente por equipe — a da equipe vale mais que a geral.
            Tudo fica guardado junto do restante do banco (syncSeed). */
-        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true };
+        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -1741,6 +1759,7 @@
           if (isFinite(src.month) && src.month >= 0) goalSettings.month = Number(src.month);
           if (typeof src.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.closeReminderTime)) goalSettings.closeReminderTime = src.closeReminderTime;
           if (typeof src.useShiftEndReminder === "boolean") goalSettings.useShiftEndReminder = src.useShiftEndReminder;
+          if (typeof src.showTacInReport === "boolean") goalSettings.showTacInReport = src.showTacInReport;
           if (src.byTeam && typeof src.byTeam === "object"){
             Object.keys(src.byTeam).forEach(function(k){
               var v = Number(src.byTeam[k]);
@@ -1756,8 +1775,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V109";
-        var APP_VERSION_FILE = "v109";
+        var APP_VERSION = "V110";
+        var APP_VERSION_FILE = "v110";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2436,7 +2455,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V109) ---------- */
+        /* ---------- serviços por grupo (V32, V110) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2452,7 +2471,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V109: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V110: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -2944,7 +2963,101 @@
           var goal = currentGoal();
           return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
                    totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
+                   breakKnown:(bIn!=null && bOut!=null), tacKnown:(inM!=null && outM!=null),
+                   inMin:inM, outMin:outM, breakInMin:bIn, breakOutMin:bOut, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
                    metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps };
+        }
+        /* ---------- (V110) Tipos de Violação de TAC ----------
+           Regras (jornada padrão de 8h, confirmada pelo usuário):
+           - TAC Intrajornada: intervalo de almoço menor que 1h (60 min);
+           - TAC Interjornada: descanso entre turnos menor que 11h (660 min);
+           - TAC HE: TAC líquido acima de 10h (8h + 2h de extra).
+           Cada item volta com status "ok", "bad" ou "na" (sem dados para
+           conferir), o texto para a tela e o texto curto para o PDF
+           (sem acento nem símbolo, porque a fonte do PDF não tem eles).
+           Os valores já existiam no cálculo; aqui só se compara com os
+           limites. Dias antigos ganham o aviso sozinhos, porque ele é
+           calculado dos horários guardados do dia. */
+        var TAC_INTRA_MIN = 60, TAC_INTER_MIN = 660, TAC_STD_MIN = 480, TAC_HE_MIN = 600;
+        function fmtClock(min){ min = Math.round(min); return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0"); }
+        function tacBrDate(iso){ var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
+        function tacViolationsFor(o){
+          var out = [];
+          var b = o.breakMin, r = o.restMin, t = o.tac;
+          out.push({ key:"intra", name:"TAC Intrajornada",
+            status: !o.breakKnown ? "na" : (b < TAC_INTRA_MIN ? "bad" : "ok"),
+            text: !o.breakKnown ? "— Sem dados: preencha o intervalo." :
+              (b < TAC_INTRA_MIN ? "⚠ Violação — intervalo de " + fmtMin(b) + " (menos de 1h)." : "✓ OK — intervalo de " + fmtMin(b) + "."),
+            pdfText: !o.breakKnown ? "SEM DADOS - preencha o intervalo" :
+              (b < TAC_INTRA_MIN ? "VIOLACAO - intervalo de " + fmtMin(b) + " (menos de 1h)" : "OK - intervalo de " + fmtMin(b)) });
+          /* (V110) Horário de voltar: fim do último turno + 11h de
+             descanso. Na tela, só a hora quando a volta cai no mesmo dia
+             do turno; no PDF, sempre com a data. */
+          var retDate = null;
+          if (o.lastEndStr){ var ld2 = new Date(o.lastEndStr); if (!isNaN(ld2.getTime())) retDate = new Date(ld2.getTime() + TAC_INTER_MIN * 60000); }
+          var retScreen = "", retPdf = "";
+          if (retDate){
+            var retIso = retDate.getFullYear() + "-" + String(retDate.getMonth() + 1).padStart(2, "0") + "-" + String(retDate.getDate()).padStart(2, "0");
+            var retHm = fmtClock(retDate.getHours() * 60 + retDate.getMinutes());
+            retScreen = (retIso === o.dateStr) ? ("às " + retHm) : ("em " + tacBrDate(retIso) + " às " + retHm);
+            retPdf = tacBrDate(retIso) + " " + retHm;
+          }
+          out.push({ key:"inter", name:"TAC Interjornada",
+            status: (r == null) ? "na" : (r < TAC_INTER_MIN ? "bad" : "ok"),
+                        text: (r == null) ? "— Sem dados: preencha o fim do último turno." :
+              (r < TAC_INTER_MIN ? "⚠ Violação — descanso de " + fmtMin(r) + " (menos de 11h)." + (retScreen ? " Pode voltar " + retScreen + "." : "") : "✓ OK — descanso de " + fmtMin(r) + "." + (retScreen ? " Pode voltar " + retScreen + "." : "")),
+            pdfText: (r == null) ? "SEM DADOS - preencha o fim do ultimo turno" :
+              (r < TAC_INTER_MIN ? "VIOLACAO - descanso de " + fmtMin(r) + " (menos de 11h)" + (retPdf ? " - volta as " + retPdf : "") : "OK - descanso de " + fmtMin(r) + (retPdf ? " - volta as " + retPdf : "")) });
+          var extra = t - TAC_STD_MIN;
+          /* (V110) Período da hora extra: começa quando completam 8h
+             líquidas de trabalho e termina no fim do turno. Serve para
+             conferir (e preencher) a data/hora inicial e final da HE. */
+          var heStart = null;
+          if (o.tacKnown && t > TAC_HE_MIN && o.inMin != null && o.outMin != null){
+            if (o.breakInMin != null && o.breakOutMin != null){
+              var first = Math.max(0, o.breakInMin - o.inMin);
+              heStart = first >= TAC_STD_MIN ? o.inMin + TAC_STD_MIN : o.breakOutMin + (TAC_STD_MIN - first);
+            } else heStart = o.inMin + TAC_STD_MIN;
+          }
+          var hePeriod = (heStart != null) ? ("HE das " + fmtClock(heStart) + " às " + fmtClock(o.outMin)) : "";
+          var hePdfRow = (heStart != null) ? { label:"HE - início/fim", value: (o.dateStr ? tacBrDate(o.dateStr) + " " : "") + fmtClock(heStart) + " ate " + (o.dateStr ? tacBrDate(o.dateStr) + " " : "") + fmtClock(o.outMin) } : null;
+          out.push({ key:"he", name:"TAC HE",
+            status: !o.tacKnown ? "na" : (t > TAC_HE_MIN ? "bad" : "ok"),
+            text: !o.tacKnown ? "— Sem dados: preencha o início e o fim do turno." :
+              (t > TAC_HE_MIN ? "⚠ Violação — TAC líquido de " + fmtMin(t) + " (" + fmtMin(extra) + " de extra), " + hePeriod + "." : "✓ OK — TAC líquido de " + fmtMin(t) + (extra > 0 ? " (" + fmtMin(extra) + " de extra)." : ".")),
+            pdfText: !o.tacKnown ? "SEM DADOS - preencha o inicio e o fim do turno" :
+              (t > TAC_HE_MIN ? "VIOLACAO - TAC liquido de " + fmtMin(t) + " (" + fmtMin(extra) + " de extra)" : "OK - TAC liquido de " + fmtMin(t) + (extra > 0 ? " (" + fmtMin(extra) + " de extra)" : "")),
+            hePdfRow: hePdfRow });
+          return out;
+        }
+        function tacViolationsFromDay(d){
+          var bIn = timeToMin(d.breakIn), bOut = timeToMin(d.breakOut);
+          var breakKnown = bIn != null && bOut != null;
+          var breakMin = breakKnown ? Math.max(0, bOut - bIn) : 0;
+          var restMin = null;
+          if (d.lastEnd && d.date && d.inTime){
+            var start = new Date(d.date + "T" + d.inTime + ":00");
+            var last = new Date(d.lastEnd);
+            var diff = Math.round((start - last) / 60000);
+            if (!isNaN(diff) && diff >= 0) restMin = diff;
+          }
+          var inM = timeToMin(d.inTime), outM = timeToMin(d.outTime);
+          var tacKnown = inM != null && outM != null;
+          var tacMin = tacKnown ? Math.max(0, outM - inM - breakMin) : 0;
+          return tacViolationsFor({ breakMin:breakMin, breakKnown:breakKnown, restMin:restMin, tac:tacMin, tacKnown:tacKnown,
+            inMin:inM, outMin:outM, breakInMin:bIn, breakOutMin:bOut, dateStr:d.date || "", lastEndStr:d.lastEnd || "" });
+        }
+        function fillTacVioList(el, list){
+          if (!el) return;
+          el.innerHTML = "";
+          list.forEach(function(v){
+            var row = document.createElement("div");
+            row.className = "tac-row tac-" + v.status;
+            var nm = document.createElement("b"); nm.textContent = v.name + ":";
+            var tx = document.createElement("span"); tx.textContent = v.text;
+            row.appendChild(nm); row.appendChild(tx);
+            el.appendChild(row);
+          });
         }
         function renderTotals(){
           var c = calc();
@@ -2957,6 +3070,7 @@
           $("dTac").textContent = fmtMin(c.tac);
           $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
           $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
+          fillTacVioList($("tacVioList"), tacViolationsFor(c));
           var metaPct = c.metaPct;
           var metaDone = c.totalUps >= c.metaUps;
           /* (V52-4/8) Linha única do placar: a % da meta vem no elemento
@@ -3042,6 +3156,9 @@
           $("repQty").textContent = c.totalQty;
           $("repMeta").textContent = fmt(c.metaPct,1) + "% realizado" + (c.totalUps >= c.metaUps ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
           var repMetaLbl = $("repMetaLabel"); if (repMetaLbl) repMetaLbl.textContent = "Meta UPS " + fmtGoal(c.metaUps);
+          var repTacBox = $("repTacVioBox");
+          if (repTacBox) repTacBox.hidden = !goalSettings.showTacInReport;
+          if (goalSettings.showTacInReport) fillTacVioList($("repTacVioList"), tacViolationsFor(c));
           var box = $("repList");
           var launched = services.filter(function(s){ return s.qty>0; })
             .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups }; })
@@ -4281,6 +4398,12 @@
           var infoRow = function(label, value){
             return '<div class="rc-row"><span>' + escHtml(label) + "</span><b>" + escHtml(value) + "</b></div>";
           };
+          var tacPrev = "";
+          if (goalSettings.showTacInReport){
+            tacPrev = '<hr class="rc-dash" />' + '<p class="rc-section">Tipos de Violação de TAC</p>';
+            tacViolationsFromDay(d).forEach(function(v){ tacPrev += infoRow(v.name, v.pdfText); if (v.hePdfRow) tacPrev += infoRow(v.hePdfRow.label, v.hePdfRow.value); });
+            tacPrev += '<hr class="rc-dash" />';
+          }
           var headDay = d.date ? ("Dia: " + (d.weekday ? d.weekday + " · " : "") + dateTxt +
             ((d.inTime || d.outTime) ? " · " + (d.inTime || "—") + " às " + (d.outTime || "—") : "")) : "Dia: data não informada";
           var html =
@@ -4304,7 +4427,7 @@
             infoRow("TAC líquido", fmtMin(d.tacMin)) +
             infoRow("Tempo produzido", fmtMin(c.totalMin)) +
             infoRow("Serviços lançados", String(c.totalQty)) +
-            '<hr class="rc-dash" />' +
+            tacPrev +
             '<p class="rc-section">Serviços executados</p>' +
             '<table class="rc-table"><thead><tr><th>Serviço</th><th>Qtd.</th><th>Tempo</th><th>UPS</th></tr></thead><tbody>' + rows + "</tbody></table>" +
             '<div class="rc-total"><span>Total do dia</span><span>' + fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
@@ -4584,6 +4707,11 @@
           infoRowPdf("TAC liquido", fmtMin(d.tacMin));
           infoRowPdf("Tempo produzido", fmtMin(c.totalMin));
           infoRowPdf("Servicos lancados", String(c.totalQty));
+          if (goalSettings.showTacInReport){
+            y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+            sectionTitle("Tipos de Violação de TAC");
+            tacViolationsFromDay(d).forEach(function(v){ infoRowPdf(v.name, v.pdfText); if (v.hePdfRow) infoRowPdf(v.hePdfRow.label, v.hePdfRow.value); });
+          }
           y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
           sectionTitle("Servicos executados");
           function svcHead(){
@@ -4747,6 +4875,8 @@
           if (rIn) rIn.disabled = !!goalSettings.useShiftEndReminder;
           var sBtn = $("saveCloseReminderTime");
           if (sBtn) sBtn.disabled = !!goalSettings.useShiftEndReminder;
+          var tacIn = $("showTacInReport");
+          if (tacIn) tacIn.checked = !!goalSettings.showTacInReport;
           var hEl = $("shiftEndHint");
           if (hEl){
             if (goalSettings.useShiftEndReminder){
@@ -4796,6 +4926,12 @@
           goalSettings.useShiftEndReminder = !!useShiftEndBtn.checked;
           syncSeed(); renderGoalUi(); checkCloseReminder();
           toast(goalSettings.useShiftEndReminder ? "Lembrete no fim do turno: o aviso aparece depois do horário de saída." : "Lembrete no horário fixo.");
+        });
+        var showTacBtn = $("showTacInReport");
+        if (showTacBtn) showTacBtn.addEventListener("change", function(){
+          goalSettings.showTacInReport = !!showTacBtn.checked;
+          syncSeed(); renderGoalUi(); renderReport();
+          toast(goalSettings.showTacInReport ? "Violações de TAC vão aparecer no relatório do dia." : "Violações de TAC fora do relatório do dia.");
         });
         var saveGoalTeamBtn = $("saveGoalTeam");
         if (saveGoalTeamBtn) saveGoalTeamBtn.addEventListener("click", function(){
@@ -6509,12 +6645,13 @@
                  para um arquivo estranho não apagar nem misturar os dados. */
               var newTeams = rawTeams.map(function(t){ return { prefix: String((t && t.prefix) || ""), leader: (t && t.leader) || null }; }).filter(function(t){ return t.prefix; });
               var newAuth = rawAuth.map(function(a){ return String(a || ""); }).filter(Boolean);
-              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true };
+              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false };
               if (src.goalSettings && typeof src.goalSettings === "object"){
                 if (isFinite(src.goalSettings.general) && src.goalSettings.general > 0) newGoals.general = Number(src.goalSettings.general);
                 if (isFinite(src.goalSettings.month) && src.goalSettings.month >= 0) newGoals.month = Number(src.goalSettings.month);
                 if (typeof src.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.goalSettings.closeReminderTime)) newGoals.closeReminderTime = src.goalSettings.closeReminderTime;
                 if (typeof src.goalSettings.useShiftEndReminder === "boolean") newGoals.useShiftEndReminder = src.goalSettings.useShiftEndReminder;
+                if (typeof src.goalSettings.showTacInReport === "boolean") newGoals.showTacInReport = src.goalSettings.showTacInReport;
                 if (src.goalSettings.byTeam) Object.keys(src.goalSettings.byTeam).forEach(function(k){
                   var v = Number(src.goalSettings.byTeam[k]);
                   if (isFinite(v) && v > 0 && String(k || "").trim()) newGoals.byTeam[teamKey(k)] = v;
@@ -6571,6 +6708,7 @@
               goalSettings.month = newGoals.month;
               goalSettings.closeReminderTime = newGoals.closeReminderTime;
               goalSettings.useShiftEndReminder = newGoals.useShiftEndReminder;
+              goalSettings.showTacInReport = newGoals.showTacInReport;
               if (typeof src.closedDay === "string") closedDay = src.closedDay;
               favorites.length = 0; (src.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
               favOnly = (src.favOnly === true);
@@ -7133,6 +7271,7 @@
           goalSettings.month = META_MONTH_UPS;
           goalSettings.closeReminderTime = "18:00";
           goalSettings.useShiftEndReminder = true;
+          goalSettings.showTacInReport = false;
           closedDay = "";
           favorites.length = 0; favOnly = false;
           history = [];
@@ -7157,6 +7296,7 @@
             goalSettings.month = (s.goalSettings && isFinite(s.goalSettings.month)) ? Number(s.goalSettings.month) : META_MONTH_UPS;
             goalSettings.closeReminderTime = (s.goalSettings && typeof s.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.goalSettings.closeReminderTime)) ? s.goalSettings.closeReminderTime : "18:00";
             goalSettings.useShiftEndReminder = !!(s.goalSettings && s.goalSettings.useShiftEndReminder);
+            goalSettings.showTacInReport = !!(s.goalSettings && s.goalSettings.showTacInReport);
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
