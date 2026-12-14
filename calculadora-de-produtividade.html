@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v155-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v156-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1562,9 +1562,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v155-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v155-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v155-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v156-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v156-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v156-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2021,6 +2021,10 @@
       .close-reminder .btn{ flex:0 0 auto; min-height:42px; margin-left:auto; padding:8px 10px; font-size:13.5px; line-height:1.15; white-space:nowrap; }
       .backup-nag .nag-text{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .backup-nag .nag-close{ width:42px; min-width:42px; padding:8px 0; }
+      /* (V156) Aviso de nova versao: mesma faixa ambar, Baixar verde. */
+      .update-nag .update-go{ background:#16a34a; border-color:#15803d; color:#ffffff; }
+      .update-nag .update-close{ width:42px; min-width:42px; padding:8px 0; }
+      .update-nag .update-close{ flex:0 0 42px; }
       .basic-edit-banner, .edit-banner{ gap:6px 8px; padding:8px 10px; margin-bottom:10px; font-size:14px; }
       .basic-edit-back, .edit-banner .btn{ min-height:42px; padding:8px 12px; font-size:14px; }
       .basic-today-actions{ display:flex; gap:8px; margin-bottom:10px; }
@@ -2452,6 +2456,9 @@
         overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
       .close-reminder .btn{ flex:1 1 auto; min-width:0; white-space:normal; }
       .backup-nag .nag-close{ flex:0 0 42px; }
+      .close-reminder.update-nag{ flex-wrap:nowrap; font-size:15px; }
+      .update-nag .nag-text{ flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .update-nag .btn{ flex:0 0 auto; font-size:14px; white-space:nowrap; }
       .basic-tac-warn, .basic-missing{ overflow-wrap:anywhere; }
       #view-turno .search-field{ gap:4px; padding:0 6px; }
       #view-turno .search-field .lens{ font-size:14px; }
@@ -2854,6 +2861,13 @@
              ("Falta fechar o dia"), com o mesmo horário e a mesma opção
              de fim de turno — a visibilidade vem de closeReminderDue(),
              igual ao avançado; o botão salva o dia e baixa o backup. -->
+        <!-- (V156) Aviso de nova versao pelo GitHub: aparece ao abrir,
+             se houver versao maior publicada; Baixar abre o APK. -->
+        <div id="basicUpdateNag" class="close-reminder backup-nag update-nag" hidden>
+          <span class="nag-text" id="basicUpdateNagText"></span>
+          <button class="btn primary update-go" id="basicUpdateNagGo" type="button">Baixar</button>
+          <button class="btn nag-close update-close" id="basicUpdateNagClose" type="button" aria-label="Fechar o aviso de nova versão">✕</button>
+        </div>
         <div id="basicCloseReminder" class="close-reminder" hidden>
           <span>⚠️ <b>Falta fechar o dia</b></span>
           <button class="btn primary" id="basicCloseReminderGo" type="button">Salvar dia e backup</button>
@@ -3118,8 +3132,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v155-ask-overlay" hidden>
-          <div class="v155-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v156-ask-overlay" hidden>
+          <div class="v156-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p" id="basicAskSub">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3137,7 +3151,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v155-ask-btns">
+            <div class="v156-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3250,6 +3264,12 @@
       <!-- (V107) Lembrete para fechar o dia: aparece no topo, em qualquer
            aba, depois do horário escolhido, se o dia tem lançamento e
            ainda não foi fechado com Salvar dia. -->
+      <!-- (V156) Aviso de nova versao pelo GitHub (mesma faixa do basico). -->
+      <div id="updateNag" class="close-reminder backup-nag update-nag" hidden>
+        <span class="nag-text" id="updateNagText"></span>
+        <button class="btn primary update-go" id="updateNagGo" type="button">Baixar</button>
+        <button class="btn nag-close update-close" id="updateNagClose" type="button" aria-label="Fechar o aviso de nova versão">✕</button>
+      </div>
       <div id="closeReminder" class="close-reminder" hidden>
         <span>⚠️ <b>Falta fechar o dia</b></span>
         <button class="btn primary" id="closeReminderGo" type="button">Salvar dia e backup</button>
@@ -3734,7 +3754,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V155</b></div>
+            <div class="chip"><span>Versão</span><b>V156</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3921,7 +3941,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V155 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v155.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V156 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v156.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4160,8 +4180,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V155";
-        var APP_VERSION_FILE = "v155";
+        var APP_VERSION = "V156";
+        var APP_VERSION_FILE = "v156";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7554,6 +7574,88 @@
           var b = $(pair[0]);
           if (b) b.addEventListener("click", pair[1]);
         });
+        /* (V156) Aviso de nova versao pelo GitHub. Ao abrir, confere o
+           versao.json publicado no repositorio do dono (prazo curto,
+           sem travar a abertura). Se o versionCode de la for maior que
+           o desta versao, mostra a faixinha ambar nos dois modos com
+           Baixar (abre o APK publicado; instalar por cima, sem
+           desinstalar) e fechar. Fechar guarda aquela versao neste
+           aparelho e nao avisa dela de novo; uma versao ainda maior
+           avisa. Sem internet, falha ou arquivo inesperado: silencio
+           total, o programa segue igual. Nada do usuario e enviado:
+           e so uma leitura do arquivo de versao. */
+        var UPDATE_URL = "https://raw.githubusercontent.com/Franccord/calculadora-de-produtividade/main/versao.json";
+        var UPDATE_OFF_KEY = "calculadoraProdutividade:updateDismissed";
+        var updateInfo = null;
+        function updateCurrentCode(){
+          var n = parseInt(String(APP_VERSION).replace(/\D/g, ""), 10);
+          return isFinite(n) ? n : 0;
+        }
+        function updateDismissedCode(){
+          try {
+            var n = parseInt(window.localStorage.getItem(UPDATE_OFF_KEY), 10);
+            return isFinite(n) ? n : 0;
+          } catch(e){ return 0; }
+        }
+        function renderUpdateNag(){
+          var show = !!updateInfo && updateInfo.versionCode > updateCurrentCode()
+            && updateInfo.versionCode > updateDismissedCode();
+          [["updateNag", "updateNagText"], ["basicUpdateNag", "basicUpdateNagText"]].forEach(function(pair){
+            var b = $(pair[0]); if (!b) return;
+            b.hidden = !show;
+            if (show){
+              var t = $(pair[1]);
+              if (t) t.innerHTML = "🔔 <b>Nova versão: " + updateInfo.versao + "</b>";
+            }
+          });
+        }
+        function updateNagGo(){
+          if (!updateInfo || !updateInfo.apk) return;
+          var w = null;
+          try { w = window.open(updateInfo.apk, "_blank"); } catch(e){ w = null; }
+          if (!w){ try { window.location.href = updateInfo.apk; } catch(e){} }
+        }
+        function updateNagDismiss(){
+          if (updateInfo){
+            try { window.localStorage.setItem(UPDATE_OFF_KEY, String(updateInfo.versionCode)); } catch(e){}
+          }
+          renderUpdateNag();
+        }
+        [["updateNagGo", updateNagGo], ["basicUpdateNagGo", updateNagGo],
+         ["updateNagClose", updateNagDismiss], ["basicUpdateNagClose", updateNagDismiss]
+        ].forEach(function(pair){
+          var b = $(pair[0]);
+          if (b) b.addEventListener("click", pair[1]);
+        });
+        function checkForUpdate(){
+          if (!window.fetch) return;
+          var ctrl = null, timer = null;
+          try {
+            if (window.AbortController){
+              ctrl = new AbortController();
+              timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 4000);
+            }
+            fetch(UPDATE_URL, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+              .then(function(r){
+                if (timer) clearTimeout(timer);
+                if (!r || !r.ok) return null;
+                return r.json();
+              })
+              .then(function(data){
+                if (!data) return;
+                var code = parseInt(data.versionCode, 10);
+                var versao = String(data.versao || "");
+                var apk = String(data.apk || "");
+                if (!isFinite(code) || code <= updateCurrentCode()) return;
+                if (!/^V\d+$/.test(versao)) return;
+                if (!/^https:\/\//.test(apk)) return;
+                updateInfo = { versao: versao, versionCode: code, apk: apk };
+                renderUpdateNag();
+              })
+              .catch(function(){ if (timer) clearTimeout(timer); });
+          } catch(e){ if (timer) clearTimeout(timer); }
+        }
+        setTimeout(checkForUpdate, 600);
         /* (V52-4) Estado vazio com atalho: sem nenhum dia salvo, o
            gráfico, o relatório mensal e o histórico mostram a explicação
            e um botão que leva direto à Calculadora para salvar o
