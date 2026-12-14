@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v133-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v134-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1065,6 +1065,26 @@
          resize; com conteudo alem do max-height a caixa continua rolando
          sozinha, como antes. */
       .basic-svc-list.fits, .basic-launched-list.fits{ overflow-y:visible; max-height:none; overscroll-behavior:auto; }
+      /* (V134) Item 1: a Calculadora do avancado rola como o basico
+         (V130 Item 5) — as listas ganham rolagem propria quando o
+         conteudo nao cabe e deixam o gesto rolar a pagina quando
+         cabe (classe "fits", medida por syncAdvListsScroll()).
+         Tetos medidos no navegador, 390px: a linha do avancado mede
+         ~420px (o stepper com o botao do teclado tem 248px e deixa
+         so ~32px para o nome), entao o corpo do grupo usa 560px
+         (~1 linha inteira + um pedaco da proxima, como o basico);
+         "Lacados hoje" mede ~210px por linha e usa 280px, o mesmo
+         teto do basico. Com "Favoritos" ligado a lista e plana (sem
+         grupos) e o proprio #svcList vira a caixa (adv-flat). O
+         basico NAO muda nada. A regra .fits do corpo do grupo leva
+         o ".open" junto por especificidade: sem ele (0,2,0) ela
+         perderia para a regra da caixa aberta (0,3,0) e a classe
+         "fits" nao tiraria o overflow — o gesto continuaria preso
+         na caixa que cabe. */
+      #launchedList{ max-height:280px; overflow-y:auto; overscroll-behavior:contain; }
+      .svc-group.open .svc-group-body{ max-height:560px; overflow-y:auto; overscroll-behavior:contain; }
+      #svcList.adv-flat{ max-height:560px; overflow-y:auto; overscroll-behavior:contain; }
+      #launchedList.fits, .svc-group.open .svc-group-body.fits, #svcList.adv-flat.fits{ overflow-y:visible; max-height:none; overscroll-behavior:auto; }
       /* (V130) Item 5, parte B: pista visual de que a caixa rola — barra
          de rolar fina, nas cores do tema (claro/escuro). A caixa que cabe
          (classe "fits") nao tem barra nenhuma: sem area de rolagem ativa,
@@ -1083,6 +1103,9 @@
       .basic-svc-list, .basic-launched-list{ scrollbar-width:thin; scrollbar-color:var(--sky-border) transparent; }
       .basic-svc-list::-webkit-scrollbar, .basic-launched-list::-webkit-scrollbar{ width:6px; }
       .basic-svc-list::-webkit-scrollbar-thumb, .basic-launched-list::-webkit-scrollbar-thumb{ background:var(--sky-border); border-radius:999px; }
+      #launchedList, .svc-group-body, #svcList.adv-flat{ scrollbar-width:thin; scrollbar-color:var(--sky-border) transparent; }
+      #launchedList::-webkit-scrollbar, .svc-group-body::-webkit-scrollbar, #svcList.adv-flat::-webkit-scrollbar{ width:6px; }
+      #launchedList::-webkit-scrollbar-thumb, .svc-group-body::-webkit-scrollbar-thumb, #svcList.adv-flat::-webkit-scrollbar-thumb{ background:var(--sky-border); border-radius:999px; }
       /* ---------- (Frente C, itens 7/8/13/14) Teclado numerico, busca
          grande e barrinha Desfazer — so o basico. (V130) Item 3:
          a etiqueta "ja lancado" saiu.
@@ -1238,9 +1261,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v133-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v133-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v133-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v134-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v134-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v134-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1876,8 +1899,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v133-ask-overlay" hidden>
-          <div class="v133-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v134-ask-overlay" hidden>
+          <div class="v134-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1895,7 +1918,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v133-ask-btns">
+            <div class="v134-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2175,7 +2198,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V133</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V134</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2441,7 +2464,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V133</b></div>
+            <div class="chip"><span>Versão</span><b>V134</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2606,7 +2629,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V133 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v133.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V134 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v134.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2830,8 +2853,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V133";
-        var APP_VERSION_FILE = "v133";
+        var APP_VERSION = "V134";
+        var APP_VERSION_FILE = "v134";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3989,6 +4012,7 @@
               }
             }
           });
+          syncAdvListsScroll(); /* (V134) Item 1: um grupo pode ter acabado de abrir na tela (lancar servico abre o grupo dele) */
         }
         /* (V127) Item 2: invalidar os congelados (snapUps) ao mudar
            a quantidade de um dia SALVO em edicao — o UPS por turno
@@ -4201,6 +4225,23 @@
         function buildSvcRow(s, inSearch){
           return buildSvcRowUnified(s, { star: true, editable: true, enterKeyHint: true, inSearch: inSearch, register: "adv" });
         }
+        /* (V134) Item 1: mede as caixas da Calculadora do avancado no
+           mesmo padrao do basico (V130 Item 5): conteudo curto ->
+           classe "fits", a caixa deixa de ser scroller e o gesto
+           rola a pagina; conteudo cheio -> sem a classe, a caixa
+           rola sozinha. A medida e a de syncBasicListScroll (a mesma
+           funcao do basico): tira a classe antes de medir, senao ela
+           gruda. Nao roda com o teclado grande aberto: o
+           padding-bottom de 380px das listas faria a medida dizer
+           que nao cabe mesmo cabendo (a mesma ressalva do basico). */
+        function syncAdvListsScroll(){
+          if (basicKeypadOpen) return;
+          var launched = $("launchedList");
+          if (launched) syncBasicListScroll(launched);
+          document.querySelectorAll("#svcList .svc-group.open .svc-group-body").forEach(function(b){ syncBasicListScroll(b); });
+          var flat = $("svcList");
+          if (flat && flat.classList.contains("adv-flat")) syncBasicListScroll(flat);
+        }
         function renderServices(){
           /* (V131) Item 5: reconstruir a lista com o teclado aberto
              destruiria a linha (e o campo focado) no meio da digitacao.
@@ -4210,6 +4251,11 @@
           var q = $("svcSearch").value.trim().toLowerCase();
           svcRowUpdaters = {};
           svcList.innerHTML = "";
+          /* (V134) Item 1: com "Favoritos" ligado a lista e plana
+             (sem grupos) e o proprio #svcList vira a caixa com
+             rolagem (classe adv-flat); com grupos, cada corpo de
+             grupo aberto e a caixa. */
+          svcList.classList.toggle("adv-flat", !!favOnly);
           var shown = 0;
           /* (V100) Com "Favoritos" ligado, a Calculadora mostra os
              favoritos numa lista simples, sem grupos, na ordem da
@@ -4260,6 +4306,7 @@
                   });
                 }
               } else openGroups[gname] = false;
+              if (nowOpen) syncBasicListScroll(body); /* (V134) Item 1: o grupo acabou de abrir — mede a caixa dele */
               scheduleSyncSeed();
             });
             group.appendChild(head);
@@ -4275,6 +4322,7 @@
             emptyPara(svcList, (favOnly && !favorites.length) ? "Nenhum serviço favorito ainda. Toque na estrela ★ de um serviço para favoritar." : (favOnly ? "Nenhum favorito para essa busca." : "Nenhum serviço encontrado para essa busca."));
           }
           renderLaunchedToday();
+          syncAdvListsScroll(); /* (V134) Item 1: mede as caixas da Calculadora depois de reconstruir */
         }
         /* (Itens 1 e 2) Secao "Lancados hoje": os servicos com
            quantidade maior que zero, na ordem da Tabela UPS, cada um
@@ -4295,9 +4343,11 @@
           var launched = services.filter(function(s){ return s.qty > 0; });
           if (!launched.length){
             emptyPara(box, "Nenhum serviço lançado ainda.");
+            syncBasicListScroll(box); /* (V134) Item 1: vazia — o gesto rola a pagina */
             return;
           }
           launched.forEach(function(s){ box.appendChild(buildSvcRowUnified(s, { readOnly: true, keypad: true, keepGroups: true })); }); /* (V131) Item 5: o campo e so-leitura, entao o toque nele abre o teclado grande — igual ao basico */ /* (V131) Item 6: o -/+ daqui ajusta a quantidade sem abrir/fechar grupos */
+          syncBasicListScroll(box); /* (V134) Item 1 */
         }
         $("svcSearch").addEventListener("input", renderServices);
         /* (V101) Segurar e arrastar um favorito para mudar a ordem:
@@ -5601,9 +5651,36 @@
         var moreTabsBtn = $("moreTabsToggle");
         var moreTabsBox = $("moreTabs");
         var MORE_VIEWS = ["tabelas", "relatorios", "hist", "ajustes", "install"];
+        /* (V134 item 2) Deslocamento de rolagem causado pela abertura
+           do menu "Mais abas": a nav cresce (186 para 294px a 390px)
+           e a ancoragem de rolagem empurra o scrollY para baixo
+           (1500 para 1608) — e esse valor deslocado virava a posicao
+           lembrada da aba no viewScrollY, de modo que na volta a
+           pessoa ficava 108px abaixo de onde estava. Aqui se mede o
+           deslocamento de verdade na abertura (a leitura do scrollY
+           depois de mostrar o menu forca o layout, e a ancoragem ja
+           aplicou o ajuste) e se guarda de qual aba se veio; na
+           troca de aba o valor guardado e descontado uma so vez.
+           Fechar o menu sem trocar de aba desfaz o deslocamento
+           sozinho, entao o registro e limpo no fechamento. O menu
+           em si nao muda: continua abrindo e fechando igual. */
+        var moreTabsShift = 0;
+        var moreTabsFromView = "";
         function setMoreTabs(open){
           if (!moreTabsBtn || !moreTabsBox) return;
-          moreTabsBox.hidden = !open;
+          if (open && moreTabsBox.hidden){
+            var moreY0 = window.scrollY || window.pageYOffset || 0;
+            moreTabsBox.hidden = false;
+            var moreY1 = window.scrollY || window.pageYOffset || 0;
+            moreTabsShift = Math.max(0, moreY1 - moreY0);
+            moreTabsFromView = document.body.getAttribute("data-view") || "";
+          } else if (!open && !moreTabsBox.hidden){
+            moreTabsBox.hidden = true;
+            moreTabsShift = 0;
+            moreTabsFromView = "";
+          } else {
+            moreTabsBox.hidden = !open;
+          }
           moreTabsBtn.setAttribute("aria-expanded", open ? "true" : "false");
         }
         function syncMoreTabsBtn(){
@@ -5826,6 +5903,18 @@
                como antes. */
             var keepY = window.scrollY || window.pageYOffset || 0;
             var curViewName = document.body.getAttribute("data-view");
+            /* (V134 item 2) Descontar o deslocamento do menu "Mais
+               abas": se o menu foi aberto nesta aba, o scrollY lido
+               agora carrega o empurrao da ancoragem (ex.: 1608 em
+               vez de 1500) e guardar esse valor faria a volta cair
+               108px abaixo. Desconta uma so vez: depois da troca a
+               posicao passa a ser a restaurada, sem deslocamento, e
+               a proxima troca ja le o valor certo sem desconto. */
+            if (moreTabsShift > 0 && moreTabsFromView && moreTabsFromView === curViewName){
+              keepY = Math.max(0, keepY - moreTabsShift);
+            }
+            moreTabsShift = 0;
+            moreTabsFromView = "";
             if (curViewName) viewScrollY[curViewName] = keepY;
             tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
             tab.setAttribute("aria-selected","true");
@@ -11353,6 +11442,7 @@
         });
         window.addEventListener("resize", basicSyncSearchTop);
         window.addEventListener("resize", syncBasicListsScroll); /* (V130) Item 5: girar/redimensionar pode fazer a lista caber ou nao */
+        window.addEventListener("resize", syncAdvListsScroll); /* (V134) Item 1: o mesmo para as caixas da Calculadora do avancado */
 
         /* ----- fiação: Fim de turno ----- */
         ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){
