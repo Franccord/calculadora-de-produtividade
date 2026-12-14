@@ -437,16 +437,26 @@
          abas e serviços no outro — em vez de uma coluna única estreita.
          É só CSS: girar o aparelho ajusta a tela na hora, sem recarregar
          e sem perder nada do dia. Abaixo de 1100px (acima vale a regra do
-         computador); em retrato continua uma coluna só. Como a altura
+         computador); em retrato continua uma coluna só. (V90) O piso baixou de 700px para 560px: celular deitado com tela mais estreita (ex.: 640px de largura) também divide em dois painéis; abaixo de 700px o placar é mais estreito (232-280px) para o painel da direita não ficar apertado. Como a altura
          deitada é curta, o placar fica fixo e rola por dentro se preciso. */
-      @media (orientation: landscape) and (min-width:700px) and (max-width:1099px){
-        .wrap{ max-width:none; display:grid; grid-template-columns:minmax(272px,340px) minmax(0,1fr); gap:4px 16px; align-items:start; padding:10px 12px 90px; }
-        .score{ grid-column:1; grid-row:1 / span 3; position:sticky; top:10px; align-self:start; max-height:calc(100vh - 20px); overflow-y:auto; padding:14px 16px; }
-        .score-big{ font-size:2.6rem; }
+      /* (V90) Piso da paisagem baixou de 700px para 560px: celular
+         deitado com tela mais estreita (ex.: 640px de largura) também
+         divide em dois painéis; abaixo de 700px o placar é mais
+         estreito (232-280px) para o painel da direita não ficar
+         apertado. */
+      @media (orientation: landscape) and (min-width:560px) and (max-width:1099px){
+        .wrap{ max-width:none; display:grid; grid-template-columns:minmax(232px,280px) minmax(0,1fr); gap:4px 12px; align-items:start; padding:10px 12px 90px; }
+        .score{ grid-column:1; grid-row:1 / span 3; position:sticky; top:10px; align-self:start; max-height:calc(100vh - 20px); overflow-y:auto; padding:12px 14px; }
+        .score-big{ font-size:2.2rem; }
         .score-side{ min-width:0; max-width:none; }
         nav.tabs{ grid-column:2; grid-row:1; margin:0; padding:6px 0 2px; }
         section.view{ grid-column:2; grid-row:2; min-width:0; margin-top:8px; }
         footer{ grid-column:2; grid-row:3; }
+      }
+      @media (orientation: landscape) and (min-width:700px) and (max-width:1099px){
+        .wrap{ grid-template-columns:minmax(272px,340px) minmax(0,1fr); gap:4px 16px; }
+        .score{ padding:14px 16px; }
+        .score-big{ font-size:2.6rem; }
       }
       .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
 
@@ -1003,7 +1013,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V89</strong>.</p>
+          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V90</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1237,9 +1247,9 @@
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v89.html (V86)</button>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v90.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V89</b></div>
+            <div class="chip"><span>Versão</span><b>V90</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1261,7 +1271,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v89.html (V86)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v90.html (V86)</button>
           </div>
         </div>
 
@@ -1387,7 +1397,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V89 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v89.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V90 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v90.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1634,8 +1644,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V89";
-        var APP_VERSION_FILE = "v89";
+        var APP_VERSION = "V90";
+        var APP_VERSION_FILE = "v90";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2286,7 +2296,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V89) ---------- */
+        /* ---------- serviços por grupo (V32, V90) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2302,7 +2312,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V89: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V90: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
