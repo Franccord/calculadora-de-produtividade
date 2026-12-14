@@ -286,12 +286,9 @@
       .svc-group-body{ display:none; padding:2px 12px 8px; }
       .svc-group.open .svc-group-body{ display:block; }
 
-      /* ---------- Botões rápidos do plano de manobra: 30 / 60 / 90 min (V32) ---------- */
-      .manobra-quick{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-      .manobra-quick button{ flex:1 1 0; min-height:52px; border-radius:12px; border:2px solid var(--sky-border);
-        background:var(--sky-soft); color:var(--sky-dark); font:inherit; font-weight:800; font-size:1rem; cursor:pointer; padding:8px 4px; }
-      .manobra-quick button.active{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; box-shadow:0 4px 12px rgba(56,189,248,.4); }
-      .manobra-quick button.clear{ flex:0 0 auto; padding:8px 12px; }
+      /* ---------- Plano de manobra: só o campo de minutos (V33) ---------- */
+      /* Os botões rápidos de 30 / 60 / 90 min saíram a pedido do usuário:
+         fica apenas o campo para digitar os minutos de cada plano. */
       .manobra-val{ font-size:.85rem; font-weight:700; color:var(--sky-dark); min-height:1.2em; margin:2px 0 6px; }
 
       /* ---------- Modo campo: tela só de lançamento, botões grandes e contraste alto (V32) ---------- */
@@ -321,10 +318,55 @@
       body.field-mode .stepper input{ width:76px; height:84px; font-size:1.5rem; background:#fff; color:#000; border:3px solid #fff; }
       body.field-mode .svc-group{ border-color:#fff; background:#000; }
       body.field-mode .svc-group-head{ background:#1a1a1a; color:#ffd60a; font-size:1.15rem; min-height:64px; }
-      body.field-mode .manobra-quick button{ min-height:68px; font-size:1.2rem; background:#fff; color:#000; border-color:#fff; }
-      body.field-mode .manobra-quick button.active{ background:#ffd60a; border-color:#ffd60a; color:#000; box-shadow:none; }
       body.field-mode .manobra-val{ color:#ffd60a; font-size:1rem; }
+      body.field-mode .manobra input{ min-height:64px; font-size:1.3rem; font-weight:800; text-align:center; }
       body.field-mode input{ background:#fff; color:#000; }
+
+      /* ---------- Modo campo: ajuste de tela para celular e tablet (V33) ---------- */
+      /* Celular: aproveita a largura toda da tela (menos margem e respiro),
+         cada serviço ocupa a linha inteira com o nome em cima e os botões
+         de + / − grandes embaixo, na largura toda — nada aperta nem rola
+         para o lado, mesmo nos aparelhos mais estreitos. */
+      @media (max-width:620px){
+        body.field-mode .wrap{ padding:10px 8px calc(76px + env(safe-area-inset-bottom)); }
+        body.field-mode .card{ padding:14px 12px; border-radius:12px; }
+        body.field-mode .score{ padding:14px; border-radius:14px; }
+        body.field-mode .score-big{ font-size:2.7rem; }
+        body.field-mode .score-side{ gap:8px 14px; }
+        body.field-mode .field-bar{ padding:10px; }
+        body.field-mode .field-bar .btn{ margin-left:0; width:100%; min-height:56px; }
+        body.field-mode .svc-group-body{ padding:2px 8px 8px; }
+        body.field-mode .svc{ grid-template-columns:1fr; gap:10px; padding:16px 2px; }
+        body.field-mode .stepper{ grid-row:auto; width:100%; gap:10px; }
+        body.field-mode .stepper button{ flex:1 1 0; width:auto; min-width:0; height:76px; font-size:2.2rem; }
+        body.field-mode .stepper input{ flex:0 0 84px; width:84px; height:76px; font-size:1.45rem; }
+        body.field-mode .svc-total{ font-size:1rem; }
+        body.field-mode .manobra{ grid-template-columns:1fr; }
+        body.field-mode .search-row input{ flex:1 1 100%; min-height:56px; font-size:1.1rem; }
+        body.field-mode .search-row .btn{ flex:1 1 0; min-height:56px; }
+      }
+      /* Celular bem estreito: botões um pouco menores, mas ainda grandes
+         o bastante para tocar com pressa e com luva. */
+      @media (max-width:360px){
+        body.field-mode .stepper button{ height:68px; }
+        body.field-mode .stepper input{ flex-basis:72px; width:72px; height:68px; }
+        body.field-mode .score-big{ font-size:2.35rem; }
+      }
+      /* Tablet: a tela mais larga é aproveitada de verdade — a página
+         alarga, os serviços de cada grupo aberto ficam em duas colunas
+         lado a lado e os planos de manobra em até três colunas, com os
+         botões ainda maiores. Em paisagem (tablet deitado) vale o mesmo. */
+      @media (min-width:768px){
+        body.field-mode .wrap{ max-width:1180px; padding:16px 22px 90px; }
+        body.field-mode .score{ padding:22px 26px; }
+        body.field-mode .score-big{ font-size:4.4rem; }
+        body.field-mode .svc-group.open .svc-group-body{ display:grid; grid-template-columns:1fr 1fr; gap:0 30px; }
+        body.field-mode .svc{ padding:16px 2px; }
+        body.field-mode .stepper button{ width:92px; height:92px; min-width:92px; }
+        body.field-mode .stepper input{ width:84px; height:92px; }
+        body.field-mode .manobra{ grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); }
+        body.field-mode .field-bar b{ font-size:1.2rem; }
+      }
 
       /* ---------- Tabela UPS ---------- */
       .ups-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:center; }
@@ -573,7 +615,7 @@
 
         <div class="card" id="manobraCard">
           <h2>Planos de manobra</h2>
-          <p class="sub">Toque num botão rápido de 30, 60 ou 90 minutos em cada plano (1 a 5) — sem precisar digitar. Se o plano tiver outro tempo, ajuste no campo de minutos. A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
+          <p class="sub">Digite os minutos de cada plano (1 a 5) no campo de minutos do plano. A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
           <div class="manobra" id="manobraInputs"></div>
           <div class="derived">
             <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
@@ -582,13 +624,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v32.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v32.csv</code> — ou copiar o resumo. Versão atual: <strong>V32</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v33.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v33.csv</code> — ou copiar o resumo. Versão atual: <strong>V33</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V32)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V33)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V32)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V33)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -627,7 +669,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v32.pdf</code>.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v33.pdf</code>.</p>
         </div>
 
         <div class="card">
@@ -683,13 +725,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v32.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v32.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v32.csv</code>), sempre com a versão V32 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v33.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v33.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v33.csv</code>), sempre com a versão V33 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V32)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V32)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V33)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V33)</button>
           </div>
         </div>
       </section>
@@ -698,10 +740,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v32.html</code> — o nome do arquivo já traz a versão <strong>V32</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v32.csv</code> e <code class="file">historico-produtividade-v32.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v32.html (V32)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v33.html</code> — o nome do arquivo já traz a versão <strong>V33</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v33.csv</code> e <code class="file">historico-produtividade-v33.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v33.html (V33)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V32</b></div>
+            <div class="chip"><span>Versão</span><b>V33</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -723,7 +765,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v32.html (V32)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v33.html (V33)</button>
           </div>
         </div>
 
@@ -741,7 +783,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V32 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v32.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V33 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v33.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -758,7 +800,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V32)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V33)</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
       </div>
@@ -908,8 +950,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V32";
-        var APP_VERSION_FILE = "v32";
+        var APP_VERSION = "V33";
+        var APP_VERSION_FILE = "v33";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1386,44 +1428,29 @@
         $("svcSearch").addEventListener("input", renderServices);
         $("clearQty").addEventListener("click", function(){ services.forEach(function(s){ s.qty=0; }); renderAll(); toast("Quantidades zeradas."); });
 
-        /* ---------- manobras: botões rápidos de 30 / 60 / 90 min (V32) ---------- */
+        /* ---------- manobras: só o campo de minutos (V33) ---------- */
+        /* Os botões rápidos de 30 / 60 / 90 min foram removidos a pedido
+           do usuário: cada plano tem apenas o campo para digitar os
+           minutos, e a linha abaixo mostra o tempo e a UPS do plano. */
         var manWrap = $("manobraInputs");
         var manobraUi = [];
         function refreshManobraUi(){
           manobraUi.forEach(function(ui, i){
             var v = maneuvers[i] || 0;
-            ui.inp.value = v > 0 ? v : "";
+            if (document.activeElement !== ui.inp) ui.inp.value = v > 0 ? v : "";
             ui.val.textContent = v > 0 ? ("Plano " + (i+1) + ": " + fmtMin(v) + " · " + fmt(v/10) + " UPS") : "";
-            ui.btns.forEach(function(b){
-              b.classList.toggle("active", v === parseFloat(b.getAttribute("data-min")));
-            });
           });
         }
         maneuvers.forEach(function(_, i){
           var lab = document.createElement("label"); lab.className="field";
-          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " — toque no tempo</span>";
-          var quick = document.createElement("div"); quick.className = "manobra-quick";
-          var btns = [];
-          [30, 60, 90].forEach(function(mins){
-            var b = document.createElement("button"); b.type = "button"; b.textContent = mins + " min";
-            b.setAttribute("data-min", String(mins));
-            b.setAttribute("aria-label", "Plano de manobra " + (i+1) + " com " + mins + " minutos");
-            b.addEventListener("click", function(){
-              maneuvers[i] = (maneuvers[i] === mins) ? 0 : mins;
-              refreshManobraUi(); renderTotals();
-            });
-            quick.appendChild(b); btns.push(b);
-          });
-          var clearB = document.createElement("button"); clearB.type = "button"; clearB.className = "clear"; clearB.textContent = "Limpar";
-          clearB.setAttribute("aria-label", "Limpar plano de manobra " + (i+1));
-          clearB.addEventListener("click", function(){ maneuvers[i] = 0; refreshManobraUi(); renderTotals(); });
-          quick.appendChild(clearB);
+          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " — minutos</span>";
           var val = document.createElement("div"); val.className = "manobra-val"; val.setAttribute("aria-live", "polite");
-          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Outro tempo (min)";
-          inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — outro tempo em minutos");
+          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Minutos do plano (ex.: 45)";
+          inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — tempo em minutos");
           inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; refreshManobraUi(); renderTotals(); });
-          lab.appendChild(quick); lab.appendChild(val); lab.appendChild(inp); manWrap.appendChild(lab);
-          manobraUi.push({ inp: inp, val: val, btns: btns });
+          inp.addEventListener("change", function(){ refreshManobraUi(); });
+          lab.appendChild(val); lab.appendChild(inp); manWrap.appendChild(lab);
+          manobraUi.push({ inp: inp, val: val });
         });
 
         /* ---------- cálculos (fórmulas da planilha) ---------- */
@@ -1795,7 +1822,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V32)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V33)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
