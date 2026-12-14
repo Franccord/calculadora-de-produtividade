@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v138-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v139-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1272,9 +1272,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v138-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v138-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v138-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v139-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v139-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v139-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1913,8 +1913,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v138-ask-overlay" hidden>
-          <div class="v138-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v139-ask-overlay" hidden>
+          <div class="v139-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1932,7 +1932,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v138-ask-btns">
+            <div class="v139-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2212,7 +2212,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V138</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V139</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2481,7 +2481,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V138</b></div>
+            <div class="chip"><span>Versão</span><b>V139</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2646,7 +2646,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V138 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v138.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V139 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v139.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2880,8 +2880,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V138";
-        var APP_VERSION_FILE = "v138";
+        var APP_VERSION = "V139";
+        var APP_VERSION_FILE = "v139";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -6179,8 +6179,9 @@
             /* (V138) Item 2: "Enviar imagem por WhatsApp" no cartão do
                dia do Histórico do avançado — a mesma imagem do "Meus
                dias" do básico (shareSavedDayImage: o comprovante do
-               dia do cartão, sem mexer no dia da tela), com a escala
-               adaptativa do item 1 (rápida igual aos outros caminhos). */
+               dia do cartão, sem mexer no dia da tela). (V139) Item 2:
+               o disparo usa o mesmo gesto da finalização, sem
+               intervalo. */
             var imgDay = document.createElement("button"); imgDay.type="button"; imgDay.className="btn teal"; imgDay.textContent="📲 Enviar imagem por WhatsApp";
             imgDay.setAttribute("aria-label", "Enviar a imagem do relatório do dia " + (d.date || "") + " da equipe " + (d.team || "") + " por WhatsApp");
             imgDay.addEventListener("click", function(){ shareSavedDayImage(d); });
@@ -7130,51 +7131,42 @@
           var d = day || {};
           return "relatorio-dia-" + (d.date || todayStr()) + "-" + APP_VERSION_FILE + ".png";
         }
-        function openDayImagePreview(){
+        /* (V139) Item 2: disparar o WhatsApp da prévia da imagem assim
+           que ela abrir — o mesmo gesto para a finalização do turno e
+           para o histórico (shareSavedDayImage), sem esperar por
+           intervalo. O intervalo de 100 ms × 50 tentativas desistia
+           aos 5 s quando o canvas demorava no WebView do celular — e
+           o compartilhamento nunca disparava sozinho. */
+        function shareOpenImagePreview(){
+          var w = $("fpWhats"); if (w) w.click();
+        }
+        function openDayImagePreview(onReady){
           if (!requireTeamFor("para gerar a imagem do relatório do dia")) return;
           /* Sem nenhum lançamento, em vez de abrir uma imagem vazia, a
              calculadora explica o que falta — igual ao "Gerar PDF". */
           if (!(calc().totalQty > 0)){ toast("Nenhum serviço lançado ainda: lance um serviço ou um plano de manobra na aba Calculadora para gerar a imagem do relatório do dia."); return; }
           var dImg = dayData();
           if (!saveDayForReport(dImg, "a imagem")) return;
-          drawDayImage(receiptData());
+          drawDayImage(receiptData(), onReady);
         }
         /* (V136) Item 1: a imagem de um dia JA salvo (ex.: "Meus dias"
            do basico) — monta o comprovante a partir do registro guardado
            (receiptFromSavedDay, o mesmo da previa do PDF), sem mexer no
            dia que esta na tela, e abre a mesma previa da imagem do dia
            atual; depois dispara o WhatsApp dela sozinha, igual ao botao
-           da tela "Turno finalizado" do basico (o intervalo espera a
-           previa aparecer, porque o canvas gera a imagem de forma
-           assincrona). */
+           da tela "Turno finalizado" do basico. (V139) Item 2: o disparo
+           usa o mesmo gesto da finalizacao (shareOpenImagePreview, na
+           hora em que a imagem fica pronta), sem intervalo — o intervalo
+           desistia aos 5 s quando o canvas demorava no WebView. */
         function shareSavedDayImage(d){
           if (!d) return;
-          /* (V138) Item 1: a imagem do histórico usa a escala adaptativa
-             (rápida); a da finalização e a do avançado não passam por
-             aqui e continuam iguais. */
-          drawDayImage(receiptFromSavedDay(d), { fast: true });
-          var tries = 0;
-          var timer = setInterval(function(){
-            tries++;
-            var m = $("filePreviewModal");
-            if (m && !m.hidden){
-              clearInterval(timer);
-              var w = $("fpWhats"); if (w) w.click();
-            } else if (tries >= 50){ clearInterval(timer); }
-          }, 100);
+          drawDayImage(receiptFromSavedDay(d), shareOpenImagePreview);
         }
-        /* (V138) Item 1: imagem mais leve para dias compridos — só no
-           caminho do histórico (shareSavedDayImage), que é o que
-           demora no celular fraco. Quando o comprovante é alto
-           (totalH > 1600 px lógicos, ex.: 20+ serviços), a segunda
-           passada desenha com SCALE 1 (480 px de largura) em vez de
-           SCALE 2 (960 px): 4× menos pixels para codificar em PNG,
-           decodificar na prévia e mandar em base64 para o
-           compartilhamento. O conteúdo é o mesmo (mesmos textos e
-           valores); dias curtos continuam com SCALE 2, iguais a
-           antes. Os caminhos rápidos (tela "Turno finalizado" e
-           "Gerar imagem" do avançado) não passam opts e não mudam. */
-        function drawDayImage(r, opts){
+        /* (V139) Item 1: qualidade total de volta — a escala adaptativa
+           saiu: a imagem é sempre SCALE 2 (960 px de largura),
+           em todos os caminhos. A imagem nunca perde qualidade para
+           ficar rápida. */
+        function drawDayImage(r, onReady){
           var W = 480, PAD = 22, CW = W - 2 * PAD, SCALE = 2;
           var d = r.d, c = r.c;
           var secs = dayReportSections(r);
@@ -7356,17 +7348,10 @@
           var totalH = Math.ceil(y + PAD);
           /* Segunda passada: com a altura total conhecida, fixa o canvas
              (o que zera o contexto) e desenha tudo. */
-          /* (V138) Item 1: escala adaptativa — só com opts.fast (caminho
-             do histórico) e imagem alta: SCALE 1 em vez de 2. A largura
-             também é fixada aqui (fixar a largura zera o contexto, como
-             fixar a altura); os itens estão em coordenadas lógicas, por
-             isso o desenho com a escala menor sai certo. */
-          var useScale = (opts && opts.fast && totalH > 1600) ? 1 : SCALE;
-          canvas.width = W * useScale;
-          canvas.height = totalH * useScale;
+          canvas.height = totalH * SCALE;
           ctx = canvas.getContext("2d");
           if (!ctx){ toast("Não foi possível gerar a imagem do relatório do dia neste aparelho."); return; }
-          ctx.scale(useScale, useScale);
+          ctx.scale(SCALE, SCALE);
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, W, totalH);
           ctx.textBaseline = "top";
@@ -7394,6 +7379,15 @@
             canvas.toBlob(function(blob){
               if (!blob){ toast("Não foi possível gerar a imagem do relatório do dia."); return; }
               openDayImagePreviewModal(blob);
+              /* (V139) Item 2: a imagem ficou pronta — dispara o
+                 WhatsApp dela na hora (quando o chamador pediu), sem
+                 esperar por intervalo. Sem toBlob (navegador muito
+                 antigo) não há prévia para disparar, então nada é
+                 chamado aqui, igual a antes. O teste é typeof porque
+                 o "Gerar imagem" do avançado liga o openDayImagePreview
+                 direto no clique — e o clique passa o evento como
+                 primeiro argumento, que não é função. */
+              if (typeof onReady === "function") onReady();
             }, "image/png");
           } else {
             var dlA = document.createElement("a");
@@ -11837,19 +11831,10 @@
           /* Gera a imagem do relatório do dia (item 11 da V122) e, quando
              a prévia abrir, dispara o WhatsApp dela — o mesmo fluxo do
              avançado (compartilhar direto no aparelho; sem ele, baixa a
-             imagem e abre o wa.me). A imagem é gerada de forma assíncrona
-             (canvas.toBlob), então espera a prévia aparecer antes de
-             tocar no botão dela. */
-          openDayImagePreview();
-          var tries = 0;
-          var timer = setInterval(function(){
-            tries++;
-            var m = $("filePreviewModal");
-            if (m && !m.hidden){
-              clearInterval(timer);
-              var w = $("fpWhats"); if (w) w.click();
-            } else if (tries >= 50){ clearInterval(timer); }
-          }, 100);
+             imagem e abre o wa.me). (V139) Item 2: o disparo é o mesmo
+             gesto do histórico (shareOpenImagePreview, na hora em que
+             a imagem fica pronta), sem intervalo. */
+          openDayImagePreview(shareOpenImagePreview);
         });
         /* (V126) Item B: "Adicionar outro turno" depois de finalizar.
            Traz o dia finalizado de volta para a tela (serviços e
