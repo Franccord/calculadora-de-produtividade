@@ -15,8 +15,16 @@ Versões **sem arquivo individual** (cada uma substituía a anterior na
 delas está no relatório de versões (`relatorio-das-versoes-v1-v175.md`,
 nesta branch) e o conteúdo da V38, V64 e V66 está na V39, V65 e V67.
 
-**Observação:** o APK começou na **V132, em 10/12/2026**; antes disso
-era só o arquivo do programa.
+**Observações:**
+
+- A criação com a Muse começou a partir da **V76**; o Francélio
+  trouxe o programa até a V75.
+- O modo básico e o modo avançado começaram na **V124, em
+  09/12/2026**.
+- O APK começou na **V132, em 10/12/2026**; antes disso era só o
+  arquivo do programa.
+- O aviso de nova versão para baixar começou na **V156, em
+  12/12/2026**.
 
 Histórico montado em 2026-12-14 a partir dos arquivos guardados
 localmente (ZIP de todas as versões V1–V175).
