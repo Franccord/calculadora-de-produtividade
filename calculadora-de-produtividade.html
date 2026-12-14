@@ -662,13 +662,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v39.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v39.csv</code> — ou copiar o resumo. Versão atual: <strong>V39</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v40.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v40.csv</code> — ou copiar o resumo. Versão atual: <strong>V40</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V39)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V40)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V39)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V40)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -707,7 +707,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e meta de 42 UPS. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v39.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e meta de 42 UPS. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v40.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
         </div>
 
         <div class="card">
@@ -763,13 +763,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v39.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v39.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v39.csv</code>), sempre com a versão V39 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v40.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v40.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v40.csv</code>), sempre com a versão V40 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V39)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V39)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V40)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V40)</button>
           </div>
         </div>
       </section>
@@ -778,10 +778,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v39.html</code> — o nome do arquivo já traz a versão <strong>V39</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v39.csv</code> e <code class="file">historico-produtividade-v39.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v39.html (V39)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v40.html</code> — o nome do arquivo já traz a versão <strong>V40</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v40.csv</code> e <code class="file">historico-produtividade-v40.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v40.html (V40)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V39</b></div>
+            <div class="chip"><span>Versão</span><b>V40</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -803,7 +803,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v39.html (V39)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v40.html (V40)</button>
           </div>
         </div>
 
@@ -821,7 +821,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V39 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v39.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V40 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v40.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -838,7 +838,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V39)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V40)</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
         <div class="pdf-options">
@@ -996,8 +996,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V39";
-        var APP_VERSION_FILE = "v39";
+        var APP_VERSION = "V40";
+        var APP_VERSION_FILE = "v40";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1396,14 +1396,18 @@
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
            quantidades já lançadas; a busca no topo mostra só os
-           grupos com resultado, já abertos. */
+           grupos com resultado, já abertos.
+           V40: todos os serviços de religação (RELIGACAO COM REPOSICAO
+           DE RAMAL, RELIGACAO IMPRODUTIVA, RELIGACAO NO MEDIDOR e
+           RELIGACAO NO POSTE), que ficavam no grupo Corte, passaram
+           para o grupo Ligação nova. */
         var SVC_GROUPS = ["Emergência", "Corte", "Ligação nova", "Vistoria", "Manobra"];
         function svcGroupOf(name){
           var n = " " + name.toUpperCase() + " ";
           if (n.indexOf("MANOBRA") > -1 || n.indexOf("MISCELANEA") > -1 || n.indexOf("5S/TPM") > -1) return "Manobra";
           if (n.indexOf("EMERGENCIA") > -1 || n.indexOf("ASSISTENCIA NR") > -1 || n.indexOf("CHAVE RELIGADORA") > -1 || n.indexOf("ALVO DE FISCALIZ") > -1) return "Emergência";
-          if (n.indexOf("CORTE") > -1 || n.indexOf("RELIGACAO") > -1 || n.indexOf("DEBITO PAGO") > -1 || n.indexOf("DESLIGAMENTO DE UC") > -1) return "Corte";
-          if (n.indexOf(" LN ") > -1 || n.indexOf("LIGACAO") > -1 || n.indexOf("PADRAO") > -1 || n.indexOf("PENDÊNCIA DE CONEXÃO") > -1 ||
+          if (n.indexOf("CORTE") > -1 || n.indexOf("DEBITO PAGO") > -1 || n.indexOf("DESLIGAMENTO DE UC") > -1) return "Corte";
+          if (n.indexOf("RELIGACAO") > -1 || n.indexOf(" LN ") > -1 || n.indexOf("LIGACAO") > -1 || n.indexOf("PADRAO") > -1 || n.indexOf("PENDÊNCIA DE CONEXÃO") > -1 ||
               n.indexOf("DESLOCAMENTO DE RAMAL") > -1 || n.indexOf("SUBSTITUICAO DE RAMAL") > -1 || n.indexOf("RAMAL RETIRADO") > -1 || n.indexOf("MUDANCA DE MEDIDOR") > -1) return "Ligação nova";
           return "Vistoria";
         }
@@ -1896,7 +1900,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V39)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V40)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
