@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v149-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v150-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1269,12 +1269,13 @@
       .manobra-list:empty{ display:none; }
       .manobra-row{ display:flex; align-items:center; gap:8px;
         border:1px solid var(--line); border-radius:12px;
-        background:var(--surface2); padding:8px 6px 8px 10px;
-        box-sizing:border-box; min-height:48px; }
+        background:var(--surface2); padding:4px 2px 4px 10px;
+        box-sizing:border-box; min-height:52px; }
       .manobra-row-text{ flex:1 1 auto; min-width:0; font-size:13px;
         line-height:1.3; color:var(--ink); overflow-wrap:anywhere; }
       .manobra-row-text b{ color:var(--sky-dark); }
-      .manobra-remove{ flex:0 0 auto; width:34px; height:40px; border-radius:50%;
+      /* (V150) Alvo do x maior: 44x44 px (era 34x40). */
+      .manobra-remove{ flex:0 0 auto; width:44px; height:44px; border-radius:50%;
         border:none; background:none; color:#dc2626;
         font:inherit; font-size:18px; font-weight:800; cursor:pointer;
         display:flex; align-items:center; justify-content:center; }
@@ -1523,9 +1524,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v149-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v149-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v149-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v150-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v150-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v150-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2571,8 +2572,8 @@
             <!-- (V149) Caixa "Planos de manobra" no Passo 2, abaixo
                  da pesquisa: mesma lista do avancado. -->
             <div class="manobra-box" id="bManobraBox">
-              <button type="button" class="manobra-box-head" id="bManobraHead" aria-expanded="true" aria-controls="bManobraBody"><span class="manobra-box-title" id="bManobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="bManobraArrow" aria-hidden="true">▲</span></button>
-              <div class="manobra-box-body" id="bManobraBody">
+              <button type="button" class="manobra-box-head" id="bManobraHead" aria-expanded="false" aria-controls="bManobraBody"><span class="manobra-box-title" id="bManobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="bManobraArrow" aria-hidden="true">▾</span></button>
+              <div class="manobra-box-body" id="bManobraBody" hidden>
                 <div class="manobra-list" id="bManobraList"></div>
                 <p class="manobra-empty" id="bManobraEmpty">Nenhum plano lançado. Digite os minutos e adicione.</p>
                 <div class="manobra-add">
@@ -2647,8 +2648,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v149-ask-overlay" hidden>
-          <div class="v149-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v150-ask-overlay" hidden>
+          <div class="v150-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2666,7 +2667,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v149-ask-btns">
+            <div class="v150-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2945,8 +2946,8 @@
           <!-- (V149) Caixa "Planos de manobra" na Calculadora, abaixo
                da busca/filtro: substitui os 5 campos antigos. -->
           <div class="manobra-box" id="manobraBox">
-            <button type="button" class="manobra-box-head" id="manobraHead" aria-expanded="true" aria-controls="manobraBody"><span class="manobra-box-title" id="manobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="manobraArrow" aria-hidden="true">▲</span></button>
-            <div class="manobra-box-body" id="manobraBody">
+            <button type="button" class="manobra-box-head" id="manobraHead" aria-expanded="false" aria-controls="manobraBody"><span class="manobra-box-title" id="manobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="manobraArrow" aria-hidden="true">▾</span></button>
+            <div class="manobra-box-body" id="manobraBody" hidden>
               <div class="manobra-list" id="manobraList"></div>
               <p class="manobra-empty" id="manobraEmpty">Nenhum plano lançado. Digite os minutos e adicione.</p>
               <div class="manobra-add">
@@ -2967,7 +2968,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V149</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V150</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3243,7 +3244,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V149</b></div>
+            <div class="chip"><span>Versão</span><b>V150</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3423,7 +3424,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V149 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v149.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V150 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v150.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3661,8 +3662,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V149";
-        var APP_VERSION_FILE = "v149";
+        var APP_VERSION = "V150";
+        var APP_VERSION_FILE = "v150";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7240,8 +7241,39 @@
            - com dia salvo e valores IGUAIS: não sobrepõe nem duplica —
              mantém o dia que já estava no histórico.
            Retorna "saved", "replaced", "unchanged" ou "noteam". */
+        /* (V150) Qual dia salvo a tela representa agora ("data|equipe"),
+           ou "" se a tela nao veio de um dia salvo nem gravou um. Entra
+           ao carregar um dia para a tela (Editar dia do Historico e do
+           "Meus dias", Voltar para hoje, boot que restaura hoje,
+           Reabrir o dia) e ao gravar o dia da tela no historico
+           (autosave, Salvar dia, PDF). Sai ao limpar a tela sem gravar
+           ("Limpar o dia", dia novo pos-finalizar, restaurar backup ou
+           fabrica). Serve para o total 0 abaixo: tirar o ULTIMO
+           lancamento de um dia salvo grava o dia zerado; tela vazia sem
+           vinculo continua sem apagar dia salvo nenhum. */
+        var screenSavedDayKey = "";
+        function screenDayKeyOf(date, team){ return (date || "") + "|" + teamKey(team); }
+        function screenDayMayZero(d){
+          if (!d || !screenSavedDayKey) return false;
+          if (screenSavedDayKey !== screenDayKeyOf(d.date, d.team)) return false;
+          var exists = false;
+          for (var i = 0; i < history.length; i++){
+            if ((history[i].date || "") === (d.date || "") && teamKey(history[i].team) === teamKey(d.team)){ exists = true; break; }
+          }
+          if (!exists) return false;
+          if ((d.date || "") === todayStr()) return true;
+          if (typeof editingDay !== "undefined" && editingDay &&
+              editingDay.date === (d.date || "") && editingDay.team === teamKey(d.team)) return true;
+          if (typeof basicEdit !== "undefined" && basicEdit &&
+              basicEdit.date === (d.date || "") && basicEdit.team === teamKey(d.team)) return true;
+          return false;
+        }
         function saveDayToHistory(d){
           if (!d || !String(d.team || "").trim()) return "noteam";
+          /* (V150) Gravou o dia da tela: a tela passa a representar
+             esse dia salvo (vale para o autosave do dia atual). */
+          if ((d.date || "") === (dateInput.value || "") && teamKey(d.team) === teamKey(teamSel.value))
+            screenSavedDayKey = screenDayKeyOf(d.date, d.team);
           var idx = -1;
           for (var i = 0; i < history.length; i++){
             if ((history[i].date || "") === (d.date || "") && teamKey(history[i].team) === teamKey(d.team)){ idx = i; break; }
@@ -7292,10 +7324,17 @@
              o salvamento automático é silencioso. */
           if (!hasTeamSelected()){ if (typeof basicSavedLineRestore === "function") basicSavedLineRestore(); return; }
           var d = dayData();
-          /* Sem lançamentos (nenhum serviço e nenhum plano de manobra
-             com minutos): nada a salvar. Zerar o dia NÃO apaga o dia
-             já salvo no histórico — igual ao comportamento manual. */
-          if (!(d.totalQty > 0)){ if (typeof basicSavedLineRestore === "function") basicSavedLineRestore(); return; }
+          /* (V150) Sem lancamentos: em geral nada a salvar — tela vazia
+             sem vinculo nao apaga dia salvo (ex.: trocar a data na mao
+             para um dia do historico). Mas tirar o ULTIMO lancamento
+             do dia que a tela representa (editando um dia salvo, nos
+             dois modos, ou o dia de hoje ja gravado) grava o dia
+             zerado no historico: antes a guarda bloqueava, o item
+             ficava no historico e voltava ao fechar/abrir o programa
+             ou reabrir o dia — "qualquer servico que fique por ultimo
+             nao consigo tirar". Nenhum registro vazio novo e criado:
+             so atualiza o dia que ja existe (igual ao "Zerar tudo"). */
+          if (!(d.totalQty > 0) && !screenDayMayZero(d)){ if (typeof basicSavedLineRestore === "function") basicSavedLineRestore(); return; }
           var res = saveDayToHistory(d);
           if (res === "saved" || res === "replaced"){
             syncSeed();
@@ -7668,6 +7707,9 @@
              tela — desenhando antes, mostrava a data antiga da tela. */
           dateInput.value = dateStr; syncWeekday();
           extraShifts = validExtraShifts(d.extraShifts || []); renderExtraShifts();
+          /* (V150) A tela agora representa este dia salvo: tirar o
+             ultimo lancamento dele grava o dia zerado (ver autosave). */
+          screenSavedDayKey = screenDayKeyOf(dateStr, d.team);
           syncSeed(); renderAll();
           return unmatched;
         }
@@ -7701,6 +7743,7 @@
           else {
             services.forEach(function(s){ s.qty = 0; });
             maneuvers = []; refreshManobraUi();
+            screenSavedDayKey = ""; /* (V150) tela nova, sem dia salvo vinculado */
             $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
             occCollabs = []; renderOccCollabs();
             electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
@@ -7916,7 +7959,10 @@
           if (!requireTeamFor("para salvar o dia no histórico")) return;
           if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var d = dayData();
-          if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
+          /* (V150) Dia zerado vinculado a um dia salvo (tirou o ultimo
+             lancamento editando/hoje) salva zerado; sem vinculo, o
+             aviso de sempre. */
+          if (d.totalUps<=0 && !screenDayMayZero(d)){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           var resSave = saveDayToHistory(d);
           if (resSave === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
           /* (V107) Salvar dia fecha o dia: marca a data e a equipe, e a
@@ -7939,7 +7985,7 @@
           if (!requireTeamFor("para salvar o dia no histórico")) return;
           if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var d = dayData();
-          if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
+          if (d.totalUps<=0 && !screenDayMayZero(d)){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; } /* (V150) idem Salvar dia */
           var resSave = saveDayToHistory(d);
           if (resSave === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
           /* (V107) Salvar dia e backup também fecha o dia. */
@@ -7956,6 +8002,7 @@
         $("resetDay").addEventListener("click", function(){
           askConfirm("Limpar o dia?", "Apaga os lançamentos do dia atual: quantidades e planos de manobra. Os dias já salvos no histórico não mudam, e a Tabela UPS é mantida.", "Limpar o dia", function(){
             services.forEach(function(s){ s.qty=0; }); maneuvers = [];
+            screenSavedDayKey = ""; /* (V150) limpar a tela nao apaga o dia salvo */
             refreshManobraUi();
             renderAll(); toast("Dia limpo. A Tabela UPS foi mantida.");
           });
@@ -11129,6 +11176,7 @@
                 backupState.at = new Date().toISOString();
               }
               if (typeof src.backupNagOff === "string") backupNagOff = src.backupNagOff;
+              screenSavedDayKey = ""; /* (V150) historico restaurado: tela sem vinculo */
               maneuvers = [];
               /* (V119) Quando o backup TRAZ "lastTimes", aplica os
                  horários mesmo vazios (limpando a tela): antes, o
@@ -11773,6 +11821,7 @@
           appMode = "basico"; applyMode("basico", false);
           favorites.length = 0; favOnly = false;
           history = [];
+          screenSavedDayKey = ""; /* (V150) */
           maneuvers = [];
           refreshManobraUi();
           /* (V121) A-E4: Restaurar fabrica limpa os horarios do turno e
@@ -11823,6 +11872,7 @@
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
             maneuvers = cleanManeuvers(s.maneuvers); /* (V149) */
+            screenSavedDayKey = screenDayKeyOf(dateInput.value, s.lastTeam || ""); /* (V150) */
             refreshManobraUi();
             $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
             $("fBreakIn").value = s.lastTimes.breakIn; $("fBreakOut").value = s.lastTimes.breakOut;
@@ -13577,6 +13627,7 @@
              como está fechado, o boot não o recarrega. */
           services.forEach(function(s){ s.qty = 0; });
           maneuvers = []; refreshManobraUi();
+          screenSavedDayKey = ""; /* (V150) dia novo: o finalizado fica como esta */
           $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
           occCollabs = []; renderOccCollabs();
           electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
