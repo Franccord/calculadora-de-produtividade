@@ -455,6 +455,11 @@
       .pdf-toolbar b{ font-size:.95rem; }
       .pdf-toolbar small{ display:block; color:var(--muted); font-weight:600; }
       .pdf-toolbar .actions{ margin-top:0; }
+      .pdf-options{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:10px; }
+      .pdf-options label{ font-weight:800; font-size:.9rem; color:var(--ink); }
+      .pdf-options select{ flex:1 1 270px; width:auto; min-width:0; font-weight:700; }
+      .pdf-options small{ flex:1 1 100%; }
+      @media (max-width:620px){ .pdf-options select{ flex-basis:100%; } }
       .a4-sheet{ background:#ffffff; color:#16222b; width:min(794px,100%); margin:0 auto; box-shadow:0 14px 44px rgba(0,0,0,.45);
         font-family:"Archivo", system-ui, sans-serif; padding:0 0 34px; }
       .rc-head{ background:#082f49; color:#f0f9ff; text-align:center; padding:22px 30px 18px; }
@@ -699,7 +704,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v36.pdf</code>.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais e meta de 42 UPS. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v36.pdf</code>.</p>
         </div>
 
         <div class="card">
@@ -832,6 +837,14 @@
         <div class="actions">
           <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V36)</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
+        </div>
+        <div class="pdf-options">
+          <label for="pdfServiceScope">Serviços no relatório</label>
+          <select id="pdfServiceScope" aria-label="Escolher quais serviços entram no relatório PDF">
+            <option value="all">Todos os serviços — tabela UPS completa</option>
+            <option value="launched">Apenas os serviços lançados</option>
+          </select>
+          <small id="pdfScopeHint">Com “Apenas os serviços lançados”, a tabela UPS completa sai da pré-visualização e do PDF salvo; ficam os dados do dia, os serviços executados, os totais e a meta.</small>
         </div>
       </div>
       <div class="a4-sheet" id="pdfPreviewSheet"></div>
@@ -2047,6 +2060,7 @@
             return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
           });
         }
+        var pdfIncludeAllServices = true;
         function receiptData(){
           var d = dayData();
           var c = calc();
@@ -2062,7 +2076,7 @@
           for (var i = 0; i < src.length; i++) hash = ((hash * 33) ^ src.charCodeAt(i)) >>> 0;
           var hex = ("0000000000000000" + hash.toString(16).toUpperCase()).slice(-16);
           var code = hex.slice(0, 4) + "-" + hex.slice(4, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16);
-          return { d:d, c:c, launched:launched, generated:generated, code:code };
+          return { d:d, c:c, launched:launched, generated:generated, code:code, includeAll:pdfIncludeAllServices };
         }
         function buildPdfPreview(){
           var r = receiptData();
@@ -2092,6 +2106,14 @@
               fmt(s.ups) + "</td><td>" + fmt(s.ups * 10, 1) + " min</td><td>" +
               (s.tabelaUps != null ? fmt(s.tabelaUps) : "—") + "</td></tr>";
           });
+          var upsSection = "";
+          if (r.includeAll !== false){
+            upsSection =
+              '<hr class="rc-dash" />' +
+              '<p class="rc-section">Tabela UPS completa</p>' +
+              '<table class="rc-table"><thead><tr><th>Serviço</th><th>UPS atual</th><th>Tempo</th><th>Ref. tabela</th></tr></thead><tbody>' + upsRows + "</tbody></table>" +
+              '<p style="font-size:.74rem;color:#5c6a63;margin:8px 0 0">* Valor de UPS alterado em relação à planilha. 1 UPS = 10 minutos.</p>';
+          }
           var infoRow = function(label, value){
             return '<div class="rc-row"><span>' + escHtml(label) + "</span><b>" + escHtml(value) + "</b></div>";
           };
@@ -2125,10 +2147,7 @@
             '<div class="rc-row"><span>Realizado</span><b>' + fmt(c.totalUps) + " de 42 UPS</b></div>" +
             '<div class="rc-bar' + (metaDone ? " done" : "") + '"><div style="width:' + Math.min(100, c.metaPct) + '%"></div></div>' +
             '<div class="rc-row"><span>Percentual da meta</span><b>' + fmt(c.metaPct, 1) + "%" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS") + "</b></div>" +
-            '<hr class="rc-dash" />' +
-            '<p class="rc-section">Tabela UPS completa</p>' +
-            '<table class="rc-table"><thead><tr><th>Serviço</th><th>UPS atual</th><th>Tempo</th><th>Ref. tabela</th></tr></thead><tbody>' + upsRows + "</tbody></table>" +
-            '<p style="font-size:.74rem;color:#5c6a63;margin:8px 0 0">* Valor de UPS alterado em relação à planilha. 1 UPS = 10 minutos.</p>' +
+            upsSection +
             '<div class="rc-auth">Código de controle<br><span class="mono">' + r.code + "</span><br>Gerado em " + escHtml(r.generated) + "</div>" +
             '<div class="rc-sign">Programa gerado por IA com supervisão de Francélio Furtado.</div>' +
             "</div>";
@@ -2155,6 +2174,15 @@
         if (previewPdfBtnScore) previewPdfBtnScore.addEventListener("click", openPdfPreview);
         var closePdfBtn = $("closePdfUps");
         if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfPreview);
+        var pdfScopeSelect = $("pdfServiceScope");
+        if (pdfScopeSelect){
+          pdfScopeSelect.value = pdfIncludeAllServices ? "all" : "launched";
+          pdfScopeSelect.addEventListener("change", function(){
+            pdfIncludeAllServices = pdfScopeSelect.value !== "launched";
+            lastReceipt = buildPdfPreview();
+            toast(pdfIncludeAllServices ? "Relatório com todos os serviços: tabela UPS completa incluída." : "Relatório só com os serviços lançados: tabela UPS completa fora do PDF.");
+          });
+        }
         if (pdfModal) pdfModal.addEventListener("click", function(e){ if (e.target === pdfModal) closePdfPreview(); });
 
         /* --- Montagem do arquivo PDF (A4), sem biblioteca externa --- */
@@ -2302,8 +2330,6 @@
           if (fillW > 0) rectFill(M, y - 8, fillW, 10, metaDone ? 22 : 2, metaDone ? 163 : 132, metaDone ? 74 : 199);
           y -= 22;
           infoRowPdf("Percentual da meta", fmt(c.metaPct, 1) + "%" + (metaDone ? " - meta atingida" : " - faltam " + fmt(c.metaRemaining) + " UPS"));
-          y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
-          sectionTitle("Tabela UPS completa");
           function upsHead(){
             text("SERVICO", M, y, 7.5, "bold", "left", 92, 106, 99);
             text("UPS ATUAL", M + 330, y, 7.5, "bold", "right", 92, 106, 99);
@@ -2311,20 +2337,28 @@
             text("REF. TABELA", M + CW, y, 7.5, "bold", "right", 92, 106, 99);
             y -= 4; hline(M, M + CW, y, 1, 213, 222, 227, false); y -= 11;
           }
-          upsHead();
-          services.forEach(function(s){
-            if (y - 12 < 58){ newPage(); upsHead(); }
-            var changed = Math.abs(s.ups - s.originalUps) > 1e-12;
-            var lines = wrapText(s.name + (changed ? " *" : ""), 58);
-            var topY = y;
-            lines.forEach(function(ln, li){ text(ln, M, y, 7.8, "regular", "left", 22, 34, 43); y -= 9; });
-            text(fmt(s.ups), M + 330, topY, 7.8, "regular", "right", 22, 34, 43);
-            text(fmt(s.ups * 10, 1) + " min", M + 415, topY, 7.8, "regular", "right", 22, 34, 43);
-            text(s.tabelaUps != null ? fmt(s.tabelaUps) : "-", M + CW, topY, 7.8, "regular", "right", 22, 34, 43);
-            y -= 3; hline(M, M + CW, y + 1, 0.5, 230, 236, 239, false); y -= 3;
-          });
+          if (r.includeAll !== false){
+            y -= 2; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+            sectionTitle("Tabela UPS completa");
+            upsHead();
+            services.forEach(function(s){
+              if (y - 12 < 58){ newPage(); upsHead(); }
+              var changed = Math.abs(s.ups - s.originalUps) > 1e-12;
+              var lines = wrapText(s.name + (changed ? " *" : ""), 58);
+              var topY = y;
+              lines.forEach(function(ln, li){ text(ln, M, y, 7.8, "regular", "left", 22, 34, 43); y -= 9; });
+              text(fmt(s.ups), M + 330, topY, 7.8, "regular", "right", 22, 34, 43);
+              text(fmt(s.ups * 10, 1) + " min", M + 415, topY, 7.8, "regular", "right", 22, 34, 43);
+              text(s.tabelaUps != null ? fmt(s.tabelaUps) : "-", M + CW, topY, 7.8, "regular", "right", 22, 34, 43);
+              y -= 3; hline(M, M + CW, y + 1, 0.5, 230, 236, 239, false); y -= 3;
+            });
+          } else {
+            y -= 10;
+          }
           ensure(52); y -= 8;
-          text("* Valor de UPS alterado em relacao a planilha. 1 UPS = 10 minutos.", M, y, 7.5, "regular", "left", 92, 106, 99); y -= 22;
+          if (r.includeAll !== false){
+            text("* Valor de UPS alterado em relacao a planilha. 1 UPS = 10 minutos.", M, y, 7.5, "regular", "left", 92, 106, 99); y -= 22;
+          }
           text("Codigo de controle", W / 2, y, 7.5, "bold", "center", 92, 106, 99); y -= 12;
           text(r.code, W / 2, y, 10, "mono", "center", 22, 34, 43); y -= 12;
           text("Gerado em " + r.generated, W / 2, y, 8, "regular", "center", 92, 106, 99);
