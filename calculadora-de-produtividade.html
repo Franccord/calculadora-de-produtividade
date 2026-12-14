@@ -98,7 +98,7 @@
       body.field-mode .score-details, body.field-mode .score-details-btn,
       body.field-mode .score-exec, #chartDetail[hidden], .backup-reminder[hidden],
       .more-menu[hidden], body.no-launch .needs-launch, body.no-history .needs-history,
-      .confirm-modal[hidden], html[data-mode="avancado"] #basicView,
+      .confirm-modal[hidden], #confirmAlt[hidden], #basicReopenBtn[hidden], html[data-mode="avancado"] #basicView,
       html[data-mode="basico"] .wrap > .score, html[data-mode="basico"] .wrap > .theme-bar,
       html[data-mode="basico"] .wrap > nav.tabs, html[data-mode="basico"] .wrap > #closeReminder,
       html[data-mode="basico"] .wrap > section.view, html[data-mode="basico"] .wrap > footer,
@@ -138,9 +138,9 @@
       .ups-row:not(.expanded) .ups-restore-btn, .ups-row:not(.expanded) .btn.danger,
       .ups-row:not(.expanded) .cat-row, .edit-banner[hidden], .pdf-modal[hidden],
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
-      .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
+      .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v142-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v143-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1290,9 +1290,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v142-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v142-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v142-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v143-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v143-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v143-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1800,6 +1800,8 @@
           <div id="basicNewShiftCard" class="basic-continue" hidden>
             <span>✓ <b>Já fez um turno hoje. Quer continuar?</b></span>
             <button type="button" class="basic-btn basic-btn-close" id="basicNewShiftBtn">＋ Novo turno</button>
+            <!-- (V143) Item 2: reabrir o dia finalizado (esqueceu de lançar algo) sem ir ao Histórico. -->
+            <button type="button" class="basic-btn" id="basicReopenBtn" hidden>Reabrir o dia</button>
           </div>
           <div class="basic-card">
             <div class="basic-field" id="bTeamField">
@@ -1945,6 +1947,8 @@
           <div class="basic-close-actions">
             <button type="button" class="basic-btn basic-btn-close" id="basicDoneWa">📲 Enviar por WhatsApp</button>
             <button type="button" class="basic-btn basic-btn-primary" id="basicDoneAddShift">＋ Adicionar outro turno</button>
+            <!-- (V143) Item 2: percebeu na hora que faltou lançar algo — reabre o dia e finaliza de novo depois. -->
+            <button type="button" class="basic-btn" id="basicDoneReopen">Reabrir o dia</button>
             <button type="button" class="basic-btn" id="basicDoneHome">← Voltar ao início</button>
           </div>
         </section>
@@ -1952,8 +1956,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v142-ask-overlay" hidden>
-          <div class="v142-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v143-ask-overlay" hidden>
+          <div class="v143-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1971,7 +1975,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v142-ask-btns">
+            <div class="v143-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2260,7 +2264,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V142</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V143</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2337,6 +2341,8 @@
               <label class="check-line"><input type="checkbox" id="useShiftEndReminder" /> Usar o fim do turno como lembrete</label>
               <p class="sub" id="shiftEndHint" hidden></p>
               <label class="check-line"><input type="checkbox" id="showTacInReport" /> Mostrar violações de TAC no relatório do dia</label>
+              <!-- (V143) Item 1: TAC líquido e tempo produzido no relatório do dia — desmarcada de fábrica. -->
+              <label class="check-line"><input type="checkbox" id="showTacTimeInReport" /> Mostrar TAC líquido e tempo produzido no relatório do dia</label>
               <!-- (V137) Item 1: arredondar o total de UPS do dia — marcada de fábrica. -->
               <label class="check-line"><input type="checkbox" id="roundUpsTotal" checked /> Arredondar o total de UPS do dia</label>
               <p class="sub">Com a opção ligada, os totais aparecem sem casas decimais (9,81 vira 10 UPS). Os valores por serviço e os dados salvos continuam exatos.</p>
@@ -2529,7 +2535,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V142</b></div>
+            <div class="chip"><span>Versão</span><b>V143</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2586,13 +2592,13 @@
             <div class="report-field"><span>Líder da equipe</span><b id="repLeader" class="missing">—</b></div>
             <div class="report-field"><span>Autorizador TAC</span><b id="repAuth" class="missing">— nenhum autorizador selecionado —</b></div>
             <div class="report-field"><span>Data do turno</span><b id="repDate">—</b></div>
-            <div class="report-field"><span>Turno · TAC líquido</span><b id="repShift">—</b></div>
+            <div class="report-field"><span id="repShiftLabel">Turno</span><b id="repShift">—</b></div>
           </div>
           <div class="report-title">Serviços executados</div>
           <div id="repList"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p></div>
           <div class="derived">
             <div class="chip"><span>Total do dia</span><b class="mono" id="repTotalUps">0,00 UPS</b></div>
-            <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
+            <div class="chip" id="repTotalMinChip" hidden><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
             <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
             <div class="chip"><span id="repMetaLabel">Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
           </div>
@@ -2705,11 +2711,11 @@
         <div class="card">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "Enviar imagem por WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Também em Ajustes, “Mostrar TAC líquido e tempo produzido no relatório do dia” controla essas duas linhas no relatório (tela, PDF, imagem e texto copiado); vem desmarcada de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "Enviar imagem por WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V142 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v142.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V143 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v143.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2778,6 +2784,8 @@
         <p id="confirmText"></p>
         <div class="actions">
           <button class="btn" id="confirmCancel" type="button">Cancelar</button>
+          <!-- (V143) Item 2: terceiro botão opcional do modal (só o diálogo "Dia já finalizado" usa: "Reabrir o dia"). -->
+          <button class="btn primary" id="confirmAlt" type="button" hidden></button>
           <button class="btn danger-solid" id="confirmOk" type="button">Confirmar</button>
         </div>
       </div>
@@ -2912,7 +2920,7 @@
            fábrica (o usuário pediu "já iniciar marcada"). Só muda a
            exibição dos totais; os valores por serviço e os dados
            salvos continuam exatos. */
-        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, roundUps: true };
+        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, showTacTimeInReport: false, roundUps: true };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -2926,6 +2934,8 @@
           if (typeof src.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.closeReminderTime)) goalSettings.closeReminderTime = src.closeReminderTime;
           if (typeof src.useShiftEndReminder === "boolean") goalSettings.useShiftEndReminder = src.useShiftEndReminder;
           if (typeof src.showTacInReport === "boolean") goalSettings.showTacInReport = src.showTacInReport;
+          /* (V143) Item 1: a opção viaja no backup/restauração. */
+          if (typeof src.showTacTimeInReport === "boolean") goalSettings.showTacTimeInReport = src.showTacTimeInReport;
           /* (V137) Item 1: a opção viaja no backup/restauração. */
           if (typeof src.roundUps === "boolean") goalSettings.roundUps = src.roundUps;
           if (src.byTeam && typeof src.byTeam === "object"){
@@ -2943,8 +2953,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V142";
-        var APP_VERSION_FILE = "v142";
+        var APP_VERSION = "V143";
+        var APP_VERSION_FILE = "v143";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3197,8 +3207,8 @@
         /* ---------- (V64) Confirmação antes de restaurar, apagar, zerar
            ou limpar: modal próprio com Cancelar / Confirmar. A ação
            destrutiva só roda no botão de confirmar. ---------- */
-        var confirmState = { cb: null, cancelCb: null };
-        function askConfirm(title, text, okLabel, cb, cancelOpt){
+        var confirmState = { cb: null, cancelCb: null, altCb: null };
+        function askConfirm(title, text, okLabel, cb, cancelOpt, altOpt){
           var m = $("confirmModal");
           if (!m){ if (cb) cb(); return; }
           $("confirmTitle").textContent = title;
@@ -3210,8 +3220,17 @@
              do dialogo ou apertar Esc continua so fechando, sem acao. */
           var cancelBtn = $("confirmCancel");
           if (cancelBtn) cancelBtn.textContent = (cancelOpt && cancelOpt.label) || "Cancelar";
+          /* (V143) Item 2: terceiro botao opcional do modal (altOpt) —
+             so o dialogo "Dia ja finalizado" usa ("Reabrir o dia");
+             sem altOpt ele fica escondido, como sempre foi. */
+          var altBtn = $("confirmAlt");
+          if (altBtn){
+            altBtn.hidden = !(altOpt && altOpt.label);
+            altBtn.textContent = (altOpt && altOpt.label) || "";
+          }
           confirmState.cb = cb || null;
           confirmState.cancelCb = (cancelOpt && cancelOpt.cb) || null;
+          confirmState.altCb = (altOpt && altOpt.cb) || null;
           m.hidden = false;
           if (cancelBtn) cancelBtn.focus();
         }
@@ -3251,6 +3270,7 @@
           var m = $("confirmModal"); if (m) m.hidden = true;
           confirmState.cb = null;
           confirmState.cancelCb = null;
+          confirmState.altCb = null; /* (V143) Item 2 */
         }
         var confirmOkBtn = $("confirmOk");
         if (confirmOkBtn) confirmOkBtn.addEventListener("click", function(){
@@ -3261,6 +3281,11 @@
            (quando a pergunta tem uma); tocar fora ou Esc so fecha. */
         if (confirmCancelBtn) confirmCancelBtn.addEventListener("click", function(){
           var ccb = confirmState.cancelCb; closeConfirm(); if (ccb) ccb();
+        });
+        /* (V143) Item 2: o terceiro botao roda a acao dele e fecha. */
+        var confirmAltBtn = $("confirmAlt");
+        if (confirmAltBtn) confirmAltBtn.addEventListener("click", function(){
+          var acb = confirmState.altCb; closeConfirm(); if (acb) acb();
         });
         var confirmModalEl = $("confirmModal");
         if (confirmModalEl) confirmModalEl.addEventListener("click", function(e){
@@ -5311,9 +5336,16 @@
           }
           $("repDate").textContent = dtTxt;
           var inV = $("fIn").value || "—", outV = $("fOut").value || "—";
-          $("repShift").textContent = inV + "–" + outV + " · TAC " + fmtMin(c.tac);
+          /* (V143) Item 1: desmarcada, o campo vira só "Turno" (sem o
+             TAC líquido) e o chip do tempo produzido some. */
+          var showTT = !!goalSettings.showTacTimeInReport;
+          var repShiftLbl = $("repShiftLabel");
+          if (repShiftLbl) repShiftLbl.textContent = showTT ? "Turno · TAC líquido" : "Turno";
+          $("repShift").textContent = inV + "–" + outV + (showTT ? " · TAC " + fmtMin(c.tac) : "");
           $("repTotalUps").textContent = fmtTot(c.totalUps) + " UPS";
           $("repTotalMin").textContent = fmtMin(c.totalMin);
+          var repMinChip = $("repTotalMinChip");
+          if (repMinChip) repMinChip.hidden = !showTT;
           $("repQty").textContent = c.totalQty;
           $("repMeta").textContent = fmt(c.dispMetaPct,1) + "% realizado" + (c.dispMetaDone ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS");
           var repMetaLbl = $("repMetaLabel"); if (repMetaLbl) repMetaLbl.textContent = "Meta UPS " + fmtGoal(c.metaUps);
@@ -6974,7 +7006,8 @@
           lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
-          lines.push("Turno: " + dayTurnoText(d, "–", "") + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
+          /* (V143) Item 1: o texto copiado segue a mesma opção. */
+          lines.push("Turno: " + dayTurnoText(d, "–", "") + " · Intervalo: " + fmtMin(d.breakMin) + (goalSettings.showTacTimeInReport ? " · TAC líquido: " + fmtMin(d.tacMin) : ""));
           /* (V131) Item 4: "Copiar resumo" com o UPS de cada turno.
              Com 2 ou mais turnos, o resumo ganha a linha "Turnos do
              dia: ..." logo depois da linha do Turno (antes do total),
@@ -7003,7 +7036,7 @@
           }
           lines.push("");
           lines.push("TOTAL DO DIA: " + fmtTot(d.totalUps) + " UPS");
-          lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
+          lines.push((goalSettings.showTacTimeInReport ? "Tempo produzido: " + fmtMin(d.totalMin) + " · " : "") + "Serviços lançados: " + d.totalQty);
           var sumGoal = (d.goal > 0) ? d.goal : currentGoal();
           lines.push("Meta UPS " + fmtGoal(sumGoal) + ": " + fmtTot(d.totalUps) + " de " + fmtGoal(sumGoal) + " UPS · " + fmt(dispUps(d.totalUps)/sumGoal*100,1) + "% realizado" +
             (dispUps(d.totalUps) >= sumGoal ? " · Meta atingida" : " · Faltam " + fmt(sumGoal - dispUps(d.totalUps)) + " UPS"));
@@ -7106,7 +7139,7 @@
            sair byte-idêntico ao da V128. */
         function dayDataRows(r){
           var d = r.d, c = r.c;
-          return [
+          var rows = [
             { label:"Data", value: (d.date || "—") + (d.weekday ? " · " + d.weekday : ""), pdfValue: (d.date || "-") + (d.weekday ? " - " + d.weekday : "") },
             { label:"Equipe", value: d.team || "— não selecionada —", pdfValue: d.team || "- nao selecionada -" },
             { label:"Líder da equipe", pdfLabel:"Lider da equipe", value: d.leader || "—", pdfValue: d.leader || "-" },
@@ -7117,6 +7150,13 @@
             { label:"Tempo produzido", value: fmtMin(c.totalMin) },
             { label:"Serviços lançados", pdfLabel:"Servicos lancados", value: String(c.totalQty) }
           ];
+          /* (V143) Item 1: desmarcada, TAC líquido e tempo produzido
+             fora da prévia, do PDF e da imagem do dia (dia da tela e
+             dia salvo — "Meus dias", finalizar turno e Histórico). */
+          if (!goalSettings.showTacTimeInReport){
+            rows = rows.filter(function(row){ return row.label !== "TAC líquido" && row.label !== "Tempo produzido"; });
+          }
+          return rows;
         }
         function dayTacRows(d){
           if (!goalSettings.showTacInReport) return null;
@@ -7234,7 +7274,7 @@
             tacPrev +
             '<p class="rc-section">Serviços executados</p>' +
             '<table class="rc-table"><thead><tr><th>Serviço</th><th>Qtd.</th><th>Tempo</th><th>UPS</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-            '<div class="rc-total"><span>Total do dia</span><span>' + fmtTot(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
+            '<div class="rc-total"><span>Total do dia</span><span>' + fmtTot(c.totalUps) + " UPS" + (goalSettings.showTacTimeInReport ? " · " + fmtMin(c.totalMin) : "") + "</span></div>" + /* (V143) Item 1 */
             shiftsSectionHTML(d, c) +
             '<hr class="rc-dash" />' +
             '<p class="rc-section">' + secs.meta.title + '</p>' +
@@ -7545,7 +7585,7 @@
             y += 6;
             R(PAD, y, CW, 34, "#e0f2fe", "#7dd3fc", 1);
             T("Total do dia", PAD + 12, y + 9, 14, true, "#082f49", "left");
-            T(fmtTot(c.totalUps) + " UPS · " + fmtMin(c.totalMin), W - PAD - 12, y + 9, 14, true, "#082f49", "right");
+            T(fmtTot(c.totalUps) + " UPS" + (goalSettings.showTacTimeInReport ? " · " + fmtMin(c.totalMin) : ""), W - PAD - 12, y + 9, 14, true, "#082f49", "right"); /* (V143) Item 1 */
             y += 34 + 10;
           }
           function metaBar(){
@@ -7871,7 +7911,7 @@
           rectFill(M, y - 16, CW, 24, 224, 242, 254);
           rectStroke(M, y - 16, CW, 24, 0.8, 125, 211, 252);
           text("Total do dia", M + 10, y - 8, 10, "bold", "left", 8, 47, 73);
-          text(fmtTot(c.totalUps) + " UPS - " + fmtMin(c.totalMin), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73);
+          text(fmtTot(c.totalUps) + " UPS" + (goalSettings.showTacTimeInReport ? " - " + fmtMin(c.totalMin) : ""), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73); /* (V143) Item 1 */
           y -= 34;
           /* (V127) Item 1: a secao "Turnos do dia" faltava no PDF
              baixado — a (V126) so a pos no relatorio na tela, na previa
@@ -7997,6 +8037,8 @@
           if (sBtn) sBtn.disabled = !!goalSettings.useShiftEndReminder;
           var tacIn = $("showTacInReport");
           if (tacIn) tacIn.checked = !!goalSettings.showTacInReport;
+          var tacTimeIn = $("showTacTimeInReport");
+          if (tacTimeIn) tacTimeIn.checked = !!goalSettings.showTacTimeInReport; /* (V143) Item 1 */
           var roundIn = $("roundUpsTotal");
           if (roundIn) roundIn.checked = !!goalSettings.roundUps; /* (V137) Item 1 */
           var hEl = $("shiftEndHint");
@@ -8061,6 +8103,13 @@
           goalSettings.showTacInReport = !!showTacBtn.checked;
           syncSeed(); renderGoalUi(); renderReport();
           toast(goalSettings.showTacInReport ? "Violações de TAC vão aparecer no relatório do dia." : "Violações de TAC fora do relatório do dia.");
+        });
+        /* (V143) Item 1: ligar/desligar redesenha o relatório na hora. */
+        var showTacTimeBtn = $("showTacTimeInReport");
+        if (showTacTimeBtn) showTacTimeBtn.addEventListener("change", function(){
+          goalSettings.showTacTimeInReport = !!showTacTimeBtn.checked;
+          syncSeed(); renderGoalUi(); renderReport();
+          toast(goalSettings.showTacTimeInReport ? "TAC líquido e tempo produzido vão aparecer no relatório do dia." : "TAC líquido e tempo produzido fora do relatório do dia.");
         });
         /* (V137) Item 1: ligar/desligar o arredondamento redesenha o
            placar, o relatório, o histórico, o mensal e o gráfico. */
@@ -9911,13 +9960,14 @@
                  para um arquivo estranho não apagar nem misturar os dados. */
               var newTeams = rawTeams.map(function(t){ return { prefix: String((t && t.prefix) || ""), leader: (t && t.leader) || null }; }).filter(function(t){ return t.prefix; });
               var newAuth = rawAuth.map(function(a){ return String(a || ""); }).filter(Boolean);
-              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, roundUps: true };
+              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, showTacTimeInReport: false, roundUps: true };
               if (src.goalSettings && typeof src.goalSettings === "object"){
                 if (isFinite(src.goalSettings.general) && src.goalSettings.general > 0) newGoals.general = Number(src.goalSettings.general);
                 if (isFinite(src.goalSettings.month) && src.goalSettings.month >= 0) newGoals.month = Number(src.goalSettings.month);
                 if (typeof src.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.goalSettings.closeReminderTime)) newGoals.closeReminderTime = src.goalSettings.closeReminderTime;
                 if (typeof src.goalSettings.useShiftEndReminder === "boolean") newGoals.useShiftEndReminder = src.goalSettings.useShiftEndReminder;
                 if (typeof src.goalSettings.showTacInReport === "boolean") newGoals.showTacInReport = src.goalSettings.showTacInReport;
+                if (typeof src.goalSettings.showTacTimeInReport === "boolean") newGoals.showTacTimeInReport = src.goalSettings.showTacTimeInReport; /* (V143) Item 1 */
                 if (typeof src.goalSettings.roundUps === "boolean") newGoals.roundUps = src.goalSettings.roundUps; /* (V137) Item 1 */
                 if (src.goalSettings.byTeam) Object.keys(src.goalSettings.byTeam).forEach(function(k){
                   var v = Number(src.goalSettings.byTeam[k]);
@@ -9976,6 +10026,7 @@
               goalSettings.closeReminderTime = newGoals.closeReminderTime;
               goalSettings.useShiftEndReminder = newGoals.useShiftEndReminder;
               goalSettings.showTacInReport = newGoals.showTacInReport;
+              goalSettings.showTacTimeInReport = newGoals.showTacTimeInReport;
               goalSettings.roundUps = newGoals.roundUps;
               /* (V119) Backup sem "closedDay": limpa o dia fechado,
                  em vez de manter o do destino (que deixava o lembrete
@@ -10631,6 +10682,7 @@
           goalSettings.closeReminderTime = "18:00";
           goalSettings.useShiftEndReminder = true;
           goalSettings.showTacInReport = false;
+          goalSettings.showTacTimeInReport = false; /* (V143) Item 1: fábrica volta desmarcada */
           goalSettings.roundUps = true; /* (V137) Item 1: fábrica volta marcada */
           /* (V140) Item 2: o tema volta para Automatico (fabrica) —
              segue o claro/escuro do celular. */
@@ -10677,6 +10729,7 @@
             goalSettings.closeReminderTime = (s.goalSettings && typeof s.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.goalSettings.closeReminderTime)) ? s.goalSettings.closeReminderTime : "18:00";
             goalSettings.useShiftEndReminder = !!(s.goalSettings && s.goalSettings.useShiftEndReminder);
             goalSettings.showTacInReport = !!(s.goalSettings && s.goalSettings.showTacInReport);
+            goalSettings.showTacTimeInReport = !!(s.goalSettings && s.goalSettings.showTacTimeInReport); /* (V143) Item 1 */
             goalSettings.roundUps = (s.goalSettings && typeof s.goalSettings.roundUps === "boolean") ? s.goalSettings.roundUps : true;
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
             /* (V142) Correcao 8: Desfazer devolve os dados e um estado
@@ -12134,6 +12187,9 @@
           var open = basicTodayOpenDay();
           var card = $("basicContinueCard"); if (card) card.hidden = !open;
           var nc = $("basicNewShiftCard"); if (nc) nc.hidden = !((!open && basicTodayClosedDay()) || (open && basicShiftEnded()));
+          /* (V143) Item 2: "Reabrir o dia" no cartao so quando o dia
+             esta finalizado (sem dia aberto para continuar). */
+          var rb = $("basicReopenBtn"); if (rb) rb.hidden = !(!open && basicTodayClosedDay());
         }
         var basicContinueBtnEl = $("basicContinueBtn");
         if (basicContinueBtnEl) basicContinueBtnEl.addEventListener("click", function(){
@@ -12295,6 +12351,40 @@
         }
         var basicDoneAddShiftBtn = $("basicDoneAddShift");
         if (basicDoneAddShiftBtn) basicDoneAddShiftBtn.addEventListener("click", basicAddAnotherShift);
+        /* (V143) Item 2: "Reabrir o dia" — esqueceu de lancar algo no
+           turno ja finalizado: o dia volta para a tela (servicos,
+           quantidades, horarios, extras, lider e autorizador — o
+           mesmo loadDayToScreen do item B), deixa de estar fechado
+           (closedDay limpo: o lembrete de fechar o dia volta a
+           valer) e abre no Passo 2, sem formulario de novo turno.
+           Lancar o que faltou e tocar em "Finalizar turno" de novo
+           salva e fecha o mesmo dia, sem duplicar e sem perder o
+           que ja estava lancado. Nao e edicao: basicEdit nao e
+           tocado, o botao continua "Finalizar turno". */
+        function basicReopenDay(){
+          var dateStr = (dateInput && dateInput.value) || todayStr();
+          var team = (teamSel && teamSel.value) || "";
+          if (!dateStr || !team){ toast("Escolha a equipe antes de reabrir o dia."); return; }
+          var d = null;
+          for (var i = history.length - 1; i >= 0; i--){
+            if ((history[i].date || "") === dateStr && teamKey(history[i].team) === teamKey(team)){ d = history[i]; break; }
+          }
+          if (!d){ toast("Não há dia salvo para essa data e equipe."); return; }
+          loadDayToScreen(d, dateStr);
+          if (typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
+          if (closedDay === dateStr + "|" + teamKey(team)){
+            closedDay = ""; syncSeed();
+            if (typeof checkCloseReminder === "function") checkCloseReminder();
+          }
+          basicForceFimCard = false;
+          var f = $("basicNewShiftForm"); if (f) f.hidden = true;
+          basicGoStep(2);
+          toast("Dia reaberto — lance o que faltou e toque em Finalizar turno de novo.");
+        }
+        var basicReopenBtnEl = $("basicReopenBtn");
+        if (basicReopenBtnEl) basicReopenBtnEl.addEventListener("click", basicReopenDay);
+        var basicDoneReopenBtn = $("basicDoneReopen");
+        if (basicDoneReopenBtn) basicDoneReopenBtn.addEventListener("click", basicReopenDay);
         /* (V126) Item B2: trava de segurança — se o dia da tela
            (data+equipe) já foi finalizado e existe no histórico, o
            "Continuar" NÃO vai ao Passo 2 limpo (o autosave substituiria
@@ -12317,9 +12407,13 @@
           var n = 0, tot = 0;
           (d.items || []).forEach(function(it){ n += (it.qty || 0); tot += (it.ups || 0); });
           var label = String(d.date || "").split("-").reverse().join("/") + " · " + (d.team || team);
+          /* (V143) Item 2: alem de "Adicionar outro turno", o dialogo
+             oferece "Reabrir o dia" (terceiro botao do modal) para
+             quem esqueceu de lancar algo do turno ja feito. */
           askConfirm("Dia já finalizado",
-            "O dia " + label + " já foi finalizado com " + n + (n === 1 ? " serviço" : " serviços") + " (" + fmt(tot) + " UPS). Para lançar mais serviços sem apagar os do primeiro turno, adicione um novo turno a esse dia.",
-            "＋ Adicionar outro turno", function(){ basicAddAnotherShift(); });
+            "O dia " + label + " já foi finalizado com " + n + (n === 1 ? " serviço" : " serviços") + " (" + fmt(tot) + " UPS). Para lançar mais serviços sem apagar os do primeiro turno, adicione um novo turno a esse dia. Se esqueceu de lançar algo do turno que já fez, reabra o dia e finalize de novo depois.",
+            "＋ Adicionar outro turno", function(){ basicAddAnotherShift(); }, null,
+            { label: "Reabrir o dia", cb: function(){ basicReopenDay(); } });
           return true;
         }
         function basicStartFreshDay(){
