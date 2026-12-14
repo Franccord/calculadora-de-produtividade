@@ -284,6 +284,22 @@
       @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
       .time-full{ margin-top:10px; }
       .night-note{ margin:8px 2px 0; font-size:13px; }
+      /* (V117) Turnos extras do dia: linhas com os 4 horarios e o × para tirar. */
+      .extra-shifts{ margin-top:12px; border:1px solid var(--line); border-left:4px solid #08395c; border-radius:10px; padding:10px 12px; background:var(--surface); }
+      .extra-shift-row{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)) auto; gap:6px; align-items:end; padding:8px 0; border-top:1px solid var(--line); }
+      .extra-shift-row:first-of-type{ border-top:0; }
+      .extra-shift-field{ display:flex; flex-direction:column; min-width:0; }
+      .extra-shift-field span{ font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+      .extra-shift-field input{ width:100%; min-width:0; text-align:center; font-weight:700; }
+      .extra-shift-remove{ min-height:40px; }
+      /* (V117) No celular (390px) 4 colunas + o × espremiam cada horario
+         para ~55px: o "10:00" saia cortado e os rotulos se sobrepunham
+         (e a coluna auto do × roubava a largura das 2 colunas 1fr).
+         Em tela estreita a linha vira 2x2 e o × fica em linha propria. */
+      @media (max-width: 520px){
+        .extra-shift-row{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .extra-shift-remove{ grid-column: 1 / -1; }
+      }
       .derived{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
       .chip{ background:var(--teal-soft); color:var(--ink); border-radius:10px; padding:9px 13px; font-size:.9rem; }
       .chip b{ font-size:1.02rem; }
@@ -315,6 +331,8 @@
       .tac-warn .btn{ margin-top:8px; }
       /* (V113) Selo de violação no cartão do dia no Histórico. */
       .hist-tac-badge{ display:inline-block; margin-top:4px; padding:2px 8px; border-radius:999px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; font-size:.8rem; font-weight:700; }
+      /* (V117) Selo neutro no Historico: dia com turno extra (TAC continuado em outro turno). Nao e violacao — por isso nao usa vermelho. */
+      .hist-tac-cont{ display:inline-block; margin:4px 4px 0 0; padding:2px 8px; border-radius:999px; background:#eef2f7; color:#334155; border:1px solid #cbd5e1; font-size:.8rem; font-weight:700; }
       /* (V114) No relatório, só o valor fica em destaque, em vermelho
          no estilo do aviso de ocorrência; o resto da linha fica na cor normal. */
       #repTacVioList .tac-bad{ color:var(--ink); font-weight:400; }
@@ -1084,6 +1102,12 @@
             <div class="chip"><span>TAC líquido</span><b class="mono" id="dTac">8h00</b></div>
             <div class="chip"><span>Descanso desde o último turno</span><b class="mono" id="dRest">—</b></div>
           </div>
+          <div class="extra-shifts" id="extraShiftsBox">
+            <div class="tac-vio-title">Turnos extras do dia</div>
+            <p class="sub">Se a equipe voltar mais de uma vez no mesmo dia, adicione outro turno. O TAC líquido soma todos os turnos.</p>
+            <div id="extraShiftsList"></div>
+            <button class="btn" id="addExtraShift" type="button">＋ Adicionar turno</button>
+          </div>
           <div class="tac-vio" id="tacVioBox">
             <div class="tac-vio-title">Tipos de Violação de TAC</div>
             <div id="tacVioList"></div>
@@ -1161,7 +1185,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V116</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V117</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1429,7 +1453,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V116</b></div>
+            <div class="chip"><span>Versão</span><b>V117</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1581,7 +1605,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V116 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v116.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V117 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v117.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1834,8 +1858,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V116";
-        var APP_VERSION_FILE = "v116";
+        var APP_VERSION = "V117";
+        var APP_VERSION_FILE = "v117";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2045,6 +2069,102 @@
             }
           }
           return o;
+        }
+        function addDaysIso(iso, n){ var p = String(iso || "").split("-"); if (p.length !== 3) return iso; var dt = new Date(+p[0], +p[1] - 1, +p[2] + (n || 0)); return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+        function isoFromMs(ms){ var dt = new Date(ms); return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0") + "T" + String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0"); }
+        function isoFromAbs(dateStr, absMin){ return addDaysIso(dateStr, Math.floor(absMin / 1440)) + "T" + fmtClock(absMin % 1440); }
+        /* Fim de um turno em ISO "AAAA-MM-DDTHH:MM": a saida de um turno
+           da noite cai no dia seguinte. */
+        function shiftEndIso(dateStr, inTime, outTime){ if (!dateStr || !inTime || !outTime) return ""; return (isOvernight(inTime, outTime) ? nextDayIso(dateStr) : dateStr) + "T" + outTime; }
+        /* ---------- (V117) Turnos extras do dia ----------
+           O turno principal continua como esta; cada turno extra e um
+           {inTime, outTime, breakIn, breakOut} em "HH:MM". So vale o
+           turno com entrada E saida preenchidas — o resto nao conta e
+           nao e gravado no dia. Os segmentos sao convertidos para
+           minutos absolutos desde as 00:00 da data da tela (a saida de
+           um turno da noite ganha +24h, como no turno principal) e ordenados pelo
+           inicio, para o TAC liquido, os intervalos e os descansos
+           somarem todos os turnos do dia. */
+        var extraShifts = [];
+        function validExtraShifts(list){
+          return (list || []).filter(function(x){ return x && x.inTime && x.outTime; }).map(function(x){
+            return { inTime:x.inTime, outTime:x.outTime, breakIn:x.breakIn || "", breakOut:x.breakOut || "" };
+          });
+        }
+        function buildShiftSegments(list){
+          var segs = [];
+          (list || []).forEach(function(t){
+            if (!t || !t.inTime || !t.outTime) return;
+            var sh = shiftTimes(timeToMin(t.inTime), timeToMin(t.outTime), timeToMin(t.breakIn), timeToMin(t.breakOut));
+            var bKnown = sh.breakInMin != null && sh.breakOutMin != null;
+            var bMin = bKnown ? Math.max(0, sh.breakOutMin - sh.breakInMin) : 0;
+            segs.push({ inAbs:sh.inMin, outAbs:sh.outMin, breakInAbs:sh.breakInMin, breakOutAbs:sh.breakOutMin,
+              breakMin:bMin, breakKnown:bKnown, netMin:Math.max(0, sh.outMin - sh.inMin - bMin), overnight:sh.overnight,
+              inTime:t.inTime, outTime:t.outTime });
+          });
+          segs.sort(function(a, b){ return a.inAbs - b.inAbs; });
+          return segs;
+        }
+        function tacFromSegments(segs, lastEndStr, dateStr){
+          var p = { breakMin:0, breakKnown:false, restMin:null, retIso:null, tac:0, tacKnown:false,
+            inMin:null, outMin:null, breakInMin:null, breakOutMin:null, overnight:false, heStartAbs:null, heEndAbs:null };
+          if (!segs.length) return p;
+          p.tacKnown = true;
+          p.inMin = segs[0].inAbs; p.outMin = segs[segs.length - 1].outAbs;
+          p.breakInMin = segs[0].breakInAbs; p.breakOutMin = segs[0].breakOutAbs;
+          p.overnight = segs.some(function(s){ return s.overnight; });
+          var minBreak = null;
+          segs.forEach(function(s){
+            p.tac += s.netMin;
+            if (s.breakKnown){ p.breakKnown = true; if (minBreak == null || s.breakMin < minBreak) minBreak = s.breakMin; }
+          });
+          p.breakMin = minBreak == null ? 0 : minBreak;
+          /* Descansos: do fim do ultimo turno ate o 1o segmento, e entre
+             segmentos. Turnos sobrepostos valem 0 de descanso. O "pode
+             voltar" e o fim do turno anterior ao menor descanso + 11h. */
+          var rests = [];
+          if (lastEndStr && dateStr){
+            var start = new Date(dateStr + "T" + fmtClock(segs[0].inAbs) + ":00");
+            var last = new Date(lastEndStr);
+            var diff = Math.round((start - last) / 60000);
+            if (!isNaN(diff) && diff >= 0) rests.push({ min:diff, retMs:last.getTime() + TAC_INTER_MIN * 60000 });
+          }
+          for (var i = 1; i < segs.length; i++){
+            rests.push({ min:Math.max(0, segs[i].inAbs - segs[i - 1].outAbs), retAbs:segs[i - 1].outAbs + TAC_INTER_MIN });
+          }
+          if (rests.length){
+            var best = rests[0];
+            rests.forEach(function(x){ if (x.min < best.min) best = x; });
+            p.restMin = best.min;
+            if (best.retMs != null) p.retIso = isoFromMs(best.retMs);
+            else if (best.retAbs != null) p.retIso = isoFromAbs(dateStr, best.retAbs);
+          }
+          /* Periodo da HE: caminha os segmentos acumulando o liquido;
+             quando chega a 8h, marca o instante — antes do intervalo do
+             segmento, ou depois dele. Termina no fim do ultimo segmento. */
+          if (p.tac > TAC_HE_MIN){
+            var acc = 0;
+            for (var j = 0; j < segs.length; j++){
+              var s = segs[j];
+              if (acc + s.netMin >= TAC_STD_MIN){
+                var need = TAC_STD_MIN - acc;
+                var beforeBreak = (s.breakInAbs != null && s.breakOutAbs != null) ? Math.max(0, s.breakInAbs - s.inAbs) : s.netMin;
+                p.heStartAbs = (need <= beforeBreak) ? s.inAbs + need : s.breakOutAbs + (need - beforeBreak);
+                break;
+              }
+              acc += s.netMin;
+            }
+            if (p.heStartAbs != null) p.heEndAbs = segs[segs.length - 1].outAbs;
+          }
+          return p;
+        }
+        /* Texto do turno com todos os turnos do dia (principal + extras
+           validos), para o PDF, a previa e o Copiar resumo. */
+        function shiftTurnoText(t, sep, dash){ return (t.inTime || dash) + sep + (t.outTime || dash) + (isOvernight(t.inTime, t.outTime) ? " (dia seguinte)" : ""); }
+        function dayTurnoText(d, sep, dash){
+          var parts = [shiftTurnoText({ inTime:d.inTime, outTime:d.outTime }, sep, dash)];
+          validExtraShifts(d.extraShifts || []).forEach(function(x){ parts.push(shiftTurnoText(x, sep, dash)); });
+          return parts.join(" + ");
         }
 
         /* ---------- Data e hora sempre em pt-BR, 24h (correção V52) ----------
@@ -3009,7 +3129,7 @@
           var parts = [];
           services.forEach(function(s){ parts.push(s.qty + ":" + s.ups); });
           return parts.join(",") + "|" + maneuvers.join(",") + "|" +
-            $("fIn").value + "|" + $("fOut").value + "|" + $("fBreakIn").value + "|" + $("fBreakOut").value + "|" +
+            $("fIn").value + "|" + $("fOut").value + "|" + $("fBreakIn").value + "|" + $("fBreakOut").value + "|" + JSON.stringify(validExtraShifts(extraShifts)) + "|" +
             $("fLastEnd").value + "|" + dateInput.value + "|" + teamSel.value + "|" +
             goalSettings.general + "|" + JSON.stringify(goalSettings.byTeam);
         }
@@ -3028,23 +3148,23 @@
           var manUps = manMin/10;
           var totalUps = svcUps + manUps;
           var totalQty = qty + manCount;
-          var inM = timeToMin($("fIn").value), outM = timeToMin($("fOut").value);
-          var bIn = timeToMin($("fBreakIn").value), bOut = timeToMin($("fBreakOut").value);
-          var sh = shiftTimes(inM, outM, bIn, bOut);
-          var breakMin = (sh.breakInMin!=null && sh.breakOutMin!=null) ? Math.max(0, sh.breakOutMin-sh.breakInMin) : 0;
-          var tac = (sh.inMin!=null && sh.outMin!=null) ? Math.max(0, sh.outMin-sh.inMin-breakMin) : 0;
-          var restMin = null;
-          if ($("fLastEnd").value && dateInput.value && $("fIn").value){
-            var start = new Date(dateInput.value+"T"+$("fIn").value+":00");
-            var last = new Date($("fLastEnd").value);
-            var diff = Math.round((start-last)/60000);
-            if (!isNaN(diff) && diff>=0) restMin = diff;
-          }
+          var segs = buildShiftSegments([{ inTime:$("fIn").value, outTime:$("fOut").value, breakIn:$("fBreakIn").value, breakOut:$("fBreakOut").value }].concat(validExtraShifts(extraShifts)));
+          var tacParts = tacFromSegments(segs, $("fLastEnd").value, dateInput.value);
+          /* Chip "Intervalo": soma dos intervalos de todos os turnos.
+             A intrajornada usa o MENOR intervalo (tacParts.breakMin),
+             que vai em intraBreakMin para o tacViolationsFor. */
+          var breakMin = 0;
+          segs.forEach(function(s){ breakMin += s.breakMin; });
+          var tac = tacParts.tac;
+          var restMin = tacParts.restMin;
+          var nightOut = "";
+          segs.forEach(function(s){ if (s.overnight) nightOut = s.outTime; });
           var goal = currentGoal();
           return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
                    totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
-                   breakKnown:(bIn!=null && bOut!=null), tacKnown:(inM!=null && outM!=null),
-                   inMin:sh.inMin, outMin:sh.outMin, breakInMin:sh.breakInMin, breakOutMin:sh.breakOutMin, overnight:sh.overnight, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
+                   breakKnown:tacParts.breakKnown, tacKnown:tacParts.tacKnown, intraBreakMin:tacParts.breakMin,
+                   heStartAbs:tacParts.heStartAbs, heEndAbs:tacParts.heEndAbs, retIso:tacParts.retIso, nightOut:nightOut,
+                   inMin:tacParts.inMin, outMin:tacParts.outMin, breakInMin:tacParts.breakInMin, breakOutMin:tacParts.breakOutMin, overnight:tacParts.overnight, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
                    metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps };
         }
         /* ---------- (V110) Tipos de Violação de TAC ----------
@@ -3063,7 +3183,7 @@
         function tacBrDate(iso){ var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
         function tacViolationsFor(o){
           var out = [];
-          var b = o.breakMin, r = o.restMin, t = o.tac;
+          var b = (o.intraBreakMin != null ? o.intraBreakMin : o.breakMin), r = o.restMin, t = o.tac;
           out.push({ key:"intra", name:"TAC Intrajornada",
             status: !o.breakKnown ? "na" : (b < TAC_INTRA_MIN ? "bad" : "ok"),
             hl: (!o.breakKnown || b >= TAC_INTRA_MIN) ? null : fmtMin(b),
@@ -3075,7 +3195,8 @@
              descanso. Na tela, só a hora quando a volta cai no mesmo dia
              do turno; no PDF, sempre com a data. */
           var retDate = null;
-          if (o.lastEndStr){ var ld2 = new Date(o.lastEndStr); if (!isNaN(ld2.getTime())) retDate = new Date(ld2.getTime() + TAC_INTER_MIN * 60000); }
+          if (o.retIso){ var rd = new Date(o.retIso); if (!isNaN(rd.getTime())) retDate = rd; }
+          else if (o.lastEndStr){ var ld2 = new Date(o.lastEndStr); if (!isNaN(ld2.getTime())) retDate = new Date(ld2.getTime() + TAC_INTER_MIN * 60000); }
           var retScreen = "", retPdf = "";
           if (retDate){
             var retIso = retDate.getFullYear() + "-" + String(retDate.getMonth() + 1).padStart(2, "0") + "-" + String(retDate.getDate()).padStart(2, "0");
@@ -3094,20 +3215,25 @@
           /* (V110) Período da hora extra: começa quando completam 8h
              líquidas de trabalho e termina no fim do turno. Serve para
              conferir (e preencher) a data/hora inicial e final da HE. */
-          var heStart = null;
-          if (o.tacKnown && t > TAC_HE_MIN && o.inMin != null && o.outMin != null){
+          /* (V117) Com turnos extras, o periodo da HE ja vem calculado
+             por tacFromSegments (heStartAbs/heEndAbs); o caminho antigo
+             abaixo so fica para quem chama sem os segmentos. */
+          var heStart = null, heEndAbs = null;
+          if (o.heStartAbs != null && o.heEndAbs != null){ heStart = o.heStartAbs; heEndAbs = o.heEndAbs; }
+          else if (o.tacKnown && t > TAC_HE_MIN && o.inMin != null && o.outMin != null){
             if (o.breakInMin != null && o.breakOutMin != null){
               var first = Math.max(0, o.breakInMin - o.inMin);
               heStart = first >= TAC_STD_MIN ? o.inMin + TAC_STD_MIN : o.breakOutMin + (TAC_STD_MIN - first);
             } else heStart = o.inMin + TAC_STD_MIN;
+            heEndAbs = o.outMin;
           }
           /* (V116) Turno da noite: a HE pode começar e terminar depois
              da meia-noite — o relógio volta para 00:00 e a data ganha
              um dia, na tela e no PDF. */
-          var heStartIso = (heStart != null && heStart >= 1440 && o.dateStr) ? nextDayIso(o.dateStr) : o.dateStr;
-          var heEndIso = (o.overnight && o.dateStr) ? nextDayIso(o.dateStr) : o.dateStr;
-          var hePeriod = (heStart != null) ? ("HE das " + fmtClock(heStart % 1440) + " às " + fmtClock(o.outMin % 1440)) : "";
-          var hePdfRow = (heStart != null) ? { label:"HE - início/fim", value: (heStartIso ? tacBrDate(heStartIso) + " " : "") + fmtClock(heStart % 1440) + " ate " + (heEndIso ? tacBrDate(heEndIso) + " " : "") + fmtClock(o.outMin % 1440) } : null;
+          var heStartIso = (heStart != null && o.dateStr) ? addDaysIso(o.dateStr, Math.floor(heStart / 1440)) : o.dateStr;
+          var heEndIso = (heEndAbs != null && o.dateStr) ? addDaysIso(o.dateStr, Math.floor(heEndAbs / 1440)) : o.dateStr;
+          var hePeriod = (heStart != null) ? ("HE das " + fmtClock(heStart % 1440) + " às " + fmtClock(heEndAbs % 1440)) : "";
+          var hePdfRow = (heStart != null) ? { label:"HE - início/fim", value: (heStartIso ? tacBrDate(heStartIso) + " " : "") + fmtClock(heStart % 1440) + " ate " + (heEndIso ? tacBrDate(heEndIso) + " " : "") + fmtClock(heEndAbs % 1440) } : null;
           out.push({ key:"he", name:"TAC HE",
             status: !o.tacKnown ? "na" : (t > TAC_HE_MIN ? "bad" : "ok"),
             hl: (!o.tacKnown || t <= TAC_HE_MIN) ? null : fmtMin(extra) + " de extra",
@@ -3119,22 +3245,11 @@
           return out;
         }
         function tacViolationsFromDay(d){
-          var bIn = timeToMin(d.breakIn), bOut = timeToMin(d.breakOut);
-          var inM = timeToMin(d.inTime), outM = timeToMin(d.outTime);
-          var sh = shiftTimes(inM, outM, bIn, bOut);
-          var breakKnown = bIn != null && bOut != null;
-          var breakMin = breakKnown ? Math.max(0, sh.breakOutMin - sh.breakInMin) : 0;
-          var restMin = null;
-          if (d.lastEnd && d.date && d.inTime){
-            var start = new Date(d.date + "T" + d.inTime + ":00");
-            var last = new Date(d.lastEnd);
-            var diff = Math.round((start - last) / 60000);
-            if (!isNaN(diff) && diff >= 0) restMin = diff;
-          }
-          var tacKnown = inM != null && outM != null;
-          var tacMin = tacKnown ? Math.max(0, sh.outMin - sh.inMin - breakMin) : 0;
-          return tacViolationsFor({ breakMin:breakMin, breakKnown:breakKnown, restMin:restMin, tac:tacMin, tacKnown:tacKnown,
-            inMin:sh.inMin, outMin:sh.outMin, breakInMin:sh.breakInMin, breakOutMin:sh.breakOutMin, overnight:sh.overnight, dateStr:d.date || "", lastEndStr:d.lastEnd || "" });
+          var segs = buildShiftSegments([{ inTime:d.inTime, outTime:d.outTime, breakIn:d.breakIn, breakOut:d.breakOut }].concat(validExtraShifts(d.extraShifts || [])));
+          var p = tacFromSegments(segs, d.lastEnd || "", d.date || "");
+          return tacViolationsFor({ breakMin:p.breakMin, breakKnown:p.breakKnown, restMin:p.restMin, tac:p.tac, tacKnown:p.tacKnown,
+            inMin:p.inMin, outMin:p.outMin, breakInMin:p.breakInMin, breakOutMin:p.breakOutMin, overnight:p.overnight, dateStr:d.date || "", lastEndStr:d.lastEnd || "",
+            heStartAbs:p.heStartAbs, heEndAbs:p.heEndAbs, retIso:p.retIso });
         }
         function fillTacVioList(el, list){
           if (!el) return;
@@ -3217,6 +3332,45 @@
         if (occAddBtn) occAddBtn.addEventListener("click", addOccCollab);
         var occInp = $("occCollabInput");
         if (occInp) occInp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addOccCollab(); } });
+        /* (V117) Turnos extras do dia: cada linha tem os 4 horarios e
+           um × para tirar. A linha so e redesenhada ao adicionar,
+           tirar ou carregar um dia — digitar nao redesenha, para nao
+           perder o foco; o valor vai direto para o array e o calculo
+           usa so os turnos com entrada e saida. */
+        function renderExtraShifts(){
+          var box = $("extraShiftsList"); if (!box) return;
+          box.innerHTML = "";
+          extraShifts.forEach(function(x, idx){
+            var row = document.createElement("div"); row.className = "extra-shift-row";
+            [["Entrada", "inTime"], ["Saída", "outTime"], ["Intervalo começa", "breakIn"], ["Intervalo termina", "breakOut"]].forEach(function(pair){
+              var lab = document.createElement("label"); lab.className = "extra-shift-field";
+              var sp = document.createElement("span"); sp.textContent = pair[0]; lab.appendChild(sp);
+              var inp = document.createElement("input"); inp.type = "text"; inp.lang = "pt-BR"; inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.placeholder = "hh:mm";
+              inp.setAttribute("aria-label", "Turno extra " + (idx + 1) + " - " + pair[0]);
+              installPtBrField(inp, "time");
+              /* O valor so pode ir DEPOIS do installPtBrField: a mascara
+                 redefine .value e inicializa o horario interno pelo
+                 atributo value (vazio aqui) — atribuir antes apagava o
+                 horario na tela, embora o array extraShifts (e o TAC)
+                 continuasse certo. */
+              inp.value = x[pair[1]] || "";
+              inp.addEventListener("input", function(){ x[pair[1]] = inp.value; renderTotals(); scheduleAutoSaveDay(); checkCloseReminder(); });
+              inp.addEventListener("change", function(){ x[pair[1]] = inp.value; scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder(); });
+              lab.appendChild(inp); row.appendChild(lab);
+            });
+            var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn extra-shift-remove"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover turno extra " + (idx + 1));
+            rm.addEventListener("click", function(){ extraShifts.splice(idx, 1); renderExtraShifts(); renderTotals(); scheduleSyncSeed(); scheduleAutoSaveDay(); });
+            row.appendChild(rm); box.appendChild(row);
+          });
+        }
+        var addExtraBtn = $("addExtraShift");
+        if (addExtraBtn) addExtraBtn.addEventListener("click", function(){
+          extraShifts.push({ inTime:"", outTime:"", breakIn:"", breakOut:"" });
+          renderExtraShifts();
+          var box = $("extraShiftsList");
+          var first = box ? box.querySelector(".extra-shift-row:last-child input") : null;
+          if (first) first.focus();
+        });
         /* (V113) Aviso de ocorrência vazia: com violação de TAC no dia
            e a ocorrência vazia, o cartão "Fechar o dia" avisa para
            preencher antes de fechar o dia. A ocorrência conta como vazia
@@ -3250,7 +3404,7 @@
           $("dBreak").textContent = fmtMin(c.breakMin);
           $("dTac").textContent = fmtMin(c.tac);
           $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
-          var nn = $("nightNote"); if (nn){ nn.hidden = !c.overnight; var nt = $("nightNoteTime"); if (nt) nt.textContent = $("fOut").value || ""; }
+          var nn = $("nightNote"); if (nn){ nn.hidden = !c.overnight; var nt = $("nightNoteTime"); if (nt) nt.textContent = c.nightOut || $("fOut").value || ""; }
           $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
           fillTacVioList($("tacVioList"), tacViolationsFor(c));
           updateTacOccWarn(c);
@@ -3485,10 +3639,13 @@
            antigo não apagar o fim do turno mais novo. */
         function autoLastEnd(){
           var prev = (stored && stored.lastTimes && stored.lastTimes.lastEnd) || "";
-          var dt = dateInput.value, out = $("fOut").value;
-          var inM = timeToMin($("fIn").value), outM = timeToMin(out);
-          var endDt = (inM != null && outM != null && outM < inM) ? nextDayIso(dt) : dt;
-          var auto = (out && dt) ? endDt + "T" + out : "";
+          var dt = dateInput.value;
+          var ends = [];
+          var mainEnd = shiftEndIso(dt, $("fIn").value, $("fOut").value);
+          if (mainEnd) ends.push(mainEnd);
+          validExtraShifts(extraShifts).forEach(function(x){ var e = shiftEndIso(dt, x.inTime, x.outTime); if (e) ends.push(e); });
+          var auto = "";
+          ends.forEach(function(e){ if (!auto || e > auto) auto = e; });
           if (auto && (!prev || auto >= prev)) return auto;
           var typed = $("fLastEnd").value;
           if (typed && dt === todayStr() && (!prev || typed >= prev)) return typed;
@@ -3497,7 +3654,7 @@
         function syncSeed(){
           var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
-                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd() },
+                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
                        openGroups: openGroups, lastGroup: lastGroup,
@@ -3902,6 +4059,7 @@
                    leader: $("fLeader").value || "—", auth: authSel.value || "—",
                    inTime: $("fIn").value, outTime: $("fOut").value,
                    breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value,
+                   extraShifts: validExtraShifts(extraShifts),
                    occNumber: $("occNumber").value.trim(), occMotive: $("occMotive").value, occJustification: $("occJustification").value.trim(),
                    occCollaborators: occCollabs.slice(),
                    tacMin: c.tac, breakMin: c.breakMin, goal: c.metaUps,
@@ -3922,7 +4080,7 @@
           }).sort(function(a, b){ return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
           return JSON.stringify([
             d.date || "", d.team || "", d.leader || "", d.auth || "",
-            d.inTime || "", d.outTime || "", d.breakIn || "", d.breakOut || "", d.lastEnd || "",
+            d.inTime || "", d.outTime || "", d.breakIn || "", d.breakOut || "", d.lastEnd || "", JSON.stringify(d.extraShifts || []),
             d.occNumber || "", d.occMotive || "", d.occJustification || "", JSON.stringify(d.occCollaborators || []),
             r2(d.tacMin), r2(d.breakMin), r4(d.totalUps), r2(d.totalMin),
             d.manMin || 0, d.manCount || 0, r4(d.manUps), d.totalQty || 0,
@@ -4053,6 +4211,11 @@
               tacBadge.textContent = "⚠ Violação de TAC";
               left.appendChild(tacBadge);
             }
+            if (validExtraShifts(d.extraShifts || []).length){
+              var contBadge = document.createElement("div"); contBadge.className = "hist-tac-cont";
+              contBadge.textContent = "↪ TAC continuado em outro turno";
+              left.appendChild(contBadge);
+            }
             var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmt(d.totalUps) + " UPS";
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
@@ -4143,6 +4306,7 @@
           $("occMotive").value = d.occMotive || "";
           $("occJustification").value = d.occJustification || "";
           occCollabs = (d.occCollaborators || []).slice(); renderOccCollabs();
+          extraShifts = validExtraShifts(d.extraShifts || []); renderExtraShifts();
           dateInput.value = dateStr; syncWeekday();
           syncSeed(); renderAll();
           return unmatched;
@@ -4176,6 +4340,7 @@
             maneuvers = [0,0,0,0,0]; refreshManobraUi();
             $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
             occCollabs = []; renderOccCollabs();
+            extraShifts = []; renderExtraShifts();
             $("fLastEnd").value = lastShiftEndBefore(today) || "";
             dateInput.value = today; syncWeekday();
             syncSeed(); renderAll();
@@ -4470,7 +4635,7 @@
           lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
-          lines.push("Turno: " + d.inTime + "–" + d.outTime + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : "") + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
+          lines.push("Turno: " + dayTurnoText(d, "–", "") + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
           lines.push("");
           lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
           lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
@@ -4638,7 +4803,7 @@
             infoRow("Equipe", d.team || "— não selecionada —") +
             infoRow("Líder da equipe", d.leader || "—") +
             infoRow("Autorizador TAC", d.auth || "—") +
-            infoRow("Turno", (d.inTime || "—") + " às " + (d.outTime || "—") + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : "")) +
+            infoRow("Turno", dayTurnoText(d, " às ", "—")) +
             infoRow("Intervalo", fmtMin(d.breakMin)) +
             infoRow("TAC líquido", fmtMin(d.tacMin)) +
             infoRow("Tempo produzido", fmtMin(c.totalMin)) +
@@ -4918,7 +5083,7 @@
           infoRowPdf("Equipe", d.team || "- nao selecionada -");
           infoRowPdf("Lider da equipe", d.leader || "-");
           infoRowPdf("Autorizador TAC", d.auth || "-");
-          infoRowPdf("Turno", (d.inTime || "-") + " as " + (d.outTime || "-") + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : ""));
+          infoRowPdf("Turno", dayTurnoText(d, " as ", "-"));
           infoRowPdf("Intervalo", fmtMin(d.breakMin));
           infoRowPdf("TAC liquido", fmtMin(d.tacMin));
           infoRowPdf("Tempo produzido", fmtMin(c.totalMin));
@@ -6803,7 +6968,7 @@
           var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: hist,
                        lastTeam: teamSel.value, lastAuth: authSel.value,
-                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd() },
+                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
                        theme: document.documentElement.getAttribute("data-theme") === "original" ? "original" : "azul",
@@ -6853,6 +7018,7 @@
                    team: String(d.team || ""), leader: d.leader || "—", auth: d.auth || "—",
                    inTime: d.inTime || "", outTime: d.outTime || "",
                    breakIn: d.breakIn || "", breakOut: d.breakOut || "", lastEnd: d.lastEnd || "",
+                   extraShifts: validExtraShifts(d.extraShifts || []),
                    tacMin: num(d.tacMin), breakMin: num(d.breakMin),
                    goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
                    totalUps: num(d.totalUps), totalMin: num(d.totalMin),
@@ -6995,6 +7161,7 @@
                 if (src.lastTimes.breakIn) $("fBreakIn").value = src.lastTimes.breakIn;
                 if (src.lastTimes.breakOut) $("fBreakOut").value = src.lastTimes.breakOut;
                 $("fLastEnd").value = src.lastTimes.lastEnd || "";
+                if (src.lastTimes.extraShifts){ extraShifts = validExtraShifts(src.lastTimes.extraShifts); renderExtraShifts(); }
               }
               if (src.fab && typeof src.fab.x === "number" && typeof src.fab.y === "number"){
                 fabState.x = src.fab.x; fabState.y = src.fab.y;
@@ -7531,7 +7698,7 @@
             categories: categories, history: history,
             goalSettings: goalSettings, maneuvers: maneuvers, closedDay: closedDay,
             lastTeam: teamSel.value, lastAuth: authSel.value,
-            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd() }
+            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) }
           });
           downloadBlobFile(buildBackupText(), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
           services.forEach(function(s){ s.ups = s.originalUps; s.cat = null; s.qty = 0; });
@@ -7554,6 +7721,7 @@
           maneuvers = [0,0,0,0,0];
           refreshManobraUi();
           $("fLastEnd").value = "";
+          extraShifts = []; renderExtraShifts();
           syncSeed();
           renderTeamSelect("");
           renderAuthSelect("");
@@ -7581,6 +7749,7 @@
             $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
             $("fBreakIn").value = s.lastTimes.breakIn; $("fBreakOut").value = s.lastTimes.breakOut;
             $("fLastEnd").value = s.lastTimes.lastEnd;
+            extraShifts = validExtraShifts(s.lastTimes.extraShifts || []); renderExtraShifts();
             syncSeed();
             renderTeamSelect(s.lastTeam || "");
             renderAuthSelect(s.lastAuth || "");
@@ -8020,11 +8189,14 @@
         function lastShiftEndBefore(dateStr){
           var best = "", bestDate = "";
           history.forEach(function(d){
-            if (d && d.date && d.date < dateStr && d.outTime){
-              var dIn = timeToMin(d.inTime), dOut = timeToMin(d.outTime);
-              var endDate = (dIn != null && dOut != null && dOut < dIn) ? nextDayIso(d.date) : d.date;
-              var v = endDate + "T" + d.outTime;
-              if (!best || d.date > bestDate){ best = v; bestDate = d.date; }
+            if (d && d.date && d.date < dateStr){
+              var ends = [];
+              var mainEnd = shiftEndIso(d.date, d.inTime, d.outTime);
+              if (mainEnd) ends.push(mainEnd);
+              validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = shiftEndIso(d.date, x.inTime, x.outTime); if (e) ends.push(e); });
+              var v = "";
+              ends.forEach(function(e){ if (!v || e > v) v = e; });
+              if (v && (!best || d.date > bestDate)){ best = v; bestDate = d.date; }
             }
           });
           if (best) return best;
@@ -8045,6 +8217,8 @@
           if (vOut) $("fOut").value = vOut;
           if (vBIn) $("fBreakIn").value = vBIn;
           if (vBOut) $("fBreakOut").value = vBOut;
+          extraShifts = validExtraShifts((lt && lt.extraShifts) || (lastDay && lastDay.extraShifts) || []);
+          renderExtraShifts();
           var vLastEnd = lastShiftEndBefore(todayStr());
           if (vLastEnd && !$("fLastEnd").value) $("fLastEnd").value = vLastEnd;
         })();
