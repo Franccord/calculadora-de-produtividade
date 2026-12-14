@@ -321,7 +321,6 @@
       .svc-total b{ color:var(--ink); font-size:.95rem; }
       .svc.zero{ opacity:.8; }
       .svc.has{ background:linear-gradient(to right, var(--teal-soft), transparent 75%); border-radius:8px; padding-left:8px; padding-right:8px; }
-      .freq-badge{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--sky-strong); color:#fff; font-size:.8rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; }
       .month-box{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface); }
       .month-box h3{ font-size:1rem; margin-bottom:8px; text-transform:capitalize; }
       .month-nums{ display:flex; flex-wrap:wrap; gap:10px; }
@@ -626,12 +625,6 @@
       @media (prefers-color-scheme: dark){ .backup-reminder{ background:#3a2a12; color:#f5c98a; } }
       .backup-reminder[hidden]{ display:none !important; }
       .backup-reminder .btn{ flex:0 0 auto; }
-      /* ---------- Serviços mais usados fixados no topo da Calculadora (V48) ---------- */
-      .freq-box{ border:2px solid var(--sky-strong); border-radius:14px; margin-top:12px; padding:4px 12px 8px; background:var(--sky-soft); }
-      .freq-box h3{ font-size:1rem; font-weight:800; color:var(--sky-dark); margin:10px 0 0; }
-      .freq-box .svc{ border-bottom-color:var(--sky-border); }
-      body.field-mode .freq-box{ border-color:#ffd60a; background:#000; }
-      body.field-mode .freq-box h3{ color:#ffd60a; }
 
       /* Cartões movidos para "Relatórios e ajustes" perdem a moldura própria
          dentro do cartão da aba — viram blocos da mesma página. */
@@ -1048,7 +1041,7 @@
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os serviços ficam organizados em grupos por categoria — você escolhe a categoria de cada serviço na aba Tabelas e pode criar ou remover categorias lá. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”. Toque na estrela ★ de um serviço para favoritar; com “Favoritos” ligado, só os favoritos aparecem na Calculadora.</p></details>
+          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os serviços ficam organizados em grupos por categoria — você escolhe a categoria de cada serviço na aba Tabelas e pode criar ou remover categorias lá. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Toque na estrela ★ de um serviço para favoritar; com “Favoritos” ligado, só os favoritos aparecem na Calculadora.</p></details>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -1078,7 +1071,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V103</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V104</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1346,7 +1339,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V103</b></div>
+            <div class="chip"><span>Versão</span><b>V104</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1494,7 +1487,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V103 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v103.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V104 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v104.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1744,8 +1737,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V103";
-        var APP_VERSION_FILE = "v103";
+        var APP_VERSION = "V104";
+        var APP_VERSION_FILE = "v104";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2417,7 +2410,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V103) ---------- */
+        /* ---------- serviços por grupo (V32, V104) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2433,7 +2426,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V103: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V104: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -2471,7 +2464,7 @@
         /* (V52-10) Em vez de redesenhar a lista inteira a cada toque
            (renderAll), cada linha registra aqui a sua função de
            atualização: mudar uma quantidade atualiza só as linhas daquele
-           serviço (a da caixa "Mais usados" e a do grupo), os selos dos
+           serviço (a do grupo, ou a da busca), os selos dos
            grupos e o placar. */
         var svcRowUpdaters = {};
         function updateGroupBadges(openGroupName){
@@ -2505,13 +2498,12 @@
           /* (V53) Lançar serviço nunca tira o botão flutuante da tela. */
           if (fabEnsureVisible) fabEnsureVisible();
         }
-        function buildSvcRow(s, topNames, inSearch){
+        function buildSvcRow(s, inSearch){
           var row = document.createElement("div");
           row.className = "svc" + (s.qty>0 ? " has" : " zero");
           var left = document.createElement("div");
           left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
           left.querySelector(".svc-name").textContent = s.name;
-          if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; left.querySelector(".svc-name").appendChild(badge); }
           /* (V99) Estrela de favorito: toca para favoritar ou tirar dos favoritos. */
           var favBtn = document.createElement("button");
           favBtn.type = "button"; favBtn.className = "fav-star" + (isFav(s.name) ? " on" : "");
@@ -2549,8 +2541,7 @@
              confirmar a quantidade (aplica o valor digitado e atualiza
              placar, selos e ranking, via afterQtyChange) e sai do campo
              (blur fecha o teclado). Vale para TODAS as linhas de
-             serviço — grupos, resultados da busca e caixa "Mais
-             usados" — porque todas são criadas por esta mesma função
+             serviço — grupos e resultados da busca — porque todas são criadas por esta mesma função
              buildSvcRow. Aceita e.key "Enter" e, como reserva para
              teclados/WebViews que não preenchem e.key, o código 13;
              ignora o Enter que só confirma uma composição de teclado
@@ -2573,21 +2564,6 @@
           svcRowUpdaters = {};
           svcList.innerHTML = "";
           var shown = 0;
-          var freq = {};
-          history.forEach(function(d){ (d.items || []).forEach(function(it){ freq[it.name] = (freq[it.name] || 0) + (it.qty || 0); }); });
-          var topNames = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
-            .sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); })
-            .filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
-          if (!q && !favOnly && topNames.length){
-            var freqBox = document.createElement("div"); freqBox.className = "freq-box";
-            var freqTitle = document.createElement("h3"); freqTitle.textContent = "Mais usados — acesso rápido";
-            freqBox.appendChild(freqTitle);
-            topNames.forEach(function(nm){
-              var sv = services.filter(function(x){ return x.name === nm; })[0];
-              if (sv){ shown++; freqBox.appendChild(buildSvcRow(sv, topNames, false)); }
-            });
-            svcList.appendChild(freqBox);
-          }
           /* (V100) Com "Favoritos" ligado, a Calculadora mostra os
              favoritos numa lista simples, sem grupos, na ordem da
              tela de Favoritos. */
@@ -2597,7 +2573,7 @@
               if (!sv) return;
               if (q && sv.name.toLowerCase().indexOf(q) === -1) return;
               shown++;
-              svcList.appendChild(buildSvcRow(sv, topNames, !!q));
+              svcList.appendChild(buildSvcRow(sv, !!q));
             });
           }
           SVC_GROUPS.forEach(function(gname){
@@ -2629,7 +2605,7 @@
             var body = document.createElement("div"); body.className = "svc-group-body";
             members.forEach(function(s){
               shown++;
-              body.appendChild(buildSvcRow(s, topNames, !!q));
+              body.appendChild(buildSvcRow(s, !!q));
             });
             group.appendChild(body);
             svcList.appendChild(group);
