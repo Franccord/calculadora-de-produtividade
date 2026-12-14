@@ -739,6 +739,18 @@
       .edit-banner[hidden]{ display:none; }
       .archive-zone{ margin-top:12px; border:2px solid var(--sky-border); background:var(--sky-soft); border-radius:12px; padding:10px 12px; }
       .archive-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:8px; }
+      .cal-wrap{ margin:0 0 14px; }
+      .cal-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+      .cal-head b{ font-size:1rem; text-transform:capitalize; }
+      .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+      .cal-dow{ text-align:center; font-size:.72rem; font-weight:700; color:var(--muted); padding:2px 0; }
+      .cal-day{ min-height:46px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:.8rem; line-height:1.25; padding:4px 2px; cursor:default; }
+      .cal-day small{ display:block; font-size:.68rem; font-weight:700; color:var(--muted); }
+      .cal-day.has{ background:var(--sky-soft); border-color:var(--sky-border); cursor:pointer; font-weight:700; }
+      .cal-day.has small{ color:var(--sky-dark); }
+      .cal-day.today{ outline:2px solid var(--sky-strong); outline-offset:1px; }
+      .cal-day:disabled{ opacity:.55; }
+      .cal-day.empty{ visibility:hidden; }
       .danger-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#b91c1c; margin-bottom:8px; }
       .btn.danger-solid{ background:#b91c1c; border-color:#b91c1c; color:#ffffff; }
       .btn.danger-solid:active{ transform:scale(.98); }
@@ -1025,7 +1037,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V93</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V94</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1081,7 +1093,7 @@
             <p class="meta-ups-detail" id="upsMetaDetail">0,00 de 42 UPS pelos serviços executados · faltam 42,00 UPS</p>
             <div class="goal-edit">
               <p class="goal-edit-title">Meta de UPS</p>
-              <p class="goal-edit-sub">Meta geral do dia, ou uma meta diferente só para a equipe selecionada.</p>
+              <p class="goal-edit-sub">Meta geral do dia, uma meta diferente só para a equipe selecionada, ou a meta do mês — que aparece no relatório mensal.</p>
               <div class="goal-row">
                 <label class="field"><span>Meta geral (UPS por dia)</span><input type="number" id="goalGeneral" min="1" step="0.5" inputmode="decimal" aria-label="Meta geral de UPS por dia" /></label>
                 <button class="btn teal" id="saveGoalGeneral" type="button">Salvar meta geral</button>
@@ -1090,6 +1102,10 @@
                 <label class="field"><span id="goalTeamLabel">Meta da equipe selecionada (UPS por dia)</span><input type="number" id="goalTeam" min="1" step="0.5" inputmode="decimal" placeholder="Em branco = usa a meta geral" aria-label="Meta de UPS por dia da equipe selecionada" /></label>
                 <button class="btn teal" id="saveGoalTeam" type="button">Salvar meta da equipe</button>
                 <button class="btn" id="clearGoalTeam" type="button">Usar a meta geral</button>
+              </div>
+              <div class="goal-row">
+                <label class="field"><span>Meta do mês (UPS)</span><input type="number" id="goalMonth" min="1" step="1" inputmode="decimal" placeholder="Em branco = sem meta do mês" aria-label="Meta de UPS do mês" /></label>
+                <button class="btn teal" id="saveGoalMonth" type="button">Salvar meta do mês</button>
               </div>
               <p class="goal-edit-now" id="goalNow">Meta em uso hoje: 42 UPS.</p>
             </div>
@@ -1163,6 +1179,15 @@
           <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Para uma cópia fora do navegador, baixe o arquivo atualizado ou o CSV do histórico na aba Relatórios.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
+          <div class="cal-wrap" id="calWrap">
+            <div class="cal-head">
+              <button class="btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+              <b id="calLabel"></b>
+              <button class="btn" id="calNext" type="button" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="cal-grid" id="calGrid" role="grid" aria-label="Calendário do histórico"></div>
+            <p class="sub" style="margin:8px 0 0">Toque num dia com UPS para ir até ele no histórico.</p>
+          </div>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
         </div>
@@ -1268,7 +1293,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V93</b></div>
+            <div class="chip"><span>Versão</span><b>V94</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1383,7 +1408,7 @@
         <div class="setting-block" id="ajGoalBlock">
           <div class="setting-block-head">
             <span class="setting-label">Meta de UPS</span>
-            <details class="more-info qmark"><summary aria-label="Detalhe da meta de UPS">?</summary><p>Meta geral do dia ou uma meta diferente só para a equipe selecionada — a da equipe vale mais que a geral. O padrão de fábrica é 42 UPS.</p></details>
+            <details class="more-info qmark"><summary aria-label="Detalhe da meta de UPS">?</summary><p>Meta geral do dia ou uma meta diferente só para a equipe selecionada — a da equipe vale mais que a geral. O padrão de fábrica é 42 UPS. A meta do mês aparece no relatório mensal.</p></details>
           </div>
           <div id="relGoalSlot"></div>
         </div>
@@ -1412,11 +1437,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v93.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v94.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1638,7 +1663,7 @@
            padrão. Há uma meta geral editável e, se quiser, uma meta
            diferente por equipe — a da equipe vale mais que a geral.
            Tudo fica guardado junto do restante do banco (syncSeed). */
-        var goalSettings = { general: META_UPS, byTeam: {} };
+        var goalSettings = { general: META_UPS, byTeam: {}, month: 0 };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -1648,6 +1673,7 @@
           var src = (storedG && storedG.goalSettings) || (seed && seed.goalSettings) || null;
           if (!src) return;
           if (isFinite(src.general) && src.general > 0) goalSettings.general = Number(src.general);
+          if (isFinite(src.month) && src.month > 0) goalSettings.month = Number(src.month);
           if (src.byTeam && typeof src.byTeam === "object"){
             Object.keys(src.byTeam).forEach(function(k){
               var v = Number(src.byTeam[k]);
@@ -1663,8 +1689,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V93";
-        var APP_VERSION_FILE = "v93";
+        var APP_VERSION = "V94";
+        var APP_VERSION_FILE = "v94";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2315,7 +2341,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V93) ---------- */
+        /* ---------- serviços por grupo (V32, V94) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2331,7 +2357,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V93: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V94: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3352,6 +3378,7 @@
         function renderHistory(){
           renderDbStatus();
           if (!viewRendered.hist) return;
+          renderCalendar();
           var box = $("histList");
           var mBox = $("monthSummary");
           if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda. Salve o primeiro dia para começar o histórico.</p>' + SAVE_FIRST_HTML; wireSaveFirstButtons(box); if (mBox) mBox.innerHTML = ""; renderChart(); renderMonthlyReport(); return; }
@@ -3527,6 +3554,69 @@
           if (!saved) return true;
           return daySignature(saved) !== daySignature(cur);
         }
+        /* (V94) Calendário do histórico: o mês numa grade, com o total
+           de UPS de cada dia; tocar num dia com UPS rola até o cartão
+           dele no histórico e pisca o cartão. */
+        var calMonth = todayStr().slice(0, 7);
+        function calShift(delta){
+          var y = parseInt(calMonth.slice(0, 4), 10), m = parseInt(calMonth.slice(5, 7), 10) - 1 + delta;
+          var d = new Date(y, m, 1);
+          calMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+          renderCalendar();
+        }
+        function renderCalendar(){
+          var grid = $("calGrid"); if (!grid) return;
+          var lab = $("calLabel");
+          if (lab) lab.textContent = new Date(calMonth + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+          var totals = {};
+          history.forEach(function(d){ var dt = d.date || ""; if (dt.slice(0, 7) === calMonth) totals[dt] = (totals[dt] || 0) + (d.totalUps || 0); });
+          grid.innerHTML = "";
+          ["D", "S", "T", "Q", "Q", "S", "S"].forEach(function(w){
+            var h = document.createElement("div"); h.className = "cal-dow"; h.textContent = w; grid.appendChild(h);
+          });
+          var first = new Date(calMonth + "-01T12:00:00");
+          var startDow = first.getDay();
+          var daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+          var todayKey = todayStr();
+          for (var i = 0; i < startDow; i++){
+            var ph = document.createElement("div"); ph.className = "cal-day empty"; grid.appendChild(ph);
+          }
+          for (var day = 1; day <= daysInMonth; day++){
+            var key = calMonth + "-" + String(day).padStart(2, "0");
+            var cell = document.createElement("button"); cell.type = "button"; cell.className = "cal-day";
+            var num = document.createElement("span"); num.textContent = String(day); cell.appendChild(num);
+            var tot = totals[key] || 0;
+            if (tot > 0){
+              cell.classList.add("has");
+              var sm = document.createElement("small"); sm.textContent = fmt(tot); cell.appendChild(sm);
+              cell.setAttribute("aria-label", "Dia " + key.split("-").reverse().join("/") + ": " + fmt(tot) + " UPS. Toque para ir até o dia no histórico.");
+              (function(k){
+                cell.addEventListener("click", function(){
+                  var dtTxt = new Date(k + "T12:00:00").toLocaleDateString("pt-BR");
+                  var cards = document.querySelectorAll("#histList .day");
+                  for (var j = 0; j < cards.length; j++){
+                    var b = cards[j].querySelector("b");
+                    if (b && b.textContent.indexOf(dtTxt) === 0){
+                      var card = cards[j];
+                      card.scrollIntoView({ behavior:"smooth", block:"start" });
+                      card.classList.add("rel-flash");
+                      setTimeout(function(){ card.classList.remove("rel-flash"); }, 1800);
+                      return;
+                    }
+                  }
+                });
+              })(key);
+            } else {
+              cell.disabled = true;
+              cell.setAttribute("aria-label", "Dia " + key.split("-").reverse().join("/") + ": sem lançamentos.");
+            }
+            if (key === todayKey) cell.classList.add("today");
+            grid.appendChild(cell);
+          }
+        }
+        var calPrevBtn = $("calPrev"), calNextBtn = $("calNext");
+        if (calPrevBtn) calPrevBtn.addEventListener("click", function(){ calShift(-1); });
+        if (calNextBtn) calNextBtn.addEventListener("click", function(){ calShift(1); });
         $("repeatDay").addEventListener("click", function(){
           if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
           var d = history[history.length-1];
@@ -4241,8 +4331,11 @@
           if (now){
             now.textContent = "Meta em uso hoje: " + fmtGoal(currentGoal()) + " UPS" +
               (teamOwnGoal(team) > 0 ? " — meta própria da equipe " + team + "." :
-               " — meta geral" + (team ? " (a equipe " + team + " não tem meta própria)." : "."));
+               " — meta geral" + (team ? " (a equipe " + team + " não tem meta própria)." : ".")) +
+              (goalSettings.month > 0 ? " · Meta do mês: " + fmtGoal(goalSettings.month) + " UPS." : "");
           }
+          var mIn = $("goalMonth");
+          if (mIn && document.activeElement !== mIn) mIn.value = goalSettings.month > 0 ? goalSettings.month : "";
         }
         function parseGoalValue(v){
           var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
@@ -4255,6 +4348,21 @@
           goalSettings.general = v;
           syncSeed(); renderTotals();
           toast("Meta geral salva: " + fmtGoal(v) + " UPS por dia.");
+        });
+        var saveGoalMonthBtn = $("saveGoalMonth");
+        if (saveGoalMonthBtn) saveGoalMonthBtn.addEventListener("click", function(){
+          var raw = String($("goalMonth").value || "").trim();
+          if (!raw){
+            goalSettings.month = 0;
+            syncSeed(); renderGoalUi(); renderMonthlyReport();
+            toast("Meta do mês removida.");
+            return;
+          }
+          var v = parseGoalValue(raw);
+          if (v == null){ toast("Digite uma meta do mês maior que zero."); return; }
+          goalSettings.month = v;
+          syncSeed(); renderGoalUi(); renderMonthlyReport();
+          toast("Meta do mês salva: " + fmtGoal(v) + " UPS.");
         });
         var saveGoalTeamBtn = $("saveGoalTeam");
         if (saveGoalTeamBtn) saveGoalTeamBtn.addEventListener("click", function(){
@@ -5122,6 +5230,49 @@
             ? "Modo atual: Individual — cada dia salvo do mês aparece separadamente, dia a dia."
             : "Modo atual: Por equipe — totais do mês somados por equipe, em ranking; só somam os dias com o prefixo completo da equipe exatamente igual.";
         }
+        /* (V94) Meta do mês: um alvo de UPS para o mês inteiro, que
+           aparece no relatório mensal (tela, CSV e PDF). No mês atual
+           mostra também quanto falta por dia nos dias que restam. */
+        function monthGoalProgress(key, totUps){
+          var goal = goalSettings.month || 0;
+          if (!(goal > 0)) return null;
+          var remaining = Math.max(0, goal - (totUps || 0));
+          var daysLeft = 0;
+          if (key === todayStr().slice(0, 7)){
+            var now = new Date();
+            daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+          }
+          return { goal: goal, pct: (totUps || 0) / goal * 100, remaining: remaining,
+                   daysLeft: daysLeft, done: (totUps || 0) >= goal };
+        }
+        function monthGoalText(p){
+          var t = fmt(p.pct, 1) + "% da meta do mês de " + fmtGoal(p.goal) + " UPS";
+          if (p.done) return t + " — meta do mês batida!";
+          t += " · faltam " + fmt(p.remaining) + " UPS";
+          if (p.daysLeft > 0) t += " · precisa de " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + (p.daysLeft === 1 ? " dia restante" : " dias restantes") + " do mês";
+          return t;
+        }
+        function appendMonthGoalRow(box, key, totUps){
+          var p = monthGoalProgress(key, totUps);
+          if (!p) return;
+          box.appendChild(rankRow({
+            cls: "rank-row month-total-row",
+            name: "Meta do mês",
+            width: Math.min(100, Math.max(2, p.pct)),
+            value: fmt(p.pct, 1) + "% da meta",
+            detail: monthGoalText(p)
+          }));
+        }
+        function monthGoalCsvLine(key, totUps){
+          var p = monthGoalProgress(key, totUps);
+          if (!p) return "";
+          return csvRow(["META DO MÊS", fmtGoal(p.goal) + " UPS", "Alcançado: " + fmt(totUps || 0) + " UPS", fmt(p.pct, 1) + "%", "Faltam: " + fmt(p.remaining) + " UPS" + (p.daysLeft > 0 ? " · " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + " dias restantes" : "")]);
+        }
+        function monthGoalPdfLine(key, totUps){
+          var p = monthGoalProgress(key, totUps);
+          if (!p) return null;
+          return { t:"Meta do mês: " + fmt(totUps || 0) + " de " + fmtGoal(p.goal) + " UPS (" + fmt(p.pct, 1) + "%)" + (p.done ? " — meta do mês batida!" : " · faltam " + fmt(p.remaining) + " UPS" + (p.daysLeft > 0 ? " · " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + " dias restantes do mês" : "")), size:11, bold:true, gap:6 };
+        }
         function renderMonthlyReport(){
           var box = $("monthReport"); if (!box) return;
           if (!viewRendered.relatorios && !viewRendered.hist) return;
@@ -5167,6 +5318,7 @@
               row.appendChild(nm); row.appendChild(bar); row.appendChild(val); row.appendChild(det);
               box.appendChild(row);
             });
+            appendMonthGoalRow(box, key, iTotUps);
             return;
           }
           var rows = monthlyTeamRows(key);
@@ -5205,6 +5357,7 @@
           }));
           /* (V80) Totais por localidade no mês, depois do total geral. */
           appendLocalityBlock(box, localityRows(monthlyIndividualRows(key), totUps), totUps, "Totais por localidade", "do mês");
+          appendMonthGoalRow(box, key, totUps);
         }
         var monthPickEl = $("monthPick");
         if (monthPickEl) monthPickEl.addEventListener("change", renderMonthlyReport);
@@ -5224,6 +5377,7 @@
               dLines.push(csvRow([d.date || "", d.weekday || "", d.team || "", (d.leader && d.leader !== "—") ? d.leader : "", (d.auth && d.auth !== "—") ? d.auth : "", d.inTime || "", d.outTime || "", fmt(d.totalUps || 0), fmt(d.totalMin || 0, 1), String(d.totalQty || 0), fmtGoal(dGoal), fmt((d.totalUps || 0) / dGoal * 100, 1) + "%"]));
             });
             dLines.push(csvRow(["", "", "TOTAL DO MÊS", "", "", "", "", fmt(dTot), "", String(dRows.reduce(function(a, d){ return a + (d.totalQty || 0); }, 0)), "", ""]));
+            var dGoalLine = monthGoalCsvLine(key, dTot); if (dGoalLine) dLines.push(dGoalLine);
             dLines.push("");
             dLines.push(csvRow([SIGNATURE]));
             return "\ufeff" + dLines.join("\r\n");
@@ -5241,6 +5395,7 @@
             csvLocRows.forEach(function(lr){ lines.push(csvRow(localityCsvRow(lr))); });
           }
           lines.push(csvRow(["", "TOTAL DO MÊS (todas as equipes)", "", String(rows.reduce(function(a, r){ return a + r.days; }, 0)), fmt(totUps), "", "", "", ""]));
+          var tGoalLine = monthGoalCsvLine(key, totUps); if (tGoalLine) lines.push(tGoalLine);
           lines.push("");
           lines.push(csvRow([SIGNATURE]));
           return "\ufeff" + lines.join("\r\n");
@@ -5349,6 +5504,7 @@
               { t:"Cada dia salvo do mês listado separadamente, dia a dia, sem somar por equipe.", size:9.5, color:[92,106,99] },
               { t:"Total do mês: " + fmt(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + " · média de " + fmt(dTotUps / dRows.length) + " UPS/dia · " + dTotQty + " serviços", size:11, bold:true, gap:6 }
             ];
+            var dGoalLine = monthGoalPdfLine(key, dTotUps); if (dGoalLine) dLines.push(dGoalLine);
             dRows.forEach(function(d, i){
               var dGoal = (d.goal > 0) ? d.goal : META_UPS;
               var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
@@ -5381,6 +5537,7 @@
             { t:"Totais do mês somados por equipe, do maior para o menor — ranking de produção.", size:9.5, color:[92,106,99] },
             { t:"Total do mês: " + fmt(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia salvo" : " dias salvos") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes"), size:11, bold:true, gap:6 }
           ];
+          var tGoalLine = monthGoalPdfLine(key, totUps); if (tGoalLine) lines.push(tGoalLine);
           rows.forEach(function(r, i){
             lines.push({ t:(i + 1) + "º · " + r.team + (r.leader && r.leader !== "—" ? " — líder " + r.leader : ""), size:11.5, bold:true, gap:8, rule:i > 0 });
             lines.push({ t:fmt(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " + r.qty + " serviços · " + fmtMin(r.min) + " produzidos · " + fmt(totUps ? r.ups / totUps * 100 : 0, 1) + "% do total do mês", size:9.5, color:[92,106,99] });
@@ -6449,7 +6606,18 @@
         factoryBtn.addEventListener("click", function(){
           /* (V64) Confirmação em mensagem antes de executar: a restauração
              só acontece no botão "Restaurar fábrica" do modal. */
-          askConfirm("Restaurar formato de fábrica?", "Isso desfaz todas as edições e apaga o histórico de dias salvos e os lançamentos do dia atual. Tabela UPS, equipes e autorizadores voltam ao formato original da planilha, as categorias voltam às 5 originais e a meta volta a 42 UPS. Essa ação não pode ser desfeita.", "Restaurar fábrica", function(){
+          askConfirm("Restaurar formato de fábrica?", "Isso desfaz todas as edições e apaga o histórico de dias salvos e os lançamentos do dia atual. Tabela UPS, equipes e autorizadores voltam ao formato original da planilha, as categorias voltam às 5 originais, a meta volta a 42 UPS e a meta do mês é apagada. Antes de apagar, o programa baixa uma cópia de segurança com tudo, e depois dá para desfazer no aviso por 8 segundos.", "Restaurar fábrica", function(){
+          /* (V94) Cópia de tudo antes de apagar: o Desfazer devolve o
+             estado inteiro, e o arquivo baixado guarda uma cópia fora do
+             navegador, para restaurar depois se preciso. */
+          var factorySnap = JSON.stringify({
+            services: services, teams: teams, authorizers: authorizers,
+            categories: categories, history: history,
+            goalSettings: goalSettings, maneuvers: maneuvers,
+            lastTeam: teamSel.value, lastAuth: authSel.value,
+            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value }
+          });
+          downloadBlobFile(buildBackupText(), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
           services.forEach(function(s){ s.ups = s.originalUps; s.cat = null; s.qty = 0; });
           setCategories(FACTORY_CATEGORIES);
           teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
@@ -6459,6 +6627,7 @@
              todas as equipes voltarem a usar os 42 UPS. */
           goalSettings.general = META_UPS;
           goalSettings.byTeam = {};
+          goalSettings.month = 0;
           history = [];
           maneuvers = [0,0,0,0,0];
           refreshManobraUi();
@@ -6468,7 +6637,29 @@
           renderAuthSelect("");
           renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
           if (typeof renderGoalUi === "function") renderGoalUi();
-          toast("Formato de fábrica restaurado: UPS, categorias, equipes e autorizadores originais da planilha e meta de UPS de volta a 42.");
+          showUndo("Formato de fábrica restaurado. Cópia de segurança baixada.", function(){
+            var s = JSON.parse(factorySnap);
+            services.length = 0; s.services.forEach(function(x){ services.push(x); });
+            teams.length = 0; s.teams.forEach(function(x){ teams.push(x); });
+            authorizers.length = 0; s.authorizers.forEach(function(x){ authorizers.push(x); });
+            setCategories(s.categories);
+            history.length = 0; s.history.forEach(function(x){ history.push(x); });
+            goalSettings.general = s.goalSettings.general;
+            Object.keys(goalSettings.byTeam).forEach(function(k){ delete goalSettings.byTeam[k]; });
+            Object.keys(s.goalSettings.byTeam || {}).forEach(function(k){ goalSettings.byTeam[k] = s.goalSettings.byTeam[k]; });
+            goalSettings.month = s.goalSettings.month || 0;
+            maneuvers.length = 0; s.maneuvers.forEach(function(x){ maneuvers.push(x); });
+            refreshManobraUi();
+            $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
+            $("fBreakIn").value = s.lastTimes.breakIn; $("fBreakOut").value = s.lastTimes.breakOut;
+            $("fLastEnd").value = s.lastTimes.lastEnd;
+            syncSeed();
+            renderTeamSelect(s.lastTeam || "");
+            renderAuthSelect(s.lastAuth || "");
+            renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
+            if (typeof renderGoalUi === "function") renderGoalUi();
+            toast("Tudo de volta: edições, histórico e metas restaurados.");
+          });
           });
         });
 
