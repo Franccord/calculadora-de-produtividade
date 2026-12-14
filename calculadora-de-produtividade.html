@@ -210,7 +210,7 @@
       .picker-block select{ background:#fff; font-weight:700; min-height:50px; font-size:1rem; }
       @media (prefers-color-scheme: dark){ .picker-block select{ background:var(--surface); } }
       .picker-hint{ margin:6px 2px 0; font-size:.9rem; color:var(--sky-dark); font-weight:700; min-height:1.1em; }
-      /* Equipe: campo obrigatório para gerar o relatório PDF (V43) */
+      /* Equipe: campo obrigatório para salvar o dia e gerar o relatório PDF (V43) */
       .req-star{ color:#dc2626; font-size:1rem; }
       .req-note{ text-transform:none; letter-spacing:0; font-size:.78rem; font-weight:700; color:#b91c1c; }
       @media (prefers-color-scheme: dark){ .req-note{ color:#fca5a5; } }
@@ -688,12 +688,12 @@
 
           <div style="height:12px"></div>
           <div class="picker-block" id="teamPickerBlock">
-            <span>👥 Equipe <span class="req-star" aria-hidden="true">*</span> <span class="req-note">— campo obrigatório para gerar o relatório PDF</span></span>
+            <span>👥 Equipe <span class="req-star" aria-hidden="true">*</span> <span class="req-note">— campo obrigatório para salvar o dia e gerar o relatório PDF</span></span>
             <div class="combo" id="teamCombo">
-              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamPick" placeholder="Escolher ou pesquisar equipe… ex.: PA-PAP, Ancelmo" aria-label="Escolher ou pesquisar equipe — campo obrigatório para gerar o relatório PDF" aria-required="true" aria-describedby="teamRequiredMsg teamPickHint" autocomplete="off" /><button type="button" class="combo-clear" id="teamPickClear" aria-label="Limpar equipe" hidden>×</button></div>
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamPick" placeholder="Escolher ou pesquisar equipe… ex.: PA-PAP, Ancelmo" aria-label="Escolher ou pesquisar equipe — campo obrigatório para salvar o dia e gerar o relatório PDF" aria-required="true" aria-describedby="teamRequiredMsg teamPickHint" autocomplete="off" /><button type="button" class="combo-clear" id="teamPickClear" aria-label="Limpar equipe" hidden>×</button></div>
               <div class="combo-list" id="teamComboList" role="listbox" aria-label="Equipes" hidden></div>
             </div>
-            <p class="team-required-msg" id="teamRequiredMsg" role="alert" hidden>⚠ Falta preencher campo obrigatório: Equipe — selecione a equipe para poder gerar o relatório PDF.</p>
+            <p class="team-required-msg" id="teamRequiredMsg" role="alert" hidden>⚠ Falta preencher campo obrigatório: Equipe — selecione a equipe para poder salvar o dia e gerar o relatório PDF.</p>
             <p class="picker-hint" id="teamPickHint"></p>
             <input type="hidden" id="fTeam" />
             <label class="field" style="margin-top:8px"><span>Líder da equipe</span></label>
@@ -770,13 +770,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salve o fechamento do dia, baixe o CSV ou copie o resumo. Versão atual: <strong>V50</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v50.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v50.csv</code>.</p></details>
+          <p class="sub">Salve o fechamento do dia, baixe o CSV ou copie o resumo. Versão atual: <strong>V51</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v51.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v51.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V50)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V51)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V50)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V51)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -815,7 +815,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v50.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v51.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -885,14 +885,14 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v50.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v50.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v50.csv</code>), sempre com a versão V50 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v51.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v51.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v51.csv</code>), sempre com a versão V51 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span><button class="btn teal" id="backupReminderBtn" type="button">Exportar backup agora</button></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V50)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V50)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V51)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V51)</button>
           </div>
         </div>
 
@@ -917,8 +917,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="month" id="monthPick" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V50)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V50)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V51)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V51)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -928,7 +928,7 @@
           <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V50)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V51)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -939,10 +939,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v50.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v50.csv</code> e <code class="file">historico-produtividade-v50.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v50.html (V50)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v51.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v51.csv</code> e <code class="file">historico-produtividade-v51.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v51.html (V51)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V50</b></div>
+            <div class="chip"><span>Versão</span><b>V51</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -964,7 +964,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v50.html (V50)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v51.html (V51)</button>
           </div>
         </div>
 
@@ -991,8 +991,8 @@
           <div class="actions" style="margin-bottom:6px">
             <button class="btn primary" id="previewPdfRel" type="button">🧾 PDF do dia — visualizar comprovante</button>
             <button class="btn teal" id="copyReportRel" type="button">Copiar relatório do dia</button>
-            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V50)</button>
-            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V50)</button>
+            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V51)</button>
+            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V51)</button>
           </div>
           <div id="relDaySlot"></div>
           <div id="relMonthSlot"></div>
@@ -1003,7 +1003,7 @@
           <p class="sub">Exporte ou importe a cópia completa dos dados, ou baixe o arquivo único atualizado com tudo salvo.</p>
           <div id="relBackupSlot"></div>
           <div class="actions">
-            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V50)</button>
+            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V51)</button>
           </div>
         </div>
 
@@ -1016,7 +1016,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V50 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v50.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V51 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v51.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1043,7 +1043,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V50)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V51)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1229,8 +1229,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V50";
-        var APP_VERSION_FILE = "v50";
+        var APP_VERSION = "V51";
+        var APP_VERSION_FILE = "v51";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2196,12 +2196,15 @@
           ]);
         }
         /* Salva o dia no histórico sem duplicar nem sobrescrever à toa:
+           - sem equipe preenchida: não salva nada — a equipe é campo
+             obrigatório para salvar o dia e retorna "noteam";
            - sem dia salvo para a mesma data e equipe: grava o dia novo;
            - com dia salvo e valores DIFERENTES: substitui o dia anterior;
            - com dia salvo e valores IGUAIS: não sobrepõe nem duplica —
              mantém o dia que já estava no histórico.
-           Retorna "saved", "replaced" ou "unchanged". */
+           Retorna "saved", "replaced", "unchanged" ou "noteam". */
         function saveDayToHistory(d){
+          if (!d || !String(d.team || "").trim()) return "noteam";
           var idx = -1;
           for (var i = 0; i < history.length; i++){
             if ((history[i].date || "") === (d.date || "") && (history[i].team || "") === (d.team || "")){ idx = i; break; }
@@ -2256,7 +2259,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V50)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V51)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -2303,9 +2306,11 @@
           toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste os serviços na aba Calculadora e salve o dia de hoje.");
         });
         $("saveDay").addEventListener("click", function(){
+          if (!requireTeamForSave()) return;
           var d = dayData();
           if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           var resSave = saveDayToHistory(d);
+          if (resSave === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
           if (resSave !== "unchanged"){ syncSeed(); renderHistory(); }
           if (resSave === "saved"){
             toast("Dia salvo no histórico: " + fmt(d.totalUps) + " UPS. Guardado automaticamente neste navegador — pode fechar e reabrir.");
@@ -2566,11 +2571,13 @@
         }
         var lastReceipt = null;
         var pdfModal = $("pdfModal");
-        /* ---------- Equipe: campo obrigatório para gerar o PDF (V43) ----------
-           Sem equipe selecionada, nenhum botão de "Gerar relatório PDF"
-           abre a pré-visualização nem salva o arquivo: aparece a mensagem
-           "Falta preencher campo obrigatório: Equipe", o campo fica
-           destacado em vermelho na aba Turno e a tela vai até ele. */
+        /* ---------- Equipe: campo obrigatório para salvar o dia e gerar o PDF (V43) ----------
+           Sem equipe selecionada, o dia não é salvo no histórico — nem pelo
+           botão "Salvar dia" (e pela barra fixa, que chama o mesmo botão)
+           nem pelo salvamento automático ao gerar o PDF — e nenhum botão de
+           "Gerar relatório PDF" abre a pré-visualização nem salva o arquivo:
+           aparece a mensagem "Falta preencher campo obrigatório: Equipe",
+           o campo fica destacado em vermelho na aba Turno e a tela vai até ele. */
         function hasTeamSelected(){
           return !!(teamSel && String(teamSel.value || "").trim());
         }
@@ -2581,7 +2588,7 @@
           if (msg) msg.hidden = true;
           if (teamPick) teamPick.removeAttribute("aria-invalid");
         }
-        function showTeamRequiredError(){
+        function showTeamRequiredError(actionLabel){
           var block = $("teamPickerBlock");
           if (block) block.classList.add("required-error");
           var msg = $("teamRequiredMsg");
@@ -2589,7 +2596,7 @@
           if (teamPick) teamPick.setAttribute("aria-invalid", "true");
           var turnoTab = document.querySelector('.tab[data-view="turno"]');
           if (turnoTab && turnoTab.getAttribute("aria-selected") !== "true") turnoTab.click();
-          toast("Falta preencher campo obrigatório: Equipe — selecione a equipe para gerar o relatório PDF.");
+          toast("Falta preencher campo obrigatório: Equipe — selecione a equipe " + (actionLabel || "para salvar o dia no histórico") + ".");
           setTimeout(function(){
             if (block) block.scrollIntoView({ behavior:"smooth", block:"center" });
             if (teamPick) teamPick.focus();
@@ -2598,7 +2605,11 @@
         }
         function requireTeamForPdf(){
           if (hasTeamSelected()){ clearTeamRequiredError(); return true; }
-          return showTeamRequiredError();
+          return showTeamRequiredError("para gerar o relatório PDF");
+        }
+        function requireTeamForSave(){
+          if (hasTeamSelected()){ clearTeamRequiredError(); return true; }
+          return showTeamRequiredError("para salvar o dia no histórico");
         }
         function openPdfPreview(){
           if (!requireTeamForPdf()) return;
@@ -2611,10 +2622,14 @@
              Vale a mesma regra do Salvar dia: se já houver um dia salvo
              para a mesma data e equipe, ele só é substituído quando os
              valores forem diferentes; com valores iguais, o dia que já
-             estava no histórico é mantido, sem duplicar. */
+             estava no histórico é mantido, sem duplicar. E a equipe é
+             obrigatória também aqui: sem equipe, a verificação
+             requireTeamForPdf() acima barra a pré-visualização e este
+             salvamento automático, com o aviso de campo obrigatório. */
           var dPdf = dayData();
           if (dPdf.totalUps > 0){
             var resPdf = saveDayToHistory(dPdf);
+            if (resPdf === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
             if (resPdf !== "unchanged"){ syncSeed(); renderHistory(); }
             if (resPdf === "saved"){
               toast("Dia salvo no histórico ao gerar o PDF: " + fmt(dPdf.totalUps) + " UPS. Guardado automaticamente neste navegador.");
