@@ -303,11 +303,13 @@
       .fav-star.big{ font-size:1.6rem; }
       .fav-filter{ display:flex; gap:8px; margin:10px 0 0; }
       .fav-row{ display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+      .fav-handle{ flex:0 0 auto; font-size:1.4rem; line-height:1; color:var(--muted); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; padding:10px 6px; }
+      .svc .fav-handle{ display:inline-block; font-size:1.5rem; padding:10px 8px; margin:-10px 0 -10px -8px; vertical-align:middle; }
       .fav-row:last-child{ border-bottom:none; }
       .fav-row-name{ flex:1; font-weight:600; font-size:.96rem; }
       /* (V101) Estrela de favorito nas linhas de serviço. */
       /* (V101) Linha sendo arrastada: fica mais luminosa. */
-      .fav-row.dragging{ position:relative; z-index:5; background:#fff3bf; border-radius:12px; box-shadow:0 0 0 2px #f5a623, 0 10px 24px rgba(0,0,0,.30); cursor:grabbing; }
+      .fav-row.dragging, .svc.dragging{ position:relative; z-index:5; background:#fff3bf; border-radius:12px; box-shadow:0 0 0 2px #f5a623, 0 10px 24px rgba(0,0,0,.30); cursor:grabbing; }
       .svc:last-child{ border-bottom:none; }
       .svc-name{ font-weight:600; font-size:.96rem; }
       .svc-meta{ color:var(--muted); font-size:.9rem; }
@@ -1041,7 +1043,7 @@
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os serviços ficam organizados em grupos por categoria — você escolhe a categoria de cada serviço na aba Tabelas e pode criar ou remover categorias lá. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Toque na estrela ★ de um serviço para favoritar; com “Favoritos” ligado, só os favoritos aparecem na Calculadora.</p></details>
+          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os serviços ficam organizados em grupos por categoria — você escolhe a categoria de cada serviço na aba Tabelas e pode criar ou remover categorias lá. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Toque na estrela ★ de um serviço para favoritar; com “Favoritos” ligado, só os favoritos aparecem na Calculadora. Com “Favoritos” ligado, segure no ⋮⋮ do favorito e arraste para mudar a ordem.</p></details>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -1071,7 +1073,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V104</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V105</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1210,7 +1212,7 @@
       <section class="view" id="view-fav">
         <div class="card">
           <h2>Serviços favoritos</h2>
-          <p class="sub">Só os seus favoritos, sem grupos. Segure um favorito e arraste para mudar a ordem — ele fica mais claro enquanto você arrasta. A Calculadora mostra os favoritos nessa mesma ordem.</p>
+          <p class="sub">Só os seus favoritos, sem grupos. Segure no ⋮⋮ do lado do favorito e arraste para mudar a ordem — ele fica mais claro enquanto você arrasta. A Calculadora mostra os favoritos nessa mesma ordem.</p>
           <div class="search-row">
             <input type="search" id="favSearch" placeholder="Buscar nos favoritos…" aria-label="Buscar nos favoritos" />
           </div>
@@ -1339,7 +1341,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V104</b></div>
+            <div class="chip"><span>Versão</span><b>V105</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1483,11 +1485,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora ou na aba Favoritos (em “Mais abas”); com “Favoritos” ligado na Calculadora, só os favoritos aparecem.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora ou na aba Favoritos (em “Mais abas”); com “Favoritos” ligado na Calculadora, só os favoritos aparecem. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V104 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v104.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V105 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v105.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1737,8 +1739,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V104";
-        var APP_VERSION_FILE = "v104";
+        var APP_VERSION = "V105";
+        var APP_VERSION_FILE = "v105";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2410,7 +2412,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V104) ---------- */
+        /* ---------- serviços por grupo (V32, V105) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2426,7 +2428,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V104: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V105: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -2501,6 +2503,7 @@
         function buildSvcRow(s, inSearch){
           var row = document.createElement("div");
           row.className = "svc" + (s.qty>0 ? " has" : " zero");
+          row.dataset.name = s.name;
           var left = document.createElement("div");
           left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
           left.querySelector(".svc-name").textContent = s.name;
@@ -2557,6 +2560,18 @@
           });
           stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
           row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
+          /* (V105) Com "Favoritos" ligado, o ⋮⋮ muda a ordem dos
+             favoritos direto na Calculadora, sem precisar ir na aba
+             Favoritos. Só o ⋮⋮ arrasta — os botões + e − e o campo de
+             quantidade continuam normais. */
+          if (favOnly){
+            var hd = document.createElement("span");
+            hd.className = "fav-handle"; hd.textContent = "⋮⋮";
+            hd.setAttribute("aria-hidden", "true");
+            hd.title = "Segure e arraste para mudar a ordem";
+            left.querySelector(".svc-name").insertBefore(hd, left.querySelector(".svc-name").firstChild);
+            favDragRow(row, s.name, { sel: ".svc", handleOnly: true });
+          }
           return row;
         }
         function renderServices(){
@@ -2623,8 +2638,13 @@
            segurar ~250ms sem mexer o dedo acende a linha (fica mais
            luminosa) e ela passa a seguir o dedo; ao soltar, a ordem
            nova fica guardada. Um toque curto não faz nada; a estrela
-           continua tirando dos favoritos. */
-        function favDragRow(row, name){
+           continua tirando dos favoritos.
+           (V105) O ⋮⋮ arrasta na hora, sem esperar — e o mesmo ⋮⋮
+           aparece na Calculadora com "Favoritos" ligado, para mudar a
+           ordem por lá também. */
+        function favDragRow(row, name, opts){
+          var rowSel = (opts && opts.sel) || ".fav-row";
+          var handleOnly = !!(opts && opts.handleOnly);
           var startY = 0, startX = 0, pid = null, timer = null, dragging = false, moved = false;
           var listEl = null, dragIdx = -1, rowH = 56;
           function cancelTimer(){ if (timer){ clearTimeout(timer); timer = null; } }
@@ -2641,17 +2661,32 @@
             window.addEventListener("pointercancel", endDrag);
             try { row.setPointerCapture(ev.pointerId); } catch (e) {}
           }
-          row.addEventListener("pointerdown", function(ev){
-            if (ev.target && ev.target.closest && ev.target.closest(".fav-star")) return;
-            if (ev.pointerType === "mouse" && ev.button !== 0) return;
-            startY = ev.clientY; startX = ev.clientX; pid = ev.pointerId; moved = false;
-            cancelTimer();
-            timer = setTimeout(function(){ if (!moved) beginDrag(ev); }, 250);
-          });
+          /* (V105) O ⋮⋮ arrasta na hora, sem esperar: no celular de
+             verdade o dedo treme e mexer 12px antes dos 250ms já
+             cancelava o arrasto — por isso parecia não funcionar. */
+          var handle = row.querySelector(".fav-handle");
+          if (handle){
+            handle.addEventListener("pointerdown", function(ev){
+              if (ev.pointerType === "mouse" && ev.button !== 0) return;
+              ev.preventDefault();
+              startY = ev.clientY; startX = ev.clientX; pid = ev.pointerId; moved = false;
+              cancelTimer();
+              beginDrag(ev);
+            });
+          }
+          if (!handleOnly){
+            row.addEventListener("pointerdown", function(ev){
+              if (ev.target && ev.target.closest && (ev.target.closest(".fav-star") || ev.target.closest(".fav-handle"))) return;
+              if (ev.pointerType === "mouse" && ev.button !== 0) return;
+              startY = ev.clientY; startX = ev.clientX; pid = ev.pointerId; moved = false;
+              cancelTimer();
+              timer = setTimeout(function(){ if (!moved) beginDrag(ev); }, 250);
+            });
+          }
           row.addEventListener("pointermove", function(ev){
             if (ev.pointerId !== pid) return;
             if (!dragging){
-              if (Math.abs(ev.clientY - startY) > 12 || Math.abs(ev.clientX - startX) > 12){ moved = true; cancelTimer(); }
+              if (Math.abs(ev.clientY - startY) > 20 || Math.abs(ev.clientX - startX) > 20){ moved = true; cancelTimer(); }
               return;
             }
             if (ev.cancelable) ev.preventDefault();
@@ -2659,7 +2694,7 @@
             row.style.transform = "translateY(" + dy + "px)";
             var r = row.getBoundingClientRect();
             var center = r.top + r.height / 2;
-            var rows = Array.prototype.slice.call(listEl.querySelectorAll(".fav-row"));
+            var rows = Array.prototype.slice.call(listEl.querySelectorAll(rowSel));
             var target = dragIdx;
             rows.forEach(function(other, i){
               if (other === row) return;
@@ -2687,11 +2722,24 @@
             dragging = false;
             row.classList.remove("dragging");
             row.style.transform = "";
-            var newOrder = Array.prototype.slice.call(listEl.querySelectorAll(".fav-row")).map(function(rr){ return rr.dataset.name; });
-            if (newOrder.length === favorites.length && newOrder.join("|") !== favorites.join("|")){
-              favorites = newOrder;
-              syncSeed();
-              renderServices();
+            /* (V105) A ordem nova vale para os favoritos que estão na
+               tela; com busca filtrando só parte da lista, os outros
+               ficam onde estavam. */
+            var rows = Array.prototype.slice.call(listEl.querySelectorAll(rowSel));
+            var visible = rows.map(function(rr){ return rr.dataset.name; });
+            if (visible.length){
+              var newOrder = favorites.slice();
+              if (visible.length === favorites.length){ newOrder = visible; }
+              else {
+                var slots = [];
+                favorites.forEach(function(nm, i){ if (visible.indexOf(nm) > -1) slots.push(i); });
+                slots.forEach(function(pos, k){ newOrder[pos] = visible[k]; });
+              }
+              if (newOrder.join("|") !== favorites.join("|")){
+                favorites = newOrder;
+                syncSeed();
+                renderServices();
+              }
             }
             renderFavList();
           }
@@ -2728,7 +2776,11 @@
             b.textContent = "★";
             b.setAttribute("aria-label", "Remover dos favoritos: " + s.name);
             b.addEventListener("click", function(){ toggleFavorite(s.name); });
-            row.appendChild(nmEl); row.appendChild(b); list.appendChild(row);
+            var hd = document.createElement("span");
+            hd.className = "fav-handle"; hd.textContent = "⋮⋮";
+            hd.setAttribute("aria-hidden", "true");
+            hd.title = "Segure e arraste para mudar a ordem";
+            row.appendChild(hd); row.appendChild(nmEl); row.appendChild(b); list.appendChild(row);
             favDragRow(row, s.name);
           });
           if (!shown){
