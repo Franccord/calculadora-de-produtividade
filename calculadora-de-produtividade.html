@@ -661,7 +661,12 @@
       .team-row label span{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
       .team-row input{ font-weight:600; }
       .btn.danger{ color:var(--warn); }
-      .add-row{ margin-top:14px; }
+      /* (V95) Formulários de adicionar das Tabelas alinhados como os
+         da Calculadora: campo cresce e botão na mesma linha, na mesma
+         altura; em tela estreita o botão ocupa a largura toda. */
+      .add-row{ display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; margin-top:14px; }
+      .add-row input{ flex:1 1 220px; min-width:0; }
+      @media (max-width:620px){ .add-row .btn{ flex:1 1 100%; } }
       .add-grid{ display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px; }
       .cat-card{ border:2px solid var(--sky-border); border-radius:14px; padding:12px; margin-top:14px; background:var(--surface); }
       .cat-card h3{ margin:0 0 4px; font-size:1rem; }
@@ -670,6 +675,11 @@
       .cat-row-item b{ flex:1; }
       .cat-row{ margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
       .cat-select{ max-width:230px; }
+      /* (V95) Entre 621 e 1099px o formulário de adicionar serviço
+         (4 itens) usava a grade de 3 colunas e o botão caía sozinho
+         para a 2ª linha, torto. Com 2 colunas ele fica ao lado da
+         Categoria, alinhado embaixo, como os botões da Calculadora. */
+      @media (min-width:621px) and (max-width:1099px){ .cat-card + .add-grid{ grid-template-columns:1fr 1fr; } .cat-card + .add-grid .btn{ width:100%; } }
       @media (min-width:1100px){ .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; } }
       /* (V87, ideia 3) Linhas da Tabela UPS nascem recolhidas: só nome e UPS à vista; restaurar, remover e categoria só aparecem na linha aberta. */
       .ups-row{ cursor:pointer; }
@@ -1037,7 +1047,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V94</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V95</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1293,7 +1303,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V94</b></div>
+            <div class="chip"><span>Versão</span><b>V95</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1441,7 +1451,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v94.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v95.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1689,8 +1699,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V94";
-        var APP_VERSION_FILE = "v94";
+        var APP_VERSION = "V95";
+        var APP_VERSION_FILE = "v95";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2341,7 +2351,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V94) ---------- */
+        /* ---------- serviços por grupo (V32, V95) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2357,7 +2367,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V94: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V95: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
