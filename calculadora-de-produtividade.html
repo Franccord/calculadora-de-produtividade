@@ -352,6 +352,10 @@
       body[data-view="calc"]:not(.field-mode) .toast{ bottom:calc(var(--daybar-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px); }
       /* Na Calculadora, o botão flutuante padrão sobe para não ficar sobre a barra fixa. */
       body[data-view="calc"]:not(.field-mode) .ups-fab{ bottom:calc(var(--daybar-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px); }
+      /* (V78) Na aba Relatórios o botão flutuante “UPS do dia” fica
+         escondido: ele flutuava por cima do texto dos totais do gráfico.
+         Na Calculadora e no Turno ele continua normal. */
+      body[data-view="relatorios"] .ups-fab{ display:none; }
       .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg);
         padding:12px 18px; border-radius:12px; font-weight:700; font-size:.92rem; opacity:0; pointer-events:none; transition:.25s; z-index:50;
         max-width:92vw; text-align:center; }
@@ -568,7 +572,7 @@
       #chartDetail ul{ margin:6px 0 2px; padding-left:18px; font-size:.88rem; color:var(--ink); }
       #chartDetail .cd-close{ float:right; }
       /* ---------- (V69) Gráfico em Relatórios: rolagem no mês e títulos
-         dos 3 grupos da aba (V77: cópia espelhada removida) ---------- */
+         dos 3 grupos da aba (V78: cópia espelhada removida) ---------- */
       .chart-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
       .chart-scroll .chart-svg{ min-width:600px; }
       .rel-group-title{ font-size:1.15rem; font-weight:800; color:var(--ink); margin:22px 2px 10px; }
@@ -980,7 +984,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V77</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v77.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v77.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V78</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v78.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v78.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1038,7 +1042,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v77.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v78.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1115,7 +1119,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v77.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v77.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v77.csv</code>), sempre com a versão V77 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v78.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v78.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v78.csv</code>), sempre com a versão V78 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1129,7 +1133,7 @@
             <button class="btn primary" id="chartModeTeam" type="button" aria-pressed="true">Por equipe</button>
             <button class="btn" id="chartModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
           </div>
-          <p class="month-mode-note" id="chartModeNote">Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe.</p>
+          <p class="month-mode-note" id="chartModeNote">Modo atual: Por equipe — uma barra por equipe em cada dia, lado a lado; cada equipe no seu lugar.</p>
           <div class="search-row" role="group" aria-label="Período do gráfico">
             <button class="btn primary" id="chartWeek" type="button" aria-pressed="true">Semana</button>
             <button class="btn" id="chartMonth" type="button" aria-pressed="false">Mês</button>
@@ -1194,10 +1198,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v77.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v77.csv</code> e <code class="file">historico-produtividade-v77.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v77.html (V77)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v78.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v78.csv</code> e <code class="file">historico-produtividade-v78.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v78.html (V78)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V77</b></div>
+            <div class="chip"><span>Versão</span><b>V78</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1219,7 +1223,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v77.html (V77)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v78.html (V78)</button>
           </div>
         </div>
 
@@ -1314,7 +1318,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V77 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v77.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V78 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v78.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1560,8 +1564,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V77";
-        var APP_VERSION_FILE = "v77";
+        var APP_VERSION = "V78";
+        var APP_VERSION_FILE = "v78";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -3954,7 +3958,7 @@
           if (iBtn){ iBtn.className = "btn" + (chartViewMode === "individual" ? " primary" : ""); iBtn.setAttribute("aria-pressed", chartViewMode === "individual" ? "true" : "false"); }
           if (note) note.textContent = chartViewMode === "individual"
             ? "Modo atual: Individual — uma barra por dia salvo, com a data e o prefixo da equipe escritos na barra."
-            : "Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe; só somam juntos os dias com o prefixo completo da equipe exatamente igual.";
+            : "Modo atual: Por equipe — uma barra por equipe em cada dia, lado a lado; a mesma equipe soma num só lugar e cada equipe fica no seu lugar.";
           var wkBtn = $("chartWeek"), moBtn = $("chartMonth");
           if (wkBtn){ wkBtn.className = "btn" + (chartMode === "week" ? " primary" : ""); wkBtn.setAttribute("aria-pressed", chartMode === "week" ? "true" : "false"); }
           if (moBtn){ moBtn.className = "btn" + (chartMode === "month" ? " primary" : ""); moBtn.setAttribute("aria-pressed", chartMode === "month" ? "true" : "false"); }
@@ -4144,9 +4148,11 @@
               else if (chartMode === "month") svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="7.5" text-anchor="middle" fill="' + muted + '">' + escHtml(fitPrefix(team, slotI - 2, 7.5)) + "</text>";
             });
           } else {
-            /* Por equipe (dicas 1 e 3): barras empilhadas por dia, um
-               segmento por equipe, com o prefixo escrito no segmento
-               quando ele tem altura para isso, e na legenda sempre. */
+            /* (V78) Por equipe: uma barra por equipe em cada dia, lado a
+               lado — a mesma equipe soma num só lugar e cada equipe fica
+               no seu lugar. Nada de empilhar: o total do dia não vira uma
+               barra só. O total do período e os totais por equipe continuam
+               no texto e no ranking abaixo do gráfico. */
             var byDateGroup = {};
             entries.forEach(function(d){
               var g = groups.groupOf[teamKey(d.team)];
@@ -4156,33 +4162,41 @@
             var dayTotals = {};
             dates.forEach(function(k){
               var tot = 0;
-              if (byDateGroup[k]) Object.keys(byDateGroup[k]).forEach(function(g){ tot += byDateGroup[k][g]; });
+              if (byDateGroup[k]) Object.keys(byDateGroup[k]).forEach(function(g){
+                tot += byDateGroup[k][g];
+                if (byDateGroup[k][g] > maxVal) maxVal = byDateGroup[k][g];
+              });
               dayTotals[k] = tot;
-              if (tot > maxVal) maxVal = tot;
             });
             maxVal = Math.max(10, maxVal * 1.18);
             var slot = plotW / dates.length;
-            var barW = Math.max(6, Math.min(46, slot * 0.62));
             svg = svgHead();
             dates.forEach(function(k, idx){
               var cx = mL + slot * idx + slot / 2;
               var dt2 = new Date(k + "T12:00:00");
-              var yCursor = mT + plotH;
-              groups.groups.forEach(function(g){
-                var v = (byDateGroup[k] && byDateGroup[k][g]) || 0;
-                if (v <= 0) return;
-                var segH = Math.max(2, plotH * v / maxVal);
-                yCursor -= segH;
+              var present = groups.groups.filter(function(g){ return (byDateGroup[k] && byDateGroup[k][g]) > 0; });
+              var nP = present.length || 1;
+              var gap = 3;
+              var barW = Math.max(4, Math.min(46, (slot * 0.78 - gap * (nP - 1)) / nP));
+              var groupW = nP * barW + (nP - 1) * gap;
+              var startX = cx - groupW / 2;
+              present.forEach(function(g, gi){
+                var v = byDateGroup[k][g];
+                var bx = startX + gi * (barW + gap);
+                var bcx = bx + barW / 2;
+                var bh = Math.max(2, plotH * v / maxVal);
+                var by = mT + plotH - bh;
                 var color = groups.colorOf[g] || CHART_OTHER;
-                svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + k + ", " + g + ": " + fmt(v) + " UPS") + '" data-chart-date="' + k + '" data-chart-group="' + escHtml(g) + '" x="' + (cx - barW / 2) + '" y="' + yCursor + '" width="' + barW + '" height="' + segH + '" rx="2" fill="' + color + '"><title>' + escHtml(k + " · " + g + ": " + fmt(v) + " UPS — toque para o detalhe") + "</title></rect>";
-                if (segH >= 15){
-                  svg += '<text x="' + cx + '" y="' + (yCursor + segH / 2 + 3) + '" font-size="7.5" font-weight="700" text-anchor="middle" fill="#ffffff" pointer-events="none">' + escHtml(fitPrefix(g, barW - 3, 7.5)) + "</text>";
+                svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + k + ", " + g + ": " + fmt(v) + " UPS") + '" data-chart-date="' + k + '" data-chart-group="' + escHtml(g) + '" x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="2" fill="' + color + '"><title>' + escHtml(k + " · " + g + ": " + fmt(v) + " UPS — toque para o detalhe") + "</title></rect>";
+                if (barW >= 12){
+                  svg += '<text x="' + bcx + '" y="' + (by - 4) + '" font-size="' + (chartMode === "month" ? "8" : (nP > 1 ? "9" : "10.5")) + '" font-weight="700" text-anchor="middle" fill="' + ink + '">' + fmt(v, v % 1 ? 1 : 0) + "</text>";
+                }
+                var need = g.length * 5.4 + 8;
+                if (bh >= need && barW >= 13){
+                  var midY = by + bh / 2;
+                  svg += '<text transform="rotate(-90 ' + bcx + " " + midY + ')" x="' + bcx + '" y="' + (midY + 3.5) + '" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">' + escHtml(g) + "</text>";
                 }
               });
-              if (dayTotals[k] > 0){
-                var topY = mT + plotH - Math.max(2, plotH * dayTotals[k] / maxVal);
-                svg += '<text x="' + cx + '" y="' + (topY - 4) + '" font-size="' + (chartMode === "month" ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="' + ink + '">' + fmt(dayTotals[k], dayTotals[k] % 1 ? 1 : 0) + "</text>";
-              }
               if (chartMode === "week"){
                 svg += '<text x="' + cx + '" y="' + (mT + plotH + 14) + '" font-size="10" text-anchor="middle" fill="' + muted + '">' + escHtml(dt2.toLocaleDateString("pt-BR", { weekday:"short" }).replace(".","")) + "</text>";
                 svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="9" text-anchor="middle" fill="' + muted + '">' + String(dt2.getDate()).padStart(2,"0") + "/" + String(dt2.getMonth()+1).padStart(2,"0") + "</text>";
