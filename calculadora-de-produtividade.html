@@ -998,6 +998,201 @@
       .fp-pre{ margin:0; padding:16px 18px; font-family:"IBM Plex Mono", ui-monospace, monospace;
         font-size:.74rem; line-height:1.55; white-space:pre; overflow-x:auto; color:#16222b; }
       .fp-img{ display:block; max-width:100%; height:auto; margin:0 auto; padding:14px; box-sizing:border-box; }
+      /* ---------- (V124) Modo básico: casca (Frente A) ----------
+         #basicView é a casca do passo a passo. O atributo data-mode no
+         <html> (posto antes da primeira pintura, ver o script do
+         cabeçalho) esconde a interface avançada sem piscar; o JS só
+         mantém o atributo e a classe body.basic-mode em sincronia.
+         No avançado nada muda: as regras abaixo só valem com
+         data-mode="basico" / body.basic-mode. O avançado continua
+         claro como hoje — o escuro aqui é SÓ do básico. */
+      html[data-mode="avancado"] #basicView{ display:none !important; }
+      html[data-mode="basico"] .wrap > .score,
+      html[data-mode="basico"] .wrap > .theme-bar,
+      html[data-mode="basico"] .wrap > nav.tabs,
+      html[data-mode="basico"] .wrap > #closeReminder,
+      html[data-mode="basico"] .wrap > section.view,
+      html[data-mode="basico"] .wrap > footer{ display:none !important; }
+      /* (V124) No básico o botão flutuante e a barra fixa do dia somem:
+         o básico tem o próprio botão "Fechar o dia" (outra frente). */
+      html[data-mode="basico"] #upsFab,
+      html[data-mode="basico"] #dayBar{ display:none !important; }
+      #basicView{ padding-top:6px; }
+      .basic-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      .basic-title{ font-size:2rem; font-weight:800; color:var(--ink); margin:0; }
+      .basic-top-actions{ display:flex; align-items:center; gap:10px; }
+      .basic-cal-btn{ width:48px; height:48px; min-width:48px; min-height:48px; border-radius:50%; border:2px solid var(--line); background:var(--surface); font-size:1.35rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+      .basic-mode-btn{ border:2px solid var(--sky-strong); background:var(--surface); color:var(--sky-dark); border-radius:999px; padding:10px 16px; font:inherit; font-weight:800; font-size:.95rem; cursor:pointer; min-height:48px; white-space:nowrap; }
+      .basic-progress{ margin:18px 0 6px; }
+      .basic-step-label{ font-size:1.05rem; font-weight:700; color:var(--muted); }
+      .basic-dots{ position:relative; display:flex; gap:18px; margin-top:12px; }
+      .basic-dots::before{ content:""; position:absolute; left:12px; right:12px; top:50%; height:2px; background:var(--line); }
+      .basic-dot{ position:relative; width:24px; height:24px; border-radius:50%; border:2px solid var(--sky-border); background:var(--surface); }
+      .basic-dot.on{ background:var(--sky-strong); border-color:var(--sky-strong); }
+      .basic-dot.now{ box-shadow:0 0 0 3px var(--sky-soft); }
+      .basic-step{ margin-top:16px; }
+      .basic-step[hidden]{ display:none !important; }
+      /* Cartão e botões grandes do básico — as outras frentes reusam
+         estas classes no conteúdo dos passos (não reinventar botão). */
+      .basic-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:14px; }
+      .basic-btn{ display:block; width:100%; min-height:56px; border-radius:14px; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark); font:inherit; font-weight:800; font-size:1.1rem; cursor:pointer; padding:14px 18px; }
+      .basic-btn-primary{ background:#2563eb; border-color:#2563eb; color:#ffffff; }
+      .basic-btn-close{ background:#16a34a; border-color:#16a34a; color:#ffffff; }
+      .basic-btn:active{ transform:scale(.98); }
+      /* ---------- (V124) Modo básico — Passo 1 (Frente B) ----------
+         Campos grandes do Passo 1. A caixa de equipe reusa o combo do
+         avançado (.combo/.combo-list/.combo-item): a lista rola sozinha
+         (max-height 264px do .combo-list). O botão "Continuar" apagado
+         usa aria-disabled + classe .is-off, NÃO o atributo disabled:
+         com disabled o toque não chegava ao botão e o campo que falta
+         não piscava nem mostrava a mensagem (melhoria 2). */
+      .basic-field{ display:block; margin-bottom:14px; }
+      .basic-field-label{ display:block; font-weight:800; font-size:1.05rem; margin-bottom:8px; }
+      .basic-field > input[type="text"], .basic-field-row > input[type="text"]{ width:100%; min-height:56px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:1.15rem; font-weight:700; padding:12px 14px; box-sizing:border-box; }
+      .basic-field > input[type="text"]:focus, .basic-field-row > input[type="text"]:focus{ outline:3px solid var(--sky-soft); border-color:var(--sky-strong); }
+      .basic-field-row{ display:flex; gap:12px; }
+      .basic-field-row .basic-field{ flex:1 1 0; min-width:0; }
+      .basic-field-row > input[type="text"]{ flex:1 1 0; min-width:0; }
+      .basic-field .combo-list{ margin-top:8px; }
+      .basic-field .picker-hint{ margin:8px 0 0; }
+      .basic-missing{ color:#b91c1c; font-weight:800; font-size:1.02rem; margin:0 0 12px; }
+      .basic-missing[hidden]{ display:none; }
+      .basic-tac-warn{ background:#fef3c7; border:2px solid #f59e0b; color:#92400e; border-radius:12px; padding:12px 14px; font-weight:800; font-size:1.02rem; margin:0 0 14px; }
+      .basic-tac-warn[hidden]{ display:none; }
+      .basic-btn.is-off{ opacity:.45; cursor:not-allowed; }
+      .basic-btn.is-off:active{ transform:none; }
+      @keyframes basicBlink{ 0%,100%{ border-color:var(--sky-border); } 50%{ border-color:#dc2626; } }
+      .basic-blink > input[type="text"], .basic-blink .search-field{ animation:basicBlink .45s ease-in-out 3; border-color:#dc2626; }
+      #bRepeatDay{ margin-bottom:14px; }
+      #bAddTeam{ margin-top:10px; min-height:48px; font-size:1rem; }
+      #bAddTeam:disabled{ opacity:.45; cursor:not-allowed; }
+      @media (prefers-color-scheme: dark){
+        body.basic-mode .basic-missing{ color:#fca5a5; }
+        body.basic-mode .basic-tac-warn{ background:#3f2d06; border-color:#92400e; color:#fcd34d; }
+      }
+      /* Botão "Básico" no topo do avançado: uma fileira própria dentro
+         de nav.tabs (que é coluna), para não apertar as abas. */
+      .mode-toggle-adv{ width:100%; min-height:48px; border-radius:12px; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark); font:inherit; font-weight:800; font-size:.92rem; cursor:pointer; padding:10px 14px; }
+      .setting-row select{ font:inherit; font-weight:700; color:var(--ink); background:var(--surface); border:2px solid var(--sky-border); border-radius:10px; padding:8px 10px; min-height:48px; }
+      /* ---------- (V124) Claro/escuro SÓ no básico ----------
+         O básico segue o modo do telefone sozinho (prefers-color-scheme).
+         As cores usam as variáveis do programa, que já mudam no escuro;
+         abaixo só os acertos do básico para ficar como o mockup escuro
+         (fundo grafite, cartões cinza escuro, verde no lugar do azul).
+         O avançado não entra aqui: nenhuma regra abaixo o toca. */
+      @media (prefers-color-scheme: dark){
+        body.basic-mode{
+          --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+          --line:#3a3a42; --accent:#22c55e; --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80;
+          --sky-soft:#17351f; --sky-border:#3f3f46;
+        }
+        body.basic-mode .basic-btn-primary{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+        body.basic-mode .basic-btn-close{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+        body.basic-mode .basic-mode-btn{ border-color:#4ade80; color:#4ade80; }
+        body.basic-mode .basic-cal-btn{ background:#26262c; border-color:#3a3a42; }
+        body.basic-mode .mode-toggle-adv{ border-color:#3f3f46; color:#4ade80; }
+      }
+      /* ---------- (V124) Modo básico: Passo 2 + Fechar o dia (Frente C) ----------
+         Placar, busca e lista de serviços, "Lançados hoje" no topo,
+         cartão Fim de turno, resumo do Fechar o dia, combos de líder e
+         autorizador, faixa "Falta fechar o dia" e letra maior. Reusa as
+         classes do avançado (.svc, .stepper, .combo-list, .combo-item,
+         .close-reminder, .tac-warn) — nada do avançado muda. */
+      .basic-score{ background:var(--sky-soft); }
+      .basic-score-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+      .basic-score-row span{ color:var(--muted); font-weight:700; }
+      .basic-score-row b{ font-size:1.55rem; font-weight:800; color:var(--ink); }
+      .basic-score-row .basic-remain{ color:#b45309; font-size:1.35rem; }
+      .basic-score-time{ margin-top:6px; color:var(--muted); font-weight:700; }
+      .basic-h{ font-size:1.2rem; font-weight:800; color:var(--ink); margin:2px 0 10px; }
+      .basic-p{ color:var(--ink); margin:0 0 12px; }
+      .basic-sub{ color:var(--muted); font-size:.92rem; margin:8px 0 0; }
+      .basic-label{ display:block; font-weight:800; color:var(--ink); margin:0 0 6px; }
+      .basic-search{ width:100%; min-height:52px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; padding:12px 14px; }
+      .basic-search::placeholder{ color:var(--muted); font-weight:400; }
+      .basic-svc-list{ max-height:340px; overflow-y:auto; border:1px solid var(--line); border-radius:12px; padding:2px 12px; margin-top:10px; }
+      .basic-svc-list .svc:last-child{ border-bottom:none; }
+      .basic-launched-list{ max-height:280px; overflow-y:auto; }
+      .basic-launched-list .svc:last-child{ border-bottom:none; }
+      .basic-step-actions{ display:flex; gap:10px; }
+      .basic-step-actions .basic-btn{ flex:1 1 auto; }
+      .basic-step-actions .basic-btn:first-child{ flex:0 0 auto; min-width:130px; }
+      .basic-fim-btns{ display:flex; gap:10px; }
+      .basic-fim-btns .basic-btn{ flex:1 1 0; font-size:1rem; padding:14px 10px; }
+      .basic-xs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+      .basic-xs-grid label span{ display:block; font-weight:700; color:var(--muted); font-size:.92rem; margin-bottom:4px; }
+      .basic-xs-grid input{ width:100%; min-height:52px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; padding:10px 12px; text-align:center; }
+      .basic-close-actions{ display:flex; flex-direction:column; gap:12px; }
+      .basic-sum-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+      .basic-sum-row:last-child{ border-bottom:none; }
+      .basic-sum-row span{ color:var(--muted); font-weight:700; }
+      .basic-sum-row b{ font-size:1.15rem; color:var(--ink); text-align:right; }
+      .basic-sum-row b.meta-done{ color:#16a34a; }
+      .basic-combo{ position:relative; margin-bottom:14px; }
+      .basic-drop{ margin-top:8px; }
+      .basic-drop .combo-item{ justify-content:flex-start; }
+      .basic-resume{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#dcfce7; color:#14532d; border:2px solid #16a34a; border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:1rem; }
+      .basic-resume[hidden]{ display:none; }
+      .basic-resume-btn{ margin-left:auto; border:2px solid #16a34a; background:#fff; color:#14532d; border-radius:999px; padding:8px 14px; font:inherit; font-weight:800; cursor:pointer; min-height:44px; }
+      .basic-font-btn{ border:2px solid var(--sky-strong); background:var(--surface); color:var(--sky-dark); border-radius:999px; padding:10px 12px; font:inherit; font-weight:800; font-size:.95rem; cursor:pointer; min-height:48px; white-space:nowrap; }
+      .basic-font-btn.on{ background:var(--sky-strong); color:#fff; }
+      /* (V124) Letra maior no básico: o botão A+ do topo liga a classe
+         no body e estes acertos crescem os textos do básico. */
+      body.basic-mode.basic-big-font .basic-title{ font-size:2.3rem; }
+      body.basic-mode.basic-big-font .basic-step-label{ font-size:1.2rem; }
+      body.basic-mode.basic-big-font .basic-btn{ font-size:1.28rem; min-height:64px; }
+      body.basic-mode.basic-big-font .basic-search{ font-size:1.2rem; min-height:58px; }
+      body.basic-mode.basic-big-font .basic-h{ font-size:1.38rem; }
+      body.basic-mode.basic-big-font .svc-name{ font-size:1.12rem; }
+      body.basic-mode.basic-big-font .svc-meta{ font-size:1rem; }
+      body.basic-mode.basic-big-font .basic-score-row b{ font-size:1.8rem; }
+      body.basic-mode.basic-big-font .basic-sum-row b{ font-size:1.3rem; }
+      body.basic-mode.basic-big-font .basic-resume{ font-size:1.12rem; }
+      @media (prefers-color-scheme: dark){
+        body.basic-mode .basic-resume{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
+        body.basic-mode .basic-resume-btn{ background:#26262c; color:#bbf7d0; border-color:#22c55e; }
+        body.basic-mode .basic-score-row .basic-remain{ color:#fbbf24; }
+        body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
+      }
+      /* ---------- (V124) Modo básico: calendário + edição de dia (Frente D) ----------
+         Só o básico: a faixa âmbar de edição e o calendário "Meus dias"
+         (#basicCal). Nada aqui toca o avançado:
+         o calendário do Histórico e a faixa "Editando o dia" do avançado
+         continuam como estão. As cores usam as variáveis do programa, que
+         já mudam no escuro do básico. */
+      .basic-edit-banner{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; background:#fbbf24; border:1px solid #d97706; color:#451a03; border-radius:14px; padding:12px 14px; margin-bottom:14px; font-weight:700; }
+      .basic-edit-banner[hidden]{ display:none !important; }
+      .basic-edit-back{ background:#fffbeb; border:2px solid #d97706; color:#451a03; border-radius:999px; min-height:44px; padding:8px 14px; font:inherit; font-weight:800; cursor:pointer; white-space:nowrap; }
+      /* [JUNÇÃO D3] Sem regras da barra reserva #basicEditSaveBar: ela não
+         foi criada — o botão canônico é o primário do Passo 2 (Frente C). */
+      .bcal-title{ font-size:1.6rem; font-weight:800; color:var(--ink); margin:0 0 4px; text-align:center; }
+      .bcal-sub{ text-align:center; color:var(--muted); font-size:1.05rem; margin:0 0 14px; }
+      .bcal-nav{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+      .bcal-nav-btn{ flex:0 0 52px; min-height:52px; padding:8px; font-size:1.4rem; }
+      .bcal-label{ flex:1; text-align:center; font-size:1.15rem; font-weight:800; color:var(--ink); }
+      .bcal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+      .bcal-dow{ text-align:center; font-size:.85rem; font-weight:700; color:var(--muted); padding:4px 0; }
+      .bcal-day{ min-height:64px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font-size:1rem; line-height:1.25; padding:6px 2px; cursor:default; }
+      .bcal-day small{ display:block; font-size:.78rem; font-weight:700; color:var(--muted); }
+      .bcal-day.has{ background:var(--sky-soft); border-color:var(--sky-border); cursor:pointer; font-weight:700; }
+      .bcal-day.has small{ color:var(--sky-dark); }
+      .bcal-day.today{ outline:2px solid var(--sky-strong); outline-offset:1px; }
+      .bcal-day .bcal-warn{ display:block; font-size:.8rem; line-height:1.15; color:var(--warn); font-weight:800; }
+      .bcal-day .bcal-ok{ display:block; font-size:.8rem; line-height:1.15; color:#16a34a; font-weight:800; }
+      .bcal-day:disabled{ opacity:.55; }
+      .bcal-day.empty{ visibility:hidden; }
+      .bcal-pick{ margin-top:14px; }
+      .bcal-pick[hidden]{ display:none !important; }
+      .bcal-pick-title{ font-weight:800; color:var(--ink); margin:0 0 8px; }
+      .bcal-pick .basic-btn{ margin-bottom:8px; }
+      .bcal-legend{ text-align:center; color:var(--muted); font-size:.92rem; margin:14px 0 0; }
+      .bcal-foot{ display:flex; gap:10px; margin-top:16px; }
+      .bcal-foot .basic-btn{ flex:1; }
+      .bcal-foot .basic-btn-primary{ flex:2; }
+      @media (prefers-color-scheme: dark){
+        body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
+        body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
+      }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -1012,11 +1207,203 @@
            esconder começa marcada, então a barra só nasce visível se a
            preferência salva disser que a opção foi desmarcada. */
         if (!parsedThemePref || parsedThemePref.hideDayBar !== false) document.documentElement.setAttribute("data-daybar", "off");
-      } catch(e){ document.documentElement.setAttribute("data-daybar", "off"); }
+        /* (V124) Modo básico/avançado antes da primeira pintura: o
+           padrão de fábrica é o básico; só abre no avançado quando
+           o aparelho guardou "avancado". Sem isso a tela avançada
+           piscava antes de o script principal esconder ela. */
+        document.documentElement.setAttribute("data-mode", (parsedThemePref && parsedThemePref.appMode === "avancado") ? "avancado" : "basico");
+      } catch(e){ document.documentElement.setAttribute("data-daybar", "off"); document.documentElement.setAttribute("data-mode", "basico"); }
     </script>
   </head>
   <body data-view="turno">
     <div class="wrap">
+      <!-- ============ (V124) MODO BÁSICO — casca (Frente A) ============
+           Quando ativo, esconde a interface avançada (ver CSS com
+           data-mode) e mostra o fluxo de passos. Os contêineres abaixo
+           nascem vazios: as outras frentes preenchem cada um.
+           #basicStep1 = Passo 1 (Turno) · #basicStep2 = Passo 2
+           (Calculadora) · #basicClose = Fechar o dia · #basicCal =
+           calendário (Meus dias). Navegação: basicGoStep(1|2),
+           basicShowClose(), basicShowCal(), basicGoBack(). -->
+      <div id="basicView">
+        <div class="basic-top">
+          <h1 class="basic-title">Modo básico</h1>
+          <div class="basic-top-actions">
+            <button type="button" class="basic-cal-btn" id="basicCalBtn" aria-label="Ver meus dias (calendário)">📅</button>
+            <button type="button" class="basic-font-btn" id="basicFontBtn" aria-label="Letra maior" aria-pressed="false" title="Letra maior no modo básico">A+</button>
+            <button type="button" class="basic-mode-btn" id="modeToggle">⇄ Avançado</button>
+          </div>
+        </div>
+        <div class="basic-progress" aria-label="Progresso do modo básico">
+          <span class="basic-step-label" id="basicStepLabel">Passo 1 de 2 — Turno</span>
+          <span class="basic-dots" aria-hidden="true"><span class="basic-dot" id="basicDot1"></span><span class="basic-dot" id="basicDot2"></span></span>
+        </div>
+        <!-- (V124) Frente C, melhoria 4: a mesma faixa âmbar do avançado
+             ("Falta fechar o dia"), com o mesmo horário e a mesma opção
+             de fim de turno — a visibilidade vem de closeReminderDue(),
+             igual ao avançado; o botão salva o dia e baixa o backup. -->
+        <div id="basicCloseReminder" class="close-reminder" hidden>
+          <span>⚠️ <b>Falta fechar o dia de hoje.</b> Salve o dia com backup antes de terminar.</span>
+          <button class="btn primary" id="basicCloseReminderGo" type="button">Salvar dia e backup</button>
+        </div>
+        <div id="basicEditBanner" class="basic-edit-banner" hidden>
+          <span>📅 Editando o dia <b id="basicEditDate"></b></span>
+          <button type="button" class="basic-edit-back" id="basicEditBackToday">Voltar para hoje</button>
+        </div>
+        <section id="basicStep1" class="basic-step">
+          <!-- (V124) Frente B: Passo 1 — Turno. Só equipe, data,
+               entrada, saída e intervalo: os mesmos dados do avançado,
+               espelhados em #fTeam/#fDate/#fIn/#fOut/#fBreakIn/#fBreakOut.
+               Nada de turno extra, ocorrência, líder ou autorizador
+               aqui (vão na tela "Fechar o dia"). -->
+          <div class="basic-card">
+            <div class="basic-field" id="bTeamField">
+              <span class="basic-field-label">Equipe</span>
+              <div class="combo" id="bTeamCombo">
+                <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="bTeamPick" placeholder="Escolher ou pesquisar equipe… ex.: PA-MAB, E201" aria-label="Escolher ou pesquisar equipe" autocomplete="off" /><button type="button" class="combo-clear" id="bTeamPickClear" aria-label="Limpar equipe" hidden>×</button></div>
+                <div class="combo-list" id="bTeamList" role="listbox" aria-label="Equipes" hidden></div>
+              </div>
+              <!-- (V124) Frente E: Adicionar equipe no Passo 1 — mesma
+                   regra do "Adicionar autorizador" do avançado (V122
+                   item 12): novo e válido cadastra e seleciona;
+                   existente só seleciona, sem duplicar. -->
+              <button class="basic-btn" id="bAddTeam" type="button" disabled>＋ Adicionar equipe</button>
+              <p class="picker-hint" id="bTeamHint"></p>
+            </div>
+            <div class="basic-field" id="bDateField">
+              <span class="basic-field-label">Data do turno</span>
+              <input type="text" id="bDate" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" aria-label="Data do turno" />
+            </div>
+            <div class="basic-field-row">
+              <div class="basic-field" id="bInField">
+                <span class="basic-field-label">Entrada</span>
+                <input type="text" id="bIn" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Entrada do turno" />
+              </div>
+              <div class="basic-field" id="bOutField">
+                <span class="basic-field-label">Saída</span>
+                <input type="text" id="bOut" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Saída do turno" />
+              </div>
+            </div>
+            <div class="basic-field" id="bBreakField">
+              <span class="basic-field-label">Intervalo</span>
+              <div class="basic-field-row">
+                <input type="text" id="bBreakIn" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="começa — hh:mm" aria-label="Intervalo — começa" />
+                <input type="text" id="bBreakOut" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="termina — hh:mm" aria-label="Intervalo — termina" />
+              </div>
+            </div>
+            <p class="basic-tac-warn" id="bTacWarn" role="alert" hidden>⚠ Violação de TAC — ver no modo avançado</p>
+          </div>
+          <button class="basic-btn" id="bRepeatDay" type="button">↻ Repetir o dia anterior</button>
+          <p class="basic-missing" id="bMissingMsg" role="alert" hidden></p>
+          <button class="basic-btn basic-btn-primary is-off" id="bContinue" type="button" aria-disabled="true">Continuar →</button>
+        </section>
+        <section id="basicStep2" class="basic-step" hidden>
+          <!-- (V124) Frente C: Passo 2 — Calculadora. "Lançados hoje" fica
+               no topo, antes da busca (decisão dele): os serviços de hoje
+               ficam sempre visíveis, com −/+ em cada um, sem abrir nada. -->
+          <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou ✓</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
+          <div class="basic-card basic-score" aria-live="polite">
+            <div class="basic-score-row"><span>Hoje:</span><b id="basicTotalUps">0,00 UPS</b></div>
+            <div class="basic-score-row"><span id="basicMetaLabel">Meta: 42 UPS</span><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b></div>
+            <div class="basic-score-time" id="basicTimeLine">≈ 0 min de produção para a meta</div>
+          </div>
+          <div class="basic-card">
+            <h2 class="basic-h">Lançados hoje</h2>
+            <div id="basicLaunchedList" class="basic-launched-list"></div>
+          </div>
+          <div class="basic-card" id="basicFimCard" hidden>
+            <h2 class="basic-h">Fim de turno</h2>
+            <p class="basic-p">O turno acabou. A equipe volta hoje para outro turno?</p>
+            <div class="basic-fim-btns">
+              <button type="button" class="basic-btn basic-btn-primary" id="basicNewShiftYes">Sim, novo turno</button>
+              <button type="button" class="basic-btn" id="basicNewShiftNo">Não, encerrar o dia</button>
+            </div>
+            <div id="basicNewShiftForm" hidden>
+              <div class="basic-xs-grid">
+                <label><span>Entrada</span><input type="text" id="basicXsIn" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — entrada" /></label>
+                <label><span>Saída</span><input type="text" id="basicXsOut" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — saída" /></label>
+                <label><span>Intervalo começa</span><input type="text" id="basicXsBreakIn" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo começa" /></label>
+                <label><span>Intervalo termina</span><input type="text" id="basicXsBreakOut" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo termina" /></label>
+              </div>
+              <div class="basic-fim-btns">
+                <button type="button" class="basic-btn basic-btn-primary" id="basicNewShiftSave">Salvar turno</button>
+                <button type="button" class="basic-btn" id="basicNewShiftCancel">Cancelar</button>
+              </div>
+            </div>
+            <p class="basic-sub" id="basicExtraCount"></p>
+          </div>
+          <div class="basic-card">
+            <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
+            <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" />
+            <h2 class="basic-h" style="margin-top:14px">Serviços</h2>
+            <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
+            <p class="basic-sub" id="basicSvcCount"></p>
+          </div>
+          <div class="basic-step-actions">
+            <button type="button" class="basic-btn" id="basicStep2Back">← Voltar</button>
+            <button type="button" class="basic-btn basic-btn-close" id="basicStep2Close">Fechar o dia</button>
+          </div>
+        </section>
+        <section id="basicClose" class="basic-step" hidden>
+          <!-- (V124) Frente C: Fechar o dia. Líder e Autorizador aqui
+               (decisão dele), depois do resumo e antes dos botões. Os
+               botões usam os mesmos mecanismos do avançado (Salvar dia,
+               PDF, imagem e WhatsApp). -->
+          <div class="basic-card">
+            <h2 class="basic-h" id="basicCloseTitle">Resumo do dia — —</h2>
+            <div class="basic-sum-row"><span>Equipe:</span><b id="basicCloseTeam">—</b></div>
+            <div class="basic-sum-row"><span>Total:</span><b id="basicCloseTotal">0,00 UPS</b></div>
+            <div class="basic-sum-row"><span>Meta:</span><b id="basicCloseMeta">—</b></div>
+          </div>
+          <div class="basic-card">
+            <label class="basic-label" for="basicLeader">Líder</label>
+            <div class="basic-combo">
+              <input type="text" id="basicLeader" class="basic-search" placeholder="Digite o nome do líder…" autocomplete="off" aria-label="Líder" />
+              <div id="basicLeaderDrop" class="combo-list basic-drop" hidden></div>
+            </div>
+            <label class="basic-label" for="basicAuth">Autorizador</label>
+            <div class="basic-combo">
+              <input type="text" id="basicAuth" class="basic-search" placeholder="Escolher ou pesquisar autorizador…" autocomplete="off" aria-label="Autorizador" />
+              <div id="basicAuthDrop" class="combo-list basic-drop" hidden></div>
+            </div>
+            <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
+          </div>
+          <div class="tac-warn" id="basicNoAuthWarn" hidden><span>⚠️ Nenhum autorizador selecionado — o relatório sai sem “Autorizado por”. Escolha o autorizador acima.</span></div>
+          <div class="tac-warn" id="basicTacWarn" hidden><span>⚠ Violação de TAC neste dia — preencha a ocorrência no modo avançado.</span></div>
+          <div class="basic-close-actions">
+            <button type="button" class="basic-btn basic-btn-primary" id="basicSaveDay">💾 Salvar dia</button>
+            <button type="button" class="basic-btn basic-btn-primary" id="basicPdf">🧾 Gerar PDF</button>
+            <button type="button" class="basic-btn basic-btn-primary" id="basicImg">🖼 Gerar imagem</button>
+            <button type="button" class="basic-btn basic-btn-close" id="basicWhats">📲 Enviar por WhatsApp</button>
+            <button type="button" class="basic-btn" id="basicCloseBack">← Voltar</button>
+          </div>
+        </section>
+        <section id="basicCal" class="basic-step" hidden>
+          <!-- (V124) Frente D: calendário "Meus dias" — cada dia com o total
+               de UPS, ⚠ nos dias com violação de TAC e ✓ nos dias com a meta
+               batida. Tocar num dia abre a edição dele no passo a passo. -->
+          <div class="basic-card">
+            <h2 class="bcal-title">Escolha o dia</h2>
+            <p class="bcal-sub">Toque num dia para editar</p>
+            <div class="bcal-nav">
+              <button type="button" class="basic-btn bcal-nav-btn" id="bcalPrev" aria-label="Mês anterior">‹</button>
+              <span class="bcal-label" id="bcalLabel"></span>
+              <button type="button" class="basic-btn bcal-nav-btn" id="bcalNext" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="bcal-grid" id="bcalGrid" role="grid" aria-label="Calendário dos meus dias"></div>
+            <div class="bcal-pick" id="bcalPick" hidden></div>
+            <p class="bcal-legend">⚠ dia com violação de TAC · ✓ meta do dia batida</p>
+            <div class="bcal-foot">
+              <button type="button" class="basic-btn" id="bcalBack">← Voltar</button>
+              <button type="button" class="basic-btn basic-btn-primary" id="bcalToday">Hoje</button>
+            </div>
+          </div>
+        </section>
+        <!-- (V124) JUNÇÃO B+C+D: a barra reserva #basicEditSaveBar da Frente D
+             NÃO foi criada — o botão canônico de "Salvar alterações" é o
+             primário do Passo 2 (#basicStep2Close, Frente C), que chama
+             basicMode.saveEdits() quando basicMode.isEditing(). -->
+      </div>
       <!-- Placar do dia -->
       <div class="score" aria-live="polite">
         <div class="score-who">
@@ -1066,6 +1453,9 @@
           <button class="tab tab-primary" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
         </div>
         <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
+        <!-- (V124) Alternância de modo no avançado: volta ao básico. No básico
+             este botão some junto com nav.tabs e vale o #modeToggle do topo. -->
+        <button type="button" class="mode-toggle-adv" id="modeToggleAdv">⇄ Modo básico</button>
         <div class="tabs-more" id="moreTabs" role="tablist" aria-label="Mais abas" hidden>
           <button class="tab" role="tab" aria-selected="false" data-view="tabelas">Tabelas</button>
           <button class="tab" role="tab" aria-selected="false" data-view="relatorios">Relatórios</button>
@@ -1238,7 +1628,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V123</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V124</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1513,7 +1903,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V123</b></div>
+            <div class="chip"><span>Versão</span><b>V124</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1657,6 +2047,18 @@
           </label>
         </div>
 
+        <!-- (V124) Modo da calculadora em Ajustes: a mesma opção do botão do topo. -->
+        <div class="setting-row" id="ajModeRow">
+          <div class="setting-text">
+            <span class="setting-label" id="modeSettingLabel">Modo da calculadora</span>
+            <span class="setting-hint">Básico: passo a passo, só o essencial. Avançado: todas as abas, como hoje.</span>
+          </div>
+          <select id="modeSelect" aria-labelledby="modeSettingLabel">
+            <option value="basico">Básico</option>
+            <option value="avancado">Avançado</option>
+          </select>
+        </div>
+
         <div id="relFactorySlot" style="margin-top:14px"></div>
 
         <div class="card" id="helpCard">
@@ -1666,7 +2068,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V123 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v123.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V124 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v124.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1919,8 +2321,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V123";
-        var APP_VERSION_FILE = "v123";
+        var APP_VERSION = "V124";
+        var APP_VERSION_FILE = "v124";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3084,6 +3486,8 @@
           scheduleSyncSeed();
           scheduleAutoSaveDay();
           renderLaunchedToday();
+          /* (V124) Frente C: lançar também atualiza o Passo 2 do básico. */
+          if (typeof renderBasicStep2 === "function") renderBasicStep2();
           /* (V121) A-E2: lançar um serviço reavalia o lembrete — antes a
              faixa só aparecia no boot, no visibilitychange ou ao editar
              o horário, então lançar depois do horário não mostrava nada. */
@@ -4158,6 +4562,14 @@
            em Relatórios e ajustes → Ajustes. A escolha é salva junto com
            o restante do banco local. */
         var hideDayBar = !((stored && stored.hideDayBar === false) || (!stored && seed && seed.hideDayBar === false));
+        /* (V124) Modo básico/avançado (Frente A): "basico" é o padrão
+           de fábrica — o programa abre no básico. O último modo usado
+           fica guardado no aparelho (banco local) e viaja no backup,
+           como as outras opções; backup antigo sem o campo mantém o
+           modo do destino. Nada se apaga ao trocar de modo: o básico
+           usa os mesmos dados e cálculos do avançado. */
+        var appMode = (stored && (stored.appMode === "basico" || stored.appMode === "avancado")) ? stored.appMode
+          : (seed && (seed.appMode === "basico" || seed.appMode === "avancado")) ? seed.appMode : "basico";
         /* (V112) Guarda o fim do último turno sozinho: a saída do dia
            vira o "fim do último turno" do dia seguinte, e o que ele
            digitou no campo também fica guardado — só vale se for do dia
@@ -4183,6 +4595,7 @@
                        lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
+                       appMode: appMode,
                        openGroups: openGroups, lastGroup: lastGroup,
                        backupInfo: { days: backupState.days, at: backupState.at },
                        goalSettings: goalSettings,
@@ -5181,6 +5594,8 @@
           var b = $("closeReminder");
           if (!b) return;
           b.hidden = !closeReminderDue();
+          /* (V124) Frente C, melhoria 4: a mesma faixa no básico. */
+          if (typeof renderBasicCloseReminder === "function") renderBasicCloseReminder();
         }
         var closeReminderGoBtn = $("closeReminderGo");
         if (closeReminderGoBtn) closeReminderGoBtn.addEventListener("click", function(){
@@ -8059,6 +8474,7 @@
                        lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
+                       appMode: appMode,
                        theme: document.documentElement.getAttribute("data-theme") === "original" ? "original" : "azul",
                        goalSettings: goalSettings,
                        /* (V107) Dia fechado: viaja no backup para a
@@ -8343,6 +8759,11 @@
               renderAuthSelect(src.lastAuth || "");
               if (src.theme) applyTheme(src.theme, false);
               if (typeof src.hideDayBar === "boolean") applyDayBar(src.hideDayBar, false);
+              /* (V124) Modo: viaja no backup — restaurar volta o modo
+                 guardado. Backup antigo sem o campo mantém o modo do
+                 destino (mesma regra dos favoritos, V119). O syncSeed()
+                 logo abaixo grava o modo restaurado no aparelho. */
+              if (src.appMode === "basico" || src.appMode === "avancado") applyMode(src.appMode, false);
               syncSeed();
               renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory(); syncFavFilterUi();
               var st = $("backupStatus");
@@ -8876,6 +9297,8 @@
             services: services, teams: teams, authorizers: authorizers,
             categories: categories, history: history,
             goalSettings: goalSettings, maneuvers: maneuvers, closedDay: closedDay,
+            /* (V124) Modo: o Desfazer devolve o modo anterior. */
+            appMode: appMode,
             /* (V119) Favoritos e filtro: o Desfazer já os devolvia
                (lê s.favorites/s.favOnly), mas o snapshot não os
                guardava — Restaurar fábrica + Desfazer apagava os
@@ -8903,6 +9326,8 @@
           goalSettings.useShiftEndReminder = true;
           goalSettings.showTacInReport = false;
           closedDay = "";
+          /* (V124) Modo de fábrica: básico (abertura padrão). */
+          appMode = "basico"; applyMode("basico", false);
           favorites.length = 0; favOnly = false;
           history = [];
           maneuvers = [0,0,0,0,0];
@@ -8935,6 +9360,8 @@
             goalSettings.useShiftEndReminder = !!(s.goalSettings && s.goalSettings.useShiftEndReminder);
             goalSettings.showTacInReport = !!(s.goalSettings && s.goalSettings.showTacInReport);
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
+            /* (V124) Desfazer devolve o modo anterior. */
+            if (s.appMode === "basico" || s.appMode === "avancado"){ appMode = s.appMode; applyMode(s.appMode, false); }
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
             maneuvers.length = 0; s.maneuvers.forEach(function(x){ maneuvers.push(x); });
@@ -9019,6 +9446,928 @@
            aparecem sempre, como os demais botões. Bancos e backups
            antigos que ainda tragam o campo simpleMode são lidos
            normalmente; o campo é simplesmente ignorado. */
+
+        /* ---------- (V124) Modo básico / avançado — Frente A (base + infra) ----------
+           A casca do básico vive em #basicView (topo + progresso + 4
+           contêineres vazios). applyMode() é o único interruptor: poe
+           data-mode no <html> (o CSS esconde/mostra cada interface),
+           a classe body.basic-mode (o escuro do básico) e sincroniza
+           os 3 controles (#modeToggle no básico, #modeToggleAdv no
+           avançado, #modeSelect em Ajustes). Trocar de modo NÃO mexe
+           em dado, cálculo, autosave ou backup — só na tela.
+           Navegação entre passos (as outras frentes chamam estas):
+           basicGoStep(1|2) vai para o passo; basicShowClose() abre o
+           Fechar o dia; basicShowCal() abre o calendário; basicGoBack()
+           volta ao passo atual. O gancho window.basicMode expõe as
+           mesmas funções para os testes e para as outras frentes. */
+        var basicStep = 1;          /* passo atual do básico (1 ou 2) */
+        var basicViewName = "step"; /* "step" | "close" | "cal" */
+        function basicRender(){
+          var ids = ["basicStep1", "basicStep2", "basicClose", "basicCal"];
+          ids.forEach(function(id){ var el = $(id); if (el) el.hidden = true; });
+          var showId = basicViewName === "close" ? "basicClose" : basicViewName === "cal" ? "basicCal" : (basicStep === 2 ? "basicStep2" : "basicStep1");
+          var showEl = $(showId); if (showEl) showEl.hidden = false;
+          /* (V124) Frente C: mostrar o passo básico re-renderiza o conteúdo dele. */
+          if (showId === "basicStep2" && typeof renderBasicStep2 === "function") renderBasicStep2();
+          if (showId === "basicClose" && typeof renderBasicClose === "function") renderBasicClose();
+          var label = $("basicStepLabel");
+          if (label) label.textContent = basicViewName === "close" ? "Fechar o dia" : basicViewName === "cal" ? "Meus dias" : (basicStep === 2 ? "Passo 2 de 2 — Calculadora" : "Passo 1 de 2 — Turno");
+          var d1 = $("basicDot1"), d2 = $("basicDot2");
+          if (d1){ d1.classList.toggle("on", basicStep >= 1); d1.classList.toggle("now", basicViewName === "step" && basicStep === 1); }
+          if (d2){ d2.classList.toggle("on", basicStep >= 2 || basicViewName === "close"); d2.classList.toggle("now", basicViewName !== "cal" && (basicStep === 2 || basicViewName === "close")); }
+          /* (V124) Frente D: faixa de edição + calendário (a função
+             só existe a partir do bloco da Frente D; o typeof protege
+             qualquer ordem de execução). */
+          if (typeof basicSyncEditBanner === "function") basicSyncEditBanner();
+          if (basicViewName === "cal" && typeof basicRenderCal === "function") basicRenderCal();
+        }
+        function basicGoStep(step){
+          if (step !== 1 && step !== 2) return;
+          basicStep = step; basicViewName = "step"; basicRender();
+          if (step === 1 && typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
+          window.scrollTo(0, 0);
+        }
+        function basicShowClose(){ basicViewName = "close"; basicRender(); window.scrollTo(0, 0); }
+        function basicShowCal(){ basicViewName = "cal"; basicRender(); window.scrollTo(0, 0); }
+        function basicGoBack(){ basicViewName = "step"; basicRender(); window.scrollTo(0, 0); }
+        function applyMode(mode, save){
+          if (mode !== "basico" && mode !== "avancado") mode = "basico";
+          appMode = mode;
+          document.documentElement.setAttribute("data-mode", mode);
+          document.body.classList.toggle("basic-mode", mode === "basico");
+          var t = $("modeToggle"); if (t) t.textContent = mode === "basico" ? "⇄ Avançado" : "⇄ Básico";
+          var sel = $("modeSelect"); if (sel) sel.value = mode;
+          /* No básico mostra o passo atual (o boot começa no 1; as
+             outras frentes mudam basicStep quando for o caso). No
+             avançado nada se redesenha — o programa continua a V123. */
+          if (mode === "basico"){ basicRender(); if (typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv(); }
+          if (save) syncSeed();
+        }
+        function setAppMode(mode){ applyMode(mode, true); }
+        var modeToggleBtn = $("modeToggle");
+        if (modeToggleBtn) modeToggleBtn.addEventListener("click", function(){ setAppMode(appMode === "basico" ? "avancado" : "basico"); });
+        var modeToggleAdvBtn = $("modeToggleAdv");
+        if (modeToggleAdvBtn) modeToggleAdvBtn.addEventListener("click", function(){ setAppMode("basico"); });
+        var modeSelectEl = $("modeSelect");
+        if (modeSelectEl) modeSelectEl.addEventListener("change", function(){ setAppMode(modeSelectEl.value === "avancado" ? "avancado" : "basico"); });
+        var basicCalBtn = $("basicCalBtn");
+        if (basicCalBtn) basicCalBtn.addEventListener("click", function(){ basicShowCal(); });
+        window.basicMode = { goStep: basicGoStep, showClose: basicShowClose, showCal: basicShowCal, goBack: basicGoBack,
+                             setMode: setAppMode, getMode: function(){ return appMode; } };
+
+        /* ---------- (V124) Modo básico: calendário + edição de dia (Frente D) ----------
+           #basicCal ("Meus dias") e a edição de um dia anterior no passo a
+           passo. O calendário reaproveita a conta do calendário do
+           Histórico do avançado (totais por data e tacViolationsFromDay);
+           a edição reaproveita loadDayToScreen + editingDay + o
+           saveDayToHistory do avançado (atualiza sem duplicar) e o
+           currentDayUnsaved()/askConfirm do "Voltar para hoje" (V122).
+           Depois de "Salvar alterações" a tela volta para o dia de hoje
+           (o calendário continua a um toque no 📅). O modo avançado não
+           muda: nada aqui escreve em dado, cálculo ou backup.
+           [JUNÇÃO D3] O botão primário do Passo 2 (#basicStep2Close, Frente C)
+           já é "Salvar alterações" chamando basicMode.saveEdits() quando
+           basicMode.isEditing() — a barra reserva #basicEditSaveBar da
+           Frente D não foi criada no arquivo final. */
+        var basicEdit = null; /* {date, team} enquanto edita um dia salvo */
+        var basicCalMonth = todayStr().slice(0, 7);
+        var basicCalPickDate = null; /* data com 2+ equipes, escolhendo qual editar */
+        function basicDaysOn(dateStr){
+          return history.filter(function(d){ return (d.date || "") === dateStr; });
+        }
+        function basicCalMonthLabel(){
+          var mn = new Date(basicCalMonth + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long" });
+          return mn.charAt(0).toUpperCase() + mn.slice(1) + " de " + basicCalMonth.slice(0, 4);
+        }
+        function basicCalShift(delta){
+          var y = parseInt(basicCalMonth.slice(0, 4), 10), m = parseInt(basicCalMonth.slice(5, 7), 10) - 1 + delta;
+          var dd = new Date(y, m, 1);
+          basicCalMonth = dd.getFullYear() + "-" + String(dd.getMonth() + 1).padStart(2, "0");
+          basicCalPickDate = null;
+          basicRenderCal();
+        }
+        function basicRenderCal(){
+          var grid = $("bcalGrid"); if (!grid) return;
+          var lab = $("bcalLabel"); if (lab) lab.textContent = basicCalMonthLabel();
+          var totals = {}, tacWarn = {}, goalMet = {};
+          history.forEach(function(d){
+            var dt = d.date || "";
+            if (dt.slice(0, 7) !== basicCalMonth) return;
+            totals[dt] = (totals[dt] || 0) + (d.totalUps || 0);
+            /* Mesma conta do selo de violação do Histórico (V123). */
+            if (tacViolationsFromDay(d).some(function(v){ return v.status === "bad"; })) tacWarn[dt] = true;
+            /* Meta batida: o total do dia alcança a meta guardada nele
+               (ou a meta geral 42 quando o dia não guardou meta). */
+            var g = (d.goal > 0) ? d.goal : META_UPS;
+            if ((d.totalUps || 0) >= g) goalMet[dt] = true;
+          });
+          grid.innerHTML = "";
+          ["D", "S", "T", "Q", "Q", "S", "S"].forEach(function(w){
+            var h = document.createElement("div"); h.className = "bcal-dow"; h.textContent = w; grid.appendChild(h);
+          });
+          var first = new Date(basicCalMonth + "-01T12:00:00");
+          var startDow = first.getDay();
+          var daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+          var todayKey = todayStr();
+          for (var i = 0; i < startDow; i++){
+            var ph = document.createElement("div"); ph.className = "bcal-day empty"; grid.appendChild(ph);
+          }
+          for (var day = 1; day <= daysInMonth; day++){
+            var key = basicCalMonth + "-" + String(day).padStart(2, "0");
+            var cell = document.createElement("button"); cell.type = "button"; cell.className = "bcal-day";
+            var num = document.createElement("span"); num.textContent = String(day); cell.appendChild(num);
+            var tot = totals[key] || 0;
+            var dtTxt = key.split("-").reverse().join("/");
+            if (tot > 0){
+              cell.classList.add("has");
+              var sm = document.createElement("small"); sm.textContent = fmt(tot); cell.appendChild(sm);
+              if (tacWarn[key]){ var wn = document.createElement("span"); wn.className = "bcal-warn"; wn.textContent = "⚠"; wn.setAttribute("aria-hidden", "true"); cell.appendChild(wn); }
+              if (goalMet[key]){ var ok = document.createElement("span"); ok.className = "bcal-ok"; ok.textContent = "✓"; ok.setAttribute("aria-hidden", "true"); cell.appendChild(ok); }
+              cell.setAttribute("aria-label", "Dia " + dtTxt + ": " + fmt(tot) + " UPS" + (tacWarn[key] ? " com violação de TAC" : "") + (goalMet[key] ? " com meta batida" : "") + ". Toque para editar.");
+              (function(k){ cell.addEventListener("click", function(){ basicCalPickDay(k); }); })(key);
+            } else {
+              cell.disabled = true;
+              cell.setAttribute("aria-label", "Dia " + dtTxt + ": sem lançamentos.");
+            }
+            if (key === todayKey) cell.classList.add("today");
+            grid.appendChild(cell);
+          }
+          basicRenderCalPick();
+        }
+        function basicRenderCalPick(){
+          var pick = $("bcalPick"); if (!pick) return;
+          if (!basicCalPickDate){ pick.hidden = true; pick.innerHTML = ""; return; }
+          var recs = basicDaysOn(basicCalPickDate);
+          pick.innerHTML = "";
+          var dtTxt = new Date(basicCalPickDate + "T12:00:00").toLocaleDateString("pt-BR");
+          var t = document.createElement("p"); t.className = "bcal-pick-title"; t.textContent = dtTxt + " — escolha a equipe:"; pick.appendChild(t);
+          recs.forEach(function(d){
+            var b = document.createElement("button"); b.type = "button"; b.className = "basic-btn";
+            b.textContent = (d.team || "") + " · " + fmt(d.totalUps || 0) + " UPS";
+            b.setAttribute("aria-label", "Editar o dia " + dtTxt + " da equipe " + (d.team || ""));
+            (function(rec){ b.addEventListener("click", function(){ basicStartEdit(rec.date, teamKey(rec.team)); }); })(d);
+            pick.appendChild(b);
+          });
+          var back = document.createElement("button"); back.type = "button"; back.className = "basic-btn";
+          back.textContent = "← Voltar ao calendário";
+          back.addEventListener("click", function(){ basicCalPickDate = null; basicRenderCal(); });
+          pick.appendChild(back);
+          pick.hidden = false;
+        }
+        function basicCalPickDay(dateStr){
+          var recs = basicDaysOn(dateStr);
+          if (!recs.length){ toast("Sem lançamentos em " + new Date(dateStr + "T12:00:00").toLocaleDateString("pt-BR") + "."); return; }
+          if (recs.length === 1){ basicStartEdit(dateStr, teamKey(recs[0].team)); return; }
+          basicCalPickDate = dateStr;
+          basicRenderCal();
+        }
+        function basicStartEdit(dateStr, teamK){
+          var d = null;
+          basicDaysOn(dateStr).forEach(function(rec){ if (teamKey(rec.team) === teamK) d = rec; });
+          if (!d) return;
+          var dt = new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR");
+          function doLoad(){
+            var unmatched = loadDayToScreen(d, d.date);
+            editingDay = { date: d.date, team: teamKey(d.team) };
+            showEditBanner();
+            basicEdit = { date: d.date, team: teamKey(d.team) };
+            basicCalPickDate = null;
+            basicGoStep(1);
+            toast("Dia " + dt + " carregado para editar (" + fmt(d.totalUps) + " UPS). Ajuste os serviços e salve — o dia salvo será atualizado, sem duplicar." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
+          }
+          /* Mesmo aviso do "Editar dia" do avançado: não perder o
+             trabalho do dia atual por cima. */
+          if (currentDayUnsaved()){
+            askConfirm("Carregar o dia para editar?", "Você tem lançamentos no dia atual que ainda não estão salvos. Carregar o dia " + dt + " vai substituir a tela. Salve o dia atual antes, se quiser guardar esses lançamentos.", "Carregar para editar", doLoad);
+          } else doLoad();
+        }
+        function basicSaveEdits(){
+          if (!basicEdit) return;
+          var dt = new Date(basicEdit.date + "T12:00:00").toLocaleDateString("pt-BR");
+          var d = dayData();
+          var res = saveDayToHistory(d);
+          if (res === "noteam"){ toast("Escolha a equipe antes de salvar as alterações."); return; }
+          syncSeed(); renderHistory();
+          basicEdit = null; hideEditBanner();
+          /* Depois de salvar, a tela volta para o dia de hoje — o mesmo
+             destino do "Voltar para hoje" do avançado. */
+          backToToday();
+          basicGoStep(1);
+          toast("Alterações do dia " + dt + " salvas" + (res === "replaced" ? " — dia atualizado no histórico, sem duplicar." : "."));
+        }
+        function basicBackToToday(){
+          function doIt(){
+            basicEdit = null; hideEditBanner();
+            backToToday();
+            basicGoStep(1);
+          }
+          /* Igual ao "Voltar para hoje" do avançado (V122, item 3). */
+          if (currentDayUnsaved()){
+            askConfirm("Voltar para hoje?", "Você tem lançamentos na tela que ainda não estão salvos. Voltar para hoje vai substituir a tela pelo dia de hoje. Salve o dia atual antes, se quiser guardar esses lançamentos.", "Voltar para hoje", doIt);
+          } else doIt();
+        }
+        function basicSyncEditBanner(){
+          var b = $("basicEditBanner"), lab = $("basicEditDate"), bar = $("basicEditSaveBar");
+          if (!b) return;
+          var on = !!basicEdit && basicViewName !== "cal";
+          b.hidden = !on;
+          if (on && lab) lab.textContent = new Date(basicEdit.date + "T12:00:00").toLocaleDateString("pt-BR");
+          if (bar) bar.hidden = !(basicEdit && basicViewName === "step");
+        }
+        var bcalPrevBtn = $("bcalPrev"), bcalNextBtn = $("bcalNext"), bcalTodayBtn = $("bcalToday"), bcalBackBtn = $("bcalBack");
+        if (bcalPrevBtn) bcalPrevBtn.addEventListener("click", function(){ basicCalShift(-1); });
+        if (bcalNextBtn) bcalNextBtn.addEventListener("click", function(){ basicCalShift(1); });
+        if (bcalTodayBtn) bcalTodayBtn.addEventListener("click", function(){ basicCalMonth = todayStr().slice(0, 7); basicCalPickDate = null; basicRenderCal(); window.scrollTo(0, 0); });
+        if (bcalBackBtn) bcalBackBtn.addEventListener("click", function(){ basicGoBack(); });
+        var basicEditBackBtn = $("basicEditBackToday");
+        if (basicEditBackBtn) basicEditBackBtn.addEventListener("click", function(){ basicBackToToday(); });
+        var basicSaveEditsBtn = $("basicSaveEditsBtn");
+        if (basicSaveEditsBtn) basicSaveEditsBtn.addEventListener("click", function(){ basicSaveEdits(); });
+        window.basicMode.isEditing = function(){ return !!basicEdit; };
+        window.basicMode.editDate = function(){ return basicEdit ? basicEdit.date : ""; };
+        window.basicMode.startEdit = basicStartEdit;
+        window.basicMode.saveEdits = basicSaveEdits;
+        window.basicMode.backToToday = basicBackToToday;
+        window.basicMode.renderCal = basicRenderCal;
+        window.basicMode.calMonth = function(){ return basicCalMonth; };
+
+
+
+        /* ---------- (V124) Modo básico: Passo 2 + Fechar o dia — Frente C ----------
+           Tudo aqui só existe no básico; o avançado só ganha 3 ganchos de
+           1 linha (afterQtyChange, checkCloseReminder, basicRender) e o
+           gancho do boot, que chamam estas funções quando elas existem.
+           Reaproveita os mecanismos do avançado: calc(), afterQtyChange(),
+           renderTotals(), saveDayToHistory (via clique nos botões do
+           avançado), openPdfPreview / openDayImagePreview, renderAuthSelect,
+           saveAuthFromBox, saveLeaderFromBox, extraShifts + renderExtraShifts,
+           tacViolationsFor(), closeReminderDue() e o item 13 da V123
+           (restoreTodayOnBoot). Nada é recalculado nem regravado aqui.
+           Contrato com a Frente D (calendário/editar dia): quando o básico
+           está editando um dia anterior, basicMode.isEditing() é verdade e
+           o botão primário do Passo 2 vira "Salvar alterações" chamando
+           basicMode.saveEdits() — sem passar pelo Fechar o dia. A barra
+           reserva #basicEditSaveBar NÃO existe nesta base (a Frente D ainda
+           não pousou nela): não há nada para remover; quando ela pousar,
+           não deve recriar a barra, porque o Passo 2 já tem o botão. */
+        var basicResumed = false;
+        var basicSvcRowUpdaters = {};
+        var basicSvcListBuiltFor = null;
+        var BASIC_FONT_KEY = "calculadoraProdutividade:basicFont";
+        /* Editando um dia anterior? (Frente D; sem ela, sempre falso.) */
+        function basicIsEditing(){
+          try { return !!(window.basicMode && typeof window.basicMode.isEditing === "function" && window.basicMode.isEditing()); }
+          catch(e){ return false; }
+        }
+
+        /* ----- letra maior (melhoria 6): botão A+ no topo do básico ----- */
+        function applyBasicFont(){
+          var big = false;
+          try { big = window.localStorage && window.localStorage.getItem(BASIC_FONT_KEY) === "big"; } catch(e){}
+          document.body.classList.toggle("basic-big-font", big);
+          var b = $("basicFontBtn");
+          if (b){ b.setAttribute("aria-pressed", big ? "true" : "false"); b.classList.toggle("on", big); }
+          return big;
+        }
+        var basicFontBtnEl = $("basicFontBtn");
+        if (basicFontBtnEl) basicFontBtnEl.addEventListener("click", function(){
+          var big = !document.body.classList.contains("basic-big-font");
+          try { window.localStorage.setItem(BASIC_FONT_KEY, big ? "big" : "normal"); } catch(e){}
+          applyBasicFont();
+        });
+
+        /* ----- Passo 2: placar (total/meta/tempo, item 6 da V123) ----- */
+        function renderBasicScore(){
+          var c = calc();
+          var t = $("basicTotalUps"); if (t) t.textContent = fmt(c.totalUps) + " UPS";
+          var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps) + " UPS";
+          var done = c.totalUps >= c.metaUps;
+          var mr = $("basicMetaRemain");
+          if (mr) mr.textContent = done ? "meta atingida ✓" : "faltam " + fmt(c.metaRemaining) + " UPS";
+          var tl = $("basicTimeLine");
+          if (tl) tl.textContent = done ? ("≈ " + fmtMin(c.totalMin) + " de produção · meta atingida")
+                                         : ("≈ " + fmtMin(c.metaRemaining * 10) + " de produção para a meta");
+        }
+
+        /* ----- Passo 2: linha de serviço com −/+ (lista e Lançados hoje) ----- */
+        function basicBuildSvcRow(s, registerUpdater){
+          var row = document.createElement("div");
+          row.className = "svc" + (s.qty > 0 ? " has" : " zero");
+          row.dataset.name = s.name;
+          var left = document.createElement("div");
+          left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
+          left.querySelector(".svc-name").textContent = s.name;
+          left.querySelector(".svc-meta b").textContent = fmt(s.ups);
+          left.querySelector(".svc-meta span").textContent = fmt(s.ups * 10, 1);
+          var total = document.createElement("div");
+          total.className = "svc-total";
+          var stepper = document.createElement("div");
+          stepper.className = "stepper";
+          var minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "Diminuir " + s.name);
+          var input = document.createElement("input"); input.type = "number"; input.min = "0"; input.inputMode = "numeric"; input.value = s.qty; input.readOnly = true; input.tabIndex = -1; input.setAttribute("aria-label", "Quantidade de " + s.name);
+          var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.className = "plus"; plus.setAttribute("aria-label", "Aumentar " + s.name);
+          function refreshRow(){
+            row.className = "svc" + (s.qty > 0 ? " has" : " zero");
+            if (document.activeElement !== input) input.value = s.qty;
+            total.innerHTML = s.qty > 0 ? ("= <b>" + fmt(s.qty * s.ups) + " UPS</b> · " + fmtMin(s.qty * s.ups * 10)) : "";
+          }
+          if (registerUpdater) (basicSvcRowUpdaters[s.name] = basicSvcRowUpdaters[s.name] || []).push(refreshRow);
+          refreshRow();
+          minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty - 1); afterQtyChange(s); });
+          plus.addEventListener("click", function(){ s.qty = s.qty + 1; afterQtyChange(s); });
+          stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
+          row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
+          return row;
+        }
+        /* Lista plana dos 50 serviços, filtrada pela busca; rola com
+           barra de rolar (max-height + overflow-y no CSS). */
+        function renderBasicSvcList(){
+          var box = $("basicSvcList"); if (!box) return;
+          var q = ($("basicSvcSearch").value || "").trim().toLowerCase();
+          basicSvcRowUpdaters = {};
+          basicSvcListBuiltFor = q;
+          box.innerHTML = "";
+          var shown = 0;
+          services.forEach(function(s){
+            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            shown++;
+            box.appendChild(basicBuildSvcRow(s, true));
+          });
+          if (!shown){
+            var p = document.createElement("p"); p.className = "empty";
+            p.textContent = "Nenhum serviço encontrado para essa busca.";
+            box.appendChild(p);
+          }
+          var cnt = $("basicSvcCount");
+          if (cnt) cnt.textContent = q ? (shown + (shown === 1 ? " serviço encontrado" : " serviços encontrados") + " para o termo buscado")
+                                        : (services.length + " serviços — toque em + para lançar");
+        }
+        /* "Lançados hoje" NO TOPO do Passo 2 (decisão dele): sempre
+           visível, antes da busca, com −/+ em cada serviço lançado.
+           A lista é reconstruída a cada mudança (o campo é só leitura,
+           então nada perde o foco); a zero, o serviço sai da lista. */
+        function renderBasicLaunched(){
+          var box = $("basicLaunchedList"); if (!box) return;
+          box.innerHTML = "";
+          var launched = services.filter(function(s){ return s.qty > 0; });
+          if (!launched.length){
+            var p = document.createElement("p"); p.className = "empty";
+            p.textContent = "Nenhum serviço lançado ainda. Busque abaixo e toque em + para lançar.";
+            box.appendChild(p);
+            return;
+          }
+          launched.forEach(function(s){ box.appendChild(basicBuildSvcRow(s, false)); });
+        }
+
+        /* ----- Passo 2: cartão Fim de turno ----- */
+        function basicShiftEndFilled(){
+          var v = ($("fOut") && $("fOut").value) || "";
+          return !!String(v).trim();
+        }
+        function renderBasicFim(){
+          var card = $("basicFimCard"); if (!card) return;
+          card.hidden = !basicShiftEndFilled();
+          var cnt = $("basicExtraCount");
+          if (cnt){
+            var n = validExtraShifts(extraShifts).length;
+            cnt.textContent = n === 0 ? "" : (n === 1 ? "1 turno extra neste dia." : n + " turnos extras neste dia.");
+          }
+        }
+
+        /* ----- Passo 2: render geral (chamado pelo gancho de basicRender
+           e pelo gancho de afterQtyChange; a lista só é reconstruída
+           quando a busca muda — o −/+ atualiza a linha no lugar). ----- */
+        function renderBasicStep2(){
+          if (typeof basicSvcRowUpdaters === "undefined") return;
+          renderBasicScore();
+          var q = ($("basicSvcSearch").value || "").trim().toLowerCase();
+          if (basicSvcListBuiltFor !== q) renderBasicSvcList();
+          else {
+            Object.keys(basicSvcRowUpdaters).forEach(function(n){
+              basicSvcRowUpdaters[n].forEach(function(fn){ fn(); });
+            });
+          }
+          renderBasicLaunched();
+          renderBasicFim();
+          var rb = $("basicResume"); if (rb) rb.hidden = !basicResumed;
+          /* (Frente D) Editando um dia anterior, o botão primário vira
+             "Salvar alterações" — sem ele, continua "Fechar o dia". */
+          var primary = $("basicStep2Close");
+          if (primary) primary.textContent = basicIsEditing() ? "Salvar alterações" : "Fechar o dia";
+        }
+
+        /* ----- Fechar o dia: resumo + avisos ----- */
+        function basicHasLaunch(){
+          var has = false;
+          services.forEach(function(s){ if ((s.qty || 0) > 0) has = true; });
+          if (!has) maneuvers.forEach(function(m){ if ((m || 0) > 0) has = true; });
+          return has;
+        }
+        function renderBasicClose(){
+          var c = calc();
+          var t = $("basicCloseTitle");
+          if (t) t.textContent = "Resumo do dia — " + tacBrDate(dateInput.value);
+          var team = $("basicCloseTeam");
+          if (team) team.textContent = teamSel.value || "— nenhuma equipe selecionada —";
+          var tot = $("basicCloseTotal");
+          if (tot) tot.textContent = fmt(c.totalUps) + " UPS";
+          var meta = $("basicCloseMeta");
+          if (meta){
+            var done = c.totalUps >= c.metaUps;
+            meta.textContent = done ? "✓ Meta atingida" : ("Faltam " + fmt(c.metaRemaining) + " UPS para a meta de " + fmtGoal(c.metaUps) + " UPS");
+            meta.classList.toggle("meta-done", done);
+          }
+          /* Líder e autorizador espelham os campos do avançado — sem
+             apagar o que a pessoa está digitando no básico. */
+          var bl = $("basicLeader"), fl = $("fLeader");
+          if (bl && fl && document.activeElement !== bl) bl.value = fl.value || "";
+          if (bl) bl.disabled = !teamSel.value;
+          var ba = $("basicAuth");
+          if (ba && document.activeElement !== ba) ba.value = authSel.value || "";
+          var na = $("basicNoAuthWarn");
+          if (na) na.hidden = !(basicHasLaunch() && !(authSel.value || "").trim());
+          var tw = $("basicTacWarn");
+          if (tw){
+            var bad = tacViolationsFor(c).some(function(v){ return v.status === "bad"; });
+            tw.hidden = !bad;
+          }
+        }
+
+        /* ----- Fechar o dia: combos pesquisáveis de líder e autorizador ----- */
+        function basicLeaderCandidates(){
+          var seen = {}, out = [];
+          teams.forEach(function(x){ if (x.leader){ var k = String(x.leader).toLowerCase(); if (!seen[k]){ seen[k] = 1; out.push(x.leader); } } });
+          history.forEach(function(d){ var l = d.leader; if (l && l !== "—"){ var k2 = String(l).toLowerCase(); if (!seen[k2]){ seen[k2] = 1; out.push(l); } } });
+          return out;
+        }
+        function basicFillDrop(drop, items, onPick, emptyText){
+          drop.innerHTML = "";
+          if (!items.length){
+            var p = document.createElement("p"); p.className = "combo-empty"; p.textContent = emptyText; drop.appendChild(p);
+          } else {
+            items.forEach(function(it){
+              var b = document.createElement("button"); b.type = "button"; b.className = "combo-item";
+              b.textContent = it.label;
+              if (it.selected) b.classList.add("selected");
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); onPick(it); });
+              drop.appendChild(b);
+            });
+          }
+          drop.hidden = false;
+        }
+        function basicPickLeader(name){
+          if (!teamSel.value) return;
+          var fl = $("fLeader"); if (!fl) return;
+          fl.value = name || "";
+          var bl = $("basicLeader"); if (bl) bl.value = name || "";
+          var drop = $("basicLeaderDrop"); if (drop) drop.hidden = true;
+          var t = teams.filter(function(x){ return x.prefix === teamSel.value; })[0];
+          if (t && (t.leader || "") === (name || "")){ renderBasicClose(); return; }
+          if (typeof saveLeaderFromBox === "function") saveLeaderFromBox();
+          renderBasicClose();
+        }
+        function renderBasicLeaderDrop(){
+          var drop = $("basicLeaderDrop"); if (!drop) return;
+          var q = ($("basicLeader").value || "").trim().toLowerCase();
+          var list = basicLeaderCandidates().filter(function(n){ return !q || n.toLowerCase().indexOf(q) > -1; });
+          basicFillDrop(drop, list.map(function(n){ return { label: n, value: n, selected: n === ($("fLeader").value || "") }; }),
+            function(it){ basicPickLeader(it.value); }, "Nenhum líder conhecido — digite o nome e tecle Enter para salvar na equipe.");
+        }
+        function basicAddAuth(name){
+          var ap = $("authPick"); if (ap) ap.value = name;
+          if (typeof saveAuthFromBox === "function") saveAuthFromBox();
+          var ba = $("basicAuth"); if (ba) ba.value = authSel.value || "";
+          var drop = $("basicAuthDrop"); if (drop) drop.hidden = true;
+          renderBasicClose();
+        }
+        function renderBasicAuthDrop(){
+          var drop = $("basicAuthDrop"); if (!drop) return;
+          var raw = ($("basicAuth").value || "").trim();
+          var q = (authSel.value && raw === authSel.value) ? "" : raw.toLowerCase();
+          var list = authMatches(q);
+          var items = list.map(function(a){ return { label: a, value: a, selected: a === authSel.value }; });
+          /* Nome novo: a última linha oferece cadastrar (igual ao botão
+             "Adicionar autorizador" do avançado, V122 item 12). */
+          var typed = raw, hasExact = false;
+          authorizers.forEach(function(a){ if (authNorm(a) === authNorm(typed)) hasExact = true; });
+          if (typed && !hasExact) items.push({ label: "＋ Adicionar “" + typed + "”", value: typed, add: true });
+          basicFillDrop(drop, items, function(it){
+            if (it.add){ basicAddAuth(it.value); return; }
+            renderAuthSelect(it.value);
+            var ba = $("basicAuth"); if (ba) ba.value = authSel.value || "";
+            drop.hidden = true;
+            renderBasicClose();
+          }, "Nenhum autorizador cadastrado.");
+        }
+
+        /* ----- fiação dos combos ----- */
+        var basicLeaderEl = $("basicLeader");
+        if (basicLeaderEl){
+          basicLeaderEl.addEventListener("focus", function(){ renderBasicLeaderDrop(); });
+          basicLeaderEl.addEventListener("click", function(){ renderBasicLeaderDrop(); });
+          basicLeaderEl.addEventListener("input", function(){ renderBasicLeaderDrop(); });
+          basicLeaderEl.addEventListener("keydown", function(e){
+            if (e.key === "Enter"){
+              e.preventDefault();
+              if (!basicLeaderEl.value.trim()){ basicLeaderEl.blur(); return; }
+              basicPickLeader(basicLeaderEl.value.trim());
+              basicLeaderEl.blur();
+            } else if (e.key === "Escape"){ var d = $("basicLeaderDrop"); if (d) d.hidden = true; basicLeaderEl.blur(); }
+          });
+          basicLeaderEl.addEventListener("blur", function(){
+            setTimeout(function(){ var d = $("basicLeaderDrop"); if (d) d.hidden = true; }, 180);
+            /* Igual ao avançado (change do fLeader): sair da caixa com
+               outro nome salva o líder na equipe. */
+            var v = basicLeaderEl.value.trim();
+            var t = teams.filter(function(x){ return x.prefix === teamSel.value; })[0];
+            if (t && v !== (t.leader || "")) basicPickLeader(v);
+          });
+        }
+        var basicAuthEl = $("basicAuth");
+        if (basicAuthEl){
+          basicAuthEl.addEventListener("focus", function(){ renderBasicAuthDrop(); });
+          basicAuthEl.addEventListener("click", function(){ renderBasicAuthDrop(); });
+          basicAuthEl.addEventListener("input", function(){
+            /* Igual ao avançado: mudar o texto tira a seleção. */
+            if (authSel.value && basicAuthEl.value.trim() !== authSel.value){ authSel.value = ""; scheduleSyncSeed(); }
+            renderBasicAuthDrop();
+          });
+          basicAuthEl.addEventListener("keydown", function(e){
+            if (e.key === "Enter"){
+              e.preventDefault();
+              var raw = basicAuthEl.value.trim();
+              if (!raw){ basicAuthEl.blur(); return; }
+              var list = authMatches(raw.toLowerCase());
+              if (list.length === 1){ renderAuthSelect(list[0]); basicAuthEl.value = authSel.value || ""; }
+              else {
+                var exact = null;
+                authorizers.forEach(function(a){ if (authNorm(a) === authNorm(raw)) exact = a; });
+                if (exact){ renderAuthSelect(exact); basicAuthEl.value = authSel.value || ""; }
+                else basicAddAuth(raw);
+              }
+              var d = $("basicAuthDrop"); if (d) d.hidden = true;
+              basicAuthEl.blur();
+              renderBasicClose();
+            } else if (e.key === "Escape"){ var d2 = $("basicAuthDrop"); if (d2) d2.hidden = true; basicAuthEl.blur(); }
+          });
+          basicAuthEl.addEventListener("blur", function(){
+            setTimeout(function(){
+              var d = $("basicAuthDrop"); if (d) d.hidden = true;
+              scheduleSyncSeed();
+            }, 180);
+          });
+        }
+
+        /* ----- fiação: navegação do Passo 2 e do Fechar o dia ----- */
+        function basicStep2PrimaryAction(){
+          /* (Frente D) Editando um dia anterior: salva as alterações
+             (sem duplicar, volta para hoje) em vez de ir ao Fechar o dia. */
+          if (basicIsEditing() && window.basicMode && typeof window.basicMode.saveEdits === "function"){
+            window.basicMode.saveEdits();
+            return;
+          }
+          renderBasicClose(); basicShowClose();
+        }
+        var basicStep2BackBtn = $("basicStep2Back");
+        if (basicStep2BackBtn) basicStep2BackBtn.addEventListener("click", function(){ basicGoStep(1); });
+        var basicStep2CloseBtn = $("basicStep2Close");
+        if (basicStep2CloseBtn) basicStep2CloseBtn.addEventListener("click", basicStep2PrimaryAction);
+        var basicCloseBackBtn = $("basicCloseBack");
+        if (basicCloseBackBtn) basicCloseBackBtn.addEventListener("click", function(){ basicGoBack(); });
+        var basicResumeBtn = $("basicResumeGoTurno");
+        if (basicResumeBtn) basicResumeBtn.addEventListener("click", function(){ basicResumed = false; basicGoStep(1); });
+        var basicSvcSearchEl = $("basicSvcSearch");
+        if (basicSvcSearchEl) basicSvcSearchEl.addEventListener("input", function(){ renderBasicSvcList(); });
+
+        /* ----- fiação: Fim de turno ----- */
+        ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){
+          var el = $(id);
+          if (el && typeof installPtBrField === "function") installPtBrField(el, "time");
+        });
+        var basicNewShiftYesBtn = $("basicNewShiftYes");
+        if (basicNewShiftYesBtn) basicNewShiftYesBtn.addEventListener("click", function(){
+          var f = $("basicNewShiftForm"); if (!f) return;
+          f.hidden = false;
+          var first = $("basicXsIn"); if (first) first.focus();
+        });
+        var basicNewShiftNoBtn = $("basicNewShiftNo");
+        if (basicNewShiftNoBtn) basicNewShiftNoBtn.addEventListener("click", function(){ renderBasicClose(); basicShowClose(); });
+        var basicNewShiftCancelBtn = $("basicNewShiftCancel");
+        if (basicNewShiftCancelBtn) basicNewShiftCancelBtn.addEventListener("click", function(){
+          var f = $("basicNewShiftForm"); if (f) f.hidden = true;
+        });
+        var basicNewShiftSaveBtn = $("basicNewShiftSave");
+        if (basicNewShiftSaveBtn) basicNewShiftSaveBtn.addEventListener("click", function(){
+          var inn = ($("basicXsIn").value || "").trim(), out = ($("basicXsOut").value || "").trim();
+          if (!inn || !out){ toast("Preencha a entrada e a saída do novo turno."); return; }
+          extraShifts.push({ date: dateInput.value, inTime: inn, outTime: out,
+                             breakIn: ($("basicXsBreakIn").value || "").trim(), breakOut: ($("basicXsBreakOut").value || "").trim() });
+          renderExtraShifts();
+          renderTotals();
+          scheduleSyncSeed();
+          scheduleAutoSaveDay();
+          checkCloseReminder();
+          ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){ var el = $(id); if (el) el.value = ""; });
+          var f = $("basicNewShiftForm"); if (f) f.hidden = true;
+          renderBasicStep2();
+          toast("Turno extra adicionado: " + inn + " às " + out + ". O total do dia soma os dois turnos.");
+        });
+
+        /* ----- fiação: botões do Fechar o dia (mesmos mecanismos do avançado) ----- */
+        var basicSaveDayBtn = $("basicSaveDay");
+        if (basicSaveDayBtn) basicSaveDayBtn.addEventListener("click", function(){ var b = $("saveDay"); if (b) b.click(); });
+        var basicPdfBtn = $("basicPdf");
+        if (basicPdfBtn) basicPdfBtn.addEventListener("click", function(){ var b = $("closeDayPdf"); if (b) b.click(); });
+        var basicImgBtn = $("basicImg");
+        if (basicImgBtn) basicImgBtn.addEventListener("click", function(){ var b = $("closeDayImg"); if (b) b.click(); });
+        var basicWhatsBtn = $("basicWhats");
+        if (basicWhatsBtn) basicWhatsBtn.addEventListener("click", function(){
+          var pdfBtn = $("closeDayPdf"); if (pdfBtn) pdfBtn.click();
+          /* A prévia do PDF é a superfície de envio do avançado: com ela
+             aberta, o botão de WhatsApp dela dispara o compartilhamento
+             (direto no aparelho; sem ele, baixa o PDF e abre o wa.me). */
+          var modal = $("pdfModal");
+          if (modal && !modal.hidden){ var w = $("sharePdfWhats"); if (w) w.click(); }
+        });
+
+        /* ----- faixa "Falta fechar o dia" no básico (melhoria 4) ----- */
+        function renderBasicCloseReminder(){
+          var b = $("basicCloseReminder"); if (!b) return;
+          b.hidden = !closeReminderDue();
+        }
+        var basicCloseReminderGoBtn = $("basicCloseReminderGo");
+        if (basicCloseReminderGoBtn) basicCloseReminderGoBtn.addEventListener("click", function(){
+          var b = $("saveDayBackup"); if (b) b.click();
+        });
+
+
+        /* ---------- (V124) Modo básico — Passo 1 (Frente B) ----------
+           O Passo 1 é só uma visão simples dos MESMOS dados do avançado:
+           #bTeamPick/#bDate/#bIn/#bOut/#bBreakIn/#bBreakOut espelham
+           #fTeam/#fDate/#fIn/#fOut/#fBreakIn/#fBreakOut. Escrever no
+           básico grava no avançado (e a volta ao passo 1 / troca de modo
+           copia de volta) — nada se duplica nem se apaga. Máscaras pt-BR,
+           busca de equipe e cálculo de TAC são os do avançado
+           (installPtBrField, teamMatches, calc, tacViolationsFor); o
+           "Repetir o dia anterior" é o mesmo loadDayToScreen do botão
+           da aba Turno. */
+        var bTeamPick = $("bTeamPick"), bTeamList = $("bTeamList"), bTeamClear = $("bTeamPickClear"), bTeamHint = $("bTeamHint");
+        var bDate = $("bDate"), bIn = $("bIn"), bOut = $("bOut"), bBreakIn = $("bBreakIn"), bBreakOut = $("bBreakOut");
+        var bContinue = $("bContinue"), bMissingMsg = $("bMissingMsg"), bTacWarn = $("bTacWarn");
+        installPtBrField(bDate, "date");
+        installPtBrField(bIn, "time");
+        installPtBrField(bOut, "time");
+        installPtBrField(bBreakIn, "time");
+        installPtBrField(bBreakOut, "time");
+        function basicTimeOk(v){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(v || ""); }
+        /* Espelho avançado -> básico: boot (via applyMode, no fim do
+           script, depois do rascunho e do dia de hoje), troca de modo e
+           volta ao passo 1. Só copia valores e redesenha o passo — não
+           agenda autosave nem mexe em dado. */
+        function basicStep1SyncFromAdv(){
+          if (bTeamPick) bTeamPick.value = teamSel.value || "";
+          if (bTeamList) bTeamList.hidden = true;
+          if (bDate) bDate.value = dateInput.value || "";
+          if (bIn) bIn.value = $("fIn").value || "";
+          if (bOut) bOut.value = $("fOut").value || "";
+          if (bBreakIn) bBreakIn.value = $("fBreakIn").value || "";
+          if (bBreakOut) bBreakOut.value = $("fBreakOut").value || "";
+          basicStep1UpdateTeamHint();
+          basicStep1UpdateContinue();
+          basicStep1UpdateTacWarn();
+          updateBasicAddTeamBtn();
+        }
+        function basicStep1UpdateTeamHint(){
+          if (!bTeamHint) return;
+          if (teamSel.value){
+            var t = teams.filter(function(x){ return x.prefix === teamSel.value; })[0];
+            bTeamHint.textContent = "Equipe selecionada: " + teamSel.value + (t && t.leader ? " — líder " + t.leader : "") + ". Toque na caixa para trocar.";
+          } else {
+            bTeamHint.textContent = teams.length ? (teams.length + " equipes — toque na caixa para escolher ou digite para pesquisar") : "Nenhuma equipe cadastrada";
+          }
+          if (bTeamClear) bTeamClear.hidden = !(bTeamPick && bTeamPick.value);
+        }
+        /* Caixa da equipe: igual à do avançado (renderTeamDropdown),
+           só que desenhando em #bTeamList e escolhendo com
+           renderTeamSelect (o mesmo mecanismo do avançado). */
+        function renderBasicTeamDropdown(){
+          if (!bTeamList || !bTeamPick) return;
+          var raw = bTeamPick.value.trim();
+          var q = (teamSel.value && raw === teamSel.value) ? "" : raw.toLowerCase();
+          var list = teamMatches(q);
+          bTeamList.innerHTML = "";
+          if (!list.length){
+            var p = document.createElement("p"); p.className = "combo-empty"; p.textContent = "Nenhuma equipe encontrada para essa busca.";
+            bTeamList.appendChild(p);
+          } else {
+            list.forEach(function(t){
+              var b = document.createElement("button"); b.type = "button"; b.className = "combo-item" + (t.prefix === teamSel.value ? " selected" : "");
+              b.setAttribute("role", "option"); b.setAttribute("aria-selected", t.prefix === teamSel.value ? "true" : "false");
+              var strong = document.createElement("strong"); strong.textContent = t.prefix;
+              var span = document.createElement("span"); span.textContent = t.leader || "";
+              b.appendChild(strong); b.appendChild(span);
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); basicStep1SelectTeam(t.prefix); });
+              bTeamList.appendChild(b);
+            });
+          }
+          /* (V124) Frente E: texto novo e válido oferece cadastrar —
+             igual à última linha "＋ Adicionar" do autorizador no
+             Fechar o dia (V122 item 12). */
+          var addOffer = validTeamPrefix(raw);
+          var addIsNew = !!addOffer && !teams.some(function(x){ return x.prefix.toLowerCase() === addOffer.toLowerCase(); });
+          if (addIsNew){
+            var ab = document.createElement("button"); ab.type = "button"; ab.className = "combo-item";
+            var astrong = document.createElement("strong"); astrong.textContent = "＋ Adicionar “" + addOffer + "”";
+            ab.appendChild(astrong);
+            ab.addEventListener("mousedown", function(e){ e.preventDefault(); saveBasicTeamFromBox(); });
+            bTeamList.appendChild(ab);
+          }
+          if (bTeamHint){
+            if (addIsNew) bTeamHint.textContent = "Equipe nova — toque em “＋ Adicionar " + addOffer + "” para cadastrar";
+            else if (!q) bTeamHint.textContent = teams.length + " equipes — toque numa equipe para escolher";
+            else if (!list.length) bTeamHint.textContent = "Nenhuma equipe encontrada para essa busca";
+            else bTeamHint.textContent = list.length === 1 ? "1 equipe encontrada — toque nela para escolher" : list.length + " de " + teams.length + " equipes encontradas — toque numa para escolher";
+          }
+        }
+        function basicStep1SelectTeam(prefix){
+          renderTeamSelect(prefix);
+          if (bTeamPick) bTeamPick.value = teamSel.value || "";
+          if (bTeamList) bTeamList.hidden = true;
+          if (bTeamPick) bTeamPick.blur();
+          basicStep1UpdateTeamHint();
+          basicStep1UpdateContinue();
+          basicStep1UpdateTacWarn();
+          updateBasicAddTeamBtn();
+        }
+
+        /* ---------- (V124) Frente E: "Adicionar equipe" no Passo 1 ----------
+           Mesma regra do "Adicionar autorizador" do avançado (V122 item 12)
+           e do "Adicionar equipe" da aba Tabelas: o texto digitado na caixa
+           da equipe, se for um time novo e VÁLIDO, entra na lista
+           compartilhada (teams), fica selecionado e é persistido (syncSeed
+           — aparece na aba Tabelas, viaja no backup e sobrevive à troca de
+           modo); se já está na lista, só seleciona, sem duplicar. A dedup
+           compara sem diferenciar caixa (igual à da aba Tabelas) e pelo
+           prefixo normalizado, então "pa - mab - e201m" acha PA-MAB-E201M.
+           Formato obrigatório ESTADO-LOCALIDADE-CÓDIGO, validado pelo
+           validTeamPrefix() do avançado (ancorado desde a V122): "XX" e
+           "PA-XIN" (sem código) são recusados e NÃO entram na lista.
+           Líder da equipe nova: fica SEM líder (leader: null), igual ao
+           "Adicionar equipe" do avançado quando o campo do líder vem
+           vazio — o líder é preenchido no Fechar o dia do básico, que é
+           onde a caixa "Líder" mora por decisão do Francélio (V124). */
+        var bAddTeamBtn = $("bAddTeam");
+        function basicFindTeam(raw){
+          var v = String(raw == null ? "" : raw).trim();
+          var nv = validTeamPrefix(v);
+          var found = null;
+          teams.forEach(function(x){
+            if (x.prefix.toLowerCase() === v.toLowerCase()) found = x;
+            else if (nv && x.prefix.toLowerCase() === nv.toLowerCase()) found = x;
+          });
+          return found;
+        }
+        function updateBasicAddTeamBtn(){
+          if (!bAddTeamBtn) return;
+          var v = bTeamPick ? bTeamPick.value.trim() : "";
+          var exists = !!v && !!basicFindTeam(v);
+          bAddTeamBtn.disabled = !v;
+          bAddTeamBtn.textContent = exists ? "Selecionar equipe" : "＋ Adicionar equipe";
+        }
+        function saveBasicTeamFromBox(){
+          var v = bTeamPick ? bTeamPick.value.trim() : "";
+          if (!v){ toast("Digite o prefixo da equipe para adicionar."); if (bTeamPick) bTeamPick.focus(); return; }
+          var existing = basicFindTeam(v);
+          if (existing){
+            basicStep1SelectTeam(existing.prefix);
+            toast("Equipe selecionada: " + existing.prefix + ".");
+            return;
+          }
+          var nv = validTeamPrefix(v);
+          if (!nv){ toast("Formato inválido — use ESTADO-LOCALIDADE-CÓDIGO, ex.: PA-MAB-E201M"); if (bTeamPick) bTeamPick.focus(); return; }
+          teams.push({ prefix: nv, leader: null });
+          syncSeed();
+          renderTeamList();
+          basicStep1SelectTeam(nv);
+          updateBasicAddTeamBtn();
+          toast("Equipe adicionada: " + nv + ".");
+        }
+        if (bAddTeamBtn) bAddTeamBtn.addEventListener("click", saveBasicTeamFromBox);
+        updateBasicAddTeamBtn();
+        /* (V124-1) "Continuar" só acende com o turno completo: equipe,
+           entrada e saída. Usa aria-disabled + classe (não o atributo
+           disabled): com disabled o toque não chegava e o campo que
+           falta não piscava nem mostrava a mensagem (melhoria 2). */
+        function basicStep1Complete(){
+          return !!(teamSel.value && basicTimeOk(bIn && bIn.value) && basicTimeOk(bOut && bOut.value));
+        }
+        function basicStep1FirstMissing(){
+          if (!teamSel.value) return { field: "bTeamField", input: bTeamPick, msg: "Falta a equipe do turno" };
+          if (!basicTimeOk(bIn && bIn.value)) return { field: "bInField", input: bIn, msg: "Falta a entrada do turno" };
+          if (!basicTimeOk(bOut && bOut.value)) return { field: "bOutField", input: bOut, msg: "Falta a saída do turno" };
+          return null;
+        }
+        function basicStep1UpdateContinue(){
+          if (!bContinue) return;
+          var ok = basicStep1Complete();
+          bContinue.classList.toggle("is-off", !ok);
+          bContinue.setAttribute("aria-disabled", ok ? "false" : "true");
+          if (ok && bMissingMsg) bMissingMsg.hidden = true;
+        }
+        /* (V124-2) Campo que falta pisca com mensagem curta. */
+        var basicBlinkTimer = null;
+        function basicStep1Blink(missing){
+          if (!missing) return;
+          var wrap = $(missing.field);
+          if (wrap){
+            wrap.classList.remove("basic-blink");
+            void wrap.offsetWidth;
+            wrap.classList.add("basic-blink");
+          }
+          if (bMissingMsg){ bMissingMsg.textContent = missing.msg; bMissingMsg.hidden = false; }
+          if (missing.input){ try { missing.input.focus(); } catch(e){} }
+          if (basicBlinkTimer) clearTimeout(basicBlinkTimer);
+          basicBlinkTimer = setTimeout(function(){ if (wrap) wrap.classList.remove("basic-blink"); }, 1600);
+        }
+        /* (V124-5) Linha simples de violação no Passo 1: só aparece
+           quando o turno tem violação, calculada com a lógica de TAC
+           do avançado (calc + tacViolationsFor). Sem os cálculos na
+           tela e sem violação não aparece nada. */
+        function basicStep1UpdateTacWarn(){
+          if (!bTacWarn) return;
+          var bad = tacViolationsFor(calc()).some(function(v){ return v.status === "bad"; });
+          bTacWarn.hidden = !bad;
+        }
+        /* Espelho básico -> avançado: cada campo grava no campo do
+           avançado e roda os mesmos acertos da digitação de lá
+           (placar, autosave, lembrete, "Fim do último turno"). */
+        function basicStep1BindTime(basicEl, advId){
+          if (!basicEl) return;
+          basicEl.addEventListener("input", function(){
+            $(advId).value = basicEl.value || "";
+            renderTotals(); scheduleAutoSaveDay(); checkCloseReminder();
+            basicStep1UpdateContinue(); basicStep1UpdateTacWarn();
+          });
+          basicEl.addEventListener("change", function(){
+            $(advId).value = basicEl.value || "";
+            scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder();
+            basicStep1UpdateContinue(); basicStep1UpdateTacWarn();
+          });
+        }
+        basicStep1BindTime(bIn, "fIn");
+        basicStep1BindTime(bOut, "fOut");
+        basicStep1BindTime(bBreakIn, "fBreakIn");
+        basicStep1BindTime(bBreakOut, "fBreakOut");
+        if (bDate){
+          bDate.addEventListener("input", function(){
+            dateInput.value = bDate.value || "";
+            renderTotals(); syncExtraDateInputs(); scheduleAutoSaveDay();
+            basicStep1UpdateTacWarn();
+          });
+          bDate.addEventListener("change", function(){
+            dateInput.value = bDate.value || "";
+            syncWeekday(); refreshLastEndForDate();
+            if (editingDay && dateInput.value !== editingDay.date) hideEditBanner();
+            scheduleSyncSeed(); scheduleAutoSaveDay();
+            basicStep1UpdateTacWarn();
+          });
+        }
+        if (bTeamPick){
+          bTeamPick.addEventListener("focus", function(){ renderBasicTeamDropdown(); bTeamList.hidden = false; updateBasicAddTeamBtn(); });
+          bTeamPick.addEventListener("click", function(){ renderBasicTeamDropdown(); bTeamList.hidden = false; updateBasicAddTeamBtn(); });
+          bTeamPick.addEventListener("input", function(){
+            if (teamSel.value && bTeamPick.value.trim() !== teamSel.value){ teamSel.value = ""; syncLeader(); }
+            if (bTeamClear) bTeamClear.hidden = !bTeamPick.value;
+            renderBasicTeamDropdown(); bTeamList.hidden = false;
+            basicStep1UpdateContinue();
+            updateBasicAddTeamBtn();
+          });
+          bTeamPick.addEventListener("keydown", function(e){
+            if (e.key === "Enter"){ e.preventDefault(); var raw = bTeamPick.value.trim(); var q = (teamSel.value && raw === teamSel.value) ? "" : raw.toLowerCase(); var list = teamMatches(q); if (list.length === 1){ basicStep1SelectTeam(list[0].prefix); } else if (!list.length){ saveBasicTeamFromBox(); bTeamPick.blur(); } }
+            else if (e.key === "Escape"){ bTeamList.hidden = true; bTeamPick.blur(); }
+          });
+          bTeamPick.addEventListener("blur", function(){ setTimeout(function(){ if (bTeamList) bTeamList.hidden = true; basicStep1UpdateTeamHint(); updateBasicAddTeamBtn(); scheduleSyncSeed(); }, 180); });
+        }
+        if (bTeamClear){
+          bTeamClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(""); if (bTeamPick){ bTeamPick.value = ""; bTeamPick.focus(); } renderBasicTeamDropdown(); bTeamList.hidden = false; basicStep1UpdateTeamHint(); basicStep1UpdateContinue(); updateBasicAddTeamBtn(); });
+        }
+        /* (V124-3) "Repetir o dia anterior": o mesmo mecanismo do botão
+           da aba Turno (o dia mais recente POR DATA, com o fim dele
+           como "fim do último turno"). */
+        var bRepeatBtn = $("bRepeatDay");
+        if (bRepeatBtn) bRepeatBtn.addEventListener("click", function(){
+          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
+          var d = history[0];
+          history.forEach(function(x){ if ((x.date || "") > (d.date || "")) d = x; });
+          var unmatched = loadDayToScreen(d, todayStr(), true);
+          basicStep1SyncFromAdv();
+          var loadedUps = calc().totalUps;
+          toast("Dia anterior repetido (" + fmt(loadedUps) + " UPS). Ajuste os serviços no Passo 2 e salve o dia de hoje." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
+        });
+        if (bContinue) bContinue.addEventListener("click", function(){
+          if (!basicStep1Complete()){ basicStep1Blink(basicStep1FirstMissing()); return; }
+          basicGoStep(2);
+        });
 
         /* ---------- (V61) Tela cheia: só pelo ícone do placar; Esc ou Voltar sai ----------
            O placar "Resultado do dia" tem um ícone pequeno de tela cheia
@@ -9651,6 +11000,7 @@
             { k:["meta"], view:"ajustes", el:function(){ return $("ajGoalBlock"); } },
             { k:["cor","layout","tema"], view:"ajustes", el:function(){ return $("ajThemeBlock"); } },
             { k:["esconder","barra"], view:"ajustes", el:function(){ return $("ajDayBarRow"); } },
+            { k:["modo","basico","avancado","passo"], view:"ajustes", el:function(){ return $("ajModeRow"); } },
             { k:["fabrica","original"], view:"ajustes", el:function(){ return $("factoryCard"); } },
             { k:["dia","relatorio","pdf"], view:"relatorios", el:function(){ return $("dayReportCard"); } }
           ];
@@ -9708,6 +11058,20 @@
         renderAll();
         renderDownloadAppLabels();
         booted = true; renderDbStatus();
+        /* (V124) Modo básico/avançado: aplica o modo guardado
+           (básico por padrão). Começa no Passo 1; as outras frentes
+           decidem se o retorno continua no Passo 2. */
+        applyMode(appMode, false);
+        /* (V124) Frente C: letra maior (chave própria no aparelho) e
+           reabrir no Passo 2 — se o dia de hoje voltou para a tela
+           (item 13 da V123) e não foi fechado, o básico abre direto
+           no Passo 2 com a faixa verde "Continuando de onde você
+           parou ✓". Dia fechado ou sem dia hoje: fica no Passo 1. */
+        applyBasicFont();
+        if (appMode === "basico" && !isDayClosed() && dateInput.value === todayStr() && calc().totalQty > 0){
+          basicResumed = true;
+          basicGoStep(2);
+        }
         /* (V107) Lembrete para fechar o dia: checa na abertura, a cada segundo
            e quando a aba volta a aparecer. */
         checkCloseReminder();
