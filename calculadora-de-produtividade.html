@@ -305,6 +305,9 @@
       .fav-row{ display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); }
       .fav-row:last-child{ border-bottom:none; }
       .fav-row-name{ flex:1; font-weight:600; font-size:.96rem; }
+      /* (V100) Setas para mudar a ordem dos favoritos. */
+      .fav-move{ background:var(--sky-soft); border:2px solid var(--sky-border); border-radius:10px; width:40px; height:40px; font-size:1.1rem; cursor:pointer; color:inherit; }
+      .fav-move:disabled{ opacity:.35; cursor:default; }
       .svc:last-child{ border-bottom:none; }
       .svc-name{ font-weight:600; font-size:.96rem; }
       .svc-meta{ color:var(--muted); font-size:.9rem; }
@@ -1075,7 +1078,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V99</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V100</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1214,9 +1217,9 @@
       <section class="view" id="view-fav">
         <div class="card">
           <h2>Serviços favoritos</h2>
-          <p class="sub">Toque na estrela ★ para favoritar um serviço. Na Calculadora, toque em “Favoritos” para ver só eles — os outros somem da tela.</p>
+          <p class="sub">Só os seus favoritos, sem grupos. Toque na estrela ★ de um serviço na Calculadora para favoritar. Use as setas ↑ ↓ para mudar a ordem — a Calculadora mostra os favoritos nessa mesma ordem.</p>
           <div class="search-row">
-            <input type="search" id="favSearch" placeholder="Buscar serviço para favoritar…" aria-label="Buscar serviço para favoritar" />
+            <input type="search" id="favSearch" placeholder="Buscar nos favoritos…" aria-label="Buscar nos favoritos" />
           </div>
           <p class="sub" id="favCount"></p>
           <div id="favList"></div>
@@ -1343,7 +1346,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V99</b></div>
+            <div class="chip"><span>Versão</span><b>V100</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1491,7 +1494,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v99.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v100.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1741,8 +1744,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V99";
-        var APP_VERSION_FILE = "v99";
+        var APP_VERSION = "V100";
+        var APP_VERSION_FILE = "v100";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2414,7 +2417,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V99) ---------- */
+        /* ---------- serviços por grupo (V32, V100) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2430,7 +2433,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V99: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V100: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -2585,7 +2588,20 @@
             });
             svcList.appendChild(freqBox);
           }
+          /* (V100) Com "Favoritos" ligado, a Calculadora mostra os
+             favoritos numa lista simples, sem grupos, na ordem da
+             tela de Favoritos. */
+          if (favOnly){
+            favorites.forEach(function(nm){
+              var sv = services.filter(function(x){ return x.name === nm; })[0];
+              if (!sv) return;
+              if (q && sv.name.toLowerCase().indexOf(q) === -1) return;
+              shown++;
+              svcList.appendChild(buildSvcRow(sv, topNames, !!q));
+            });
+          }
           SVC_GROUPS.forEach(function(gname){
+            if (favOnly) return;
             var members = services.filter(function(s){ return svcGroupOf(s) === gname; })
               .filter(function(s){ return (!favOnly || isFav(s.name)) && (!q || s.name.toLowerCase().indexOf(q) > -1); });
             if (!members.length) return;
@@ -2629,6 +2645,19 @@
         $("svcSearch").addEventListener("input", renderServices);
         /* (V99) Tela de Favoritos: busca + lista de todos os serviços
            com a estrela para favoritar ou tirar. */
+        /* (V100) Mover um favorito para cima (-1) ou para baixo (+1). */
+        function moveFavorite(name, dir){
+          var i = favorites.indexOf(name);
+          var j = i + dir;
+          if (i < 0 || j < 0 || j >= favorites.length) return;
+          var tmp = favorites[i]; favorites[i] = favorites[j]; favorites[j] = tmp;
+          syncSeed();
+          renderFavList();
+          renderServices();
+        }
+        /* (V100) Tela de Favoritos: só os favoritos, sem grupos, na
+           ordem guardada, com setas ↑ ↓ para mudar a ordem e a
+           estrela para tirar dos favoritos. */
         function renderFavList(){
           var list = $("favList"); if (!list) return;
           var q = ($("favSearch") ? $("favSearch").value : "").trim().toLowerCase();
@@ -2636,22 +2665,36 @@
           var count = $("favCount");
           if (count) count.textContent = favorites.length + (favorites.length === 1 ? " favorito" : " favoritos");
           var shown = 0;
-          services.forEach(function(s){
+          favorites.forEach(function(nm, idx){
+            var s = services.filter(function(x){ return x.name === nm; })[0];
+            if (!s) return;
             if (q && s.name.toLowerCase().indexOf(q) === -1) return;
             shown++;
             var row = document.createElement("div"); row.className = "fav-row";
-            var nm = document.createElement("div"); nm.className = "fav-row-name";
-            nm.textContent = s.name + " · " + fmt(s.ups) + " UPS";
+            var nmEl = document.createElement("div"); nmEl.className = "fav-row-name";
+            nmEl.textContent = s.name + " · " + fmt(s.ups) + " UPS";
+            var up = document.createElement("button");
+            up.type = "button"; up.className = "fav-move"; up.textContent = "↑";
+            up.setAttribute("aria-label", "Mover para cima: " + s.name);
+            up.disabled = (idx === 0);
+            up.addEventListener("click", function(){ moveFavorite(s.name, -1); });
+            var down = document.createElement("button");
+            down.type = "button"; down.className = "fav-move"; down.textContent = "↓";
+            down.setAttribute("aria-label", "Mover para baixo: " + s.name);
+            down.disabled = (idx === favorites.length - 1);
+            down.addEventListener("click", function(){ moveFavorite(s.name, 1); });
             var b = document.createElement("button");
-            b.type = "button"; b.className = "fav-star big" + (isFav(s.name) ? " on" : "");
-            b.textContent = isFav(s.name) ? "★" : "☆";
-            b.setAttribute("aria-label", (isFav(s.name) ? "Remover dos favoritos: " : "Favoritar: ") + s.name);
+            b.type = "button"; b.className = "fav-star big on";
+            b.textContent = "★";
+            b.setAttribute("aria-label", "Remover dos favoritos: " + s.name);
             b.addEventListener("click", function(){ toggleFavorite(s.name); });
-            row.appendChild(nm); row.appendChild(b); list.appendChild(row);
+            row.appendChild(nmEl); row.appendChild(up); row.appendChild(down); row.appendChild(b); list.appendChild(row);
           });
           if (!shown){
             var p = document.createElement("p"); p.className = "empty";
-            p.textContent = "Nenhum serviço para essa busca.";
+            p.textContent = favorites.length
+              ? "Nenhum favorito para essa busca."
+              : "Nenhum serviço favorito ainda. Toque na estrela ★ de um serviço na Calculadora para favoritar.";
             list.appendChild(p);
           }
         }
