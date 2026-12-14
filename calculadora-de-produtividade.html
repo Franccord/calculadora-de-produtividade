@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V6 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da versão V7 (o arquivo original da época não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -260,6 +260,7 @@
         <div class="card">
           <h2>Fechar o dia</h2>
           <p class="sub">Salvar o dia grava o fechamento no histórico e baixa o arquivo atualizado (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro — é esse arquivo baixado que guarda tudo para a próxima abertura. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo.</p>
+          <p class="save-status" id="saveStatus">Salvo.</p>
           <p class="save-status" id="dbStatus">Nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -337,7 +338,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações e o histórico ficam guardados no arquivo baixado em “Salvar tudo no arquivo”: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V6</b></div>
+            <div class="chip"><span>Versão</span><b>V7</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -363,17 +364,89 @@
           </div>
         </div>
 
+        <div class="card">
+          <h2>Padrão de fábrica</h2>
+          <p class="sub">A tabela original da planilha CALCULADORA — JUNHO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta Tabela UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico de dias salvos. Toque duas vezes para confirmar.</p>
+          <div class="derived">
+            <div class="chip"><span>Serviços</span><b>50 · UPS originais</b></div>
+            <div class="chip"><span>Equipes</span><b>65 prefixos</b></div>
+            <div class="chip"><span>Autorizadores</span><b>11 nomes</b></div>
+          </div>
+          <div class="actions">
+            <button class="btn danger" id="factoryReset" type="button">Restaurar padrão de fábrica</button>
+          </div>
+        </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V6 · Reconstruída a partir da planilha CALCULADORA — JUNHO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V7 · Reconstruída a partir da planilha CALCULADORA — JUNHO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
 
     <!-- Catálogo extraído da planilha do usuário (CALCULADORA — JUNHO 2026).
-         O bloco seedData guarda o estado embutido no arquivo (Tabela UPS,
-         equipes, autorizadores e histórico de dias salvos), para que o
-         arquivo baixado funcione como cópia de segurança. -->
+         O bloco factoryData é a cópia imutável do padrão de fábrica e nunca
+         é alterado. O bloco seedData guarda o estado embutido no arquivo
+         (Tabela UPS, equipes, autorizadores e histórico de dias salvos), para
+         que o arquivo baixado funcione como cópia de segurança. -->
+    <script type="application/json" id="factoryData">
+{"services":[
+{"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
+{"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},
+{"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},
+{"name":"ASSISTENCIA NR BT","ups":8.460714285714285,"tabelaUps":null},
+{"name":"ASSISTENCIA NR INDIVIDUAL","ups":3.8693877551020424,"tabelaUps":null},
+{"name":"ASSISTENCIA NR MT","ups":9.985416666666664,"tabelaUps":null},
+{"name":"CHAVE RELIGADORA  DESARMADA","ups":2.2,"tabelaUps":null},
+{"name":"COLETA DE DADOS GERAIS","ups":2.2,"tabelaUps":null},
+{"name":"CORTE IMPRODUTIVO","ups":0.9247542735042741,"tabelaUps":null},
+{"name":"CORTE NO DISJUNTOR","ups":1.2763690476190444,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO MEDIDOR","ups":1.55483333333333,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO POSTE","ups":2.1548644067796596,"tabelaUps":1.862},
+{"name":"DEBITO PAGO","ups":2.062125,"tabelaUps":1.862},
+{"name":"DESLIGAMENTO DE UC","ups":3.038132716049376,"tabelaUps":2.9368333333333334},
+{"name":"DESLOCAMENTO DE RAMAL","ups":4.108,"tabelaUps":4.036},
+{"name":"EMERGENCIA COLETIVA AL","ups":16.827272727272735,"tabelaUps":null},
+{"name":"EMERGENCIA COLETIVA BT","ups":8.454712041884802,"tabelaUps":8.3},
+{"name":"EMERGENCIA COLETIVA MT","ups":9.987337057728105,"tabelaUps":9.8},
+{"name":"EMERGENCIA IMPRODUTIVA","ups":2.0392465004374505,"tabelaUps":1.900138888888889},
+{"name":"EMERGENCIA INDIVIDUAL","ups":3.856103896103839,"tabelaUps":3.7},
+{"name":"INSPECAO DE ALIMENTADOR","ups":4.128428571428571,"tabelaUps":null},
+{"name":"INSPECAO DE UC","ups":4.003136071887006,"tabelaUps":null},
+{"name":"LN COM MONTAGEM DO PADRAO","ups":6.137244444444446,"tabelaUps":6.037111111111111},
+{"name":"LN SEM MONTAGEM DO PADRAO","ups":4.319463888888893,"tabelaUps":4.236138888888889},
+{"name":"MISCELANEA TECNICA","ups":2.2,"tabelaUps":2.2},
+{"name":"MT IMPRODUTIVA","ups":0.5,"tabelaUps":0.5},
+{"name":"MUDANCA DE MEDIDOR","ups":4.98643333333333,"tabelaUps":4.936833333333333},
+{"name":"NIVEL DE TENSAO","ups":3.8574660633484066,"tabelaUps":3.7},
+{"name":"PENDÊNCIA DE CONEXÃO","ups":2.2,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA BT","ups":4.0897,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA MT","ups":4.0658813559322065,"tabelaUps":null},
+{"name":"PODA DE ARVORE","ups":2.2,"tabelaUps":2.2},
+{"name":"PODA DIA \"D\"","ups":2.2,"tabelaUps":null},
+{"name":"POSTE ADERNADO/MAU ESTADO","ups":4.037,"tabelaUps":null},
+{"name":"RAMAL RETIRADO","ups":2.9491328006088224,"tabelaUps":null},
+{"name":"RELIGACAO COM REPOSICAO DE RAMAL","ups":4.09811111111111,"tabelaUps":3.673111111111111},
+{"name":"RELIGACAO IMPRODUTIVA","ups":1.6804546783625742,"tabelaUps":1.572138888888889},
+{"name":"RELIGACAO NO MEDIDOR","ups":2.1677682841068955,"tabelaUps":1.9735277777777778},
+{"name":"RELIGACAO NO POSTE","ups":2.8938793103448286,"tabelaUps":null},
+{"name":"VERIFICACAO DE EQUIPAMENTO","ups":2.2,"tabelaUps":null},
+{"name":"VISTORIA DE LIGACAO NOVA","ups":3.583425,"tabelaUps":3.536},
+{"name":"EMERGENCIA COLETIVA AL / MISCELANEA DE MANOBRA","ups":16.7,"tabelaUps":16.7},
+{"name":"INSPEÇÃO","ups":4.04,"tabelaUps":4.04},
+{"name":"INSTALACAO DE ANALISADOR DE QUALIDADE","ups":3.300277777777778,"tabelaUps":3.300277777777778},
+{"name":"INSTALAÇÃO DE PARA RAIO","ups":3.7,"tabelaUps":3.7},
+{"name":"LIGACAO PROVISORIA","ups":4.536,"tabelaUps":4.536},
+{"name":"RETIRADA DE ANALISADOR DE QUALIDADE","ups":3.100138888888889,"tabelaUps":3.100138888888889},
+{"name":"SUBSTITUICAO DE RAMAL","ups":1.7,"tabelaUps":1.7},
+{"name":"TROCA DE PADRAO COM AUMENTO DE CARGA","ups":5.536,"tabelaUps":5.536},
+{"name":"TROCA DE PADRAO SEM AUMENTO DE CARGA","ups":4.937388888888888,"tabelaUps":4.937388888888888}
+],
+"teams":[
+{"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},
+{"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}
+],
+"authorizers":["Ancelmo bosco","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
+    </script>
     <script type="application/json" id="seedData">
 {"services":[
 {"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
@@ -438,11 +511,11 @@
       (function(){
         "use strict";
         var seed = JSON.parse(document.getElementById("seedData").textContent);
-
+        var factory = JSON.parse(document.getElementById("factoryData").textContent);
         /* Sem banco de dados no navegador nesta versão: o estado vive embutido
            no arquivo (seedData) e é guardado ao baixar a cópia atualizada
            em \u201CSalvar tudo no arquivo\u201D, que já abre com tudo salvo. */
-        var APP_VERSION = "V6";
+        var APP_VERSION = "V7";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -453,7 +526,7 @@
         var storedUps = {};
         if (stored && Array.isArray(stored.services)) stored.services.forEach(function(s){ storedUps[s.name] = s.ups; });
         var factoryUps = {};
-
+        factory.services.forEach(function(s){ factoryUps[s.name] = s.ups; });
         var services = seed.services.map(function(s){
           var ups = (s.name in storedUps && isFinite(storedUps[s.name]) && storedUps[s.name] >= 0) ? storedUps[s.name] : s.ups;
           return { name:s.name, ups:ups, tabelaUps:(s.tabelaUps==null?null:s.tabelaUps),
@@ -768,16 +841,27 @@
 
         /* ---------- salvamento do estado ---------- */
         function syncSeed(){
+          /* Salvamento corrigido: UPS, equipes, autorizadores e histórico
+             salvam sozinhos ao digitar ou sair do campo, com o indicador
+             Salvando... / Salvo. O estado fica embutido nesta cópia e vai
+             junto no arquivo baixado. */
+          var ss0 = $("saveStatus");
+          if (ss0 && booted) ss0.textContent = "Salvando...";
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
+          var ss = $("saveStatus");
+          if (ss && booted){
+            var now = new Date();
+            ss.textContent = "Salvo às " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + ".";
+          }
           renderDbStatus();
         }
         function renderDbStatus(){
           var n = history.length;
           var st = $("dbStatus");
           if (st){
-            st.textContent = "Histórico: " + n + (n===1 ? " dia salvo" : " dias salvos") + ". Baixe \u201CSalvar tudo no arquivo\u201D para guardar edições e histórico no aparelho.";
+            st.textContent = "Histórico: " + n + (n===1 ? " dia salvo" : " dias salvos") + ". As edições salvam sozinhas nesta cópia; baixe \u201CSalvar tudo no arquivo\u201D para guardar no aparelho.";
           }
           var hs = $("histSummary");
           if (hs){
@@ -963,7 +1047,7 @@
           lines.push("Aproveitamento do TAC: " + fmt(d.tacPct,1) + "%");
 
           lines.push("");
-          lines.push("Soma do dia: " + fmt(d.totalUps) + " UPS · tempo produtivo " + fmtMin(d.totalMin) + " · " + d.totalQty + " serviços lançados");
+          lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS · tempo produtivo " + fmtMin(d.totalMin) + " · " + d.totalQty + " serviços lançados");
           if ((d.items && d.items.length) || d.manMin>0){
             lines.push("");
             lines.push("Serviços:");
@@ -1000,6 +1084,28 @@
         $("saveAllFile").addEventListener("click", function(){ downloadAppFile(); });
         $("saveHistFile").addEventListener("click", function(){ downloadAppFile(); });
 
+        /* ---------- padrão de fábrica ---------- */
+        var factoryBtn = $("factoryReset");
+        var factoryArmed = false, factoryTimer = null;
+        factoryBtn.addEventListener("click", function(){
+          if (!factoryArmed){
+            factoryArmed = true;
+            factoryBtn.textContent = "Toque de novo para confirmar a restauração";
+            factoryTimer = setTimeout(function(){ factoryArmed = false; factoryBtn.textContent = "Restaurar padrão de fábrica"; }, 6000);
+            toast("A restauração volta UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico. Toque de novo para confirmar.");
+            return;
+          }
+          clearTimeout(factoryTimer); factoryArmed = false;
+          factoryBtn.textContent = "Restaurar padrão de fábrica";
+          services.forEach(function(s){ s.ups = s.originalUps; });
+          teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
+          authorizers = factory.authorizers.slice();
+          syncSeed();
+          renderTeamSelect(teamSel.value);
+          renderAuthSelect(authSel.value);
+          renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+          toast("Padrão de fábrica restaurado: valores da planilha de volta, histórico preservado.");
+        });
 
         /* Manifesto gerado na hora, para o Chrome oferecer a instalação na tela inicial. */
         try {
