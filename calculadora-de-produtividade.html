@@ -341,10 +341,12 @@
         .ups-fab-value{ font-size:1.18rem; }
       }
       .ups-fab.meta-done{ border-color:#4ade80; }
-      /* (V52-7, reforçado) Com um campo em foco (digitando), o botão
-         flutuante some por completo: nada de cobrir o campo focado nem
-         o teclado. Ao sair do campo, ele volta a aparecer. */
-      body.input-focused .ups-fab{ opacity:0 !important; visibility:hidden; pointer-events:none; transform:scale(.6); }
+      /* (V52-7, ajustado na V53) Com um campo em foco (digitando), o botão
+         flutuante apenas se recolhe — encolhe e fica discreto, sem cobrir
+         o campo focado nem o teclado — mas NUNCA some da tela: continua
+         visível, dentro da viewport, e volta ao tamanho normal ao sair
+         do campo. */
+      body.input-focused .ups-fab{ opacity:.88 !important; visibility:visible; pointer-events:none; transform:scale(.55); transform-origin:center; }
       /* (V52-11) Equipe do dia fixada no topo da Calculadora: quem está
          lançando vê a equipe sem voltar à aba Turno. */
       .calc-team-pin{ position:sticky; top:8px; z-index:25; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
@@ -365,6 +367,23 @@
         .score{ grid-column:1; grid-row:1 / span 3; position:sticky; top:14px; align-self:start; }
         nav.tabs{ grid-column:2; grid-row:1; margin:0; }
         section.view{ grid-column:2; grid-row:2; min-width:0; }
+        footer{ grid-column:2; grid-row:3; }
+      }
+      /* ---------- (V53) Paisagem no celular: duas telas lado a lado ----------
+         Ao virar o aparelho para a horizontal, o layout se divide em dois
+         painéis, como no computador: placar/resultado do dia num painel e
+         abas e serviços no outro — em vez de uma coluna única estreita.
+         É só CSS: girar o aparelho ajusta a tela na hora, sem recarregar
+         e sem perder nada do dia. Abaixo de 1100px (acima vale a regra do
+         computador); em retrato continua uma coluna só. Como a altura
+         deitada é curta, o placar fica fixo e rola por dentro se preciso. */
+      @media (orientation: landscape) and (min-width:700px) and (max-width:1099px){
+        .wrap{ max-width:none; display:grid; grid-template-columns:minmax(272px,340px) minmax(0,1fr); gap:4px 16px; align-items:start; padding:10px 12px 90px; }
+        .score{ grid-column:1; grid-row:1 / span 3; position:sticky; top:10px; align-self:start; max-height:calc(100vh - 20px); overflow-y:auto; padding:14px 16px; }
+        .score-big{ font-size:2.6rem; }
+        .score-side{ min-width:0; max-width:none; }
+        nav.tabs{ grid-column:2; grid-row:1; margin:0; padding:6px 0 2px; }
+        section.view{ grid-column:2; grid-row:2; min-width:0; margin-top:8px; }
         footer{ grid-column:2; grid-row:3; }
       }
       .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
@@ -779,7 +798,7 @@
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Os mais usados ficam fixados no topo.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os grupos são Emergência, Corte, Ligação, Vistoria e Manobra. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
+          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Os mais usados ficam fixados no topo. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os grupos são Emergência, Corte, Ligação, Vistoria e Manobra. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -796,7 +815,7 @@
 
         <div class="card" id="manobraCard">
           <h2>Planos de manobra</h2>
-          <p class="sub">Digite os minutos de cada plano (1 a 5). A UPS de manobra é minutos ÷ 10.</p><details class="more-info"><summary>Ver detalhes</summary><p>Como na planilha, a manobra soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p></details>
+          <p class="sub">Digite os minutos de cada plano (1 a 5) e tecle Enter para concluir. A UPS de manobra é minutos ÷ 10.</p><details class="more-info"><summary>Ver detalhes</summary><p>Como na planilha, a manobra soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p></details>
           <div class="manobra" id="manobraInputs"></div>
           <div class="derived">
             <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
@@ -805,15 +824,15 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V52</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v52.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v52.csv</code>.</p></details>
+          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V53</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v53.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v53.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
             <button class="btn teal" id="closeDayPdf" type="button">🧾 Gerar PDF do dia</button>
-            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V52)</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V52)</button>
+            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V53)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V53)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V52)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V53)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -852,7 +871,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v52.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v53.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -922,14 +941,14 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v52.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v52.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v52.csv</code>), sempre com a versão V52 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v53.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v53.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v53.csv</code>), sempre com a versão V53 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span><button class="btn teal" id="backupReminderBtn" type="button">Exportar backup agora</button></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V52)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V52)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V53)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V53)</button>
           </div>
         </div>
 
@@ -954,8 +973,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V52)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V52)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V53)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V53)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -965,7 +984,7 @@
           <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V52)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V53)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -976,10 +995,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v52.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v52.csv</code> e <code class="file">historico-produtividade-v52.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v52.html (V52)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v53.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v53.csv</code> e <code class="file">historico-produtividade-v53.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v53.html (V53)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V52</b></div>
+            <div class="chip"><span>Versão</span><b>V53</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1001,7 +1020,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v52.html (V52)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v53.html (V53)</button>
           </div>
         </div>
 
@@ -1028,8 +1047,8 @@
           <div class="actions" style="margin-bottom:6px">
             <button class="btn primary" id="previewPdfRel" type="button">🧾 PDF do dia — visualizar comprovante</button>
             <button class="btn teal" id="copyReportRel" type="button">Copiar relatório do dia</button>
-            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V52)</button>
-            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V52)</button>
+            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V53)</button>
+            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V53)</button>
           </div>
           <div id="relDaySlot"></div>
           <div id="relMonthSlot"></div>
@@ -1040,7 +1059,7 @@
           <p class="sub">Exporte ou importe a cópia completa dos dados, ou baixe o arquivo único atualizado com tudo salvo.</p>
           <div id="relBackupSlot"></div>
           <div class="actions">
-            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V52)</button>
+            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V53)</button>
           </div>
         </div>
 
@@ -1053,7 +1072,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V52 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v52.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V53 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v53.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1080,7 +1099,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V52)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V53)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1266,8 +1285,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V52";
-        var APP_VERSION_FILE = "v52";
+        var APP_VERSION = "V53";
+        var APP_VERSION_FILE = "v53";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1837,6 +1856,8 @@
           updateGroupBadges(gname);
           renderTotals();
           scheduleSyncSeed();
+          /* (V53) Lançar serviço nunca tira o botão flutuante da tela. */
+          if (fabEnsureVisible) fabEnsureVisible();
         }
         function buildSvcRow(s, topNames, inSearch){
           var row = document.createElement("div");
@@ -1864,11 +1885,32 @@
           stepper.className = "stepper";
           var minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Diminuir " + s.name);
           var input = document.createElement("input"); input.type="number"; input.min="0"; input.inputMode="numeric"; input.value=s.qty; input.setAttribute("aria-label","Quantidade de " + s.name);
+          input.enterKeyHint = "done";
           var plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.className="plus"; plus.setAttribute("aria-label","Aumentar " + s.name);
           refreshRow();
           minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty-1); afterQtyChange(s); });
           plus.addEventListener("click", function(){ s.qty = s.qty+1; afterQtyChange(s); });
           input.addEventListener("change", function(){ var v=parseInt(input.value,10); s.qty = isNaN(v)||v<0 ? 0 : v; afterQtyChange(s); });
+          /* (V53 — listener de Enter, confirmado nesta revisão) Enter
+             conclui o lançamento do serviço: tem o mesmo efeito de
+             confirmar a quantidade (aplica o valor digitado e atualiza
+             placar, selos e ranking, via afterQtyChange) e sai do campo
+             (blur fecha o teclado). Vale para TODAS as linhas de
+             serviço — grupos, resultados da busca e caixa "Mais
+             usados" — porque todas são criadas por esta mesma função
+             buildSvcRow. Aceita e.key "Enter" e, como reserva para
+             teclados/WebViews que não preenchem e.key, o código 13;
+             ignora o Enter que só confirma uma composição de teclado
+             (isComposing / código 229). */
+          input.addEventListener("keydown", function(e){
+            var isEnter = (e.key === "Enter") || (e.keyCode === 13) || (e.which === 13);
+            if (isEnter && !e.isComposing && e.keyCode !== 229){
+              e.preventDefault();
+              var v = parseInt(input.value, 10); s.qty = isNaN(v) || v < 0 ? 0 : v;
+              afterQtyChange(s);
+              input.blur();
+            }
+          });
           stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
           row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
           return row;
@@ -1950,8 +1992,28 @@
           var val = document.createElement("div"); val.className = "manobra-val"; val.setAttribute("aria-live", "polite");
           var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Minutos do plano (ex.: 45)";
           inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — tempo em minutos");
+          inp.enterKeyHint = "done";
           inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; refreshManobraUi(); renderTotals(); });
           inp.addEventListener("change", function(){ refreshManobraUi(); });
+          /* (V53 — listener de Enter, confirmado nesta revisão) Enter
+             conclui o lançamento do plano de manobra: confirma os
+             minutos digitados (mesmo efeito de confirmar o campo),
+             atualiza a linha do plano e os totais do dia, e sai do
+             campo (blur fecha o teclado). Vale para os 5 planos, todos
+             criados neste mesmo laço. Aceita e.key "Enter" e, como
+             reserva, o código 13; ignora composição de teclado
+             (isComposing / código 229). */
+          inp.addEventListener("keydown", function(e){
+            var isEnter = (e.key === "Enter") || (e.keyCode === 13) || (e.which === 13);
+            if (isEnter && !e.isComposing && e.keyCode !== 229){
+              e.preventDefault();
+              var v = parseFloat(inp.value); maneuvers[i] = isNaN(v) || v < 0 ? 0 : v;
+              inp.blur();
+              refreshManobraUi();
+              renderTotals();
+              if (fabEnsureVisible) fabEnsureVisible();
+            }
+          });
           lab.appendChild(val); lab.appendChild(inp); manWrap.appendChild(lab);
           manobraUi.push({ inp: inp, val: val });
         });
@@ -2212,6 +2274,10 @@
         /* Posição e transparência do botão flutuante de UPS: ficam guardadas
            junto do restante do estado, para o botão voltar exatamente onde a
            pessoa deixou (e com a mesma transparência) ao reabrir. */
+        /* (V53) Função que garante o botão flutuante dentro da tela: é
+           montada junto do botão (mais abaixo) e usada também ao lançar
+           serviços e ao girar o aparelho. */
+        var fabEnsureVisible = null;
         var fabState = (function(){
           var src = (stored && stored.fab) || (seed && seed.fab) || null;
           var st = { x:null, y:null, op:0 };
@@ -2498,7 +2564,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V52)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V53)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -3980,19 +4046,61 @@
           upsFab.addEventListener("pointerup", fabEnd);
           upsFab.addEventListener("pointercancel", fabEnd);
           upsFab.addEventListener("click", function(e){ e.preventDefault(); });
-          window.addEventListener("resize", function(){
-            /* Sem arrasto, o botão segue a âncora do CSS (canto inferior
-               direito) sozinho; com arrasto, só garante a margem segura.
-               Com um campo em foco o botão está oculto e reduzido pela
-               transformação — a posição guardada não é tocada até sair
-               do campo, para a medida não sair errada. */
+          /* (V53) O botão flutuante nunca sai da tela — nem ao girar o
+             aparelho, nem ao rolar, nem ao lançar serviços. Sem posição
+             arrastada, a âncora do CSS (canto inferior direito, com
+             margem segura) já o mantém dentro da viewport em qualquer
+             orientação. Com posição arrastada, ela é reajustada para
+             caber inteira na tela atual, com 16px de margem: posição
+             guardada em retrato que não cabe na paisagem (e vice-versa)
+             volta para dentro na hora, sem recarregar a página.
+             Com um campo em foco o botão está recolhido pela
+             transformação (menor, mas visível): a medida da caixa sai
+             errada, então nesse caso só se confere se a posição guardada
+             ainda cabe; se não couber, ela é descartada e volta a valer
+             a âncora do CSS — nunca fica fora da tela. */
+          function fabEnsure(){
+            var w = upsFab.offsetWidth, h = upsFab.offsetHeight, m = 16;
+            if (!w || !h) return;
+            if (document.body.classList.contains("input-focused")){
+              if (typeof fabState.x === "number" && typeof fabState.y === "number"){
+                var fits = fabState.x >= m && fabState.y >= m &&
+                           fabState.x + w <= window.innerWidth - m &&
+                           fabState.y + h <= window.innerHeight - m;
+                if (!fits){
+                  fabState.x = null; fabState.y = null;
+                  upsFab.style.left = ""; upsFab.style.top = ""; upsFab.style.right = "";
+                }
+              }
+              return;
+            }
+            if (typeof fabState.x === "number" && typeof fabState.y === "number"){
+              fabPlace(fabState.x, fabState.y, false);
+              return;
+            }
             if (!upsFab.style.left) return;
-            if (document.body.classList.contains("input-focused")) return;
             var r = upsFab.getBoundingClientRect();
             if (r.width) fabPlace(r.left, r.top, false);
-          });
-          /* (V52-7) Ao focar um campo, o botão se recolhe (CSS
-             body.input-focused); ao sair do campo, volta ao normal. */
+          }
+          fabEnsureVisible = fabEnsure;
+          /* Girar o aparelho dispara resize e orientationchange: os dois
+             reajustam o botão (e o layout em duas colunas na paisagem é
+             CSS puro, pela orientação) sem recarregar e sem perder o dia.
+             A segunda chamada, com um pequeno atraso, cobre o momento em
+             que a viewport ainda está assentando depois da virada. */
+          function fabOnViewportChange(){
+            fabEnsure();
+            clearTimeout(fabOnViewportChange._t);
+            fabOnViewportChange._t = setTimeout(fabEnsure, 180);
+          }
+          window.addEventListener("resize", fabOnViewportChange);
+          window.addEventListener("orientationchange", fabOnViewportChange);
+          if (window.visualViewport) window.visualViewport.addEventListener("resize", fabOnViewportChange);
+          /* (V52-7, ajustado na V53) Ao focar um campo, o botão se
+             recolhe (CSS body.input-focused) — menor, mas sempre visível
+             dentro da tela; ao sair do campo, volta ao tamanho normal e
+             a posição é conferida de novo (o teclado pode ter mudado a
+             altura útil da tela enquanto ele estava aberto). */
           document.addEventListener("focusin", function(e){
             var tg = e.target;
             if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT")) document.body.classList.add("input-focused");
@@ -4000,7 +4108,10 @@
           document.addEventListener("focusout", function(){
             setTimeout(function(){
               var a = document.activeElement;
-              if (!a || (a.tagName !== "INPUT" && a.tagName !== "TEXTAREA" && a.tagName !== "SELECT")) document.body.classList.remove("input-focused");
+              if (!a || (a.tagName !== "INPUT" && a.tagName !== "TEXTAREA" && a.tagName !== "SELECT")){
+                document.body.classList.remove("input-focused");
+                fabEnsure();
+              }
             }, 0);
           });
         }
