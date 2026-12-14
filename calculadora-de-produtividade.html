@@ -92,7 +92,7 @@
       .score-who-items[hidden], .tabs-more[hidden], .team-required-msg[hidden],
       html[data-daybar="off"] .day-bar, body.field-mode .calc-team-pin, body.field-mode nav.tabs,
       body.field-mode .theme-bar, body.field-mode footer,
-      body.field-mode #view-calc .card:not(#servicesCard):not(#manobraCard):not(#launchedCard),
+      body.field-mode #view-calc .card:not(#servicesCard):not(#launchedCard),
       body.field-mode #view-turno, body.field-mode #view-tabelas, body.field-mode #view-hist,
       body.field-mode #view-install, body.field-mode #view-relatorios, body.field-mode #view-ajustes,
       body.field-mode .score-details, body.field-mode .score-details-btn,
@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v148-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v149-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -463,7 +463,6 @@
       .month-total-row{ border-top:2px solid var(--ink); margin-top:6px; padding-top:10px; font-weight:700; }
       .empty{ color:var(--muted); font-size:.92rem; padding:10px 0 2px; }
 
-      .manobra{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
       .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
       /* ---------- Barra fixa inferior da Calculadora (V48) ---------- */
       .day-bar{ position:fixed; left:0; right:0; bottom:0; z-index:55; display:none;
@@ -620,10 +619,6 @@
       .svc-group-count{ background:var(--sky-strong); color:#fff; border-radius:99px; padding:2px 10px; font-size:.78rem; font-weight:800; white-space:nowrap; }
       .svc-group-body{ display:none; padding:2px 12px 8px; }
 
-      /* ---------- Plano de manobra: só o campo de minutos (V34) ---------- */
-      /* Os botões rápidos de 30 / 60 / 90 min saíram a pedido do usuário:
-         fica apenas o campo para digitar os minutos de cada plano. */
-      .manobra-val{ font-size:.85rem; font-weight:700; color:var(--sky-dark); min-height:1.2em; margin:2px 0 6px; }
 
       /* ---------- Modo campo: tela só de lançamento, botões grandes e contraste alto (V32) ---------- */
       body.field-mode{ background:#000000; }
@@ -646,8 +641,6 @@
       body.field-mode .stepper input{ width:76px; height:84px; font-size:1.5rem; background:#fff; color:#000; border:3px solid #fff; }
       body.field-mode .svc-group{ border-color:#fff; background:#000; }
       body.field-mode .svc-group-head{ background:#1a1a1a; color:#ffd60a; font-size:1.15rem; min-height:64px; }
-      body.field-mode .manobra-val{ color:#ffd60a; font-size:1rem; }
-      body.field-mode .manobra input{ min-height:64px; font-size:1.3rem; font-weight:800; text-align:center; }
       body.field-mode input{ background:#fff; color:#000; }
 
       /* ---------- Modo campo: ajuste de tela para celular e tablet (V34) ---------- */
@@ -669,7 +662,6 @@
         body.field-mode .stepper button{ flex:1 1 0; width:auto; min-width:0; height:76px; font-size:2.2rem; }
         body.field-mode .stepper input{ flex:0 0 84px; width:84px; height:76px; font-size:1.45rem; }
         body.field-mode .svc-total{ font-size:1rem; }
-        body.field-mode .manobra{ grid-template-columns:1fr; }
         body.field-mode .search-row input{ flex:1 1 100%; min-height:56px; font-size:1.1rem; }
         body.field-mode .search-row .btn{ flex:1 1 0; min-height:56px; }
       }
@@ -692,7 +684,6 @@
         body.field-mode .svc{ padding:16px 2px; }
         body.field-mode .stepper button{ width:92px; height:92px; min-width:92px; }
         body.field-mode .stepper input{ width:84px; height:92px; }
-        body.field-mode .manobra{ grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); }
         body.field-mode .field-bar b{ font-size:1.2rem; }
       }
 
@@ -1256,6 +1247,60 @@
       .score .score-exec-ups{ flex:0 0 auto; font-size:13.5px; line-height:1.3; }
       .score .score-exec-total{ align-items:baseline; gap:10px; margin-top:6px;
         padding-top:7px; font-size:14px; line-height:1.3; }
+      /* (V149) Caixa "Planos de manobra" nos dois modos (previas
+         aprovadas). Substitui os 5 campos fixos antigos do avancado:
+         lista de planos com x, campo largo de minutos, botao largo
+         de adicionar e rodape com o total — padrao Eletricistas.
+         Textos em px fixo para nao estourar com a letra grande. */
+      .manobra-box{ border:1px solid var(--line); border-radius:16px;
+        background:var(--surface); padding:12px 14px; margin-top:12px;
+        box-sizing:border-box; }
+      .manobra-box-head{ display:flex; align-items:center; gap:8px; width:100%;
+        background:none; border:none; padding:2px 0; margin:0; cursor:pointer;
+        font:inherit; text-align:left; color:var(--ink); min-height:40px;
+        box-sizing:border-box; }
+      .manobra-box-title{ flex:1 1 auto; min-width:0; font-size:17px;
+        font-weight:800; line-height:1.25; }
+      .manobra-box-arrow{ flex:0 0 auto; color:var(--sky-dark); font-size:13px;
+        font-weight:800; }
+      .manobra-box-body{ margin-top:8px; }
+      .manobra-box-body[hidden]{ display:none; }
+      .manobra-list{ display:grid; gap:8px; }
+      .manobra-list:empty{ display:none; }
+      .manobra-row{ display:flex; align-items:center; gap:8px;
+        border:1px solid var(--line); border-radius:12px;
+        background:var(--surface2); padding:8px 6px 8px 10px;
+        box-sizing:border-box; min-height:48px; }
+      .manobra-row-text{ flex:1 1 auto; min-width:0; font-size:13px;
+        line-height:1.3; color:var(--ink); overflow-wrap:anywhere; }
+      .manobra-row-text b{ color:var(--sky-dark); }
+      .manobra-remove{ flex:0 0 auto; width:34px; height:40px; border-radius:50%;
+        border:none; background:none; color:#dc2626;
+        font:inherit; font-size:18px; font-weight:800; cursor:pointer;
+        display:flex; align-items:center; justify-content:center; }
+      .manobra-add{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+      .manobra-add > input{ width:100%; min-width:0; min-height:48px;
+        border:2px solid var(--sky-border); border-radius:12px;
+        background:var(--surface); color:var(--ink); font:inherit;
+        font-size:15px; font-weight:700; padding:10px 12px;
+        box-sizing:border-box; margin:0; }
+      .manobra-add > input:focus{ outline:3px solid var(--sky-soft);
+        border-color:var(--sky-strong); }
+      .manobra-add > button{ width:100%; min-height:48px; box-sizing:border-box;
+        font-size:15px; padding:10px 12px; }
+      .manobra-total{ margin:10px 0 0; font-size:15px; line-height:1.35;
+        color:var(--ink); font-weight:700; }
+      .manobra-total b{ color:var(--sky-dark); }
+      .manobra-empty{ margin:2px 0 0; font-size:14px; line-height:1.35;
+        color:var(--muted); font-weight:600; }
+      body.field-mode .manobra-box{ background:#000; border:3px solid #fff; }
+      body.field-mode .manobra-box-title, body.field-mode .manobra-row-text,
+      body.field-mode .manobra-total{ color:#fff; }
+      body.field-mode .manobra-row{ background:#1a1a1a; border-color:#fff; }
+      body.field-mode .manobra-row-text b, body.field-mode .manobra-total b,
+      body.field-mode .manobra-box-arrow{ color:#ffd60a; }
+      body.field-mode .manobra-add > input{ min-height:64px; font-size:1.3rem;
+        font-weight:800; text-align:center; }
       /* (Frente D, itens 10 e 15) Linhas pequenas do placar do Passo 2:
          "Hoje x ontem" e "✓ Salvo às HH:MM" — sem cartão novo. */
       .basic-score-line{ margin-top:4px; color:var(--muted); font-weight:700; font-size:.95rem; }
@@ -1478,9 +1523,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v148-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v148-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v148-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v149-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v149-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v149-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2523,6 +2568,20 @@
               <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
               <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" />
             </div>
+            <!-- (V149) Caixa "Planos de manobra" no Passo 2, abaixo
+                 da pesquisa: mesma lista do avancado. -->
+            <div class="manobra-box" id="bManobraBox">
+              <button type="button" class="manobra-box-head" id="bManobraHead" aria-expanded="true" aria-controls="bManobraBody"><span class="manobra-box-title" id="bManobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="bManobraArrow" aria-hidden="true">▲</span></button>
+              <div class="manobra-box-body" id="bManobraBody">
+                <div class="manobra-list" id="bManobraList"></div>
+                <p class="manobra-empty" id="bManobraEmpty">Nenhum plano lançado. Digite os minutos e adicione.</p>
+                <div class="manobra-add">
+                  <input type="number" id="bManobraInput" min="0" step="any" inputmode="decimal" placeholder="Minutos do plano (ex.: 45)" aria-label="Minutos do plano de manobra" enterkeyhint="done" />
+                  <button type="button" class="basic-btn basic-btn-primary" id="bManobraAdd">＋ Adicionar plano</button>
+                </div>
+                <p class="manobra-total" id="bManobraTotal"></p>
+              </div>
+            </div>
             <h2 class="basic-h" style="margin-top:14px">Serviços</h2>
             <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
             <p class="basic-sub" id="basicSvcCount"></p>
@@ -2588,8 +2647,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v148-ask-overlay" hidden>
-          <div class="v148-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v149-ask-overlay" hidden>
+          <div class="v149-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2607,7 +2666,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v148-ask-btns">
+            <div class="v149-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2883,6 +2942,20 @@
             <button class="btn" id="favFilterAll" type="button" aria-pressed="true">Todos</button>
             <button class="btn" id="favFilterFav" type="button" aria-pressed="false">★ Favoritos</button>
           </div>
+          <!-- (V149) Caixa "Planos de manobra" na Calculadora, abaixo
+               da busca/filtro: substitui os 5 campos antigos. -->
+          <div class="manobra-box" id="manobraBox">
+            <button type="button" class="manobra-box-head" id="manobraHead" aria-expanded="true" aria-controls="manobraBody"><span class="manobra-box-title" id="manobraTitle">Planos de manobra (0)</span><span class="manobra-box-arrow" id="manobraArrow" aria-hidden="true">▲</span></button>
+            <div class="manobra-box-body" id="manobraBody">
+              <div class="manobra-list" id="manobraList"></div>
+              <p class="manobra-empty" id="manobraEmpty">Nenhum plano lançado. Digite os minutos e adicione.</p>
+              <div class="manobra-add">
+                <input type="number" id="manobraInput" min="0" step="any" inputmode="decimal" placeholder="Minutos do plano (ex.: 45)" aria-label="Minutos do plano de manobra" enterkeyhint="done" />
+                <button type="button" class="btn primary" id="manobraAdd">＋ Adicionar plano</button>
+              </div>
+              <p class="manobra-total" id="manobraTotal"></p>
+            </div>
+          </div>
           <div id="svcList"></div>
         </div>
 
@@ -2892,18 +2965,9 @@
           <div id="ranking"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima e o ranking aparece aqui.</p></div>
         </div>
 
-        <div class="card" id="manobraCard">
-          <h2>Planos de manobra</h2>
-          <p class="sub">Digite os minutos de cada plano (1 a 5) e tecle Enter para concluir. A UPS de manobra é minutos ÷ 10.</p><details class="more-info"><summary>Ver detalhes</summary><p>Como na planilha, a manobra soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p></details>
-          <div class="manobra" id="manobraInputs"></div>
-          <div class="derived">
-            <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
-          </div>
-        </div>
-
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V148</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V149</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3179,7 +3243,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V148</b></div>
+            <div class="chip"><span>Versão</span><b>V149</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3359,7 +3423,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V148 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v148.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V149 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v149.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3597,8 +3661,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V148";
-        var APP_VERSION_FILE = "v148";
+        var APP_VERSION = "V149";
+        var APP_VERSION_FILE = "v149";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3637,7 +3701,35 @@
           return { name:s.name, ups:ups, tabelaUps:s.tabelaUps, cat:cat,
                    originalUps: (s.name in factoryUps) ? factoryUps[s.name] : s.ups, qty:0 };
         });
-        var maneuvers = [0,0,0,0,0];
+        /* (V149) Planos de manobra: lista dinamica de minutos (>0),
+           um item por plano; cada plano conta 1 servico e vale
+           minutos/10 UPS. Substitui os 5 campos fixos antigos. */
+        var maneuvers = [];
+        function cleanManeuvers(list){
+          var out = [];
+          (Array.isArray(list) ? list : []).forEach(function(v){
+            var n = Number(v);
+            if (isFinite(n) && n > 0) out.push(n);
+          });
+          return out;
+        }
+        /* (V149) Lista de planos de um dia salvo: o campo novo
+           "maneuvers" quando existe; dia antigo (so manMin/manCount)
+           abre com total e contagem preservados — o total dividido
+           igualmente entre os planos contados, porque a divisao
+           original nao era guardada. Sem manobra: lista vazia. */
+        function maneuversFromDay(d){
+          if (!d) return [];
+          var list = cleanManeuvers(d.maneuvers);
+          if (list.length) return list;
+          var manMin = Number(d.manMin) || 0;
+          if (!(manMin > 0)) return [];
+          var count = Math.floor(Number(d.manCount) || 0);
+          if (!(count > 1)) return [manMin];
+          var each = manMin / count, out = [];
+          for (var i = 0; i < count; i++) out.push(each);
+          return out;
+        }
         /* (V142) Correcao 4: busca sem acento e sem caixa — "religação"
            e "religacao" acham os mesmos servicos/nomes. So a BUSCA usa
            esta normalizacao; nomes, dados e regras de duplicidade nao
@@ -5422,7 +5514,7 @@
         syncFavFilterUi();
         $("clearQty").addEventListener("click", function(){
           if (!(calc().totalQty > 0)){ toast("Nada para zerar: nenhuma quantidade lançada."); return; }
-          askConfirm("Zerar quantidades?", "Todas as quantidades lançadas e os minutos dos 5 planos de manobra serão zerados. A Tabela UPS não muda. Se já houver um dia salvo para esta data e equipe, ele também será esvaziado (fica com 0 UPS) — dá para desfazer em até 8 segundos.", "Zerar tudo", function(){
+          askConfirm("Zerar quantidades?", "Todas as quantidades lançadas e os planos de manobra serão zerados. A Tabela UPS não muda. Se já houver um dia salvo para esta data e equipe, ele também será esvaziado (fica com 0 UPS) — dá para desfazer em até 8 segundos.", "Zerar tudo", function(){
             /* (V130) Item 1: "Zerar tudo" apaga o dia salvo de verdade.
                Guarda o dia salvo (se houver) e a tela como estavam, para
                o Desfazer; zera a tela; e SO se ja existir um dia salvo
@@ -5440,7 +5532,7 @@
             }
             var screenBefore = { qtys: services.map(function(s){ return s.qty; }), maneuvers: maneuvers.slice(), extraShifts: JSON.parse(JSON.stringify(validExtraShifts(extraShifts))) };
             invalidateShiftSnaps(); /* (V127) Item 2: zerar tudo em edicao invalida os congelados */
-            services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0]; refreshManobraUi(); manobraUi.forEach(function(ui){ ui.inp.value=""; ui.val.textContent=""; }); renderAll();
+            services.forEach(function(s){ s.qty=0; }); maneuvers = []; refreshManobraUi(); renderAll();
             var zeroedExtras = JSON.stringify(validExtraShifts(extraShifts));
             if (savedBefore){
               saveDayToHistory(dayData());
@@ -5468,52 +5560,95 @@
           });
         });
 
-        /* ---------- manobras: só o campo de minutos (V34) ---------- */
-        /* Os botões rápidos de 30 / 60 / 90 min foram removidos a pedido
-           do usuário: cada plano tem apenas o campo para digitar os
-           minutos, e a linha abaixo mostra o tempo e a UPS do plano. */
-        var manWrap = $("manobraInputs");
+        /* ---------- (V149) Caixa "Planos de manobra" ---------- */
+        /* A caixa nova substitui os 5 campos fixos antigos do
+           avancado (decisao do usuario: sem coexistencia). A mesma
+           lista aparece no Passo 2 do basico e na Calculadora do
+           avancado: lancou num modo, aparece no outro. Adicionar e
+           remover guarda na hora (autosave + rascunho) e atualiza
+           placar, lancados, relatorio e ranking via renderTotals. */
         var manobraUi = [];
+        /* Minutos como na previa aprovada: "45 min", "75 min" (sem
+           virar "1h15"); decimal com uma casa quando houver. */
+        function manobraMinText(min){
+          var n = Number(min) || 0;
+          return fmt(n, Math.abs(n - Math.round(n)) > 0.001 ? 1 : 0) + " min";
+        }
         function refreshManobraUi(){
-          manobraUi.forEach(function(ui, i){
-            var v = maneuvers[i] || 0;
-            if (document.activeElement !== ui.inp) ui.inp.value = v > 0 ? v : "";
-            ui.val.textContent = v > 0 ? ("Plano " + (i+1) + ": " + fmtMin(v) + " · " + fmt(v/MIN_POR_UPS) + " UPS") : "";
+          var totalMin = maneuvers.reduce(function(a, b){ return a + b; }, 0);
+          manobraUi.forEach(function(ui){
+            if (ui.title) ui.title.textContent = "Planos de manobra (" + maneuvers.length + ")";
+            if (ui.empty) ui.empty.hidden = maneuvers.length > 0;
+            if (ui.total){
+              ui.total.innerHTML = "";
+              if (maneuvers.length){
+                ui.total.appendChild(document.createTextNode("Total: "));
+                var b = document.createElement("b");
+                b.textContent = manobraMinText(totalMin) + " = " + fmt(totalMin / MIN_POR_UPS) + " UPS";
+                ui.total.appendChild(b);
+                ui.total.appendChild(document.createTextNode(" · " + maneuvers.length + (maneuvers.length === 1 ? " serviço" : " serviços")));
+              }
+            }
+            if (!ui.list) return;
+            ui.list.innerHTML = "";
+            maneuvers.forEach(function(min, idx){
+              var row = document.createElement("div"); row.className = "manobra-row";
+              var tx = document.createElement("span"); tx.className = "manobra-row-text";
+              tx.appendChild(document.createTextNode("Plano de manobra — "));
+              var bb = document.createElement("b"); bb.textContent = manobraMinText(min);
+              tx.appendChild(bb);
+              tx.appendChild(document.createTextNode(" · " + fmt(min / MIN_POR_UPS) + " UPS"));
+              var rm = document.createElement("button"); rm.type = "button";
+              rm.className = "manobra-remove"; rm.textContent = "×";
+              rm.setAttribute("aria-label", "Remover plano de manobra de " + manobraMinText(min));
+              rm.addEventListener("click", function(){
+                maneuvers.splice(idx, 1);
+                invalidateShiftSnapsOnManobra();
+                refreshManobraUi(); renderTotals();
+                scheduleSyncSeed(); scheduleAutoSaveDay();
+              });
+              row.appendChild(tx); row.appendChild(rm); ui.list.appendChild(row);
+            });
           });
         }
-        maneuvers.forEach(function(_, i){
-          var lab = document.createElement("label"); lab.className="field";
-          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " — minutos</span>";
-          var val = document.createElement("div"); val.className = "manobra-val"; val.setAttribute("aria-live", "polite");
-          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Minutos do plano (ex.: 45)";
-          inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — tempo em minutos");
-          inp.enterKeyHint = "done";
-          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; invalidateShiftSnapsOnManobra(); /* (V130) Item 2: a manobra so invalida os congelados num dia antigo (sem snapSvc); com snapSvc a divisao por turno continua valendo */ refreshManobraUi(); renderTotals(); scheduleAutoSaveDay(); });
-          inp.addEventListener("change", function(){ refreshManobraUi(); });
-          /* (V53 — listener de Enter, confirmado nesta revisão) Enter
-             conclui o lançamento do plano de manobra: confirma os
-             minutos digitados (mesmo efeito de confirmar o campo),
-             atualiza a linha do plano e os totais do dia, e sai do
-             campo (blur fecha o teclado). Vale para os 5 planos, todos
-             criados neste mesmo laço. Aceita e.key "Enter" e, como
-             reserva, o código 13; ignora composição de teclado
-             (isComposing / código 229). */
-          inp.addEventListener("keydown", function(e){
+        function addManobraFrom(inp){
+          if (!inp) return;
+          var raw = String(inp.value || "").trim().replace(",", ".");
+          var v = parseFloat(raw);
+          if (!raw || isNaN(v) || !isFinite(v) || v <= 0){
+            toast("Digite os minutos do plano (maior que zero) para adicionar.");
+            inp.focus();
+            return;
+          }
+          maneuvers.push(v);
+          inp.value = "";
+          invalidateShiftSnapsOnManobra(); /* (V130) Item 2: a manobra so invalida os congelados num dia antigo (sem snapSvc); com snapSvc a divisao por turno continua valendo */
+          refreshManobraUi(); renderTotals();
+          scheduleSyncSeed(); scheduleAutoSaveDay();
+          inp.focus();
+        }
+        function bindManobraBox(headId, bodyId, arrowId, titleId, listId, emptyId, inputId, addId, totalId){
+          var head = $(headId), body = $(bodyId), arrow = $(arrowId);
+          var inp = $(inputId), add = $(addId);
+          manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
+          if (head && body) head.addEventListener("click", function(){
+            var open = body.hidden;
+            body.hidden = !open;
+            head.setAttribute("aria-expanded", open ? "true" : "false");
+            if (arrow) arrow.textContent = open ? "▲" : "▾";
+          });
+          if (add) add.addEventListener("click", function(){ addManobraFrom(inp); });
+          if (inp) inp.addEventListener("keydown", function(e){
             var isEnter = (e.key === "Enter") || (e.keyCode === 13) || (e.which === 13);
             if (isEnter && !e.isComposing && e.keyCode !== 229){
               e.preventDefault();
-              var v = parseFloat(inp.value); maneuvers[i] = isNaN(v) || v < 0 ? 0 : v;
-              invalidateShiftSnapsOnManobra(); /* (V130) Item 2: Enter confirma os minutos — mesma regra do input: so invalida num dia antigo (sem snapSvc) */
-              inp.blur();
-              refreshManobraUi();
-              renderTotals();
-              scheduleAutoSaveDay();
-              if (fabEnsureVisible) fabEnsureVisible();
+              addManobraFrom(inp);
             }
           });
-          lab.appendChild(val); lab.appendChild(inp); manWrap.appendChild(lab);
-          manobraUi.push({ inp: inp, val: val });
-        });
+        }
+        bindManobraBox("manobraHead", "manobraBody", "manobraArrow", "manobraTitle", "manobraList", "manobraEmpty", "manobraInput", "manobraAdd", "manobraTotal");
+        bindManobraBox("bManobraHead", "bManobraBody", "bManobraArrow", "bManobraTitle", "bManobraList", "bManobraEmpty", "bManobraInput", "bManobraAdd", "bManobraTotal");
+        refreshManobraUi();
 
         /* ---------- cálculos (fórmulas da planilha) ---------- */
         /* (V52-2/10) Cache em memória: se nada que entra na conta mudou
@@ -6014,7 +6149,7 @@
           $("dTac").textContent = fmtMin(c.tac);
           $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
           var nn = $("nightNote"); if (nn){ nn.hidden = !c.overnight; var nt = $("nightNoteTime"); if (nt) nt.textContent = c.nightOut || $("fOut").value || ""; }
-          $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
+          var dMan = $("dManobra"); if (dMan) dMan.textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS"; /* (V149) o total mora no rodape da caixa */
           fillTacVioList($("tacVioList"), tacViolationsFor(c));
           updateTacOccWarn(c);
           updateNoAuthWarn();
@@ -6345,7 +6480,7 @@
           return { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                    teams: teams, authorizers: authorizers, history: hist,
                    lastTeam: teamSel.value, lastAuth: authSel.value,
-                   lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts), electricians: electricians.slice() },
+                   lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts), electricians: electricians.slice(), maneuvers: cleanManeuvers(maneuvers) }, /* (V149) rascunho dos planos */
                    fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                    hideDayBar: hideDayBar,
                    appMode: appMode,
@@ -7066,6 +7201,7 @@
                    electricians: electricians.slice(), /* (V144) */
                    tacMin: c.tac, breakMin: c.breakMin, goal: c.metaUps,
                    totalUps: c.totalUps, totalMin: c.totalMin, manMin: c.manMin, manCount: c.manCount, manUps: c.manUps, totalQty: c.totalQty,
+                   maneuvers: cleanManeuvers(maneuvers), /* (V149) lista de planos do dia */
                    items: services.filter(function(s){ return s.qty>0; }).map(function(s){
                      return { name:s.name, qty:s.qty, upsUnit:s.ups, ups:s.qty*s.ups };
                    }) };
@@ -7092,6 +7228,7 @@
             JSON.stringify(cleanElectricians(d.electricians)), /* (V144) */
             round2(d.tacMin), round2(d.breakMin), round2(d.goal), round4(d.totalUps), round2(d.totalMin),
             d.manMin || 0, d.manCount || 0, round4(d.manUps), d.totalQty || 0,
+            JSON.stringify(maneuversFromDay(d)), /* (V149) divisao dos planos entra na assinatura */
             items
           ]);
         }
@@ -7426,7 +7563,7 @@
                       removedClearedExtras = JSON.stringify(validExtraShifts(extraShifts));
                       invalidateShiftSnaps();
                       services.forEach(function(s){ s.qty = 0; });
-                      maneuvers = [0,0,0,0,0];
+                      maneuvers = [];
                       refreshManobraUi(); renderAll();
                       if (editingDay) hideEditBanner();
                       if (typeof basicEdit !== "undefined" && basicEdit){ basicEdit = null; if (typeof basicSyncEditBanner === "function") basicSyncEditBanner(); }
@@ -7502,8 +7639,7 @@
             var found = services.filter(function(s){ return s.name === it.name; })[0];
             if (found) found.qty = it.qty; else unmatched++;
           });
-          maneuvers = [0,0,0,0,0];
-          if (d.manMin > 0) maneuvers[0] = d.manMin;
+          maneuvers = maneuversFromDay(d); /* (V149) total e contagem preservados */
           refreshManobraUi();
           if (d.team) renderTeamSelect(d.team);
           /* (V119) O lider do dia salvo volta para a caixa: o
@@ -7564,7 +7700,7 @@
           if (todayDay) loadDayToScreen(todayDay, today);
           else {
             services.forEach(function(s){ s.qty = 0; });
-            maneuvers = [0,0,0,0,0]; refreshManobraUi();
+            maneuvers = []; refreshManobraUi();
             $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
             occCollabs = []; renderOccCollabs();
             electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
@@ -7819,7 +7955,7 @@
         });
         $("resetDay").addEventListener("click", function(){
           askConfirm("Limpar o dia?", "Apaga os lançamentos do dia atual: quantidades e planos de manobra. Os dias já salvos no histórico não mudam, e a Tabela UPS é mantida.", "Limpar o dia", function(){
-            services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0];
+            services.forEach(function(s){ s.qty=0; }); maneuvers = [];
             refreshManobraUi();
             renderAll(); toast("Dia limpo. A Tabela UPS foi mantida.");
           });
@@ -10707,7 +10843,7 @@
                      return { name: it.name, qty: Math.round(Number(it.qty) || 0), upsUnit: unit,
                               ups: Number(it.ups) || 0, minutes: Math.round((Number(it.qty) || 0) * unit * 10) };
                    }),
-                   maneuvers: manMin > 0 ? [manMin] : [],
+                   maneuvers: maneuversFromDay(d), /* (V149) lista de planos no espelho */
                    /* (V122) Item 6: ocorrência e turnos extras viajam no
                       espelho "days" — antes só iam no "history": um backup
                       com APENAS "days" (formato da versão principal)
@@ -10803,6 +10939,7 @@
                    tacMin: numOrZero(d[f.tacMin]), breakMin: numOrZero(d[f.breakMin]),
                    goal: f.goal, totalUps: numOrZero(d[f.totalUps]), totalMin: numOrZero(d[f.totalMin]),
                    manMin: f.manMin, manCount: f.manCount, manUps: f.manUps,
+                   maneuvers: f.maneuvers, /* (V149) */
                    totalQty: numOrZero(d[f.totalQty]), items: f.items };
         }
         /* Normaliza um dia do histórico desta versão: garante todos os
@@ -10814,7 +10951,10 @@
             extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators", electricians:"electricians",
             tacMin:"tacMin", breakMin:"breakMin", totalUps:"totalUps", totalMin:"totalMin", totalQty:"totalQty",
             goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
-            manMin: numOrZero(d.manMin), manCount: numOrZero(d.manCount), manUps: numOrZero(d.manUps),
+            manMin: maneuversFromDay(d).reduce(function(a, v){ return a + v; }, 0),
+            manCount: maneuversFromDay(d).length,
+            manUps: maneuversFromDay(d).reduce(function(a, v){ return a + v; }, 0) / MIN_POR_UPS,
+            maneuvers: maneuversFromDay(d),
             items: dayItemsList(d.items, true) });
         }
         /* Converte um dia do formato da versão principal do Muse
@@ -10829,6 +10969,7 @@
             tacMin:"tacMinutes", breakMin:"restMinutes", totalUps:"totalUps", totalMin:"totalMinutes", totalQty:"totalServices",
             goal: (isFinite(defaultGoal) && defaultGoal > 0) ? Number(defaultGoal) : META_UPS,
             manMin: manMin, manCount: manArr.filter(function(v){ return v > 0; }).length, manUps: manMin / 10,
+            maneuvers: cleanManeuvers(manArr),
             items: dayItemsList(d.lines, false) });
         }
         var backupReminderBtn = $("backupReminderBtn");
@@ -10988,7 +11129,7 @@
                 backupState.at = new Date().toISOString();
               }
               if (typeof src.backupNagOff === "string") backupNagOff = src.backupNagOff;
-              maneuvers = [0,0,0,0,0];
+              maneuvers = [];
               /* (V119) Quando o backup TRAZ "lastTimes", aplica os
                  horários mesmo vazios (limpando a tela): antes, o
                  teste de cada campo pulava as strings vazias e os
@@ -11031,6 +11172,22 @@
               electricians = (src.lastTimes && src.lastTimes.date === dateInput.value)
                 ? cleanElectricians(src.lastTimes.electricians) : [];
               renderElectricians();
+              /* (V149) Planos da tela na restauracao: os do rascunho
+                 do dia da tela; backup antigo sem o campo no rascunho
+                 busca o dia salvo da mesma data no historico
+                 restaurado (total preservado na caixa). */
+              maneuvers = (src.lastTimes && src.lastTimes.date === dateInput.value)
+                ? cleanManeuvers(src.lastTimes.maneuvers) : [];
+              if (!maneuvers.length){
+                for (var mi = history.length - 1; mi >= 0; mi--){
+                  if (history[mi] && history[mi].date === dateInput.value &&
+                      (!src.lastTeam || teamKey(history[mi].team) === teamKey(src.lastTeam))){
+                    maneuvers = maneuversFromDay(history[mi]);
+                    break;
+                  }
+                }
+              }
+              refreshManobraUi();
               syncSeed();
               renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory(); syncFavFilterUi();
               var st = $("backupStatus");
@@ -11616,7 +11773,7 @@
           appMode = "basico"; applyMode("basico", false);
           favorites.length = 0; favOnly = false;
           history = [];
-          maneuvers = [0,0,0,0,0];
+          maneuvers = [];
           refreshManobraUi();
           /* (V121) A-E4: Restaurar fabrica limpa os horarios do turno e
              a ocorrencia da tela — sem isso eles vazavam para o proximo
@@ -11665,7 +11822,7 @@
             }
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
-            maneuvers.length = 0; s.maneuvers.forEach(function(x){ maneuvers.push(x); });
+            maneuvers = cleanManeuvers(s.maneuvers); /* (V149) */
             refreshManobraUi();
             $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
             $("fBreakIn").value = s.lastTimes.breakIn; $("fBreakOut").value = s.lastTimes.breakOut;
@@ -13419,7 +13576,7 @@
              salvo mais recente. O dia finalizado continua no Histórico;
              como está fechado, o boot não o recarrega. */
           services.forEach(function(s){ s.qty = 0; });
-          maneuvers = [0,0,0,0,0]; refreshManobraUi();
+          maneuvers = []; refreshManobraUi();
           $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
           occCollabs = []; renderOccCollabs();
           electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
@@ -14224,6 +14381,9 @@
           /* (V144) Eletricistas do rascunho so quando sao de hoje. */
           electricians = (lt && lt.date === todayStr()) ? cleanElectricians(lt.electricians) : [];
           renderElectricians();
+          /* (V149) Planos do rascunho so quando sao de hoje. */
+          maneuvers = (lt && lt.date === todayStr()) ? cleanManeuvers(lt.maneuvers) : [];
+          refreshManobraUi();
           var vLastEnd = lastShiftEndBefore(todayStr());
           if (vLastEnd && !$("fLastEnd").value) $("fLastEnd").value = vLastEnd;
           /* (V123) Fechamento automático do dia anterior: quando o
