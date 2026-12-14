@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v145-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v146-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1306,9 +1306,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v145-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v145-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v145-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v146-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v146-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v146-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1996,6 +1996,10 @@
       html.basic-big-font #view-turno .time-card input{ font-size:19px; }
       html.basic-big-font #view-turno .night-note{ font-size:14px; }
       /* (V145) Item 6: busca compacta no topo do Historico. */
+      /* (V146) Durante a busca, calendario/totais/resumo somem e os
+         cartoes encontrados ficam logo abaixo da contagem, como na
+         previa aprovada (antes ficavam telas abaixo, fora da vista). */
+      #histCalWrap[hidden], #monthSummary[hidden], #histSummary[hidden]{ display:none; }
       .hist-search-row{ display:flex; gap:6px; align-items:stretch; margin:10px 0 6px; }
       .hist-search-row input{ flex:1 1 auto; min-width:0; min-height:44px; box-sizing:border-box;
         border:2px solid var(--sky-border); border-radius:12px; background:var(--surface);
@@ -2341,8 +2345,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v145-ask-overlay" hidden>
-          <div class="v145-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v146-ask-overlay" hidden>
+          <div class="v146-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2360,7 +2364,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v145-ask-btns">
+            <div class="v146-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2656,7 +2660,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V145</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V146</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2809,13 +2813,13 @@
           <h2>Histórico de dias salvos</h2>
           <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Para uma cópia fora do navegador, baixe o arquivo atualizado ou o CSV do histórico na aba Relatórios.</p></details>
           <div class="hist-search-row">
-            <input type="search" id="histSearch" placeholder="Buscar equipe, data ou eletricista…" aria-label="Buscar no histórico por equipe, data ou eletricista" autocomplete="off" />
+            <input type="text" inputmode="search" enterkeyhint="search" id="histSearch" placeholder="Buscar equipe, data ou eletricista…" aria-label="Buscar no histórico por equipe, data ou eletricista" autocomplete="off" />
             <button class="hist-search-clear" id="histSearchClear" type="button" aria-label="Limpar busca do histórico" hidden>×</button>
           </div>
           <p class="hist-search-count" id="histSearchCount" aria-live="polite">Nenhum dia salvo ainda.</p>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
-          <div class="cal-wrap">
+          <div class="cal-wrap" id="histCalWrap">
             <div class="cal-head">
               <button class="btn" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
               <button class="cal-label-btn" id="calLabelBtn" type="button" aria-label="Toque para escolher dia, mês e ano"><b id="calLabel"></b> ▾</button>
@@ -2932,7 +2936,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V145</b></div>
+            <div class="chip"><span>Versão</span><b>V146</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3112,7 +3116,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V145 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v145.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V146 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v146.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3350,8 +3354,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V145";
-        var APP_VERSION_FILE = "v145";
+        var APP_VERSION = "V146";
+        var APP_VERSION_FILE = "v146";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -6987,8 +6991,7 @@
           if (!history.length) count.textContent = "Nenhum dia salvo ainda.";
           else if (!histSearchCompact(histSearchQuery))
             count.textContent = history.length + (history.length === 1 ? " dia salvo" : " dias salvos");
-          else count.textContent = found + (found === 1 ? " dia encontrado" : " dias encontrados") +
-            " · filtro ativo (calendário e totais gerais)";
+          else count.textContent = found + (found === 1 ? " dia encontrado" : " dias encontrados");
         }
         function clearHistSearch(focus){
           var inp = $("histSearch");
@@ -7023,12 +7026,21 @@
         function renderHistory(){
           renderDbStatus();
           if (!viewRendered.hist) return;
-          renderCalendar();
+          /* (V146) Com a busca ativa, calendario, totais do mes e
+             resumo geral somem: os cartoes encontrados aparecem logo
+             abaixo da contagem, como na previa aprovada. Limpar a
+             busca traz tudo de volta (remontado aqui). */
+          var filtering = !!histSearchCompact(histSearchQuery);
+          var calWrap = $("histCalWrap"), hsEl = $("histSummary");
+          if (calWrap) calWrap.hidden = filtering;
+          if (hsEl) hsEl.hidden = filtering;
+          if (!filtering) renderCalendar();
           var box = $("histList");
           var mBox = $("monthSummary");
+          if (mBox) mBox.hidden = filtering;
           if (!history.length){ updateHistSearchUi(0); box.innerHTML = '<p class="empty">Nenhum dia salvo ainda. Salve o primeiro dia para começar o histórico.</p>' + SAVE_FIRST_HTML; wireSaveFirstButtons(box); if (mBox) mBox.innerHTML = ""; renderChart(); renderMonthlyReport(); return; }
           box.innerHTML = "";
-          if (mBox){
+          if (mBox && !filtering){
             mBox.innerHTML = "";
             var months = {};
             history.forEach(function(d){ var k = (d.date || "").slice(0,7); if (k) months[k] = months[k] || []; if (k) months[k].push(d); });
