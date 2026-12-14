@@ -983,7 +983,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V82</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v82.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v82.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V83</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v83.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v83.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1041,7 +1041,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v82.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v83.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1118,7 +1118,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v82.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v82.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v82.csv</code>), sempre com a versão V82 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v83.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v83.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v83.csv</code>), sempre com a versão V83 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1197,10 +1197,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v82.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v82.csv</code> e <code class="file">historico-produtividade-v82.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v82.html (V82)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v83.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v83.csv</code> e <code class="file">historico-produtividade-v83.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v83.html (V83)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V82</b></div>
+            <div class="chip"><span>Versão</span><b>V83</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1222,7 +1222,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v82.html (V82)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v83.html (V83)</button>
           </div>
         </div>
 
@@ -1317,7 +1317,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V82 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v82.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V83 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v83.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1563,8 +1563,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V82";
-        var APP_VERSION_FILE = "v82";
+        var APP_VERSION = "V83";
+        var APP_VERSION_FILE = "v83";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -1896,6 +1896,11 @@
         }
         function renderTeamSelect(keep){
           var current = keep != null ? keep : teamSel.value;
+          /* (V83) Normaliza o prefixo antes de validar: um time guardado
+             em formato antigo ("pa - mab - e201m") não bate com nenhum
+             prefixo exato e a equipe se perdia (abertura e restauração
+             de backup). Prefixo já normalizado não muda nada. */
+          if (current) current = teamKey(current);
           teamSel.value = teams.some(function(t){ return t.prefix===current; }) ? current : "";
           if (teamPick) teamPick.value = teamSel.value;
           if (teamDrop) teamDrop.hidden = true;
@@ -1916,7 +1921,18 @@
           scheduleAutoSaveDay();
         }
         var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
-        var rememberedTeam = (stored && stored.lastTeam) || (history.length ? (history[history.length-1].team || "") : "");
+        /* (V83) Última equipe ao abrir: vale a última equipe guardada
+           (lastTeam); sem ela, o time do dia mais recente POR DATA — o
+           histórico nem sempre vem ordenado ao abrir, então o último da
+           lista pode ser um dia antigo. teamKey() normaliza o formato
+           antigo ("pa - mab - e201m") para o prefixo de verdade. */
+        var rememberedTeam = (stored && stored.lastTeam) || "";
+        if (!rememberedTeam && history.length){
+          var latestDay = history[0];
+          history.forEach(function(d){ if ((d.date || "") > (latestDay.date || "")) latestDay = d; });
+          rememberedTeam = latestDay.team || "";
+        }
+        if (rememberedTeam) rememberedTeam = teamKey(rememberedTeam);
         renderAuthSelect(rememberedAuth);
 
         /* ---------- autorizadores do TAC (editável) ---------- */
