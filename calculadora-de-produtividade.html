@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v158-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v159-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1536,9 +1536,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v158-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v158-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v158-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v159-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v159-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v159-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2320,6 +2320,30 @@
          nenhum botao muda de lugar fora da busca. */
       #clearQty[hidden], #fieldModeOn[hidden], #favFilterRow[hidden],
       #manobraBox[hidden], #bManobraBox[hidden]{ display:none; }
+      /* (V159) Pesquisa da Calculadora do avancado igual a do
+         Passo 2 do basico: buscando, o pin da equipe, "Lancados
+         hoje" e o titulo/descricao do cartao somem e os servicos
+         aparecem em lista direta logo abaixo da caixa (sem
+         cabecalho de grupo), com a caixa fixa abaixo das abas
+         enquanto rolam os resultados. Limpar restaura tudo no
+         mesmo lugar; fora da pesquisa nada muda. */
+      .calc-team-pin[hidden], #launchedCard[hidden],
+      #servicesCard > h2[hidden], #servicesCard > .sub[hidden],
+      #servicesCard > .more-info[hidden],
+      #servicesCard > .field-bar[hidden]{ display:none; }
+      body.adv-searching #servicesCard .search-row{
+        position:sticky; top:var(--adv-search-top, 164px); z-index:24;
+        background:var(--surface); padding-bottom:8px; }
+      #svcSearchCount{ margin:10px 0 0; }
+      /* (V159) Ajustes sem repeticao: dentro do cartao, o rotulo
+         da barra de cor some (o titulo do cartao ja diz). */
+      .setting-block .theme-bar-label{ display:none; }
+      body.adv-searching #svcList .svc-name-text b{
+        color:#15803d; text-decoration:underline; text-underline-offset:2px; }
+      @media (prefers-color-scheme: dark){
+        body.adv-searching #svcList .svc-name-text b{ color:#4ade80; } }
+      html[data-basic-theme="escuro"] body.adv-searching #svcList .svc-name-text b{ color:#4ade80; }
+      html[data-basic-theme="claro"] body.adv-searching #svcList .svc-name-text b{ color:#15803d; }
       .hist-search-row{ display:flex; gap:6px; align-items:stretch; margin:10px 0 6px; }
       .hist-search-row input{ flex:1 1 auto; min-width:0; min-height:44px; box-sizing:border-box;
         border:2px solid var(--sky-border); border-radius:12px; background:var(--surface);
@@ -2730,8 +2754,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v158-ask-overlay" hidden>
-          <div class="v158-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v159-ask-overlay" hidden>
+          <div class="v159-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2749,7 +2773,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v158-ask-btns">
+            <div class="v159-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2822,8 +2846,8 @@
       </div>
 
       <div class="theme-bar">
-        <span class="theme-bar-label" id="themeBarLabel">Cor do layout</span>
-        <button type="button" class="theme-circle" id="themeToggle" aria-labelledby="themeBarLabel" aria-label="Cor do layout: azul celeste. Toque no círculo para trocar para verde e laranja." title="Toque para trocar a cor do layout"></button>
+        <span class="theme-bar-label" id="themeBarLabel">Cor dos botões</span>
+        <button type="button" class="theme-circle" id="themeToggle" aria-labelledby="themeBarLabel" aria-label="Cor dos botões: azul celeste. Toque no círculo para trocar para verde e laranja." title="Toque para trocar a cor dos botões"></button>
       </div>
 
       <nav class="tabs" aria-label="Seções da calculadora">
@@ -3054,6 +3078,7 @@
             </div>
           </div>
           <div id="svcList"></div>
+          <p class="tab-search-count" id="svcSearchCount" hidden></p>
         </div>
 
         <div class="card">
@@ -3064,7 +3089,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V158</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V159</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3343,7 +3368,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V158</b></div>
+            <div class="chip"><span>Versão</span><b>V159</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3470,8 +3495,8 @@
 
         <div class="setting-block" id="ajThemeBlock">
           <div class="setting-block-head">
-            <span class="setting-label">Cor do layout</span>
-            <details class="more-info qmark"><summary aria-label="Detalhe da cor do layout">?</summary><p>Toque no círculo para alternar entre azul celeste e verde e laranja. A escolha fica salva e volta ao reabrir.</p></details>
+            <span class="setting-label">Cor dos botões</span>
+            <details class="more-info qmark"><summary aria-label="Detalhe da cor dos botões">?</summary><p>Toque no círculo para alternar entre azul celeste e verde e laranja. A escolha fica salva e volta ao reabrir.</p></details>
           </div>
           <div id="relThemeSlot"></div>
         </div>
@@ -3481,7 +3506,7 @@
              Automatico segue o celular; Claro e Escuro forcam. -->
         <div class="setting-row" id="ajLayoutCorRow">
           <div class="setting-text">
-            <span class="setting-label" id="layoutCorSettingLabel">Layout de cor</span>
+            <span class="setting-label" id="layoutCorSettingLabel">Claro ou escuro</span>
             <span class="setting-hint">Automático segue o claro ou escuro do celular.</span>
           </div>
           <select id="layoutCorSelect" aria-labelledby="layoutCorSettingLabel">
@@ -3523,7 +3548,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V158 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v158.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V159 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v159.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3761,8 +3786,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V158";
-        var APP_VERSION_FILE = "v158";
+        var APP_VERSION = "V159";
+        var APP_VERSION_FILE = "v159";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -5394,8 +5419,10 @@
           }
           return row;
         }
-        function buildSvcRow(s, inSearch){
-          return buildSvcRowUnified(s, { star: true, readOnly: true, keypad: true, inSearch: inSearch, register: "adv" }); /* (V135) Item 1: a linha do avancado vira so-leitura e o toque no numero abre o teclado grande, igual ao basico e a "Lancados hoje" */
+        function buildSvcRow(s, inSearch, query){
+          /* (V159) Na pesquisa, o nome sai com a palavra buscada
+             destacada, igual ao Passo 2 do basico. */
+          return buildSvcRowUnified(s, { star: true, readOnly: true, keypad: true, inSearch: inSearch, register: "adv", basicName: !!query, query: query || "" }); /* (V135) Item 1: a linha do avancado vira so-leitura e o toque no numero abre o teclado grande, igual ao basico e a "Lancados hoje" */
         }
         /* (V134) Item 1: mede as caixas da Calculadora do avancado no
            mesmo padrao do basico (V130 Item 5): conteudo curto ->
@@ -5424,32 +5451,60 @@
           /* (V152) Buscando: "Zerar quantidades", "Modo campo",
              "Todos / Favoritos" e a caixa "Planos de manobra" somem
              e o resultado fica logo abaixo do campo; limpar a
-             busca traz tudo de volta, no mesmo lugar. */
-          ["clearQty", "fieldModeOn", "favFilterRow", "manobraBox"].forEach(function(id){
+             busca traz tudo de volta, no mesmo lugar.
+             (V159) Igual ao Passo 2 do basico: buscando, somem
+             tambem o pin da equipe, "Lancados hoje" e o
+             titulo/descricao do cartao, que empurravam a caixa
+             para baixo e escondiam os resultados atras do
+             teclado; os servicos aparecem em lista direta logo
+             abaixo da caixa, sem cabecalho de grupo. Limpar
+             restaura tudo no mesmo lugar. */
+          ["clearQty", "fieldModeOn", "favFilterRow", "manobraBox", "launchedCard"].forEach(function(id){
             var el = $(id); if (el) el.hidden = !!q;
           });
+          document.querySelectorAll(".calc-team-pin, #servicesCard > h2, #servicesCard > .sub, #servicesCard > .more-info, #servicesCard > .field-bar")
+            .forEach(function(el){ el.hidden = !!q; });
+          document.body.classList.toggle("adv-searching", !!q);
+          if (q){
+            var nav = document.querySelector("nav.tabs");
+            if (nav) document.body.style.setProperty("--adv-search-top", (nav.offsetHeight || 164) + "px");
+          }
           svcRowUpdaters = {};
           svcList.innerHTML = "";
           /* (V134) Item 1: com "Favoritos" ligado a lista e plana
              (sem grupos) e o proprio #svcList vira a caixa com
              rolagem (classe adv-flat); com grupos, cada corpo de
              grupo aberto e a caixa. */
-          svcList.classList.toggle("adv-flat", !!favOnly);
+          svcList.classList.toggle("adv-flat", !!favOnly || !!q);
           var shown = 0;
+          /* (V159) Buscando: lista direta dos servicos que
+             combinam, na ordem da tabela, igual ao basico — sem
+             grupos para abrir. A pesquisa procura em TODOS os
+             servicos, mesmo com "Favoritos" marcado (antes, com
+             Favoritos ativo, servico que nao era favorito nao
+             aparecia e a pesquisa parecia nao funcionar); limpar
+             a pesquisa volta a lista de favoritos como estava. */
+          if (q){
+            services.forEach(function(s){
+              if (!searchHit(s.name, q)) return;
+              shown++;
+              svcList.appendChild(buildSvcRow(s, true, q));
+            });
+          }
           /* (V100) Com "Favoritos" ligado, a Calculadora mostra os
              favoritos numa lista simples, sem grupos, na ordem da
              tela de Favoritos. */
-          if (favOnly){
+          if (favOnly && !q){ /* (V159) buscando, vale a lista direta de todos acima */
             favorites.forEach(function(nm){
               var sv = services.filter(function(x){ return x.name === nm; })[0];
               if (!sv) return;
               if (q && !searchHit(sv.name, q)) return;
               shown++;
-              svcList.appendChild(buildSvcRow(sv, !!q));
+              svcList.appendChild(buildSvcRow(sv, !!q, q));
             });
           }
           SVC_GROUPS.forEach(function(gname){
-            if (favOnly) return;
+            if (favOnly || q) return; /* (V159) buscando, a lista direta acima ja mostrou os servicos */
             var members = services.filter(function(s){ return svcGroupOf(s) === gname; })
               .filter(function(s){ return (!favOnly || isFav(s.name)) && (!q || searchHit(s.name, q)); });
             if (!members.length) return;
@@ -5498,7 +5553,26 @@
             svcList.appendChild(group);
           });
           if (!shown){
-            emptyPara(svcList, (favOnly && !favorites.length) ? "Nenhum serviço favorito ainda. Toque na estrela ★ de um serviço para favoritar." : (favOnly ? "Nenhum favorito para essa busca." : "Nenhum serviço encontrado para essa busca."));
+            emptyPara(svcList, (favOnly && !q && !favorites.length) ? "Nenhum serviço favorito ainda. Toque na estrela ★ de um serviço para favoritar." : "Nenhum serviço encontrado para essa busca.");
+            /* (V159) Sem resultado, botao de limpar a busca, igual
+               ao basico. */
+            if (q){
+              var clearBtn = document.createElement("button");
+              clearBtn.type = "button"; clearBtn.className = "btn"; clearBtn.id = "advClearSearch";
+              clearBtn.textContent = "Limpar busca";
+              clearBtn.addEventListener("click", function(){
+                var se = $("svcSearch"); if (se) se.value = "";
+                renderServices();
+                var se2 = $("svcSearch"); if (se2) se2.focus();
+              });
+              svcList.appendChild(clearBtn);
+            }
+          }
+          /* (V159) Contador da pesquisa, igual ao do basico. */
+          var cntEl = $("svcSearchCount");
+          if (cntEl){
+            cntEl.hidden = !q;
+            if (q) cntEl.textContent = shown + (shown === 1 ? " serviço encontrado" : " serviços encontrados") + " para o termo buscado";
           }
           renderLaunchedToday();
           syncAdvListsScroll(); /* (V134) Item 1: mede as caixas da Calculadora depois de reconstruir */
@@ -5528,7 +5602,22 @@
           launched.forEach(function(s){ box.appendChild(buildSvcRowUnified(s, { readOnly: true, keypad: true, keepGroups: true })); }); /* (V131) Item 5: o campo e so-leitura, entao o toque nele abre o teclado grande — igual ao basico */ /* (V131) Item 6: o -/+ daqui ajusta a quantidade sem abrir/fechar grupos */
           syncBasicListScroll(box); /* (V134) Item 1 */
         }
-        $("svcSearch").addEventListener("input", renderServices);
+        $("svcSearch").addEventListener("input", function(){
+          renderServices();
+          /* (V159) Ao pesquisar, a caixa sobe para logo abaixo
+             das abas e os servicos aparecem abaixo dela, sem
+             rolar e sem ficar atras do teclado — igual ao
+             basico, onde a caixa ja nasce perto do topo. */
+          var inp = $("svcSearch");
+          if (inp && (inp.value || "").trim()){
+            requestAnimationFrame(function(){
+              var nav = document.querySelector("nav.tabs");
+              var top = (nav ? nav.offsetHeight : 164) + 8;
+              var y = inp.getBoundingClientRect().top + window.scrollY - top;
+              if (y > 0) window.scrollTo(0, y);
+            });
+          }
+        });
         /* (V101) Segurar e arrastar um favorito para mudar a ordem:
            segurar ~250ms sem mexer o dedo acende a linha (fica mais
            luminosa) e ela passa a seguir o dedo; ao soltar, a ordem
@@ -12429,8 +12518,8 @@
           if (original) document.documentElement.setAttribute("data-theme", "original");
           else document.documentElement.removeAttribute("data-theme");
           if (themeToggleBtn) themeToggleBtn.setAttribute("aria-label", original
-            ? "Cor do layout: verde e laranja. Toque no círculo para trocar para azul celeste."
-            : "Cor do layout: azul celeste. Toque no círculo para trocar para verde e laranja.");
+            ? "Cor dos botões: verde e laranja. Toque no círculo para trocar para azul celeste."
+            : "Cor dos botões: azul celeste. Toque no círculo para trocar para verde e laranja.");
           var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (metaTheme) metaTheme.setAttribute("content", original ? "#14231d" : "#082f49");
           if (save) syncSeed();
@@ -12441,7 +12530,7 @@
         if (themeToggleBtn) themeToggleBtn.addEventListener("click", function(){
           var original = document.documentElement.getAttribute("data-theme") === "original";
           applyTheme(original ? "azul" : "original", true);
-          toast(original ? "Cor do layout: azul celeste." : "Cor do layout: verde e laranja.");
+          toast(original ? "Cor dos botões: azul celeste." : "Cor dos botões: verde e laranja.");
         });
 
         /* ---------- (V55) Esconder a barra fixa do dia ----------
@@ -12932,7 +13021,7 @@
         var layoutCorSel = $("layoutCorSelect");
         if (layoutCorSel) layoutCorSel.addEventListener("change", function(){
           basicThemeSet(layoutCorSel.value);
-          toast("Layout de cor: " + BASIC_THEME_LABEL[basicThemeGet()] + ".");
+          toast("Claro ou escuro: " + BASIC_THEME_LABEL[basicThemeGet()] + ".");
         });
         document.addEventListener("click", function(ev){
           var m = $("advAaMenu");
