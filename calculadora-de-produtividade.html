@@ -972,7 +972,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V70</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v70.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v70.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V71</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v71.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v71.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
@@ -1029,7 +1029,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v70.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v71.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1106,7 +1106,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v70.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v70.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v70.csv</code>), sempre com a versão V70 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v71.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v71.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v71.csv</code>), sempre com a versão V71 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1186,10 +1186,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v70.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v70.csv</code> e <code class="file">historico-produtividade-v70.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v70.html (V70)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v71.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v71.csv</code> e <code class="file">historico-produtividade-v71.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v71.html (V71)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V70</b></div>
+            <div class="chip"><span>Versão</span><b>V71</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1211,7 +1211,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v70.html (V70)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v71.html (V71)</button>
           </div>
         </div>
 
@@ -1329,7 +1329,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V70 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v70.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V71 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v71.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1573,8 +1573,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V70";
-        var APP_VERSION_FILE = "v70";
+        var APP_VERSION = "V71";
+        var APP_VERSION_FILE = "v71";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -3758,9 +3758,11 @@
         /* ---------- Gráfico de evolução + relatório mensal (V44; escolha por equipe ou individual na V46) ---------- */
         /* ---------- Gráfico de evolução (V64): por equipe ou individual,
            prefixos nas barras e na legenda, filtro por equipe, linha da
-           meta da equipe, ranking com agrupamento das menores, toque na
-           barra com o detalhe do dia, totais por equipe no período, PDF
-           do gráfico (Por equipe ou Individual) e imagem PNG do gráfico.
+           meta da equipe, ranking por equipe, toque na barra com o
+           detalhe do dia, totais por equipe no período, PDF do gráfico
+           (Por equipe ou Individual) e imagem PNG do gráfico.
+           (V71) A soma por equipe usa sempre o prefixo completo exato da
+           equipe (ver teamKey): nenhuma equipe é somada com outra.
            Os cálculos e os dados salvos não mudam: tudo aqui só lê o
            histórico já gravado. ---------- */
         var chartMode = "week";
@@ -3768,7 +3770,6 @@
         var chartTeamFilter = "";
         var CHART_PALETTE = ["#0284c7", "#16a34a", "#ea580c", "#7c3aed", "#db2777", "#b45309", "#0d9488", "#dc2626", "#4f46e5", "#65a30d"];
         var CHART_OTHER = "#94a3b8";
-        var CHART_TOP_TEAMS = 5;
         var chartLast = null;
         function goalForTeam(team){
           if (team && goalSettings.byTeam[team] > 0) return goalSettings.byTeam[team];
@@ -3807,26 +3808,38 @@
           dates.forEach(function(k){ inPeriod[k] = true; });
           return history.filter(function(d){
             if (!d.date || !inPeriod[d.date]) return false;
-            if (chartTeamFilter && (d.team || "") !== chartTeamFilter) return false;
+            if (chartTeamFilter && teamKey(d.team) !== chartTeamFilter) return false;
             return true;
           }).slice().sort(function(a, b){
             if (a.date !== b.date) return a.date < b.date ? -1 : 1;
             return String(a.team || "").localeCompare(String(b.team || ""));
           });
         }
-        /* Ranking do período (dica 7): as equipes com mais UPS ganham cor
-           própria; as demais viram o grupo "Outras equipes", para o gráfico
-           não poluir quando há muitas equipes no período. */
+        /* (V71) Chave de agrupamento por equipe: o PREFIXO COMPLETO da
+           equipe, no formato Estado-localidade-equipe (ex.: PA-MAB-E201M,
+           PA-XIN-E200M), exatamente como cadastrado. Só somam juntos os
+           dias cujo prefixo completo seja idêntico — equipes que só
+           compartilham parte do prefixo (outro número de equipe, outra
+           localidade ou outro estado) NUNCA são somadas juntas. Todas as
+           somas por equipe passam por esta chave: relatório mensal por
+           equipe, gráfico de evolução, totais por equipe e rankings. */
+        function teamKey(team){
+          var t = String(team || "").trim();
+          return t || "— sem equipe —";
+        }
+        /* (V71) Grupos do gráfico: cada equipe é o seu próprio grupo, com
+           a sua cor — acabou o grupo "Outras equipes", que somava equipes
+           diferentes com prefixos diferentes numa barra e numa legenda
+           só. Com muitas equipes no período as cores se repetem, mas
+           nenhuma equipe é somada com outra. */
         function chartTeamGroups(entries){
           var totals = {};
-          entries.forEach(function(d){ var t = d.team || "— sem equipe —"; totals[t] = (totals[t] || 0) + (d.totalUps || 0); });
+          entries.forEach(function(d){ var t = teamKey(d.team); totals[t] = (totals[t] || 0) + (d.totalUps || 0); });
           var ranked = Object.keys(totals).sort(function(a, b){ return totals[b] - totals[a]; });
           var colorOf = {}, groupOf = {}, groups = [];
           ranked.forEach(function(t, i){
-            if (i < CHART_TOP_TEAMS){ colorOf[t] = CHART_PALETTE[i % CHART_PALETTE.length]; groupOf[t] = t; groups.push(t); }
-            else { colorOf[t] = CHART_OTHER; groupOf[t] = "Outras equipes"; }
+            colorOf[t] = CHART_PALETTE[i % CHART_PALETTE.length]; groupOf[t] = t; groups.push(t);
           });
-          if (ranked.length > CHART_TOP_TEAMS) groups.push("Outras equipes");
           return { totals: totals, ranked: ranked, colorOf: colorOf, groupOf: groupOf, groups: groups };
         }
         function syncChartUi(){
@@ -3835,14 +3848,14 @@
           if (iBtn){ iBtn.className = "btn" + (chartViewMode === "individual" ? " primary" : ""); iBtn.setAttribute("aria-pressed", chartViewMode === "individual" ? "true" : "false"); }
           if (note) note.textContent = chartViewMode === "individual"
             ? "Modo atual: Individual — uma barra por dia salvo, com a data e o prefixo da equipe escritos na barra."
-            : "Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe (as " + CHART_TOP_TEAMS + " maiores; as demais agrupadas).";
+            : "Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe; só somam juntos os dias com o prefixo completo da equipe exatamente igual.";
           var wkBtn = $("chartWeek"), moBtn = $("chartMonth");
           if (wkBtn){ wkBtn.className = "btn" + (chartMode === "week" ? " primary" : ""); wkBtn.setAttribute("aria-pressed", chartMode === "week" ? "true" : "false"); }
           if (moBtn){ moBtn.className = "btn" + (chartMode === "month" ? " primary" : ""); moBtn.setAttribute("aria-pressed", chartMode === "month" ? "true" : "false"); }
           var sel = $("chartTeamFilter");
           if (sel){
             var teams = {};
-            history.forEach(function(d){ if (d.team) teams[d.team] = true; });
+            history.forEach(function(d){ if (d.team) teams[teamKey(d.team)] = true; });
             var list = Object.keys(teams).sort();
             if (chartTeamFilter && !teams[chartTeamFilter]) chartTeamFilter = "";
             var cur = sel.value;
@@ -3907,7 +3920,7 @@
           if (!entries.length) return;
           var perTeam = {};
           entries.forEach(function(d){
-            var t = d.team || "— sem equipe —";
+            var t = teamKey(d.team);
             if (!perTeam[t]) perTeam[t] = { team:t, days:0, ups:0 };
             perTeam[t].days++; perTeam[t].ups += d.totalUps || 0;
           });
@@ -4021,7 +4034,7 @@
               var ups = d.totalUps || 0;
               var bh = ups > 0 ? Math.max(2, plotH * ups / maxVal) : 0;
               var by = mT + plotH - bh;
-              var team = d.team || "— sem equipe —";
+              var team = teamKey(d.team);
               var color = groups.colorOf[team] || CHART_OTHER;
               var dt = new Date(d.date + "T12:00:00");
               var dLabel = String(dt.getDate()).padStart(2,"0") + "/" + String(dt.getMonth()+1).padStart(2,"0");
@@ -4045,7 +4058,7 @@
                quando ele tem altura para isso, e na legenda sempre. */
             var byDateGroup = {};
             entries.forEach(function(d){
-              var g = groups.groupOf[d.team || "— sem equipe —"];
+              var g = groups.groupOf[teamKey(d.team)];
               if (!byDateGroup[d.date]) byDateGroup[d.date] = {};
               byDateGroup[d.date][g] = (byDateGroup[d.date][g] || 0) + (d.totalUps || 0);
             });
@@ -4069,7 +4082,7 @@
                 if (v <= 0) return;
                 var segH = Math.max(2, plotH * v / maxVal);
                 yCursor -= segH;
-                var color = g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER);
+                var color = groups.colorOf[g] || CHART_OTHER;
                 svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + k + ", " + g + ": " + fmt(v) + " UPS") + '" data-chart-date="' + k + '" data-chart-group="' + escHtml(g) + '" x="' + (cx - barW / 2) + '" y="' + yCursor + '" width="' + barW + '" height="' + segH + '" rx="2" fill="' + color + '"><title>' + escHtml(k + " · " + g + ": " + fmt(v) + " UPS — toque para o detalhe") + "</title></rect>";
                 if (segH >= 15){
                   svg += '<text x="' + cx + '" y="' + (yCursor + segH / 2 + 3) + '" font-size="7.5" font-weight="700" text-anchor="middle" fill="#ffffff" pointer-events="none">' + escHtml(fitPrefix(g, barW - 3, 7.5)) + "</text>";
@@ -4101,14 +4114,9 @@
             groups.groups.forEach(function(g){
               var item = document.createElement("span"); item.className = "lg-item";
               var sw = document.createElement("span"); sw.className = "lg-sw";
-              sw.style.background = g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER);
+              sw.style.background = groups.colorOf[g] || CHART_OTHER;
               item.appendChild(sw);
-              var labelTxt = g;
-              if (g === "Outras equipes"){
-                var others = groups.ranked.slice(CHART_TOP_TEAMS);
-                labelTxt = "Outras equipes (" + others.length + "): " + others.join(", ");
-              }
-              item.appendChild(document.createTextNode(labelTxt));
+              item.appendChild(document.createTextNode(g));
               legend.appendChild(item);
             });
           }
@@ -4121,7 +4129,7 @@
               } else {
                 var dk = rect.getAttribute("data-chart-date"), gk = rect.getAttribute("data-chart-group");
                 var days = entries.filter(function(d){
-                  return d.date === dk && groups.groupOf[d.team || "— sem equipe —"] === gk;
+                  return d.date === dk && groups.groupOf[teamKey(d.team)] === gk;
                 });
                 showChartDetail(days);
               }
@@ -4193,7 +4201,7 @@
               } else {
                 var dk = rect.getAttribute("data-chart-date"), gk = rect.getAttribute("data-chart-group");
                 var days = entries.filter(function(d){
-                  return d.date === dk && groups.groupOf[d.team || "— sem equipe —"] === gk;
+                  return d.date === dk && groups.groupOf[teamKey(d.team)] === gk;
                 });
                 showChartDetailIn(days, $("relChartDetail"));
               }
@@ -4244,7 +4252,7 @@
           } else {
             var perTeam = {};
             entries.forEach(function(d){
-              var t = d.team || "— sem equipe —";
+              var t = teamKey(d.team);
               if (!perTeam[t]) perTeam[t] = { team:t, days:0, ups:0 };
               perTeam[t].days++; perTeam[t].ups += d.totalUps || 0;
             });
@@ -4293,7 +4301,7 @@
                 var ups = d.totalUps || 0;
                 var bh = ups > 0 ? Math.max(1.5, plotH * ups / maxV) : 0;
                 if (bh > 0){
-                  var cI = hexRgb(groups.colorOf[d.team || "— sem equipe —"] || CHART_OTHER);
+                  var cI = hexRgb(groups.colorOf[teamKey(d.team)] || CHART_OTHER);
                   api.setFill(cI[0], cI[1], cI[2]);
                   api.cmd((cx - bw / 2).toFixed(2) + " " + baseY.toFixed(2) + " " + bw.toFixed(2) + " " + bh.toFixed(2) + " re f");
                   api.text(fmt(ups, ups % 1 ? 1 : 0), cx, baseY + bh + 4, 8, "bold", "center", 22, 34, 43);
@@ -4304,7 +4312,7 @@
             } else {
               var byDG = {};
               entries.forEach(function(d){
-                var g = groups.groupOf[d.team || "— sem equipe —"];
+                var g = groups.groupOf[teamKey(d.team)];
                 if (!byDG[d.date]) byDG[d.date] = {};
                 byDG[d.date][g] = (byDG[d.date][g] || 0) + (d.totalUps || 0);
               });
@@ -4319,7 +4327,7 @@
                   if (v <= 0) return;
                   tot += v;
                   var segH = Math.max(1.5, plotH * v / maxV);
-                  var cT = hexRgb(g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER));
+                  var cT = hexRgb(groups.colorOf[g] || CHART_OTHER);
                   api.setFill(cT[0], cT[1], cT[2]);
                   api.cmd((cx - bwT / 2).toFixed(2) + " " + yCur.toFixed(2) + " " + bwT.toFixed(2) + " " + segH.toFixed(2) + " re f");
                   yCur += segH;
@@ -4336,8 +4344,8 @@
             api.text(pdfGoalLabel, x1, goalY + 4, 8, "bold", "right", 220, 38, 38);
             var lx = x0, ly = baseY - 26;
             groups.groups.forEach(function(g){
-              var cL = hexRgb(g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER));
-              var label = g === "Outras equipes" ? "Outras equipes" : g;
+              var cL = hexRgb(groups.colorOf[g] || CHART_OTHER);
+              var label = g;
               var wTxt = label.length * 4 + 22;
               if (lx + wTxt > x1){ lx = x0; ly -= 13; }
               api.setFill(cL[0], cL[1], cL[2]);
@@ -4430,7 +4438,7 @@
           var byTeam = {};
           history.forEach(function(d){
             if (!d.date || d.date.slice(0, 7) !== key) return;
-            var t = d.team || "— sem equipe —";
+            var t = teamKey(d.team);
             if (!byTeam[t]) byTeam[t] = { team:t, leader:d.leader || "", days:0, ups:0, min:0, qty:0 };
             var r = byTeam[t];
             r.days++; r.ups += d.totalUps || 0; r.min += d.totalMin || 0; r.qty += d.totalQty || 0;
@@ -4440,7 +4448,8 @@
         }
         /* ---------- Relatório de UPS: por equipe ou individual (V46) ----------
            "team" soma os dias do mês por equipe (ranking, como era desde a
-           V44). "individual" lista cada dia salvo separadamente, em ordem
+           V44), agrupando pela chave teamKey (V71): só o prefixo completo
+           idêntico soma junto. "individual" lista cada dia salvo separadamente, em ordem
            de data, sem somar por equipe: um dia por linha, com equipe,
            líder, autorizador, UPS e o % da meta daquele dia. A escolha
            vale para a tela e também para o CSV e o PDF do mês. */
@@ -4461,7 +4470,7 @@
           if (iBtn){ iBtn.className = "btn" + (monthReportMode === "individual" ? " primary" : ""); iBtn.setAttribute("aria-pressed", monthReportMode === "individual" ? "true" : "false"); }
           if (note) note.textContent = monthReportMode === "individual"
             ? "Modo atual: Individual — cada dia salvo do mês aparece separadamente, dia a dia."
-            : "Modo atual: Por equipe — totais do mês somados por equipe, em ranking.";
+            : "Modo atual: Por equipe — totais do mês somados por equipe, em ranking; só somam os dias com o prefixo completo da equipe exatamente igual.";
         }
         function renderMonthlyReport(){
           var box = $("monthReport"); if (!box) return;
