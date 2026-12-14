@@ -236,6 +236,12 @@
       .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
       label.field{ display:block; }
       label.field span{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+      /* (V123-9) Botões ‹ › ao lado da Data do turno: a linha vira flex
+         para os botões ficarem ao lado do campo, no mesmo padrão dos
+         botões do calendário do Histórico. */
+      label.field span.date-nav-row{ display:flex; gap:8px; align-items:stretch; margin-bottom:0; font-size:1rem; letter-spacing:normal; text-transform:none; }
+      label.field span.date-nav-row input{ flex:1 1 auto; min-width:0; width:auto; }
+      label.field span.date-nav-row .btn{ flex:0 0 auto; padding:10px 14px; font-size:1rem; }
       input, select{ width:100%; font:inherit; color:var(--ink); background:var(--surface2); border:2px solid var(--sky-border);
         border-radius:10px; padding:9px 11px; min-height:44px; }
       input:focus, select:focus{ outline:3px solid var(--sky); outline-offset:1px; border-color:var(--sky-strong); background:#fff; }
@@ -346,6 +352,9 @@
       .occ-collab{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--line); font-size:.92rem; }
       .occ-collab span{ flex:1; }
       .occ-collab .btn{ padding:4px 12px; min-height:36px; }
+      .occ-sugg{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+      .occ-sugg[hidden]{ display:none; }
+      .occ-sugg button{ padding:6px 10px; min-height:36px; border-radius:999px; border:1px solid var(--sky-border); background:var(--sky-soft); color:var(--sky-dark); font-size:.86rem; font-weight:700; cursor:pointer; }
       /* (V113) Aviso de ocorrência vazia no cartão Fechar o dia. */
       .tac-warn{ margin:10px 0; border:1px solid #fca5a5; border-left:4px solid #b91c1c; background:#fef2f2; border-radius:10px; padding:10px 12px; font-size:.92rem; color:#7f1d1d; }
       .tac-warn .btn{ margin-top:8px; }
@@ -581,7 +590,7 @@
       body.field-mode{ background:#000000; }
       body.field-mode .wrap{ padding-top:10px; }
       body.field-mode nav.tabs, body.field-mode .theme-bar, body.field-mode footer,
-      body.field-mode #view-calc .card:not(#servicesCard):not(#manobraCard),
+      body.field-mode #view-calc .card:not(#servicesCard):not(#manobraCard):not(#launchedCard),
       body.field-mode #view-turno, body.field-mode #view-tabelas,
       body.field-mode #view-hist, body.field-mode #view-install, body.field-mode #view-relatorios, body.field-mode #view-ajustes,
       body.field-mode .score-details, body.field-mode .score-details-btn, body.field-mode .score-exec{ display:none !important; }
@@ -685,6 +694,7 @@
       .fp-chart .chart-svg{ min-width:520px; }
       .day-actions-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
       .day-actions-row .btn{ flex:1 1 140px; }
+      .hist-services-btn{ margin-top:10px; }
       .month-rank-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
       .month-rank-head b{ font-size:1rem; }
       .month-rank-head b::first-letter{ text-transform:uppercase; }
@@ -860,6 +870,7 @@
       .cal-day.has{ background:var(--sky-soft); border-color:var(--sky-border); cursor:pointer; font-weight:700; }
       .cal-day.has small{ color:var(--sky-dark); }
       .cal-day.today{ outline:2px solid var(--sky-strong); outline-offset:1px; }
+      .cal-day .cal-warn{ display:block; font-size:.72rem; line-height:1.15; color:var(--warn); font-weight:700; }
       .cal-day:disabled{ opacity:.55; }
       .cal-day.empty{ visibility:hidden; }
       .danger-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#b91c1c; margin-bottom:8px; }
@@ -1086,7 +1097,7 @@
           </div>
           <p class="sub">Equipe, autorizador, horários e descanso — os campos do cabeçalho da planilha.</p><details class="more-info"><summary>Ver detalhes</summary><p>Entrada, saída e intervalo já abrem preenchidos com os horários do último dia salvo — só mude se o turno de hoje for diferente.</p></details>
           <div class="grid" style="grid-template-columns:1fr 1fr">
-            <label class="field"><span>Data do turno</span><input type="text" id="fDate" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" aria-label="Data do turno" /></label>
+            <label class="field"><span>Data do turno</span><span class="date-nav-row"><button class="btn" id="datePrev" type="button" aria-label="Dia anterior">‹</button><input type="text" id="fDate" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" aria-label="Data do turno" /><button class="btn" id="dateNext" type="button" aria-label="Próximo dia">›</button></span></label>
             <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
           </div>
 
@@ -1173,6 +1184,7 @@
             <label class="field"><span>Justificativa</span><textarea id="occJustification" rows="2" placeholder="Explique o motivo da violação" aria-label="Justificativa da violação"></textarea></label>
             <div class="field" style="margin-top:8px"><span>Colaboradores</span>
               <div class="occ-add-row"><input type="text" id="occCollabInput" autocomplete="off" placeholder="Digite o nome do colaborador" aria-label="Nome do colaborador" /><button class="btn teal" id="occCollabAdd" type="button">Adicionar</button></div>
+              <div class="occ-sugg" id="occCollabSugg" hidden></div>
               <div id="occCollabList"></div>
             </div>
           </div>
@@ -1183,6 +1195,12 @@
       <!-- ============ CALCULADORA ============ -->
       <section class="view" id="view-calc">
         <div class="calc-team-pin" id="calcTeamPin"><span>Equipe do dia</span><b id="calcTeamName">— nenhuma equipe selecionada —</b><button type="button" class="btn" id="calcTeamChange">Trocar no Turno</button></div>
+        <div class="card" id="launchedCard">
+          <h2>Lançados hoje</h2>
+          <p class="sub">Ajuste a quantidade sem abrir os grupos nem buscar.</p>
+          <div id="launchedList"></div>
+        </div>
+
         <div class="card" id="servicesCard">
           <div class="field-bar">
             <b>Modo campo ligado — tela só de lançamento</b>
@@ -1220,12 +1238,16 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V122</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V123</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
             <span>⚠️ Hoje tem violação de TAC e a ocorrência está vazia. Preencha número, motivo e justificativa na aba Turno antes de fechar o dia.</span>
             <button class="btn" id="tacOccWarnGo" type="button">Ir para a ocorrência</button>
+          </div>
+          <div class="tac-warn" id="noAuthWarn" hidden>
+            <span>⚠️ Nenhum autorizador selecionado — o relatório sai sem “Autorizado por”. Escolha o autorizador na aba Turno antes de fechar o dia.</span>
+            <button class="btn" id="noAuthWarnGo" type="button">Ir para o autorizador</button>
           </div>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
@@ -1428,7 +1450,9 @@
           </div>
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
+            <button class="btn" id="monthPrev" type="button" aria-label="Mês anterior">‹</button>
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
+            <button class="btn" id="monthNext" type="button" aria-label="Próximo mês">›</button>
             <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF</button>
             <button class="btn teal" id="monthCsv" type="button">📊 Gerar CSV</button>
           </div>
@@ -1489,7 +1513,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V122</b></div>
+            <div class="chip"><span>Versão</span><b>V123</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1642,7 +1666,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V122 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v122.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V123 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v123.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1895,8 +1919,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V122";
-        var APP_VERSION_FILE = "v122";
+        var APP_VERSION = "V123";
+        var APP_VERSION_FILE = "v123";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2607,6 +2631,7 @@
           updateAuthHint();
           updateSaveAuthBtn();
           renderReport();
+          updateNoAuthWarn();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
         }
@@ -2799,6 +2824,7 @@
             if (authSel.value && authPick.value.trim()!==authSel.value){ authSel.value=""; }
             if (authClear) authClear.hidden = !authPick.value;
             renderAuthDropdown(); authDrop.hidden=false; updateSaveAuthBtn();
+            updateNoAuthWarn();
           });
           authPick.addEventListener("keydown", function(e){
             if (e.key==="Enter"){ e.preventDefault(); var raw=authPick.value.trim(); var q=(authSel.value && raw===authSel.value)?"":raw.toLowerCase(); var list=authMatches(q); if (list.length===1){ renderAuthSelect(list[0]); authPick.blur(); } else if (!list.length){ saveAuthFromBox(); authPick.blur(); } }
@@ -2912,6 +2938,25 @@
         }
         dateInput.addEventListener("change", syncWeekday);
         dateInput.addEventListener("change", refreshLastEndForDate); syncWeekday();
+        /* (V123-9) Botões ‹ › da Data do turno: trocam o dia sem
+           redigitar. Disparam os mesmos eventos da troca na mão
+           (input + change), então rodam as mesmas recalculações —
+           dia da semana, "Fim do último turno" (item 4 da V122: o dia
+           salvo mais recente ANTES da data nova; o próprio dia nunca
+           conta), descanso/interjornada e datas dos extras. Sem data
+           válida na tela, parte do dia de hoje. */
+        function dateShift(delta){
+          var cur = dateInput.value;
+          var base = /^\d{4}-\d{2}-\d{2}$/.test(cur || "") ? cur : todayStr();
+          var p = base.split("-");
+          var d = new Date(+p[0], +p[1] - 1, +p[2] + delta);
+          dateInput.value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+          dateInput.dispatchEvent(new Event("input", { bubbles: true }));
+          dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        var datePrevBtn = $("datePrev"), dateNextBtn = $("dateNext");
+        if (datePrevBtn) datePrevBtn.addEventListener("click", function(){ dateShift(-1); });
+        if (dateNextBtn) dateNextBtn.addEventListener("click", function(){ dateShift(1); });
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
@@ -3038,6 +3083,7 @@
           renderTotals();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
+          renderLaunchedToday();
           /* (V121) A-E2: lançar um serviço reavalia o lembrete — antes a
              faixa só aparecia no boot, no visibilitychange ou ao editar
              o horário, então lançar depois do horário não mostrava nada. */
@@ -3100,6 +3146,16 @@
               e.preventDefault();
               var v = parseInt(input.value, 10); s.qty = isNaN(v) || v < 0 ? 0 : v;
               afterQtyChange(s);
+              /* (V123-10) No modo campo, o Enter avança para o próximo
+                 serviço do grupo (na ordem de exibição), em vez de só
+                 fechar o teclado — dá para lançar em sequência sem
+                 tocar na tela. No último serviço do grupo (sem próxima
+                 linha) e fora do modo campo, continua como antes (blur). */
+              if (document.body.classList.contains("field-mode")){
+                var nextRow = row.nextElementSibling;
+                var nextInput = nextRow ? nextRow.querySelector("input") : null;
+                if (nextInput){ nextInput.focus(); return; }
+              }
               input.blur();
             }
           });
@@ -3191,6 +3247,50 @@
               : (favOnly ? "Nenhum favorito para essa busca." : "Nenhum serviço encontrado para essa busca.");
             svcList.appendChild(p);
           }
+          renderLaunchedToday();
+        }
+        /* (Itens 1 e 2) Secao "Lancados hoje": os servicos com
+           quantidade maior que zero, na ordem da Tabela UPS, cada um
+           com os mesmos botoes -/+ das linhas dos grupos. O - tira uma
+           unidade; chegando a zero, o servico sai da lista na proxima
+           atualizacao. Nao respeita o filtro de favoritos nem a busca:
+           mostra tudo o que foi lancado hoje. O campo de quantidade e
+           so leitura (aqui so os botoes ajustam) e usa o mesmo estilo
+           .stepper das linhas dos grupos, inclusive no modo campo. */
+        function renderLaunchedToday(){
+          var box = $("launchedList");
+          if (!box) return;
+          box.innerHTML = "";
+          var launched = services.filter(function(s){ return s.qty > 0; });
+          if (!launched.length){
+            var p = document.createElement("p"); p.className = "empty";
+            p.textContent = "Nenhum serviço lançado ainda.";
+            box.appendChild(p);
+            return;
+          }
+          launched.forEach(function(s){
+            var row = document.createElement("div");
+            row.className = "svc has";
+            row.dataset.name = s.name;
+            var left = document.createElement("div");
+            left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
+            left.querySelector(".svc-name").textContent = s.name;
+            left.querySelector(".svc-meta b").textContent = fmt(s.ups);
+            left.querySelector(".svc-meta span").textContent = fmt(s.ups*10,1);
+            var total = document.createElement("div");
+            total.className = "svc-total";
+            total.innerHTML = "= <b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10);
+            var stepper = document.createElement("div");
+            stepper.className = "stepper";
+            var minus = document.createElement("button"); minus.type="button"; minus.textContent="\u2212"; minus.setAttribute("aria-label","Diminuir " + s.name);
+            var input = document.createElement("input"); input.type="number"; input.min="0"; input.inputMode="numeric"; input.value=s.qty; input.readOnly = true; input.tabIndex = -1; input.setAttribute("aria-label","Quantidade de " + s.name);
+            var plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.className="plus"; plus.setAttribute("aria-label","Aumentar " + s.name);
+            minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty-1); afterQtyChange(s); });
+            plus.addEventListener("click", function(){ s.qty = s.qty+1; afterQtyChange(s); });
+            stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
+            row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
+            box.appendChild(row);
+          });
         }
         $("svcSearch").addEventListener("input", renderServices);
         /* (V101) Segurar e arrastar um favorito para mudar a ordem:
@@ -3660,17 +3760,59 @@
             row.appendChild(nm); row.appendChild(rm); box.appendChild(row);
           });
         }
+        /* (V123) Autocomplete de colaboradores: sugere nomes ja
+           digitados em ocorrencias anteriores (dos dias salvos no
+           historico), sem criar cadastro novo. A comparacao nao
+           diferencia maiuscula de minuscula; tocar na sugestao
+           adiciona o nome (a dedup do addOccCollab continua valendo)
+           e as sugestoes somem. Nomes ja na lista do dia nao sao
+           sugeridos. */
+        function occHistoryNames(){
+          var seen = [], out = [];
+          history.forEach(function(d){
+            (d.occCollaborators || []).forEach(function(n){
+              if (typeof n !== "string") return;
+              var t = n.trim(); if (!t) return;
+              if (seen.indexOf(t.toLowerCase()) === -1){ seen.push(t.toLowerCase()); out.push(t); }
+            });
+          });
+          out.sort(function(a, b){ return a.localeCompare(b, "pt-BR"); });
+          return out;
+        }
+        function hideOccCollabSugg(){
+          var box = $("occCollabSugg"); if (box){ box.innerHTML = ""; box.hidden = true; }
+        }
+        function renderOccCollabSugg(){
+          var box = $("occCollabSugg"), inp = $("occCollabInput");
+          if (!box || !inp) return;
+          var q = inp.value.trim().toLowerCase();
+          box.innerHTML = "";
+          if (q.length < 2){ box.hidden = true; return; }
+          var matches = occHistoryNames().filter(function(n){
+            return n.toLowerCase().indexOf(q) !== -1 &&
+              !occCollabs.some(function(x){ return x.toLowerCase() === n.toLowerCase(); });
+          }).slice(0, 6);
+          if (!matches.length){ box.hidden = true; return; }
+          matches.forEach(function(name){
+            var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+            b.setAttribute("aria-label", "Adicionar colaborador " + name);
+            b.addEventListener("click", function(){ inp.value = name; addOccCollab(); hideOccCollabSugg(); });
+            box.appendChild(b);
+          });
+          box.hidden = false;
+        }
         function addOccCollab(){
           var inp = $("occCollabInput"); if (!inp) return;
           var name = inp.value.trim();
           if (!name) return;
-          if (occCollabs.some(function(n){ return n.toLowerCase() === name.toLowerCase(); })){ toast("Esse colaborador já está na lista."); return; }
-          occCollabs.push(name); inp.value = ""; renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn();
+          if (occCollabs.some(function(n){ return n.toLowerCase() === name.toLowerCase(); })){ toast("Esse colaborador já está na lista."); hideOccCollabSugg(); return; }
+          occCollabs.push(name); inp.value = ""; hideOccCollabSugg(); renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn();
         }
         var occAddBtn = $("occCollabAdd");
         if (occAddBtn) occAddBtn.addEventListener("click", addOccCollab);
         var occInp = $("occCollabInput");
         if (occInp) occInp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addOccCollab(); } });
+        if (occInp) occInp.addEventListener("input", renderOccCollabSugg);
         /* (V117) Turnos extras do dia: cada linha tem os 4 horarios e
            um × para tirar. A linha so e redesenhada ao adicionar,
            tirar ou carregar um dia — digitar nao redesenha, para nao
@@ -3726,6 +3868,29 @@
           var occEmpty = !(d.occNumber || d.occMotive || d.occJustification || (d.occCollaborators && d.occCollaborators.length));
           box.hidden = !(bad && occEmpty && cc.totalQty > 0);
         }
+        /* (V123-7) Aviso de autorizador ausente no cartão "Fechar o dia":
+           o dia tem lançamentos e nenhum autorizador selecionado — o
+           relatório sai sem "Autorizado por". Não bloqueia o salvamento;
+           some ao selecionar um autorizador. Não usa calc(): roda também
+           no boot, antes de dateInput existir (como renderAuthSelect). */
+        function updateNoAuthWarn(){
+          var box = $("noAuthWarn"); if (!box) return;
+          var hasLaunch = false;
+          services.forEach(function(s){ if ((s.qty || 0) > 0) hasLaunch = true; });
+          if (!hasLaunch) maneuvers.forEach(function(m){ if ((m || 0) > 0) hasLaunch = true; });
+          box.hidden = !(hasLaunch && !(authSel.value || "").trim());
+        }
+        var noAuthWarnGoBtn = $("noAuthWarnGo");
+        if (noAuthWarnGoBtn) noAuthWarnGoBtn.addEventListener("click", function(){
+          var turnoTab = document.querySelector('.tab[data-view="turno"]');
+          if (turnoTab) turnoTab.click();
+          var combo = $("authCombo");
+          if (combo){
+            combo.scrollIntoView({ behavior: "smooth", block: "center" });
+            combo.classList.add("flash-gold");
+            setTimeout(function(){ combo.classList.remove("flash-gold"); }, 1800);
+          }
+        });
         var tacOccWarnGoBtn = $("tacOccWarnGo");
         if (tacOccWarnGoBtn) tacOccWarnGoBtn.addEventListener("click", function(){
           var turnoTab = document.querySelector('.tab[data-view="turno"]');
@@ -3751,12 +3916,16 @@
           $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
           fillTacVioList($("tacVioList"), tacViolationsFor(c));
           updateTacOccWarn(c);
+          updateNoAuthWarn();
           var metaPct = c.metaPct;
           var metaDone = c.totalUps >= c.metaUps;
           /* (V52-4/8) Linha única do placar: a % da meta vem no elemento
              metaPct e aqui fica só o complemento — "faltam X UPS para a
              meta de N UPS" (ou "meta atingida"). */
-          var metaDetailTxt = metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS para a meta de " + fmtGoal(c.metaUps) + " UPS";
+          /* (V123) Placar: junto do que falta em UPS, o tempo de
+             producao equivalente (1 UPS = 10 min). So quando falta
+             algo; com a meta batida, continua "meta atingida". */
+          var metaDetailTxt = metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS para a meta de " + fmtGoal(c.metaUps) + " UPS · ≈ " + fmtMin(c.metaRemaining * 10) + " de produção";
           var goalK = $("metaGoalK"); if (goalK) goalK.textContent = "% da meta · " + fmtGoal(c.metaUps) + " UPS";
           var goalName = $("metaGoalName"); if (goalName) goalName.textContent = "Meta UPS " + fmtGoal(c.metaUps);
           var goalHead = $("upsMetaGoalLabel"); if (goalHead) goalHead.textContent = "Meta do dia · " + fmtGoal(c.metaUps) + " UPS" + (teamSel.value && teamOwnGoal(teamSel.value) > 0 ? " (desta equipe)" : " (geral)");
@@ -3770,7 +3939,7 @@
           var upsBar = $("upsMetaBar"); if (upsBar) upsBar.style.width = Math.min(100, metaPct) + "%";
           var upsWrap = $("upsMetaBarWrap"); if (upsWrap) upsWrap.classList.toggle("meta-done", metaDone);
           var upsPct = $("upsMetaPct"); if (upsPct) upsPct.textContent = fmt(metaPct,1) + "% realizado";
-          var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS · ≈ " + fmtMin(c.metaRemaining * 10) + " de produção");
           /* Botão flutuante de UPS: mesmo total do placar, sempre visível. */
           var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmt(c.totalUps);
           var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.textContent = fmt(metaPct,1) + "% da meta";
@@ -4722,9 +4891,23 @@
             dayBtns.appendChild(rmDay);
             el.appendChild(dayBtns);
             if (d.items.length || d.manMin>0){
+              /* (Itens 1 e 2) "Ver servicos": a lista de servicos do dia
+                 nasce escondida e so abre ao tocar no botao — so leitura,
+                 sem carregar o dia para edicao e sem confirmacao. */
+              var svcBtn = document.createElement("button"); svcBtn.type="button"; svcBtn.className="btn hist-services-btn"; svcBtn.textContent="Ver serviços ▾";
+              svcBtn.setAttribute("aria-expanded", "false");
+              svcBtn.setAttribute("aria-label", "Ver serviços do dia " + (d.date || ""));
               var ul = document.createElement("ul");
+              ul.className = "hist-services-list"; ul.hidden = true;
               d.items.forEach(function(it){ var li=document.createElement("li"); li.textContent = it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"; ul.appendChild(li); });
               if (d.manMin>0){ var li=document.createElement("li"); li.textContent = "Planos de manobra" + (d.manCount ? " ×" + d.manCount : "") + ": " + fmtMin(d.manMin) + " = " + fmt(d.manMin/10) + " UPS"; ul.appendChild(li); }
+              svcBtn.addEventListener("click", function(){
+                var open = ul.hidden;
+                ul.hidden = !open;
+                svcBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                svcBtn.textContent = open ? "Ocultar serviços ▴" : "Ver serviços ▾";
+              });
+              el.appendChild(svcBtn);
               el.appendChild(ul);
             }
             box.appendChild(el);
@@ -4887,6 +5070,11 @@
           if (lab){ var mn = new Date(calMonth + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long" }); lab.textContent = mn.charAt(0).toUpperCase() + mn.slice(1) + " de " + calMonth.slice(0, 4); }
           var totals = {};
           history.forEach(function(d){ var dt = d.date || ""; if (dt.slice(0, 7) === calMonth) totals[dt] = (totals[dt] || 0) + (d.totalUps || 0); });
+          /* (V123) Dias com violacao de TAC no mes: a mesma conta do
+             selo "Violacao de TAC" do Historico (tacViolationsFromDay,
+             dos horarios guardados do dia). */
+          var tacWarn = {};
+          history.forEach(function(d){ var dt = d.date || ""; if (dt.slice(0, 7) === calMonth && tacViolationsFromDay(d).some(function(v){ return v.status === "bad"; })) tacWarn[dt] = true; });
           grid.innerHTML = "";
           ["D", "S", "T", "Q", "Q", "S", "S"].forEach(function(w){
             var h = document.createElement("div"); h.className = "cal-dow"; h.textContent = w; grid.appendChild(h);
@@ -4906,7 +5094,10 @@
             if (tot > 0){
               cell.classList.add("has");
               var sm = document.createElement("small"); sm.textContent = fmt(tot); cell.appendChild(sm);
-              cell.setAttribute("aria-label", "Dia " + key.split("-").reverse().join("/") + ": " + fmt(tot) + " UPS. Toque para ir até o dia no histórico.");
+              if (tacWarn[key]){
+                var wn = document.createElement("span"); wn.className = "cal-warn"; wn.textContent = "⚠"; wn.setAttribute("aria-hidden", "true"); cell.appendChild(wn);
+              }
+              cell.setAttribute("aria-label", "Dia " + key.split("-").reverse().join("/") + ": " + fmt(tot) + " UPS" + (tacWarn[key] ? " com violação de TAC" : "") + ". Toque para ir até o dia no histórico.");
               (function(k){
                 cell.addEventListener("click", function(){ calGoToDate(k); });
               })(key);
@@ -7283,6 +7474,26 @@
         }
         var monthPickEl = $("monthPick");
         if (monthPickEl) monthPickEl.addEventListener("change", renderMonthlyReport);
+        /* (V123-8) Botões ‹ › do relatório mensal: trocam o mês sem
+           digitar, no mesmo padrão dos botões do calendário do
+           Histórico (calShift). O valor do campo é ISO (aaaa-mm) por
+           causa da máscara pt-BR; o "change" redesenha o relatório
+           (totais e comparação com o mês passado). */
+        function monthShift(delta){
+          var pick = $("monthPick");
+          var cur = (pick && pick.value) || monthKeyDefault();
+          var m = /^(\d{4})-(\d{2})$/.exec(cur || "");
+          var y, mo;
+          if (m){ y = parseInt(m[1], 10); mo = parseInt(m[2], 10) - 1 + delta; }
+          else { var today = new Date(); y = today.getFullYear(); mo = today.getMonth() + delta; }
+          var nd = new Date(y, mo, 1);
+          var key = nd.getFullYear() + "-" + String(nd.getMonth() + 1).padStart(2, "0");
+          if (pick){ pick.value = key; pick.dispatchEvent(new Event("change", { bubbles: true })); }
+          else renderMonthlyReport();
+        }
+        var monthPrevBtn = $("monthPrev"), monthNextBtn = $("monthNext");
+        if (monthPrevBtn) monthPrevBtn.addEventListener("click", function(){ monthShift(-1); });
+        if (monthNextBtn) monthNextBtn.addEventListener("click", function(){ monthShift(1); });
         var monthModeTeamBtn = $("monthModeTeam"), monthModeIndBtn = $("monthModeIndividual");
         if (monthModeTeamBtn) monthModeTeamBtn.addEventListener("click", function(){ monthReportMode = "team"; renderMonthlyReport(); });
         if (monthModeIndBtn) monthModeIndBtn.addEventListener("click", function(){ monthReportMode = "individual"; renderMonthlyReport(); });
@@ -9225,6 +9436,94 @@
           renderExtraShifts();
           var vLastEnd = lastShiftEndBefore(todayStr());
           if (vLastEnd && !$("fLastEnd").value) $("fLastEnd").value = vLastEnd;
+          /* (V123) Fechamento automático do dia anterior: quando o
+             programa abre em outro dia e o dia salvo mais recente
+             ficou sem fechar (esqueceu de tocar em Salvar dia /
+             Salvar dia e backup), ele fecha sozinho — só o marcador
+             de dia fechado (closedDay); os dados do dia já estão
+             salvos pelo autosave, nada se perde. NÃO gera backup
+             sozinho no boot (nenhum download): só grava o marcador
+             no armazenamento com syncSeed(). Com o dia anterior
+             fechado, o lembrete "Falta fechar o dia" não dispara
+             mais para ele — o lembrete só olha o dia de hoje mesmo.
+             A tela do dia novo começa limpa (ou com o dia de hoje,
+             se ele existir e não estiver fechado — restoreTodayOnBoot
+             abaixo). Abrir no mesmo dia não fecha nada. */
+          (function autoClosePastDayOnBoot(){
+            var today = todayStr();
+            /* "O dia salvo mais recente": a maior data do histórico
+               inteiro. Só fecha se for ANTERIOR a hoje — se hoje já
+               tem dia salvo, o mais recente é o de hoje e nada fecha. */
+            var bestDate = "";
+            var i;
+            for (i = 0; i < history.length; i++){
+              var dt = (history[i] && history[i].date) || "";
+              if (dt && dt > bestDate) bestDate = dt;
+            }
+            /* Só fecha se o dia mais recente for ANTERIOR a hoje — se
+               hoje já tem dia salvo, o mais recente é o de hoje e nada
+               fecha (mesmo que um dia mais antigo esteja sem fechar). */
+            if (!bestDate || bestDate >= today) return;
+            /* Mais de um dia salvo nessa data (equipes diferentes):
+               vale o da última equipe guardada; sem ela, o último da
+               lista do histórico — a mesma escolha do
+               restoreTodayOnBoot para o dia de hoje. */
+            var pastDay = null;
+            for (i = history.length - 1; i >= 0; i--){
+              if ((history[i].date || "") === bestDate){ pastDay = history[i]; break; }
+            }
+            if (stored && stored.lastTeam){
+              for (i = history.length - 1; i >= 0; i--){
+                if ((history[i].date || "") === bestDate && teamKey(history[i].team) === teamKey(stored.lastTeam)){ pastDay = history[i]; break; }
+              }
+            }
+            if (!pastDay) return;
+            /* Já fechado: o closedDay é por dia + equipe (igual ao
+               isDayClosed do lembrete) — só não marca de novo se o
+               marcador for desse dia E dessa equipe. */
+            if (closedDay === bestDate + "|" + teamKey(pastDay.team)) return;
+            closedDay = bestDate + "|" + teamKey(pastDay.team);
+            /* Grava o marcador na hora (localStorage + seedData).
+               Sem download: syncSeed não baixa arquivo nenhum. */
+            syncSeed();
+          })();
+          /* (V123) Item 13: o dia de hoje continua na tela ao fechar e
+             abrir o programa — se hoje tem um dia salvo no histórico e
+             o dia não foi fechado com Salvar dia / Salvar dia e backup,
+             o dia volta para a tela sozinho, igual ao "Voltar para
+             hoje": quantidades, equipe, horários, ocorrência e extras.
+             Dia fechado ou sem dia salvo: a tela abre como antes
+             (rascunho/horários do último dia, sem lançamentos). Sem
+             confirmação no boot. O carregamento roda com booted=false,
+             então o autosave não dispara e o dia carregado sem mudança
+             não é regravado. */
+          (function restoreTodayOnBoot(){
+            var today = todayStr();
+            var todayDay = null;
+            var i;
+            for (i = history.length - 1; i >= 0; i--){
+              if ((history[i].date || "") === today){ todayDay = history[i]; break; }
+            }
+            if (!todayDay) return;
+            /* Mais de um dia salvo para hoje (equipes diferentes):
+               vale o da última equipe guardada; sem ela, o último da
+               lista do histórico. */
+            if (stored && stored.lastTeam){
+              for (i = history.length - 1; i >= 0; i--){
+                if ((history[i].date || "") === today && teamKey(history[i].team) === teamKey(stored.lastTeam)){ todayDay = history[i]; break; }
+              }
+            }
+            /* Dia fechado: o closedDay é por dia + equipe (igual ao
+               isDayClosed do lembrete) — só pula o carregamento se o
+               dia de hoje DA EQUIPE desse dia estiver fechado. */
+            if (closedDay === today + "|" + teamKey(todayDay.team)) return;
+            loadDayToScreen(todayDay, today);
+            /* Cinto e suspensórios: o carregamento roda com booted=false
+               e nada deveria ter agendado o autosave, mas um timer
+               armado aqui dispararia depois do boot e regravaria o dia
+               sem nenhuma mudança na tela. */
+            clearTimeout(autoSaveTimer); autoSaveTimer = null;
+          })();
         })();
 
         /* ---------- Placar limpo: botão "Ver detalhes" (V32, item 3) ---------- */
