@@ -543,6 +543,19 @@
       .goal-edit-now{ margin:2px 0 0; font-size:.9rem; font-weight:800; color:var(--sky-dark); }
       .chart-svg{ width:100%; height:auto; display:block; }
       .chart-svg text{ font-family:"Archivo", system-ui, sans-serif; }
+      /* ---------- Gráfico de evolução V63: legenda, detalhe e totais ---------- */
+      .chart-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; }
+      .chart-legend:empty{ display:none; }
+      .chart-legend .lg-item{ display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:700; color:var(--ink); }
+      .chart-legend .lg-sw{ width:14px; height:14px; border-radius:4px; flex:0 0 auto; }
+      .chart-svg .bar-hit{ cursor:pointer; }
+      .chart-svg .bar-hit:focus{ outline:none; stroke:var(--ink); stroke-width:1.6; }
+      #chartDetail{ margin-top:12px; border:2px solid var(--sky-border); border-radius:12px; padding:12px 14px; background:var(--sky-soft); }
+      #chartDetail[hidden]{ display:none !important; }
+      #chartDetail h3{ margin:0 0 4px; font-size:1rem; color:var(--ink); }
+      #chartDetail p{ margin:2px 0; font-size:.9rem; color:var(--ink); }
+      #chartDetail ul{ margin:6px 0 2px; padding-left:18px; font-size:.88rem; color:var(--ink); }
+      #chartDetail .cd-close{ float:right; }
       .month-rank-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
       .month-rank-head b{ font-size:1rem; }
       .month-rank-head b::first-letter{ text-transform:uppercase; }
@@ -875,15 +888,15 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V62</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v62.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v62.csv</code>.</p></details>
+          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V63</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v63.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v63.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
             <button class="btn teal" id="closeDayPdf" type="button">🧾 Gerar PDF do dia</button>
-            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V62)</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V62)</button>
+            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V63)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V63)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V62)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V63)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -922,7 +935,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v62.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v63.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -992,26 +1005,46 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v62.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v62.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v62.csv</code>), sempre com a versão V62 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v63.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v63.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v63.csv</code>), sempre com a versão V63 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span><button class="btn teal" id="backupReminderBtn" type="button">Exportar backup agora</button></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V62)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V62)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V63)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V63)</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="chartCard">
           <h2>Gráfico de evolução</h2>
-          <p class="sub">UPS por dia: últimos 7 dias ou o mês atual. A linha tracejada é a meta geral.</p>
+          <p class="sub">UPS por dia, por equipe ou individual, com o prefixo de cada equipe nas barras e na legenda. Toque numa barra para ver o detalhe do dia.</p>
+          <div class="month-mode-row" role="group" aria-label="Tipo do gráfico: por equipe ou individual">
+            <button class="btn primary" id="chartModeTeam" type="button" aria-pressed="true">Por equipe</button>
+            <button class="btn" id="chartModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
+          </div>
+          <p class="month-mode-note" id="chartModeNote">Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe.</p>
           <div class="search-row" role="group" aria-label="Período do gráfico">
             <button class="btn primary" id="chartWeek" type="button" aria-pressed="true">Semana</button>
             <button class="btn" id="chartMonth" type="button" aria-pressed="false">Mês</button>
           </div>
+          <div class="search-row" style="margin-top:10px">
+            <label class="field" style="flex:1 1 220px;min-width:0"><span>Equipe no gráfico</span>
+              <select id="chartTeamFilter" aria-label="Filtrar o gráfico por equipe">
+                <option value="">Todas as equipes</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-legend" id="chartLegend" aria-label="Legenda das equipes no gráfico"></div>
           <div id="chartBox" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para ver o gráfico de evolução.</p></div>
           <p class="sub" id="chartNote" style="margin:8px 0 0"></p>
+          <div id="chartDetail" hidden></div>
+          <div id="chartTotals" style="margin-top:12px"></div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn primary" id="chartPdf" type="button">📊 Gerar PDF do gráfico (V63)</button>
+            <button class="btn teal" id="chartImage" type="button">🖼 Salvar imagem do gráfico (V63)</button>
+          </div>
+          <p class="sub" style="margin:6px 0 0">O PDF sai no modo escolhido acima (Por equipe ou Individual). A imagem salva o gráfico em PNG, pronta para mandar no WhatsApp.</p>
         </div>
 
         <div class="card" id="monthReportCard">
@@ -1024,8 +1057,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V62)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V62)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V63)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V63)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -1035,7 +1068,7 @@
           <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V62)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V63)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -1046,10 +1079,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v62.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v62.csv</code> e <code class="file">historico-produtividade-v62.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v62.html (V62)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v63.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v63.csv</code> e <code class="file">historico-produtividade-v63.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v63.html (V63)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V62</b></div>
+            <div class="chip"><span>Versão</span><b>V63</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1071,7 +1104,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v62.html (V62)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v63.html (V63)</button>
           </div>
         </div>
 
@@ -1098,8 +1131,8 @@
           <div class="actions" style="margin-bottom:6px">
             <button class="btn primary" id="previewPdfRel" type="button">🧾 PDF do dia — visualizar comprovante</button>
             <button class="btn teal" id="copyReportRel" type="button">Copiar relatório do dia</button>
-            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V62)</button>
-            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V62)</button>
+            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V63)</button>
+            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V63)</button>
           </div>
           <div id="relDaySlot"></div>
           <div id="relMonthSlot"></div>
@@ -1110,7 +1143,7 @@
           <p class="sub">Exporte ou importe a cópia completa dos dados, ou baixe o arquivo único atualizado com tudo salvo.</p>
           <div id="relBackupSlot"></div>
           <div class="actions">
-            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V62)</button>
+            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V63)</button>
           </div>
         </div>
 
@@ -1133,7 +1166,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V62 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v62.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V63 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v63.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1160,7 +1193,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V62)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V63)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1346,8 +1379,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V62";
-        var APP_VERSION_FILE = "v62";
+        var APP_VERSION = "V63";
+        var APP_VERSION_FILE = "v63";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2632,7 +2665,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V62)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V63)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -3333,91 +3366,463 @@
         });
 
         /* ---------- Gráfico de evolução + relatório mensal (V44; escolha por equipe ou individual na V46) ---------- */
+        /* ---------- Gráfico de evolução (V63): por equipe ou individual,
+           prefixos nas barras e na legenda, filtro por equipe, linha da
+           meta da equipe, ranking com agrupamento das menores, toque na
+           barra com o detalhe do dia, totais por equipe no período, PDF
+           do gráfico (Por equipe ou Individual) e imagem PNG do gráfico.
+           Os cálculos e os dados salvos não mudam: tudo aqui só lê o
+           histórico já gravado. ---------- */
         var chartMode = "week";
-        function upsByDate(){
-          var map = {};
-          history.forEach(function(d){ if (d.date) map[d.date] = (map[d.date] || 0) + (d.totalUps || 0); });
-          return map;
+        var chartViewMode = "team";
+        var chartTeamFilter = "";
+        var CHART_PALETTE = ["#0284c7", "#16a34a", "#ea580c", "#7c3aed", "#db2777", "#b45309", "#0d9488", "#dc2626", "#4f46e5", "#65a30d"];
+        var CHART_OTHER = "#94a3b8";
+        var CHART_TOP_TEAMS = 5;
+        var chartLast = null;
+        function goalForTeam(team){
+          if (team && goalSettings.byTeam[team] > 0) return goalSettings.byTeam[team];
+          return goalSettings.general;
+        }
+        function chartCssVar(name, fallback){
+          try {
+            var v = window.getComputedStyle(document.documentElement).getPropertyValue(name);
+            v = (v || "").trim();
+            return v || fallback;
+          } catch(e){ return fallback; }
         }
         function dateStrOf(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+        function chartPeriodDates(){
+          var now = new Date(); now.setHours(12,0,0,0);
+          var dates = [];
+          if (chartMode === "week"){
+            for (var i = 6; i >= 0; i--){ var d = new Date(now); d.setDate(d.getDate() - i); dates.push(dateStrOf(d)); }
+          } else {
+            var y = now.getFullYear(), m = now.getMonth();
+            var lastDay = new Date(y, m + 1, 0).getDate();
+            for (var dd = 1; dd <= lastDay; dd++) dates.push(dateStrOf(new Date(y, m, dd)));
+          }
+          return dates;
+        }
+        function chartPeriodLabel(dates){
+          if (!dates.length) return "";
+          if (chartMode === "week"){
+            var a = new Date(dates[0] + "T12:00:00"), b = new Date(dates[dates.length - 1] + "T12:00:00");
+            return "Últimos 7 dias · " + a.toLocaleDateString("pt-BR") + " a " + b.toLocaleDateString("pt-BR");
+          }
+          return new Date(dates[0] + "T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+        }
+        function chartEntriesIn(dates){
+          var inPeriod = {};
+          dates.forEach(function(k){ inPeriod[k] = true; });
+          return history.filter(function(d){
+            if (!d.date || !inPeriod[d.date]) return false;
+            if (chartTeamFilter && (d.team || "") !== chartTeamFilter) return false;
+            return true;
+          }).slice().sort(function(a, b){
+            if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+            return String(a.team || "").localeCompare(String(b.team || ""));
+          });
+        }
+        /* Ranking do período (dica 7): as equipes com mais UPS ganham cor
+           própria; as demais viram o grupo "Outras equipes", para o gráfico
+           não poluir quando há muitas equipes no período. */
+        function chartTeamGroups(entries){
+          var totals = {};
+          entries.forEach(function(d){ var t = d.team || "— sem equipe —"; totals[t] = (totals[t] || 0) + (d.totalUps || 0); });
+          var ranked = Object.keys(totals).sort(function(a, b){ return totals[b] - totals[a]; });
+          var colorOf = {}, groupOf = {}, groups = [];
+          ranked.forEach(function(t, i){
+            if (i < CHART_TOP_TEAMS){ colorOf[t] = CHART_PALETTE[i % CHART_PALETTE.length]; groupOf[t] = t; groups.push(t); }
+            else { colorOf[t] = CHART_OTHER; groupOf[t] = "Outras equipes"; }
+          });
+          if (ranked.length > CHART_TOP_TEAMS) groups.push("Outras equipes");
+          return { totals: totals, ranked: ranked, colorOf: colorOf, groupOf: groupOf, groups: groups };
+        }
+        function syncChartUi(){
+          var tBtn = $("chartModeTeam"), iBtn = $("chartModeIndividual"), note = $("chartModeNote");
+          if (tBtn){ tBtn.className = "btn" + (chartViewMode === "team" ? " primary" : ""); tBtn.setAttribute("aria-pressed", chartViewMode === "team" ? "true" : "false"); }
+          if (iBtn){ iBtn.className = "btn" + (chartViewMode === "individual" ? " primary" : ""); iBtn.setAttribute("aria-pressed", chartViewMode === "individual" ? "true" : "false"); }
+          if (note) note.textContent = chartViewMode === "individual"
+            ? "Modo atual: Individual — uma barra por dia salvo, com a data e o prefixo da equipe escritos na barra."
+            : "Modo atual: Por equipe — cada dia soma as equipes em barras empilhadas, uma cor por equipe (as " + CHART_TOP_TEAMS + " maiores; as demais agrupadas).";
+          var wkBtn = $("chartWeek"), moBtn = $("chartMonth");
+          if (wkBtn){ wkBtn.className = "btn" + (chartMode === "week" ? " primary" : ""); wkBtn.setAttribute("aria-pressed", chartMode === "week" ? "true" : "false"); }
+          if (moBtn){ moBtn.className = "btn" + (chartMode === "month" ? " primary" : ""); moBtn.setAttribute("aria-pressed", chartMode === "month" ? "true" : "false"); }
+          var sel = $("chartTeamFilter");
+          if (sel){
+            var teams = {};
+            history.forEach(function(d){ if (d.team) teams[d.team] = true; });
+            var list = Object.keys(teams).sort();
+            if (chartTeamFilter && !teams[chartTeamFilter]) chartTeamFilter = "";
+            var cur = sel.value;
+            sel.innerHTML = "";
+            var optAll = document.createElement("option"); optAll.value = ""; optAll.textContent = "Todas as equipes"; sel.appendChild(optAll);
+            list.forEach(function(t){ var o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); });
+            sel.value = chartTeamFilter || "";
+            if (sel.value !== cur && cur) { /* seleção refeita a partir de chartTeamFilter */ }
+          }
+        }
+        function hideChartDetail(){ var det = $("chartDetail"); if (det){ det.hidden = true; det.innerHTML = ""; } }
+        function showChartDetail(days){
+          var det = $("chartDetail"); if (!det || !days.length) return;
+          var html = '<button type="button" class="btn cd-close" id="chartDetailClose">Fechar</button>';
+          days.forEach(function(d, di){
+            var dGoal = (d.goal > 0) ? d.goal : goalForTeam(d.team);
+            var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+            html += "<h3>" + escHtml(dtTxt) + (d.weekday ? " · " + escHtml(d.weekday) : "") + " — " + escHtml(d.team || "— sem equipe —") + "</h3>";
+            html += "<p><strong>" + fmt(d.totalUps || 0) + " UPS</strong> · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS" +
+              " · " + (d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos</p>";
+            html += "<p>Líder: " + escHtml((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + escHtml((d.auth && d.auth !== "—") ? d.auth : "—") +
+              " · Turno " + escHtml(d.inTime || "—") + " às " + escHtml(d.outTime || "—") + "</p>";
+            if ((d.items && d.items.length) || d.manMin > 0){
+              html += "<ul>";
+              (d.items || []).forEach(function(it){ html += "<li>" + escHtml(it.name) + " ×" + (it.qty || 0) + " = " + fmt(it.ups || 0) + " UPS</li>"; });
+              if (d.manMin > 0) html += "<li>Planos de manobra" + (d.manCount ? " ×" + d.manCount : "") + ": " + fmtMin(d.manMin) + " = " + fmt(d.manMin / 10) + " UPS</li>";
+              html += "</ul>";
+            } else {
+              html += "<p>Sem serviços lançados neste dia.</p>";
+            }
+            if (di < days.length - 1) html += '<hr style="border:none;border-top:1px solid var(--sky-border);margin:10px 0" />';
+          });
+          det.innerHTML = html;
+          det.hidden = false;
+          var closeBtn = $("chartDetailClose");
+          if (closeBtn) closeBtn.addEventListener("click", hideChartDetail);
+          try { det.scrollIntoView({ block:"nearest", behavior:"smooth" }); } catch(e){}
+        }
+        function renderChartTotals(entries, groups, periodTotal){
+          var box = $("chartTotals"); if (!box) return;
+          box.innerHTML = "";
+          if (!entries.length) return;
+          var perTeam = {};
+          entries.forEach(function(d){
+            var t = d.team || "— sem equipe —";
+            if (!perTeam[t]) perTeam[t] = { team:t, days:0, ups:0 };
+            perTeam[t].days++; perTeam[t].ups += d.totalUps || 0;
+          });
+          var rows = Object.keys(perTeam).map(function(k){ return perTeam[k]; }).sort(function(a, b){ return b.ups - a.ups; });
+          var head = document.createElement("div"); head.className = "month-rank-head";
+          var hb = document.createElement("b"); hb.textContent = "Totais por equipe no período";
+          var hs = document.createElement("span"); hs.className = "mono"; hs.style.fontWeight = "700";
+          hs.textContent = fmt(periodTotal) + " UPS · " + rows.length + (rows.length === 1 ? " equipe" : " equipes");
+          head.appendChild(hb); head.appendChild(hs); box.appendChild(head);
+          var max = rows[0].ups || 1;
+          rows.forEach(function(r, i){
+            var row = document.createElement("div"); row.className = "rank-row";
+            var nm = document.createElement("div");
+            var sw = document.createElement("span");
+            sw.style.cssText = "display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:" + (groups.colorOf[r.team] || CHART_OTHER);
+            nm.appendChild(sw);
+            nm.appendChild(document.createTextNode((i + 1) + "º · " + r.team));
+            var bar = document.createElement("div"); bar.className = "rank-bar";
+            var fill = document.createElement("div"); fill.style.width = Math.max(2, r.ups / max * 100) + "%"; fill.style.background = groups.colorOf[r.team] || CHART_OTHER; bar.appendChild(fill);
+            var val = document.createElement("div"); val.className = "mono"; val.style.fontWeight = "700"; val.style.textAlign = "right";
+            val.textContent = fmt(r.ups) + " UPS";
+            var det = document.createElement("div"); det.style.gridColumn = "1 / -1"; det.style.color = "var(--muted)"; det.style.fontSize = ".82rem";
+            det.textContent = r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " +
+              fmt(periodTotal ? r.ups / periodTotal * 100 : 0, 1) + "% do período · meta da equipe: " + fmtGoal(goalForTeam(r.team)) + " UPS" +
+              (goalSettings.byTeam[r.team] > 0 ? " (própria)" : " (geral)");
+            row.appendChild(nm); row.appendChild(bar); row.appendChild(val); row.appendChild(det);
+            box.appendChild(row);
+          });
+        }
         function renderChart(){
           var box = $("chartBox"); if (!box) return;
           if (!viewRendered.hist) return;
           var note = $("chartNote");
-          var wkBtn = $("chartWeek"), moBtn = $("chartMonth");
-          if (wkBtn){ wkBtn.className = "btn" + (chartMode === "week" ? " primary" : ""); wkBtn.setAttribute("aria-pressed", chartMode === "week" ? "true" : "false"); }
-          if (moBtn){ moBtn.className = "btn" + (chartMode === "month" ? " primary" : ""); moBtn.setAttribute("aria-pressed", chartMode === "month" ? "true" : "false"); }
+          var legend = $("chartLegend");
+          syncChartUi();
           if (!history.length){
             box.innerHTML = '<p class="empty">Nenhum dia salvo ainda — o gráfico de evolução aparece depois do primeiro dia salvo no histórico.</p>' + SAVE_FIRST_HTML;
             wireSaveFirstButtons(box);
             if (note) note.textContent = "";
+            if (legend) legend.innerHTML = "";
+            var t0 = $("chartTotals"); if (t0) t0.innerHTML = "";
+            hideChartDetail(); chartLast = null;
             return;
           }
-          var byDate = upsByDate();
-          var days = [];
-          var now = new Date(); now.setHours(12,0,0,0);
-          if (chartMode === "week"){
-            for (var i = 6; i >= 0; i--){
-              var d = new Date(now); d.setDate(d.getDate() - i);
-              var key = dateStrOf(d);
-              days.push({ key:key, ups: byDate[key] || 0,
-                label: d.toLocaleDateString("pt-BR", { weekday:"short" }).replace(".",""),
-                sub: String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") });
-            }
-          } else {
-            var y = now.getFullYear(), m = now.getMonth();
-            var lastDay = new Date(y, m + 1, 0).getDate();
-            for (var dd = 1; dd <= lastDay; dd++){
-              var d2 = new Date(y, m, dd);
-              var key2 = dateStrOf(d2);
-              days.push({ key:key2, ups: byDate[key2] || 0, label: String(dd), sub: "" });
-            }
+          var dates = chartPeriodDates();
+          var entries = chartEntriesIn(dates);
+          var groups = chartTeamGroups(entries);
+          var periodTotal = entries.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+          chartLast = { dates: dates, entries: entries, groups: groups, periodTotal: periodTotal, label: chartPeriodLabel(dates) };
+          if (!entries.length){
+            box.innerHTML = '<p class="empty">Nenhum dia salvo neste período' + (chartTeamFilter ? " para a equipe " + escHtml(chartTeamFilter) : "") + '. Mude o período, troque a equipe ou salve dias no histórico.</p>';
+            if (note) note.textContent = "";
+            if (legend) legend.innerHTML = "";
+            var t1 = $("chartTotals"); if (t1) t1.innerHTML = "";
+            hideChartDetail();
+            return;
           }
-          var goal = goalSettings.general;
-          var maxVal = goal;
-          days.forEach(function(d){ if (d.ups > maxVal) maxVal = d.ups; });
-          maxVal = Math.max(10, maxVal * 1.18);
-          var W = 660, H = 252, mL = 36, mR = 10, mT = 20, mB = 36;
+          /* Linha da meta (dica 5): com uma equipe filtrada, a linha usa a
+             meta dela (própria, se tiver; senão a geral). Sem filtro, a
+             linha é a meta geral, como referência do dia. */
+          var goal = chartTeamFilter ? goalForTeam(chartTeamFilter) : goalSettings.general;
+          var goalLabel = chartTeamFilter
+            ? "Meta " + chartTeamFilter + " " + fmtGoal(goal) + " UPS" + (goalSettings.byTeam[chartTeamFilter] > 0 ? " (própria)" : " (geral)")
+            : "Meta geral " + fmtGoal(goal) + " UPS";
+          var ink = chartCssVar("--ink", "#16222b"), muted = chartCssVar("--muted", "#5c6a63"),
+              lineC = chartCssVar("--line", "#d5dee3"), axisC = chartCssVar("--sky-border", "#7dd3fc");
+          var W = 660, H = 268, mL = 36, mR = 10, mT = 22, mB = 48;
           var plotW = W - mL - mR, plotH = H - mT - mB;
-          var slot = plotW / days.length;
-          var barW = Math.max(6, Math.min(46, slot * 0.62));
-          var svg = '<svg class="chart-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de barras com as UPS por dia">';
-          for (var gI = 0; gI <= 4; gI++){
-            var gv = maxVal * gI / 4;
-            var gy = mT + plotH - (plotH * gI / 4);
-            svg += '<line x1="' + mL + '" y1="' + gy + '" x2="' + (W - mR) + '" y2="' + gy + '" stroke="var(--line)" stroke-width="1"/>';
-            svg += '<text x="' + (mL - 5) + '" y="' + (gy + 3) + '" font-size="11" text-anchor="end" fill="var(--muted)">' + fmt(gv, 0) + "</text>";
-          }
-          var goalY = mT + plotH - (plotH * goal / maxVal);
-          svg += '<line x1="' + mL + '" y1="' + goalY + '" x2="' + (W - mR) + '" y2="' + goalY + '" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>';
-          svg += '<text x="' + (W - mR) + '" y="' + (goalY - 5) + '" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">Meta geral ' + fmtGoal(goal) + " UPS</text>";
-          days.forEach(function(d, idx){
-            var cx = mL + slot * idx + slot / 2;
-            var bh = d.ups > 0 ? Math.max(2, plotH * d.ups / maxVal) : 0;
-            var by = mT + plotH - bh;
-            var isToday = d.key === dateStrOf(new Date());
-            if (bh > 0){
-              svg += '<rect x="' + (cx - barW / 2) + '" y="' + by + '" width="' + barW + '" height="' + bh + '" rx="3" fill="' + (isToday ? "#16a34a" : "var(--sky-strong)") + '"><title>' + escHtml(d.key) + ": " + fmt(d.ups) + " UPS</title></rect>";
-              svg += '<text x="' + cx + '" y="' + (by - 4) + '" font-size="' + (chartMode === "month" ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="var(--ink)">' + fmt(d.ups, d.ups % 1 ? 1 : 0) + "</text>";
+          var maxVal = goal;
+          var svg = "";
+          function svgHead(){
+            var s = '<svg class="chart-svg" id="chartSvg" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Gráfico de evolução de UPS por dia">';
+            for (var gI = 0; gI <= 4; gI++){
+              var gv = maxVal * gI / 4;
+              var gy = mT + plotH - (plotH * gI / 4);
+              s += '<line x1="' + mL + '" y1="' + gy + '" x2="' + (W - mR) + '" y2="' + gy + '" stroke="' + lineC + '" stroke-width="1"/>';
+              s += '<text x="' + (mL - 5) + '" y="' + (gy + 3) + '" font-size="11" text-anchor="end" fill="' + muted + '">' + fmt(gv, 0) + "</text>";
             }
-            svg += '<text x="' + cx + '" y="' + (mT + plotH + 14) + '" font-size="' + (chartMode === "month" ? "8" : "10") + '" text-anchor="middle" fill="var(--muted)">' + escHtml(d.label) + "</text>";
-            if (d.sub) svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="9" text-anchor="middle" fill="var(--muted)">' + escHtml(d.sub) + "</text>";
-          });
-          svg += '<line x1="' + mL + '" y1="' + (mT + plotH) + '" x2="' + (W - mR) + '" y2="' + (mT + plotH) + '" stroke="var(--sky-border)" stroke-width="1.4"/>';
+            return s;
+          }
+          /* A linha e o rótulo da meta são desenhados DEPOIS das barras,
+             para nunca ficarem escondidos atrás de uma barra alta. */
+          function svgGoal(){
+            var goalY = mT + plotH - (plotH * goal / maxVal);
+            var s = '<line x1="' + mL + '" y1="' + goalY + '" x2="' + (W - mR) + '" y2="' + goalY + '" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>';
+            var glW = goalLabel.length * 6.4 + 10;
+            s += '<rect x="' + (W - mR - glW) + '" y="' + (goalY - 17) + '" width="' + glW + '" height="14" rx="3" fill="' + chartCssVar("--surface", "#ffffff") + '" opacity="0.9"/>';
+            s += '<text x="' + (W - mR - 5) + '" y="' + (goalY - 6) + '" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">' + escHtml(goalLabel) + "</text>";
+            return s;
+          }
+          function fitPrefix(prefix, maxPx, fontSize){
+            var maxChars = Math.max(3, Math.floor(maxPx / (fontSize * 0.58)));
+            return prefix.length > maxChars ? prefix.slice(0, maxChars) : prefix;
+          }
+          if (chartViewMode === "individual"){
+            /* Individual (dicas 2 e 3): uma barra por dia salvo, com a data
+               no eixo e o prefixo da equipe escrito dentro da barra (ou
+               logo abaixo, quando a barra é baixa). */
+            entries.forEach(function(d){ if ((d.totalUps || 0) > maxVal) maxVal = d.totalUps || 0; });
+            maxVal = Math.max(10, maxVal * 1.18);
+            var slotI = plotW / entries.length;
+            var barWI = Math.max(6, Math.min(52, slotI * 0.62));
+            svg = svgHead();
+            entries.forEach(function(d, idx){
+              var cx = mL + slotI * idx + slotI / 2;
+              var ups = d.totalUps || 0;
+              var bh = ups > 0 ? Math.max(2, plotH * ups / maxVal) : 0;
+              var by = mT + plotH - bh;
+              var team = d.team || "— sem equipe —";
+              var color = groups.colorOf[team] || CHART_OTHER;
+              var dt = new Date(d.date + "T12:00:00");
+              var dLabel = String(dt.getDate()).padStart(2,"0") + "/" + String(dt.getMonth()+1).padStart(2,"0");
+              if (bh > 0){
+                svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + dLabel + ", equipe " + team + ": " + fmt(ups) + " UPS") + '" data-chart-idx="' + idx + '" x="' + (cx - barWI / 2) + '" y="' + by + '" width="' + barWI + '" height="' + bh + '" rx="3" fill="' + color + '"><title>' + escHtml(dLabel + " · " + team + ": " + fmt(ups) + " UPS — toque para o detalhe") + "</title></rect>";
+                svg += '<text x="' + cx + '" y="' + (by - 4) + '" font-size="' + (entries.length > 14 ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="' + ink + '">' + fmt(ups, ups % 1 ? 1 : 0) + "</text>";
+                var need = team.length * 5.4 + 8;
+                if (bh >= need && barWI >= 13){
+                  var midY = by + bh / 2;
+                  svg += '<text transform="rotate(-90 ' + cx + " " + midY + ')" x="' + cx + '" y="' + (midY + 3.5) + '" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">' + escHtml(team) + "</text>";
+                }
+              }
+              svg += '<text x="' + cx + '" y="' + (mT + plotH + 14) + '" font-size="' + (entries.length > 14 ? "8" : "10") + '" text-anchor="middle" fill="' + muted + '">' + dLabel + "</text>";
+              var showSub = chartMode === "week" || entries.length <= 10;
+              if (showSub) svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="7.5" text-anchor="middle" fill="' + muted + '">' + escHtml(fitPrefix(team, slotI - 2, 7.5)) + "</text>";
+              else if (chartMode === "month") svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="7.5" text-anchor="middle" fill="' + muted + '">' + escHtml(fitPrefix(team, slotI - 2, 7.5)) + "</text>";
+            });
+          } else {
+            /* Por equipe (dicas 1 e 3): barras empilhadas por dia, um
+               segmento por equipe, com o prefixo escrito no segmento
+               quando ele tem altura para isso, e na legenda sempre. */
+            var byDateGroup = {};
+            entries.forEach(function(d){
+              var g = groups.groupOf[d.team || "— sem equipe —"];
+              if (!byDateGroup[d.date]) byDateGroup[d.date] = {};
+              byDateGroup[d.date][g] = (byDateGroup[d.date][g] || 0) + (d.totalUps || 0);
+            });
+            var dayTotals = {};
+            dates.forEach(function(k){
+              var tot = 0;
+              if (byDateGroup[k]) Object.keys(byDateGroup[k]).forEach(function(g){ tot += byDateGroup[k][g]; });
+              dayTotals[k] = tot;
+              if (tot > maxVal) maxVal = tot;
+            });
+            maxVal = Math.max(10, maxVal * 1.18);
+            var slot = plotW / dates.length;
+            var barW = Math.max(6, Math.min(46, slot * 0.62));
+            svg = svgHead();
+            dates.forEach(function(k, idx){
+              var cx = mL + slot * idx + slot / 2;
+              var dt2 = new Date(k + "T12:00:00");
+              var yCursor = mT + plotH;
+              groups.groups.forEach(function(g){
+                var v = (byDateGroup[k] && byDateGroup[k][g]) || 0;
+                if (v <= 0) return;
+                var segH = Math.max(2, plotH * v / maxVal);
+                yCursor -= segH;
+                var color = g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER);
+                svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + k + ", " + g + ": " + fmt(v) + " UPS") + '" data-chart-date="' + k + '" data-chart-group="' + escHtml(g) + '" x="' + (cx - barW / 2) + '" y="' + yCursor + '" width="' + barW + '" height="' + segH + '" rx="2" fill="' + color + '"><title>' + escHtml(k + " · " + g + ": " + fmt(v) + " UPS — toque para o detalhe") + "</title></rect>";
+                if (segH >= 15){
+                  svg += '<text x="' + cx + '" y="' + (yCursor + segH / 2 + 3) + '" font-size="7.5" font-weight="700" text-anchor="middle" fill="#ffffff" pointer-events="none">' + escHtml(fitPrefix(g, barW - 3, 7.5)) + "</text>";
+                }
+              });
+              if (dayTotals[k] > 0){
+                var topY = mT + plotH - Math.max(2, plotH * dayTotals[k] / maxVal);
+                svg += '<text x="' + cx + '" y="' + (topY - 4) + '" font-size="' + (chartMode === "month" ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="' + ink + '">' + fmt(dayTotals[k], dayTotals[k] % 1 ? 1 : 0) + "</text>";
+              }
+              if (chartMode === "week"){
+                svg += '<text x="' + cx + '" y="' + (mT + plotH + 14) + '" font-size="10" text-anchor="middle" fill="' + muted + '">' + escHtml(dt2.toLocaleDateString("pt-BR", { weekday:"short" }).replace(".","")) + "</text>";
+                svg += '<text x="' + cx + '" y="' + (mT + plotH + 27) + '" font-size="9" text-anchor="middle" fill="' + muted + '">' + String(dt2.getDate()).padStart(2,"0") + "/" + String(dt2.getMonth()+1).padStart(2,"0") + "</text>";
+              } else {
+                svg += '<text x="' + cx + '" y="' + (mT + plotH + 14) + '" font-size="8" text-anchor="middle" fill="' + muted + '">' + String(dt2.getDate()) + "</text>";
+              }
+            });
+          }
+          svg += svgGoal();
+          svg += '<line x1="' + mL + '" y1="' + (mT + plotH) + '" x2="' + (W - mR) + '" y2="' + (mT + plotH) + '" stroke="' + axisC + '" stroke-width="1.4"/>';
           svg += "</svg>";
           box.innerHTML = svg;
-          if (note){
-            var tot = days.reduce(function(a, d){ return a + d.ups; }, 0);
-            var withDay = days.filter(function(d){ return d.ups > 0; });
-            var best = withDay.slice().sort(function(a, b){ return b.ups - a.ups; })[0];
-            note.textContent = (chartMode === "week" ? "Últimos 7 dias" : "Mês atual") + ": " + fmt(tot) + " UPS no período" +
-              (withDay.length ? " · média de " + fmt(tot / withDay.length) + " UPS por dia salvo" : "") +
-              (best ? " · melhor dia: " + new Date(best.key + "T12:00:00").toLocaleDateString("pt-BR") + " com " + fmt(best.ups) + " UPS" : "") + ".";
+          /* Legenda (dica 1): prefixo de cada equipe com a sua cor. */
+          if (legend){
+            legend.innerHTML = "";
+            groups.groups.forEach(function(g){
+              var item = document.createElement("span"); item.className = "lg-item";
+              var sw = document.createElement("span"); sw.className = "lg-sw";
+              sw.style.background = g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER);
+              item.appendChild(sw);
+              var labelTxt = g;
+              if (g === "Outras equipes"){
+                var others = groups.ranked.slice(CHART_TOP_TEAMS);
+                labelTxt = "Outras equipes (" + others.length + "): " + others.join(", ");
+              }
+              item.appendChild(document.createTextNode(labelTxt));
+              legend.appendChild(item);
+            });
           }
+          /* Toque na barra (dica 8): abre o detalhe do dia. */
+          box.querySelectorAll(".bar-hit").forEach(function(rect){
+            function openBar(){
+              if (chartViewMode === "individual"){
+                var idx = Number(rect.getAttribute("data-chart-idx"));
+                if (entries[idx]) showChartDetail([entries[idx]]);
+              } else {
+                var dk = rect.getAttribute("data-chart-date"), gk = rect.getAttribute("data-chart-group");
+                var days = entries.filter(function(d){
+                  return d.date === dk && groups.groupOf[d.team || "— sem equipe —"] === gk;
+                });
+                showChartDetail(days);
+              }
+            }
+            rect.addEventListener("click", openBar);
+            rect.addEventListener("keydown", function(ev){
+              if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openBar(); }
+            });
+          });
+          if (note){
+            var withDay = entries.length;
+            var best = entries.slice().sort(function(a, b){ return (b.totalUps || 0) - (a.totalUps || 0); })[0];
+            note.textContent = chartLast.label + ": " + fmt(periodTotal) + " UPS no período" +
+              (withDay ? " · média de " + fmt(periodTotal / withDay) + " UPS por dia salvo" : "") +
+              (best ? " · maior dia: " + new Date(best.date + "T12:00:00").toLocaleDateString("pt-BR") + " (" + (best.team || "—") + ") com " + fmt(best.totalUps || 0) + " UPS" : "") +
+              ". Toque numa barra para ver o detalhe do dia.";
+          }
+          renderChartTotals(entries, groups, periodTotal);
         }
         var chartWeekBtn = $("chartWeek"), chartMonthBtn = $("chartMonth");
-        if (chartWeekBtn) chartWeekBtn.addEventListener("click", function(){ chartMode = "week"; renderChart(); });
-        if (chartMonthBtn) chartMonthBtn.addEventListener("click", function(){ chartMode = "month"; renderChart(); });
+        if (chartWeekBtn) chartWeekBtn.addEventListener("click", function(){ chartMode = "week"; hideChartDetail(); renderChart(); });
+        if (chartMonthBtn) chartMonthBtn.addEventListener("click", function(){ chartMode = "month"; hideChartDetail(); renderChart(); });
+        var chartModeTeamBtn = $("chartModeTeam"), chartModeIndBtn = $("chartModeIndividual");
+        if (chartModeTeamBtn) chartModeTeamBtn.addEventListener("click", function(){ chartViewMode = "team"; hideChartDetail(); renderChart(); });
+        if (chartModeIndBtn) chartModeIndBtn.addEventListener("click", function(){ chartViewMode = "individual"; hideChartDetail(); renderChart(); });
+        var chartTeamFilterEl = $("chartTeamFilter");
+        if (chartTeamFilterEl) chartTeamFilterEl.addEventListener("change", function(){ chartTeamFilter = chartTeamFilterEl.value || ""; hideChartDetail(); renderChart(); });
+        /* PDF do gráfico (dica 6): sai no modo escolhido no gráfico —
+           Por equipe ou Individual — como no relatório mensal. */
+        function chartPdfName(){
+          var periodKey = chartMode === "week" ? "semana-" + todayStr() : todayStr().slice(0, 7);
+          return "grafico-evolucao-" + (chartViewMode === "individual" ? "individual-" : "equipes-") + periodKey + "-" + APP_VERSION_FILE + ".pdf";
+        }
+        var chartPdfBtn = $("chartPdf");
+        if (chartPdfBtn) chartPdfBtn.addEventListener("click", function(){
+          if (!chartLast || !chartLast.entries.length){ toast("Nenhum dia salvo neste período para gerar o PDF do gráfico."); return; }
+          var entries = chartLast.entries, groups = chartLast.groups, periodTotal = chartLast.periodTotal;
+          var lines = [
+            { t:"Período: " + chartLast.label + (chartTeamFilter ? " · Equipe: " + chartTeamFilter : " · Todas as equipes"), size:9.5, color:[92,106,99] },
+            { t:"Total do período: " + fmt(periodTotal) + " UPS · " + entries.length + (entries.length === 1 ? " dia salvo" : " dias salvos") + " · meta geral de " + fmtGoal(goalSettings.general) + " UPS", size:11, bold:true, gap:6 }
+          ];
+          var nowD = new Date();
+          if (chartViewMode === "individual"){
+            entries.forEach(function(d, i){
+              var dGoal = (d.goal > 0) ? d.goal : goalForTeam(d.team);
+              var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+              lines.push({ t:dtTxt + (d.weekday ? " · " + d.weekday : "") + " · " + (d.team || "— sem equipe —"), size:11.5, bold:true, gap:8, rule:i > 0 });
+              lines.push({ t:fmt(d.totalUps || 0) + " UPS · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
+              lines.push({ t:(d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos · Turno " + (d.inTime || "—") + " às " + (d.outTime || "—"), size:9.5, color:[92,106,99] });
+            });
+          } else {
+            var perTeam = {};
+            entries.forEach(function(d){
+              var t = d.team || "— sem equipe —";
+              if (!perTeam[t]) perTeam[t] = { team:t, days:0, ups:0 };
+              perTeam[t].days++; perTeam[t].ups += d.totalUps || 0;
+            });
+            var rows = Object.keys(perTeam).map(function(k){ return perTeam[k]; }).sort(function(a, b){ return b.ups - a.ups; });
+            rows.forEach(function(r, i){
+              var g = goalForTeam(r.team);
+              lines.push({ t:(i + 1) + "º · " + r.team, size:11.5, bold:true, gap:8, rule:i > 0 });
+              lines.push({ t:fmt(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " + fmt(periodTotal ? r.ups / periodTotal * 100 : 0, 1) + "% do período · meta da equipe: " + fmtGoal(g) + " UPS" + (goalSettings.byTeam[r.team] > 0 ? " (própria)" : " (geral)"), size:9.5, color:[92,106,99] });
+            });
+          }
+          lines.push({ t:"Gerado em " + nowD.toLocaleDateString("pt-BR") + " às " + String(nowD.getHours()).padStart(2,"0") + ":" + String(nowD.getMinutes()).padStart(2,"0") + " · Versão " + APP_VERSION, size:8.5, color:[92,106,99], gap:12, rule:true });
+          var blob = buildSimplePdfBlob("Gráfico de evolução — " + (chartViewMode === "individual" ? "Individual" : "Por equipe"), chartLast.label + " · papel A4", lines);
+          downloadBlobFile(blob, chartPdfName());
+          toast("PDF do gráfico gerado: " + chartPdfName() + ".");
+        });
+        /* Imagem do gráfico (dica 10): desenha o SVG num canvas e salva em
+           PNG; quando o aparelho permite, abre a folha de compartilhar
+           (WhatsApp) com a imagem anexada. */
+        var chartImageBtn = $("chartImage");
+        if (chartImageBtn) chartImageBtn.addEventListener("click", function(){
+          var svgEl = $("chartSvg");
+          if (!svgEl || !chartLast || !chartLast.entries.length){ toast("Nenhum gráfico para salvar como imagem neste período."); return; }
+          var clone = svgEl.cloneNode(true);
+          clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+          var vb = svgEl.viewBox && svgEl.viewBox.baseVal ? svgEl.viewBox.baseVal : { width:660, height:268 };
+          var scale = 2;
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(vb.width * scale); canvas.height = Math.round(vb.height * scale);
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = chartCssVar("--surface", "#ffffff");
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          var svgText = new XMLSerializer().serializeToString(clone);
+          var img = new Image();
+          var svgUrl = URL.createObjectURL(new Blob([svgText], { type:"image/svg+xml;charset=utf-8" }));
+          img.onload = function(){
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(svgUrl);
+            if (canvas.toBlob){
+              canvas.toBlob(function(blob){
+                if (!blob){ toast("Não foi possível gerar a imagem do gráfico."); return; }
+                var fileName = "grafico-evolucao-" + APP_VERSION_FILE + ".png";
+                var file = null;
+                try { file = new File([blob], fileName, { type:"image/png" }); } catch(e){ file = null; }
+                var payload = file ? { files:[file], title:"Gráfico de evolução de UPS" } : null;
+                var canFiles = false;
+                if (payload && navigator.canShare && navigator.share){
+                  try { canFiles = navigator.canShare(payload); } catch(e){ canFiles = false; }
+                }
+                if (canFiles){
+                  navigator.share(payload).then(function(){ toast("Imagem do gráfico compartilhada."); })
+                    .catch(function(){ downloadBlobFile(blob, fileName); });
+                } else {
+                  downloadBlobFile(blob, fileName);
+                  toast("Imagem do gráfico salva: " + fileName + ". É só anexar no WhatsApp.");
+                }
+              }, "image/png");
+            } else {
+              var dlA = document.createElement("a");
+              dlA.href = canvas.toDataURL("image/png"); dlA.download = "grafico-evolucao-" + APP_VERSION_FILE + ".png";
+              document.body.appendChild(dlA); dlA.click(); dlA.remove();
+              toast("Imagem do gráfico salva. É só anexar no WhatsApp.");
+            }
+          };
+          img.onerror = function(){ URL.revokeObjectURL(svgUrl); toast("Não foi possível gerar a imagem do gráfico."); };
+          img.src = svgUrl;
+        });
 
         function monthKeyDefault(){
           if (history.length){
