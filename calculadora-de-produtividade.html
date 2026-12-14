@@ -1063,7 +1063,6 @@
       .basic-btn.is-off:active{ transform:none; }
       @keyframes basicBlink{ 0%,100%{ border-color:var(--sky-border); } 50%{ border-color:#dc2626; } }
       .basic-blink > input[type="text"], .basic-blink .search-field{ animation:basicBlink .45s ease-in-out 3; border-color:#dc2626; }
-      #bRepeatDay{ margin-bottom:14px; }
       #bAddTeam{ margin-top:10px; min-height:48px; font-size:1rem; }
       #bAddTeam:disabled{ opacity:.45; cursor:not-allowed; }
       @media (prefers-color-scheme: dark){
@@ -1117,9 +1116,14 @@
       .basic-label{ display:block; font-weight:800; color:var(--ink); margin:0 0 6px; }
       .basic-search{ width:100%; min-height:52px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; padding:12px 14px; }
       .basic-search::placeholder{ color:var(--muted); font-weight:400; }
-      .basic-svc-list{ max-height:340px; overflow-y:auto; border:1px solid var(--line); border-radius:12px; padding:2px 12px; margin-top:10px; }
+      /* (V126) Item C: busca fixa no Passo 2 — o campo gruda abaixo do
+         placar (top medido em JS: altura do placar + 8px; 0 em telas
+         largas, onde o placar é a coluna da esquerda). Fundo sólido
+         para o conteúdo não aparecer através dele ao rolar. */
+      .basic-search-sticky{ position:sticky; top:var(--basic-search-top, 0px); z-index:6; background:var(--surface); padding-bottom:8px; }
+      .basic-svc-list{ max-height:340px; overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--line); border-radius:12px; padding:2px 12px; margin-top:10px; }
       .basic-svc-list .svc:last-child{ border-bottom:none; }
-      .basic-launched-list{ max-height:280px; overflow-y:auto; }
+      .basic-launched-list{ max-height:280px; overflow-y:auto; overscroll-behavior:contain; }
       .basic-launched-list .svc:last-child{ border-bottom:none; }
       /* ---------- (Frente C, itens 7/8/13/14) Teclado numerico, busca
          grande, etiqueta "ja lancado" e barrinha Desfazer — so o basico.
@@ -1136,17 +1140,19 @@
       .basic-launched-tag[hidden]{ display:none; }
       .basic-empty{ padding:14px 4px; text-align:center; }
       .basic-clear-search{ margin-top:10px; }
-      body.basic-keypad-open{ overflow:hidden; }
+      body.basic-keypad-lock{ overflow:hidden; }
       body.basic-keypad-open .basic-svc-list, body.basic-keypad-open .basic-launched-list{ padding-bottom:380px; }
       .basic-keypad{ position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--surface); border-top:2px solid var(--sky-border); box-shadow:0 -6px 24px rgba(0,0,0,.25); padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
       .basic-keypad[hidden]{ display:none; }
       .basic-keypad-display{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:2px 4px 10px; }
+      .basic-keypad-info{ display:flex; flex-direction:column; min-width:0; flex:1; }
+      .basic-keypad-prev{ font-size:.92rem; }
       .basic-keypad-display span{ font-weight:700; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
       .basic-keypad-display b{ font-size:1.6rem; color:var(--ink); }
       .basic-keypad-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
       .basic-keypad-grid button{ min-height:56px; font-size:1.5rem; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--surface2, var(--surface)); color:var(--ink); cursor:pointer; }
       .basic-keypad-grid button:active{ background:var(--sky-soft); }
-      #basicKeypadBack, #basicKeypadClear{ font-size:1.05rem; }
+      #basicKeypadBack, #basicKeypadClear{ font-size:1.15rem; }
       .basic-keypad-done{ width:100%; min-height:56px; margin-top:8px; border-radius:12px; border:2px solid #16a34a; background:#16a34a; color:#fff; font:inherit; font-size:1.15rem; font-weight:800; cursor:pointer; }
       .basic-undo-bar{ position:fixed; left:12px; right:12px; bottom:16px; z-index:70; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1f2937; color:#fff; border-radius:12px; padding:12px 14px; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.3); }
       .basic-undo-bar[hidden]{ display:none; }
@@ -1162,6 +1168,24 @@
       .basic-step-actions .basic-btn:first-child{ flex:0 0 auto; min-width:130px; }
       .basic-fim-btns{ display:flex; gap:10px; }
       .basic-fim-btns .basic-btn{ flex:1 1 0; font-size:1rem; padding:14px 10px; }
+      /* (V126) Item F: no formulário de novo turno o "Salvar turno" fica
+         grande e sozinho na sua linha (largura cheia), com o Cancelar
+         abaixo — o botão é o passo principal do formulário. */
+      #basicNewShiftForm .basic-fim-btns{ flex-direction:column; }
+      #basicNewShiftForm .basic-btn-primary{ font-size:1.15rem; }
+      /* (V126) Itens B/F — desenho final ("Só horários e total"): cada
+         turno do dia aparece com uma cor — o 1º turno de azul, o turno
+         extra de âmbar (rótulo "Turno extra"). Pastilhas de fundo claro
+         com texto escuro: legíveis no claro e no escuro (o básico segue
+         o tema do telefone) e no comprovante branco do PDF. */
+      .shift-row{ display:flex; align-items:center; gap:8px; margin-top:6px; font-size:.95rem; }
+      .shift-chip{ display:inline-block; padding:3px 10px; border-radius:999px; font-weight:800; font-size:.85rem; white-space:nowrap; }
+      .shift-chip-main{ background:#dbeafe; color:#1e40af; }
+      .shift-chip-extra{ background:#fef3c7; color:#92400e; }
+      .shift-hours{ font-weight:700; }
+      .basic-shifts{ margin-top:8px; }
+      .score-shifts{ margin:10px 0 2px; }
+      .rep-shifts-list{ margin-top:6px; }
       .basic-xs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
       .basic-xs-grid label span{ display:block; font-weight:700; color:var(--muted); font-size:.92rem; margin-bottom:4px; }
       .basic-xs-grid input{ width:100%; min-height:52px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-weight:700; padding:10px 12px; text-align:center; }
@@ -1254,10 +1278,10 @@
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
       .basic-continue[hidden]{ display:none; }
       .basic-continue .basic-btn{ margin-top:10px; }
-      .v125-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v125-ask-overlay[hidden]{ display:none; }
-      .v125-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v125-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v126-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v126-ask-overlay[hidden]{ display:none; }
+      .v126-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v126-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         body.basic-mode .basic-continue{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
       }
@@ -1439,6 +1463,14 @@
             <span>✓ <b>Você tem um turno de hoje aberto</b></span>
             <button type="button" class="basic-btn basic-btn-close" id="basicContinueBtn">Continuar de onde parei ✓</button>
           </div>
+          <!-- (V126) Item F: cartão "Novo turno" no Passo 1 — só aparece
+               quando hoje já tem um dia finalizado para a equipe da tela
+               e não há dia aberto para continuar; nunca junto com o
+               cartão "Continuar de onde parei". -->
+          <div id="basicNewShiftCard" class="basic-continue" hidden>
+            <span>✓ <b>Já fez um turno hoje. Quer continuar?</b></span>
+            <button type="button" class="basic-btn basic-btn-close" id="basicNewShiftBtn">＋ Novo turno</button>
+          </div>
           <div class="basic-card">
             <div class="basic-field" id="bTeamField">
               <span class="basic-field-label">Equipe</span>
@@ -1476,7 +1508,6 @@
             </div>
             <p class="basic-tac-warn" id="bTacWarn" role="alert" hidden>⚠ Violação de TAC — ver no modo avançado</p>
           </div>
-          <button class="basic-btn" id="bRepeatDay" type="button">↻ Repetir o dia anterior</button>
           <p class="basic-missing" id="bMissingMsg" role="alert" hidden></p>
           <button class="basic-btn basic-btn-primary is-off" id="bContinue" type="button" aria-disabled="true">Continuar →</button>
         </section>
@@ -1485,12 +1516,13 @@
                no topo, antes da busca (decisão dele): os serviços de hoje
                ficam sempre visíveis, com −/+ em cada um, sem abrir nada. -->
           <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou ✓</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
-          <div class="basic-card basic-score" aria-live="polite">
-            <div class="basic-score-row"><span>Hoje:</span><b id="basicTotalUps">0,00 UPS</b></div>
+          <div class="basic-card basic-score" id="basicScore" aria-live="polite">
+            <div class="basic-score-row"><span>Hoje:</span><b id="basicTotalUps">0,00 UPS</b></div><div class="basic-shifts" id="basicShifts" hidden></div>
             <!-- (Frente D, item 15) "Hoje x ontem", sempre visível; (item 10)
                  "✓ Salvo às HH:MM", escondida até o primeiro lançamento. -->
             <div class="basic-score-line" id="basicYesterdayLine">Hoje 0,00 — ontem —</div>
             <div class="basic-score-line" id="basicSavedLine" hidden></div>
+            <div class="basic-score-line" id="basicSvcQtyLine" hidden></div>
             <div class="basic-score-row"><span id="basicMetaLabel">Meta: 42 UPS</span><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b></div>
             <div class="basic-score-time" id="basicTimeLine">≈ 0 min de produção para a meta</div>
           </div>
@@ -1509,8 +1541,8 @@
               <div class="basic-xs-grid">
                 <label><span>Entrada</span><input type="text" id="basicXsIn" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — entrada" /></label>
                 <label><span>Saída</span><input type="text" id="basicXsOut" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — saída" /></label>
-                <label><span>Intervalo começa</span><input type="text" id="basicXsBreakIn" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo começa" /></label>
-                <label><span>Intervalo termina</span><input type="text" id="basicXsBreakOut" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo termina" /></label>
+                <label><span>Intervalo começa (opcional)</span><input type="text" id="basicXsBreakIn" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo começa" /></label>
+                <label><span>Intervalo termina (opcional)</span><input type="text" id="basicXsBreakOut" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Novo turno — intervalo termina" /></label>
               </div>
               <div class="basic-fim-btns">
                 <button type="button" class="basic-btn basic-btn-primary" id="basicNewShiftSave">Salvar turno</button>
@@ -1520,8 +1552,13 @@
             <p class="basic-sub" id="basicExtraCount"></p>
           </div>
           <div class="basic-card">
-            <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
-            <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" />
+            <!-- (V126) Item C: busca fixa — o campo fica visível enquanto
+                 rolam os resultados (sticky abaixo do placar); a lista
+                 rola sozinha (overscroll-behavior) sem empurrar a página. -->
+            <div class="basic-search-sticky">
+              <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
+              <input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" />
+            </div>
             <h2 class="basic-h" style="margin-top:14px">Serviços</h2>
             <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
             <p class="basic-sub" id="basicSvcCount"></p>
@@ -1538,7 +1575,7 @@
              servico e some sozinha em 5 segundos. Ficam dentro da
              #basicView, entao o avancado nunca os ve. -->
         <div id="basicKeypad" class="basic-keypad" hidden role="dialog" aria-label="Teclado numerico para a quantidade">
-          <div class="basic-keypad-display"><span id="basicKeypadName"></span><b id="basicKeypadValue">0</b></div>
+          <div class="basic-keypad-display"><div class="basic-keypad-info"><span id="basicKeypadName"></span><span id="basicKeypadPrev" class="basic-keypad-prev"></span></div><b id="basicKeypadValue">0</b></div>
           <div class="basic-keypad-grid">
             <button type="button" data-basic-digit="1">1</button>
             <button type="button" data-basic-digit="2">2</button>
@@ -1549,17 +1586,18 @@
             <button type="button" data-basic-digit="7">7</button>
             <button type="button" data-basic-digit="8">8</button>
             <button type="button" data-basic-digit="9">9</button>
-            <button type="button" id="basicKeypadClear">Limpar</button>
+            <button type="button" id="basicKeypadClear" aria-label="Zerar a quantidade" title="Zerar a quantidade">Limpar</button>
             <button type="button" data-basic-digit="0">0</button>
-            <button type="button" id="basicKeypadBack">&#9003; Apagar</button>
+            <button type="button" id="basicKeypadBack" aria-label="Apagar o último número" title="Apagar o último número">&#9003; Apagar</button>
           </div>
-          <button type="button" class="basic-keypad-done" id="basicKeypadDone">Pronto &#10003;</button>
+          <button type="button" class="basic-keypad-done" id="basicKeypadDone" aria-label="Confirmar a quantidade" title="Confirmar a quantidade">Pronto &#10003;</button>
         </div>
         <div id="basicUndoBar" class="basic-undo-bar" hidden><span id="basicUndoText"></span><button type="button" id="basicUndoBtn">Desfazer</button></div>
         <section id="basicDone" class="basic-step" hidden>
           <!-- (V125) Frente A, item 3: confirmação "Turno finalizado ✓" —
-               depois de finalizar: equipe, total e a hora do backup. Só
-               dois botões: WhatsApp (imagem do relatório) e Voltar ao início. -->
+               depois de finalizar: equipe, total e a hora do backup. Três
+               botões: WhatsApp (imagem do relatório), Adicionar outro turno
+               (V126, item B) e Voltar ao início. -->
           <div class="basic-card">
             <h2 class="basic-h">Turno finalizado ✓</h2>
             <div class="basic-sum-row"><span>Backup:</span><b id="basicDoneTime">—</b></div>
@@ -1568,6 +1606,7 @@
           </div>
           <div class="basic-close-actions">
             <button type="button" class="basic-btn basic-btn-close" id="basicDoneWa">📲 Enviar por WhatsApp</button>
+            <button type="button" class="basic-btn basic-btn-primary" id="basicDoneAddShift">＋ Adicionar outro turno</button>
             <button type="button" class="basic-btn" id="basicDoneHome">← Voltar ao início</button>
           </div>
         </section>
@@ -1575,8 +1614,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v125-ask-overlay" hidden>
-          <div class="v125-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v126-ask-overlay" hidden>
+          <div class="v126-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p" id="basicAskText">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1594,7 +1633,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v125-ask-btns">
+            <div class="v126-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -1648,7 +1687,7 @@
           </div>
         </div>
         <div class="bar" id="metaBarWrap" role="progressbar" aria-label="Progresso da meta de 42 UPS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="metaBar"></div></div>
-        <div class="bar-row"><span><strong id="metaPct">0,0% da meta</strong><span id="metaDetail"> · faltam 42,00 UPS para a meta de 42 UPS</span></span><span id="metaGoalName" hidden>Meta UPS 42</span></div>
+        <div class="bar-row"><span><strong id="metaPct">0,0% da meta</strong><span id="metaDetail"> · faltam 42,00 UPS para a meta de 42 UPS</span></span><span id="metaGoalName" hidden>Meta UPS 42</span></div><div class="score-shifts" id="scoreShifts" hidden></div>
         <button type="button" class="score-details-btn" id="scoreDetailsToggle" aria-expanded="false" aria-controls="scoreDetails">Ver detalhes ▾</button>
         <div class="score-details" id="scoreDetails" hidden>
           <div class="score-details-grid">
@@ -1850,7 +1889,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V125</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V126</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2125,7 +2164,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V125</b></div>
+            <div class="chip"><span>Versão</span><b>V126</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2195,7 +2234,7 @@
           <div class="tac-vio" id="repTacVioBox">
             <div class="tac-vio-title">Tipos de Violação de TAC</div>
             <div id="repTacVioList"></div>
-          </div>
+          </div><div id="repShiftsBox" hidden><div class="rep-shifts-list" id="repShiftsList"></div></div>
           <div class="actions" style="margin-top:14px">
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal" id="previewImgUps" type="button">🖼 Gerar imagem</button>
@@ -2290,7 +2329,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V125 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v125.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V126 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v126.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2558,8 +2597,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V125";
-        var APP_VERSION_FILE = "v125";
+        var APP_VERSION = "V126";
+        var APP_VERSION_FILE = "v126";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4650,6 +4689,24 @@
           if (repTacBox) repTacBox.hidden = !goalSettings.showTacInReport;
           if (goalSettings.showTacInReport) fillTacVioList($("repTacVioList"), tacViolationsFor(c));
           if (goalSettings.showTacInReport) fillTacOccRows($("repTacVioList"), occRowsFrom(dayData()));
+          /* (V126) Itens B/F — desenho final: turnos do dia no placar do
+             avançado e na seção "Turnos do dia" do relatório (tela); só
+             com mais de um turno. */
+          var ss = $("scoreShifts");
+          if (ss) ss.hidden = !renderShiftsInto(ss, dayData());
+          var rsb = $("repShiftsBox");
+          if (rsb){
+            var showShifts = renderShiftsInto($("repShiftsList"), dayData());
+            rsb.hidden = !showShifts;
+            /* O título "Turnos do dia" só existe no DOM quando a seção
+               aparece: com um só turno, o relatório fica byte-idêntico
+               ao da (V124) (equivalência do gráfico/mensal). */
+            var rt = rsb.querySelector(".report-title");
+            if (showShifts && !rt){
+              rt = document.createElement("div"); rt.className = "report-title"; rt.textContent = "Turnos do dia";
+              rsb.insertBefore(rt, rsb.firstChild);
+            } else if (!showShifts && rt){ rt.remove(); }
+          }
           var box = $("repList");
           var launched = services.filter(function(s){ return s.qty>0; })
             .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups }; })
@@ -6178,6 +6235,7 @@
             '<p class="rc-section">Serviços executados</p>' +
             '<table class="rc-table"><thead><tr><th>Serviço</th><th>Qtd.</th><th>Tempo</th><th>UPS</th></tr></thead><tbody>' + rows + "</tbody></table>" +
             '<div class="rc-total"><span>Total do dia</span><span>' + fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
+            shiftsSectionHTML(d, c) +
             '<hr class="rc-dash" />' +
             '<p class="rc-section">Meta UPS ' + fmtGoal(c.metaUps) + '</p>' +
             '<div class="rc-row"><span>Realizado</span><b>' + fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS</b></div>" +
@@ -6538,6 +6596,22 @@
             }
           }
           totalBox();
+          /* (V126) Itens B/F — desenho final: turnos do dia na imagem
+             (1º turno azul, turno extra âmbar, mesmas cores do placar);
+             só com mais de um turno. */
+          (function dayShiftsImg(){
+            var shifts = dayShifts(d);
+            if (shifts.length < 2) return;
+            rule(true);
+            section("Turnos do dia");
+            shifts.forEach(function(s){
+              var col = s.extra ? "#92400e" : "#1e40af";
+              T(s.label, PAD, y, 13, true, col, "left");
+              T(shiftHoursText(s), PAD + imgTextW(s.label, 13, true) + 8, y, 13, false, "#16222b", "left");
+              y += 19;
+            });
+            infoRow("Total do dia", fmt(c.totalUps) + " UPS");
+          })();
           rule(true);
           section("Meta UPS " + fmtGoal(c.metaUps));
           infoRow("Realizado", fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS");
@@ -10115,8 +10189,68 @@
           return { found: found, total: tot };
         }
 
+        /* (V126) Item C: altura do topo da busca fixa — o placar é sticky
+           no topo da página no celular, então a busca gruda abaixo dele
+           (altura do placar + 8px); em telas largas (a partir de 560px)
+           o placar é a coluna da esquerda e a busca gruda no topo (0). */
+        function basicSyncSearchTop(){
+          try {
+            var sc = $("basicScore");
+            var h = (sc && window.innerWidth < 560) ? (sc.offsetHeight || 0) : 0;
+            document.body.style.setProperty("--basic-search-top", (h ? (h + 8) : 0) + "px");
+          } catch(e){}
+        }
+        /* (V126) Itens B/F — desenho final ("Só horários e total"): os
+           turnos do dia (principal + extras) com uma cor cada — 1º turno
+           azul, turno extra âmbar. Os serviços continuam todos juntos,
+           sem separar por turno (não há mudança no modelo de dados). */
+        function dayShifts(d){
+          var list = [];
+          if ((d.inTime || d.outTime)) list.push({ label: "1º turno", inTime: d.inTime || "", outTime: d.outTime || "", breakIn: d.breakIn || "", breakOut: d.breakOut || "", extra: false });
+          var xs = validExtraShifts(d.extraShifts || []);
+          xs.forEach(function(x, i){
+            list.push({ label: xs.length > 1 ? ("Turno extra " + (i + 1)) : "Turno extra", inTime: x.inTime, outTime: x.outTime, breakIn: x.breakIn || "", breakOut: x.breakOut || "", extra: true });
+          });
+          return list;
+        }
+        function shiftHoursText(s){
+          var t = (s.inTime || "—") + "–" + (s.outTime || "—");
+          if (isOvernight(s.inTime, s.outTime)) t += " (dia seguinte)";
+          if (s.breakIn && s.breakOut) t += " · intervalo " + s.breakIn + "–" + s.breakOut;
+          return t;
+        }
+        function renderShiftsInto(listEl, d){
+          /* Preenche a lista de turnos; devolve true quando há mais de um
+             turno (a seção deve aparecer). Com um só turno, nada muda. */
+          if (!listEl) return false;
+          var shifts = dayShifts(d || {});
+          listEl.innerHTML = "";
+          if (shifts.length < 2) return false;
+          shifts.forEach(function(s){
+            var row = document.createElement("div"); row.className = "shift-row";
+            var chip = document.createElement("span"); chip.className = "shift-chip " + (s.extra ? "shift-chip-extra" : "shift-chip-main"); chip.textContent = s.label;
+            var hrs = document.createElement("span"); hrs.className = "shift-hours"; hrs.textContent = shiftHoursText(s);
+            row.appendChild(chip); row.appendChild(hrs);
+            listEl.appendChild(row);
+          });
+          return true;
+        }
+        function shiftsSectionHTML(d, c){
+          /* Seção "Turnos do dia" para o comprovante (PDF): mesmo conteúdo
+             do placar, em HTML. "" com um só turno (o PDF não muda). */
+          var shifts = dayShifts(d || {});
+          if (shifts.length < 2) return "";
+          var out = '<hr class="rc-dash" /><p class="rc-section">Turnos do dia</p>';
+          shifts.forEach(function(s){
+            var cls = s.extra ? "shift-chip-extra" : "shift-chip-main";
+            out += '<div class="shift-row"><span class="shift-chip ' + cls + '">' + escHtml(s.label) + '</span><span class="shift-hours">' + escHtml(shiftHoursText(s)) + '</span></div>';
+          });
+          out += '<div class="rc-row"><span>Total do dia</span><b>' + fmt(c.totalUps) + ' UPS</b></div>';
+          return out;
+        }
         function renderBasicScore(){
           var c = calc();
+          basicSyncSearchTop();
           var t = $("basicTotalUps"); if (t) t.textContent = fmt(c.totalUps) + " UPS";
           var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps) + " UPS";
           var done = c.totalUps >= c.metaUps;
@@ -10139,6 +10273,18 @@
               yl.textContent = "Hoje " + fmt(c.totalUps) + " — ontem " + fmt(y.total) + " (" + sign + fmt(Math.abs(diff)) + ")";
             }
           }
+          /* (V126) Item E: quantidade total de serviços lançados hoje
+             (soma das quantidades) no placar; some quando zerar. */
+          var ql = $("basicSvcQtyLine");
+          if (ql){
+            if (c.totalQty > 0){ ql.hidden = false; ql.textContent = c.totalQty + (c.totalQty === 1 ? " serviço" : " serviços"); }
+            else ql.hidden = true;
+          }
+          /* (V126) Itens B/F — desenho final: turnos do dia no placar
+             (1º turno azul, turno extra âmbar); só aparece com mais de
+             um turno; o total continua o "Hoje" de sempre. */
+          var bs = $("basicShifts");
+          if (bs) bs.hidden = !renderShiftsInto(bs, dayData());
         }
 
         /* ----- Passo 2: linha de serviço com −/+ (lista e Lançados hoje) -----
@@ -10271,9 +10417,13 @@
           end.setMinutes(endMin);
           return new Date() >= end;
         }
+        /* (V126) Item B: enquanto o formulário de novo turno (pós-
+           finalização) está aberto, o cartão "Fim de turno" fica visível
+           mesmo antes da saída — a flag é limpa ao salvar/cancelar. */
+        var basicForceFimCard = false;
         function renderBasicFim(){
           var card = $("basicFimCard"); if (!card) return;
-          card.hidden = !basicShiftEnded();
+          card.hidden = !(basicShiftEnded() || basicForceFimCard);
           var cnt = $("basicExtraCount");
           if (cnt){
             var n = validExtraShifts(extraShifts).length;
@@ -10308,7 +10458,7 @@
           var rb = $("basicResume"); if (rb) rb.hidden = !basicResumed;
           /* (Frente D) Editando um dia anterior, o botão primário vira
              "Salvar alterações". Sem edição, é o "Finalizar turno"
-             (item 12 da V125): apagado com "Nada lançado hoje" enquanto
+             (item 12 da V126): apagado com "Nada lançado hoje" enquanto
              não houver lançamento. */
           var primary = $("basicFinishBtn");
           if (primary){
@@ -10346,7 +10496,7 @@
            foco e a tela não pula. O re-render completo acontece no
            Pronto. O −/+ continua ajustando de 1 em 1 sem abrir o
            teclado. A rolagem da página trava com o teclado aberto
-           (body.basic-keypad-open) e a lista reserva espaço embaixo
+           (body.basic-keypad-lock) e a lista reserva espaço embaixo
            para rolar acima do teclado. */
         var basicKeypadOpen = false;
         var basicKeypadSvc = null;
@@ -10385,9 +10535,55 @@
           if (kp) kp.hidden = false;
           var nm = $("basicKeypadName");
           if (nm) nm.textContent = s.name;
+          var pv = $("basicKeypadPrev");
+          if (pv) pv.textContent = "Quantidade atual: " + (basicKeypadPrevQty || 0);
           document.body.classList.add("basic-keypad-open");
           basicKeypadSyncDisplay();
-          if (input) input.focus();
+          if (input) input.focus({ preventScroll: true });
+          basicKeypadRevealRow();
+          /* (V126) Item C — correcao: a trava de rolagem da pagina so
+             entra DEPOIS do reveal (o reveal precisa rolar a pagina
+             quando a lista acaba; ver basicKeypadRevealRow). */
+          document.body.classList.add("basic-keypad-lock");
+        }
+        /* (V126) Item C: com o teclado aberto, rola a lista o suficiente
+           para a linha ativa ficar acima do teclado fixo (antes ela podia
+           ficar escondida atrás dele, com a etiqueta "já lançado" coberta).
+           Rola primeiro o contêiner da lista; se a lista acabar (poucos
+           lançamentos — com 1 item ela só rola 274px e a linha precisava
+           de 309px), rola o resto na página (a trava basic-keypad-lock
+           ainda não entrou, então a página pode rolar aqui); depois do
+           reveal a página trava (V125, item 7). Repete até 2 vezes para
+           o caso de a lista rolar só parte do que faltava. */
+        function basicKeypadRevealRow(){
+          try {
+            var row = basicKeypadRow; if (!row || !row.getBoundingClientRect) return;
+            var kp = $("basicKeypad");
+            var kpH = (kp && !kp.hidden && kp.offsetHeight) || 0;
+            if (!kpH) return;
+            var limit = (window.innerHeight || 0) - kpH - 8;
+            for (var round = 0; round < 2; round++){
+              var r = row.getBoundingClientRect();
+              if (r.bottom <= limit) return;
+              var over = r.bottom - limit;
+              var el = row.parentElement;
+              var scrolled = false;
+              while (el && el !== document.body){
+                if (el.scrollHeight > el.clientHeight + 4){
+                  var before = el.scrollTop;
+                  el.scrollTop += over;
+                  if (el.scrollTop > before) scrolled = true;
+                  break;
+                }
+                el = el.parentElement;
+              }
+              if (!scrolled){
+                var yBefore = window.scrollY || 0;
+                window.scrollBy(0, over);
+                if ((window.scrollY || 0) <= yBefore) return;
+              }
+            }
+          } catch(e){}
         }
         function basicCloseKeypad(){
           basicKeypadOpen = false;
@@ -10395,6 +10591,7 @@
           var kp = $("basicKeypad");
           if (kp) kp.hidden = true;
           document.body.classList.remove("basic-keypad-open");
+          document.body.classList.remove("basic-keypad-lock");
         }
         function basicConfirmKeypad(){
           /* Pronto: confirma o valor, fecha o teclado e aí sim roda o
@@ -10541,6 +10738,13 @@
           if (basicKeypadOpen) basicConfirmKeypad();
           renderBasicSvcList();
         });
+        if (basicSvcSearchEl) basicSvcSearchEl.addEventListener("focus", function(){
+          /* (V126) Item C: tocar na busca com o teclado numérico aberto
+             confirma a quantidade antes (o teclado do aparelho não abre
+             junto com o teclado numérico — os dois brigavam e a tela pulava). */
+          if (basicKeypadOpen) basicConfirmKeypad();
+        });
+        window.addEventListener("resize", basicSyncSearchTop);
 
         /* ----- fiação: Fim de turno ----- */
         ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){
@@ -10551,12 +10755,14 @@
         if (basicNewShiftYesBtn) basicNewShiftYesBtn.addEventListener("click", function(){
           var f = $("basicNewShiftForm"); if (!f) return;
           f.hidden = false;
+          basicPrefillNewShift(); /* (V126) Item F: Entrada já vem com o fim do turno anterior */
           var first = $("basicXsIn"); if (first) first.focus();
         });
         var basicNewShiftNoBtn = $("basicNewShiftNo");
         if (basicNewShiftNoBtn) basicNewShiftNoBtn.addEventListener("click", function(){ basicFinishTap(); });
         var basicNewShiftCancelBtn = $("basicNewShiftCancel");
         if (basicNewShiftCancelBtn) basicNewShiftCancelBtn.addEventListener("click", function(){
+          basicForceFimCard = false;
           var f = $("basicNewShiftForm"); if (f) f.hidden = true;
         });
         var basicNewShiftSaveBtn = $("basicNewShiftSave");
@@ -10571,6 +10777,7 @@
           scheduleAutoSaveDay();
           checkCloseReminder();
           ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){ var el = $(id); if (el) el.value = ""; });
+          basicForceFimCard = false;
           var f = $("basicNewShiftForm"); if (f) f.hidden = true;
           renderBasicStep2();
           toast("Turno extra adicionado: " + inn + " às " + out + ". O total do dia soma os dois turnos.");
@@ -10622,9 +10829,26 @@
           if (closedDay === today + "|" + teamKey(d.team)) return null;
           return d;
         }
+        function basicTodayClosedDay(){
+          /* (V126) Item F: dia de hoje FINALIZADO para a equipe da tela
+             (closedDay = "AAAA-MM-DD|equipe"). É o dia que o cartão
+             "Novo turno" do Passo 1 oferece para continuar. */
+          var today = todayStr();
+          var t = (teamSel && teamSel.value) || "";
+          if (!t) return null;
+          if (closedDay !== today + "|" + teamKey(t)) return null;
+          for (var i = history.length - 1; i >= 0; i--){
+            if ((history[i].date || "") === today && teamKey(history[i].team) === teamKey(t)) return history[i];
+          }
+          return null;
+        }
         function basicStep1UpdateContinueCard(){
-          var card = $("basicContinueCard"); if (!card) return;
-          card.hidden = !basicTodayOpenDay();
+          /* (V126) Item F: os dois cartões nunca aparecem juntos — com dia
+             aberto, só "Continuar de onde parei"; com dia finalizado, só
+             "Novo turno"; sem dia hoje, nenhum dos dois. */
+          var open = basicTodayOpenDay();
+          var card = $("basicContinueCard"); if (card) card.hidden = !open;
+          var nc = $("basicNewShiftCard"); if (nc) nc.hidden = !(!open && basicTodayClosedDay());
         }
         var basicContinueBtnEl = $("basicContinueBtn");
         if (basicContinueBtnEl) basicContinueBtnEl.addEventListener("click", function(){
@@ -10633,6 +10857,11 @@
           basicResumed = true;
           basicGoStep(2);
         });
+        /* (V126) Item F: cartão "Novo turno" — mesmo fluxo do item B
+           (basicAddAnotherShift): traz o dia finalizado de volta, limpa
+           o fechado e abre o formulário de novo turno. */
+        var basicNewShiftBtnEl = $("basicNewShiftBtn");
+        if (basicNewShiftBtnEl) basicNewShiftBtnEl.addEventListener("click", basicAddAnotherShift);
 
         /* ----- itens 2/3/6/12: finalizar o turno ----- */
         var basicDoneInfo = null; /* {team, total, time} da última finalização */
@@ -10663,6 +10892,7 @@
           basicDoFinish();
         }
         function basicDoFinish(){
+          basicForceFimCard = false;
           var dateStr = dateInput.value || todayStr();
           var team = teamSel.value || "";
           var total = fmt(calc().totalUps) + " UPS";
@@ -10705,7 +10935,93 @@
             } else if (tries >= 50){ clearInterval(timer); }
           }, 100);
         });
+        /* (V126) Item B: "Adicionar outro turno" depois de finalizar.
+           Traz o dia finalizado de volta para a tela (serviços e
+           quantidades, horários, extras, líder e autorizador — o mesmo
+           loadDayToScreen), limpa o marcador de dia fechado só para a
+           data+equipe da tela e abre o formulário de novo turno no
+           Passo 2, com o campo de entrada focado. NÃO é edição:
+           basicEdit não é tocado, então o botão do Passo 2 continua
+           sendo "Finalizar turno" (não "Salvar alterações") e o cartão
+           "Fim de turno" segue as regras normais (a flag só garante
+           que ele aparece mesmo se a saída ainda não chegou). */
+        function basicScreenLastEndTime(){
+          /* (V126) Item F: fim do último turno do dia na tela (HH:MM) —
+             maior fim entre o turno principal e os extras, com a regra de
+             noite da V116 (um turno 16:00–04:00 termina às "04:00").
+             "" quando o dia não tem horários. */
+          var dt = (dateInput && dateInput.value) || todayStr();
+          var ends = [];
+          var mainEnd = shiftEndIso(dt, $("fIn").value, $("fOut").value);
+          if (mainEnd) ends.push(mainEnd);
+          validExtraShifts(extraShifts).forEach(function(x){ var e = extraEndForLast(x, dt); if (e) ends.push(e); });
+          var best = "";
+          ends.forEach(function(e){ if (!best || e > best) best = e; });
+          return best ? best.slice(11, 16) : "";
+        }
+        function basicPrefillNewShift(){
+          /* (V126) Item F: a Entrada do novo turno já vem com o fim do
+             último turno do dia — o turno novo começa onde o anterior
+             terminou. Só preenche quando há um fim conhecido. */
+          var t = basicScreenLastEndTime();
+          if (!t) return;
+          var el = $("basicXsIn");
+          if (el){ el.value = t; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
+        }
+        function basicAddAnotherShift(){
+          var dateStr = (dateInput && dateInput.value) || todayStr();
+          var team = (teamSel && teamSel.value) || "";
+          if (!dateStr || !team){ toast("Escolha a equipe antes de adicionar outro turno."); return; }
+          var d = null;
+          for (var i = history.length - 1; i >= 0; i--){
+            if ((history[i].date || "") === dateStr && teamKey(history[i].team) === teamKey(team)){ d = history[i]; break; }
+          }
+          if (!d){ toast("Não há dia salvo para hoje e essa equipe."); return; }
+          loadDayToScreen(d, dateStr, false);
+          if (typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
+          if (closedDay === dateStr + "|" + teamKey(team)){
+            closedDay = ""; syncSeed();
+            if (typeof checkCloseReminder === "function") checkCloseReminder();
+          }
+          basicForceFimCard = true;
+          basicGoStep(2);
+          var card = $("basicFimCard"); if (card) card.hidden = false;
+          var f = $("basicNewShiftForm"); if (f) f.hidden = false;
+          basicPrefillNewShift(); /* (V126) Item F: Entrada já vem com o fim do turno anterior */
+          var first = $("basicXsIn"); if (first) first.focus();
+          toast("Dia de hoje de volta — preencha o novo turno.");
+        }
+        var basicDoneAddShiftBtn = $("basicDoneAddShift");
+        if (basicDoneAddShiftBtn) basicDoneAddShiftBtn.addEventListener("click", basicAddAnotherShift);
+        /* (V126) Item B2: trava de segurança — se o dia da tela
+           (data+equipe) já foi finalizado e existe no histórico, o
+           "Continuar" NÃO vai ao Passo 2 limpo (o autosave substituiria
+           o dia finalizado só com os lançamentos novos e apagaria os
+           serviços do primeiro turno). Pergunta com o modal de
+           confirmação e oferece o mesmo fluxo do item B ("Adicionar
+           outro turno"); Cancelar fica no Passo 1. Devolve true quando
+           mostrou o diálogo (o "Continuar" não prossegue). */
+        function basicClosedDayGate(){
+          if (typeof basicIsEditing === "function" && basicIsEditing()) return false;
+          var dateStr = (dateInput && dateInput.value) || "";
+          var team = (teamSel && teamSel.value) || "";
+          if (!dateStr || !team) return false;
+          if (closedDay !== dateStr + "|" + teamKey(team)) return false;
+          var d = null;
+          for (var i = history.length - 1; i >= 0; i--){
+            if ((history[i].date || "") === dateStr && teamKey(history[i].team) === teamKey(team)){ d = history[i]; break; }
+          }
+          if (!d) return false;
+          var n = 0, tot = 0;
+          (d.items || []).forEach(function(it){ n += (it.qty || 0); tot += (it.ups || 0); });
+          var label = String(d.date || "").split("-").reverse().join("/") + " · " + (d.team || team);
+          askConfirm("Dia já finalizado",
+            "O dia " + label + " já foi finalizado com " + n + (n === 1 ? " serviço" : " serviços") + " (" + fmt(tot) + " UPS). Para lançar mais serviços sem apagar os do primeiro turno, adicione um novo turno a esse dia.",
+            "＋ Adicionar outro turno", function(){ basicAddAnotherShift(); });
+          return true;
+        }
         function basicStartFreshDay(){
+          basicForceFimCard = false;
           /* Tela limpa de dia novo depois de finalizar: o mesmo
              esvaziamento do "Voltar para hoje" quando hoje não tem dia
              salvo — zera lançamentos, manobras, extras e ocorrência,
@@ -10885,9 +11201,10 @@
            básico grava no avançado (e a volta ao passo 1 / troca de modo
            copia de volta) — nada se duplica nem se apaga. Máscaras pt-BR,
            busca de equipe e cálculo de TAC são os do avançado
-           (installPtBrField, teamMatches, calc, tacViolationsFor); o
-           "Repetir o dia anterior" é o mesmo loadDayToScreen do botão
-           da aba Turno. */
+           (installPtBrField, teamMatches, calc, tacViolationsFor).
+           (V126) Item A: o botão "Repetir o dia anterior" saiu do básico;
+           no avançado (aba Turno) ele continua e usa o mesmo
+           loadDayToScreen do botão de lá. */
         var bTeamPick = $("bTeamPick"), bTeamList = $("bTeamList"), bTeamClear = $("bTeamPickClear"), bTeamHint = $("bTeamHint");
         var bDate = $("bDate"), bIn = $("bIn"), bOut = $("bOut"), bBreakIn = $("bBreakIn"), bBreakOut = $("bBreakOut");
         var bContinue = $("bContinue"), bMissingMsg = $("bMissingMsg"), bTacWarn = $("bTacWarn");
@@ -10974,6 +11291,7 @@
           if (bTeamPick) bTeamPick.blur();
           basicStep1UpdateTeamHint();
           basicStep1UpdateContinue();
+          basicStep1UpdateContinueCard(); /* (V126) Item F: os cartões seguem a equipe escolhida */
           basicStep1UpdateTacWarn();
           updateBasicAddTeamBtn();
         }
@@ -11129,21 +11447,9 @@
         if (bTeamClear){
           bTeamClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(""); if (bTeamPick){ bTeamPick.value = ""; bTeamPick.focus(); } renderBasicTeamDropdown(); bTeamList.hidden = false; basicStep1UpdateTeamHint(); basicStep1UpdateContinue(); updateBasicAddTeamBtn(); });
         }
-        /* (V124-3) "Repetir o dia anterior": o mesmo mecanismo do botão
-           da aba Turno (o dia mais recente POR DATA, com o fim dele
-           como "fim do último turno"). */
-        var bRepeatBtn = $("bRepeatDay");
-        if (bRepeatBtn) bRepeatBtn.addEventListener("click", function(){
-          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
-          var d = history[0];
-          history.forEach(function(x){ if ((x.date || "") > (d.date || "")) d = x; });
-          var unmatched = loadDayToScreen(d, todayStr(), true);
-          basicStep1SyncFromAdv();
-          var loadedUps = calc().totalUps;
-          toast("Dia anterior repetido (" + fmt(loadedUps) + " UPS). Ajuste os serviços no Passo 2 e salve o dia de hoje." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
-        });
         if (bContinue) bContinue.addEventListener("click", function(){
           if (!basicStep1Complete()){ basicStep1Blink(basicStep1FirstMissing()); return; }
+          if (basicClosedDayGate()) return; /* (V126) Item B2: dia fechado — pergunta antes de continuar */
           basicGoStep(2);
         });
 
