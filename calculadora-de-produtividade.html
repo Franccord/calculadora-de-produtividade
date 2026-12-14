@@ -137,11 +137,30 @@
       @media (max-width:620px){ .report-grid{ grid-template-columns:1fr 1fr; } }
 
       /* ---------- Navegação ---------- */
-      nav.tabs{ position:relative; z-index:5; display:flex; flex-wrap:wrap; gap:6px; margin:14px -14px 0; padding:10px 14px;
+      /* Abas em destaque: Turno e Calculadora ficam sempre visíveis, grandes.
+         As demais abas ficam escondidas atrás do botão "Mais abas", no mesmo
+         esquema do "Ver detalhes" do placar (V36). */
+      nav.tabs{ position:relative; z-index:5; display:flex; flex-direction:column; gap:6px; margin:14px -14px 0; padding:10px 14px;
         background:var(--bg); }
+      .tabs-primary{ display:flex; gap:6px; }
       .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
         border-radius:12px; padding:9px 8px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.2; text-align:center; cursor:pointer; min-height:48px; }
       .tab[aria-selected="true"]{ background:var(--sky-strong); color:#fff; border-color:var(--sky-strong); box-shadow:0 4px 14px rgba(56,189,248,.45); }
+      .tab-primary{ flex:1 1 0; min-height:60px; padding:13px 10px; font-size:1.02rem; border-width:2.5px; border-radius:14px;
+        box-shadow:0 2px 8px rgba(2,132,199,.14); }
+      .tab-primary[aria-selected="true"]{ box-shadow:0 6px 18px rgba(56,189,248,.5); }
+      .more-tabs-btn{ width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+        background:var(--surface); color:var(--sky-dark); border:2px solid var(--sky-border); border-radius:12px;
+        padding:10px 14px; font:inherit; font-weight:800; font-size:.92rem; line-height:1.2; cursor:pointer; min-height:48px; }
+      .more-tabs-btn:active{ transform:scale(.99); }
+      .more-tabs-btn .more-arrow{ font-size:.95rem; transition:transform .2s ease; }
+      .more-tabs-btn[aria-expanded="true"] .more-arrow{ transform:rotate(180deg); }
+      .more-tabs-btn.has-active{ background:var(--sky-soft); border-color:var(--sky-strong); }
+      .more-tabs-btn .more-active-dot{ display:none; width:9px; height:9px; border-radius:50%; background:var(--sky-strong); flex:0 0 auto; }
+      .more-tabs-btn.has-active .more-active-dot{ display:inline-block; }
+      .tabs-more{ display:flex; flex-wrap:wrap; gap:6px; }
+      .tabs-more[hidden]{ display:none !important; }
+      .tabs-more .tab{ flex:1 1 30%; font-size:.84rem; min-height:46px; }
 
       section.view{ display:none; margin-top:14px; }
       section.view.active{ display:block; }
@@ -419,6 +438,8 @@
         .score-side{ grid-template-columns:1fr 1fr; min-width:0; width:100%; max-width:none; }
         .score-big{ font-size:3rem; }
         .tab{ flex:1 1 30%; font-size:.82rem; padding:9px 4px; }
+        .tab-primary{ flex:1 1 0; font-size:1rem; padding:12px 6px; min-height:58px; }
+        .tabs-more .tab{ flex:1 1 30%; }
         .team-row{ grid-template-columns:1fr; }
         .team-row .btn{ width:100%; }
         .add-grid{ grid-template-columns:1fr; }
@@ -525,14 +546,19 @@
         <button type="button" class="theme-circle" id="themeToggle" aria-labelledby="themeBarLabel" aria-label="Cor do layout: azul celeste. Toque no círculo para trocar para verde e laranja." title="Toque para trocar a cor do layout"></button>
       </div>
 
-      <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
-        <button class="tab" role="tab" aria-selected="true" data-view="turno">Turno</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="ups">Tabela UPS</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="autorizador">Autorizador TAC</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="equipes">Equipes</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="hist">Histórico</button>
-        <button class="tab" role="tab" aria-selected="false" data-view="install">Instalar no Android</button>
+      <nav class="tabs" aria-label="Seções da calculadora">
+        <div class="tabs-primary" role="tablist" aria-label="Abas principais">
+          <button class="tab tab-primary" role="tab" aria-selected="true" data-view="turno">Turno</button>
+          <button class="tab tab-primary" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
+        </div>
+        <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
+        <div class="tabs-more" id="moreTabs" role="tablist" aria-label="Mais abas" hidden>
+          <button class="tab" role="tab" aria-selected="false" data-view="ups">Tabela UPS</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="autorizador">Autorizador TAC</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="equipes">Equipes</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="hist">Histórico</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="install">Instalar no Android</button>
+        </div>
       </nav>
 
       <!-- ============ TURNO ============ -->
@@ -628,13 +654,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v35.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v35.csv</code> — ou copiar o resumo. Versão atual: <strong>V35</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v36.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v36.csv</code> — ou copiar o resumo. Versão atual: <strong>V36</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V35)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V36)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V35)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V36)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -673,7 +699,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v35.pdf</code>.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v36.pdf</code>.</p>
         </div>
 
         <div class="card">
@@ -729,13 +755,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v35.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v35.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v35.csv</code>), sempre com a versão V35 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v36.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v36.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v36.csv</code>), sempre com a versão V36 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V35)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V35)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V36)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V36)</button>
           </div>
         </div>
       </section>
@@ -744,10 +770,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v35.html</code> — o nome do arquivo já traz a versão <strong>V35</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v35.csv</code> e <code class="file">historico-produtividade-v35.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v35.html (V35)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v36.html</code> — o nome do arquivo já traz a versão <strong>V36</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v36.csv</code> e <code class="file">historico-produtividade-v36.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v36.html (V36)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V35</b></div>
+            <div class="chip"><span>Versão</span><b>V36</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -769,7 +795,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v35.html (V35)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v36.html (V36)</button>
           </div>
         </div>
 
@@ -787,7 +813,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V35 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v35.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V36 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v36.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -804,7 +830,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V35)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V36)</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
       </div>
@@ -954,8 +980,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V35";
-        var APP_VERSION_FILE = "v35";
+        var APP_VERSION = "V36";
+        var APP_VERSION_FILE = "v36";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1756,7 +1782,33 @@
         });
 
         /* ---------- abas ---------- */
+        /* Turno e Calculadora em destaque, sempre visíveis. As outras abas
+           (Tabela UPS, Autorizador TAC, Equipes, Histórico e Instalar) ficam
+           escondidas atrás do botão "Mais abas", igual ao "Ver detalhes" do
+           placar: toca para abrir, toca de novo para esconder (V36). */
         var tabs = document.querySelectorAll(".tab");
+        var moreTabsBtn = $("moreTabsToggle");
+        var moreTabsBox = $("moreTabs");
+        var MORE_VIEWS = ["ups", "autorizador", "equipes", "hist", "install"];
+        function setMoreTabs(open){
+          if (!moreTabsBtn || !moreTabsBox) return;
+          moreTabsBox.hidden = !open;
+          moreTabsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        function syncMoreTabsBtn(){
+          if (!moreTabsBtn) return;
+          var activeTab = document.querySelector('.tab[aria-selected="true"]');
+          var isMore = !!(activeTab && MORE_VIEWS.indexOf(activeTab.getAttribute("data-view")) > -1);
+          moreTabsBtn.classList.toggle("has-active", isMore);
+          /* Se a aba ativa é uma das escondidas, "Mais abas" abre junto
+             para a pessoa ver qual aba está selecionada. */
+          if (isMore) setMoreTabs(true);
+        }
+        if (moreTabsBtn && moreTabsBox){
+          moreTabsBtn.addEventListener("click", function(){
+            setMoreTabs(moreTabsBox.hidden);
+          });
+        }
         tabs.forEach(function(tab){
           tab.addEventListener("click", function(){
             /* Troca de aba sem rolar a página: guarda a posição atual da tela
@@ -1766,6 +1818,7 @@
             tab.setAttribute("aria-selected","true");
             document.querySelectorAll("section.view").forEach(function(v){ v.classList.remove("active"); });
             $("view-"+tab.getAttribute("data-view")).classList.add("active");
+            syncMoreTabsBtn();
             window.scrollTo(0, keepY);
           });
         });
@@ -1827,7 +1880,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V35)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V36)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
