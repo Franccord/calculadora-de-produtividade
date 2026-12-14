@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v150-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v151-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1524,9 +1524,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v150-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v150-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v150-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v151-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v151-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v151-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2262,6 +2262,14 @@
          cartoes encontrados ficam logo abaixo da contagem, como na
          previa aprovada (antes ficavam telas abaixo, fora da vista). */
       #histCalWrap[hidden], #monthSummary[hidden], #histSummary[hidden]{ display:none; }
+      /* (V151) Buscas das Tabelas: durante a busca, os blocos entre
+         o campo e a lista somem e o resultado aparece logo abaixo
+         do campo, com a contagem (mesmo padrao da busca do
+         Historico). Limpar a busca traz tudo de volta. */
+      #upsMoreWrap[hidden], #catCard[hidden], #upsAddGrid[hidden],
+      #authAddRow[hidden], #teamAddGrid[hidden]{ display:none; }
+      .tab-search-count{ margin:0 0 10px; font-size:13px; line-height:1.35;
+        color:var(--muted); font-weight:700; }
       .hist-search-row{ display:flex; gap:6px; align-items:stretch; margin:10px 0 6px; }
       .hist-search-row input{ flex:1 1 auto; min-width:0; min-height:44px; box-sizing:border-box;
         border:2px solid var(--sky-border); border-radius:12px; background:var(--surface);
@@ -2648,8 +2656,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v150-ask-overlay" hidden>
-          <div class="v150-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v151-ask-overlay" hidden>
+          <div class="v151-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2667,7 +2675,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v150-ask-btns">
+            <div class="v151-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2968,7 +2976,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V150</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V151</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3056,7 +3064,8 @@
           <div class="search-row">
             <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
           </div>
-          <div class="more-wrap">
+          <p class="tab-search-count" id="upsSearchCount" aria-live="polite" hidden></p>
+          <div class="more-wrap" id="upsMoreWrap">
             <button class="btn more-toggle" type="button" data-menu="upsMore" aria-expanded="false" aria-controls="upsMore">Mais ações ⋯</button>
             <div class="more-menu" id="upsMore" hidden>
               <div class="danger-zone" style="margin-top:0">
@@ -3074,7 +3083,7 @@
               <button class="btn teal" id="addCat" type="button">Adicionar categoria</button>
             </div>
           </div>
-          <div class="add-grid">
+          <div class="add-grid" id="upsAddGrid">
             <label><span>Nome do novo serviço</span><input type="text" id="newServiceName" placeholder="Ex.: Nome do serviço" aria-label="Nome do novo serviço" /></label>
             <label><span>UPS</span><input type="number" id="newServiceUps" step="0.01" min="0" inputmode="decimal" placeholder="Ex.: 2,5" aria-label="UPS do novo serviço" /></label>
             <label><span>Categoria</span><select id="newServiceCat" aria-label="Categoria do novo serviço"></select></label>
@@ -3089,7 +3098,8 @@
           <div class="card-body" hidden>
           <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, Remover para excluir ou adicione um novo no início da lista.</p>
           <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
-          <div class="search-row add-row">
+          <p class="tab-search-count" id="authSearchCount" aria-live="polite" hidden></p>
+          <div class="search-row add-row" id="authAddRow">
             <input type="text" id="newAuthName" placeholder="Nome do novo autorizador…" aria-label="Nome do novo autorizador" />
             <button class="btn teal" id="addAuth" type="button">Adicionar autorizador</button>
           </div>
@@ -3104,7 +3114,7 @@
           <div class="search-row">
             <input type="search" id="teamSearch" placeholder="Buscar equipe ou líder… (ex.: PA-PAP)" aria-label="Buscar equipe" />
           </div>
-          <div class="add-grid">
+          <div class="add-grid" id="teamAddGrid">
             <label><span>Novo prefixo</span><input type="text" id="newTeamPrefix" placeholder="Ex.: PA-XXX-E200M" aria-label="Prefixo da nova equipe" /></label>
             <label><span>Líder (opcional)</span><input type="text" id="newTeamLeader" placeholder="Nome do líder" aria-label="Líder da nova equipe" /></label>
             <button class="btn teal" id="addTeam" type="button">Adicionar equipe</button>
@@ -3244,7 +3254,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V150</b></div>
+            <div class="chip"><span>Versão</span><b>V151</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3424,7 +3434,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V150 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v150.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V151 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v151.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3662,8 +3672,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V150";
-        var APP_VERSION_FILE = "v150";
+        var APP_VERSION = "V151";
+        var APP_VERSION_FILE = "v151";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3696,7 +3706,20 @@
         })();
         var storedCat = {};
         (storedArray("services") || []).forEach(function(s){ if (s && s.name && typeof s.cat === "string" && s.cat) storedCat[s.name] = s.cat; });
-        var services = seed.services.map(function(s){
+        /* (V151) Lista gravada no aparelho e a base dos servicos:
+           servico adicionado nao some e removido nao volta ao
+           fechar/abrir. Sem lista gravada, vale o seed do arquivo. */
+        var storedServices = storedArray("services");
+        var serviceSeed = seed.services;
+        if (storedServices){
+          var seenSvc = {};
+          serviceSeed = storedServices.filter(function(s){
+            if (!s || typeof s.name !== "string" || !s.name.trim()) return false;
+            if (seenSvc[s.name]) return false;
+            seenSvc[s.name] = true; return true;
+          });
+        }
+        var services = serviceSeed.map(function(s){
           var ups = (s.name in storedUps && isFinite(storedUps[s.name]) && storedUps[s.name] >= 0) ? storedUps[s.name] : s.ups;
           var cat = (s.name in storedCat) ? storedCat[s.name] : ((typeof s.cat === "string" && s.cat) ? s.cat : null);
           return { name:s.name, ups:ups, tabelaUps:s.tabelaUps, cat:cat,
@@ -4616,11 +4639,19 @@
         var authList = $("authList");
         function renderAuthList(){
           if (!viewRendered.tabelas) return;
+          /* (V151) Buscando: a linha de adicionar some e o resultado
+             (com contagem) fica logo abaixo do campo; limpar volta. */
+          var aqEl=$("authSearchTab"); var aq=aqEl?searchNorm(aqEl.value):"";
+          var authAddRowEl=$("authAddRow");
+          if (authAddRowEl) authAddRowEl.hidden = !!aq && authorizers.length > 0;
+          var authCountEl=$("authSearchCount");
+          if (authCountEl) authCountEl.hidden = !aq;
           authList.innerHTML = "";
           if (!authorizers.length){
+            if (authCountEl && aq) authCountEl.textContent = "0 autorizadores encontrados";
             emptyPara(authList, "Nenhum autorizador cadastrado. Adicione um nome no campo abaixo para voltar a usar a lista."); return;
           }
-          var aqEl=$("authSearchTab"); var aq=aqEl?searchNorm(aqEl.value):""; var shownAuth=0;
+          var shownAuth=0;
           authorizers.forEach(function(a, i){
             if(aq && searchNorm(a).indexOf(aq)===-1) return; shownAuth++;
             var row=document.createElement("div"); row.className="auth-row";
@@ -4648,6 +4679,7 @@
             row.appendChild(inp); row.appendChild(rm);
             authList.appendChild(row);
           });
+          if (authCountEl && aq) authCountEl.textContent = shownAuth + (shownAuth === 1 ? " autorizador encontrado" : " autorizadores encontrados");
           if(aq && !shownAuth) emptyPara(authList, "Nenhum autorizador encontrado para essa busca.");
         }
         var authSearchTabEl=$("authSearchTab"); if(authSearchTabEl) authSearchTabEl.addEventListener("input", renderAuthList);
@@ -4785,6 +4817,11 @@
         function renderTeamList(){
           if (!viewRendered.tabelas) return;
           var q = searchNorm($("teamSearch").value);
+          /* (V151) Buscando: o formulario de nova equipe some e o
+             resultado fica logo abaixo do campo (a contagem que ja
+             existia vira "N equipes encontradas"); limpar volta. */
+          var teamAddGridEl = $("teamAddGrid");
+          if (teamAddGridEl) teamAddGridEl.hidden = !!q && teams.length > 0;
           teamList.innerHTML = "";
           $("teamCount").textContent = teams.length + (teams.length===1 ? " equipe cadastrada" : " equipes cadastradas") + " · toque nos campos para editar";
           var shown = 0;
@@ -4827,6 +4864,7 @@
             row.appendChild(labP); row.appendChild(labL); row.appendChild(rm);
             teamList.appendChild(row);
           });
+          if (q) $("teamCount").textContent = shown + (shown === 1 ? " equipe encontrada" : " equipes encontradas");
           if (!shown){
             emptyPara(teamList, teams.length ? "Nenhuma equipe encontrada para essa busca." : "Nenhuma equipe cadastrada. Adicione uma equipe nos campos abaixo.");
           }
@@ -6782,6 +6820,15 @@
         function renderUps(){
           if (!viewRendered.tabelas) return;
           var q = searchNorm($("upsSearch").value);
+          /* (V151) Buscando: "Mais acoes", Categorias e o formulario
+             de novo servico somem e o resultado (com contagem) fica
+             logo abaixo do campo; limpar a busca traz tudo de volta. */
+          var upsFiltering = !!q && services.length > 0;
+          ["upsMoreWrap", "catCard", "upsAddGrid"].forEach(function(id){
+            var el = $(id); if (el) el.hidden = upsFiltering;
+          });
+          var upsCountEl = $("upsSearchCount");
+          if (upsCountEl) upsCountEl.hidden = !q;
           upsList.innerHTML = "";
           var shown = 0;
           services.forEach(function(s, i){
@@ -6863,6 +6910,7 @@
             row.appendChild(left); row.appendChild(edit);
             upsList.appendChild(row);
           });
+          if (upsCountEl && q) upsCountEl.textContent = shown + (shown === 1 ? " serviço encontrado" : " serviços encontrados");
           if (q && !shown){
             emptyPara(upsList, "Nenhum serviço encontrado para essa busca.");
           }
