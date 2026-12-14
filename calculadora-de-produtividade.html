@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v147-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v148-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1130,9 +1130,6 @@
       .basic-launched-foot-line{ margin:0 0 10px; color:var(--ink); font-weight:700; }
       .basic-launched-foot-line b{ color:#15803d; }
       .basic-launched-foot-remain{ color:#b45309; font-weight:800; }
-      .basic-launched-done{ width:100%; min-height:54px; border:0; border-radius:14px;
-        background:#16a34a; color:#fff; font:inherit; font-size:1.1rem;
-        font-weight:800; cursor:pointer; }
       html.basic-big-font .basic-launched-title{ font-size:1.45rem; }
       html.basic-big-font .basic-launched-summary,
       html.basic-big-font .basic-launched-foot-line{ font-size:1.05rem; }
@@ -1189,6 +1186,76 @@
       html.basic-big-font .basic-score-meta-line .basic-score-time{ font-size:.88rem; }
       html.basic-big-font .basic-score-meta-line .basic-remain{ font-size:.92rem; }
       html.basic-big-font .basic-launched-toggle{ font-size:1rem; }
+      /* (V148) Item 1: cabecalho do basico sem sobreposicao. Com a
+         letra grande no celular dele, o icone do calendario ficava
+         em cima da palavra "Calculadora" do subtitulo. O texto do
+         cabecalho agora encolhe (min-width:0 + reticencias) e as
+         acoes ficam no tamanho delas: nada se sobrepoe em nenhum
+         tamanho de letra, no Passo 1 e no Passo 2. Titulo e
+         subtitulo em px fixo, do tamanho da previa aprovada. */
+      .basic-top{ gap:6px; }
+      .basic-head-text{ flex:1 1 auto; min-width:0; }
+      body.basic-mode .basic-top .basic-title{ font-size:23px; line-height:1.15;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      body.basic-mode .basic-top .basic-step-label{ display:block; font-size:11.5px;
+        line-height:1.25; white-space:nowrap; overflow:hidden;
+        text-overflow:ellipsis; }
+      .basic-top-actions{ flex:0 0 auto; gap:6px; }
+      .basic-top .basic-cal-btn, .basic-top .basic-aa-btn{ width:40px; height:40px;
+        min-width:40px; min-height:40px; }
+      body.basic-mode .basic-top .basic-mode-btn{ font-size:13px; padding:8px 10px;
+        min-height:40px; }
+      /* (V148) Item 3: placar do Passo 2 do tamanho da previa
+         aprovada, alinhado. Os textos do placar ficam em px fixo:
+         nao crescem junto com a letra grande (no celular dele o
+         placar ficou enorme e o "Hoje" desalinhado do "Ontem").
+         "Ontem" pequeno a esquerda e "Hoje" em destaque no canto
+         superior direito, os dois na mesma linha base; porcentagem
+         no canto superior direito da barrinha; "Servicos lancados
+         (N)" so texto com setinha. Sobra espaco para enxergar a
+         pesquisa e os primeiros servicos por baixo, como na previa. */
+      #basicStep2 .basic-score-top{ align-items:baseline; }
+      #basicStep2 #basicScore .basic-yesterday-row,
+      #basicStep2 #basicScore .basic-yesterday-row b{ font-size:13.5px; line-height:1.25; }
+      #basicStep2 .basic-score-today-label{ font-size:15px; line-height:1.2; }
+      #basicStep2 .basic-score-today b{ font-size:27px; line-height:1.1; }
+      #basicStep2 .basic-score-today .basic-today-diff{ font-size:14px; }
+      #basicStep2 .basic-score-meta-line,
+      #basicStep2 .basic-score-meta-line .basic-score-line,
+      #basicStep2 .basic-score-meta-line .basic-score-time{ font-size:13.5px; }
+      #basicStep2 .basic-score-meta-line .basic-remain,
+      #basicStep2 .basic-score-meta-line .basic-remain.meta-done{ font-size:14px; }
+      #basicStep2 .basic-score-saved{ font-size:12px; }
+      #basicStep2 .basic-score-pct{ font-size:13px; }
+      #basicStep2 .basic-shifts{ font-size:13px; }
+      #basicStep2 .basic-launched-toggle{ font-size:15px; }
+      /* (V148) Item 2: rodape da tela cheia sem o botao "Pronto"
+         (volta so pela seta no topo); linha do total enxuta, em px
+         fixo, sem ocupar espaco a toa. */
+      .basic-launched-foot{ padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+      #basicLaunchedScreen .basic-launched-foot-line{ margin:0; font-size:15px; line-height:1.3; }
+      /* (V148) Item 4: textos do "Ver detalhes" do placar do avancado
+         no mesmo espirito do item 3: px fixo, compactos, alinhados e
+         legiveis mesmo com a letra grande, combinando com o placar
+         compacto do basico. Nenhuma informacao sai: TAC liquido,
+         servicos lancados, lista de executados e total do dia. */
+      .score .score-details-btn{ margin-top:10px; min-height:42px;
+        padding:9px 12px; font-size:14px; }
+      .score .score-details{ margin-top:10px; }
+      .score .score-details-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:8px 18px; align-items:start; }
+      .score .score-details-grid .k{ font-size:11.5px; letter-spacing:.08em;
+        line-height:1.3; }
+      .score .score-details-grid .v{ font-size:17px; line-height:1.2; }
+      .score .score-exec{ margin-top:10px; padding-top:10px; }
+      .score .score-exec-title{ font-size:11.5px; letter-spacing:.1em; }
+      .score .score-exec-empty{ font-size:13px; }
+      .score .score-exec-row{ gap:10px; padding:5px 0; }
+      .score .score-exec-name{ font-size:13.5px; line-height:1.3; }
+      .score .score-exec-name small{ font-size:12px; line-height:1.3; }
+      .score .score-exec-ups{ flex:0 0 auto; font-size:13.5px; line-height:1.3; }
+      .score .score-exec-total{ align-items:baseline; gap:10px; margin-top:6px;
+        padding-top:7px; font-size:14px; line-height:1.3; }
       /* (Frente D, itens 10 e 15) Linhas pequenas do placar do Passo 2:
          "Hoje x ontem" e "✓ Salvo às HH:MM" — sem cartão novo. */
       .basic-score-line{ margin-top:4px; color:var(--muted); font-weight:700; font-size:.95rem; }
@@ -1411,9 +1478,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v147-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v147-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v147-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v148-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v148-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v148-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1468,7 +1535,6 @@
         body.basic-mode .basic-launched-summary b, body.basic-mode .basic-launched-preview-ups,
         body.basic-mode .basic-launched-foot-line b{ color:#4ade80; }
         body.basic-mode .basic-launched-foot-remain{ color:#fbbf24; }
-        body.basic-mode .basic-launched-done{ background:#22c55e; color:#052e12; }
         body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
         body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
         body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
@@ -1560,7 +1626,6 @@
       html[data-basic-theme="escuro"] body.basic-mode .basic-launched-preview-ups,
       html[data-basic-theme="escuro"] body.basic-mode .basic-launched-foot-line b{ color:#4ade80; }
       html[data-basic-theme="escuro"] body.basic-mode .basic-launched-foot-remain{ color:#fbbf24; }
-      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-done{ background:#22c55e; color:#052e12; }
       html[data-basic-theme="escuro"] body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
       html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
       html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
@@ -1586,7 +1651,6 @@
       html[data-basic-theme="claro"] body.basic-mode .basic-launched-preview-ups,
       html[data-basic-theme="claro"] body.basic-mode .basic-launched-foot-line b{ color:#15803d; }
       html[data-basic-theme="claro"] body.basic-mode .basic-launched-foot-remain{ color:#b45309; }
-      html[data-basic-theme="claro"] body.basic-mode .basic-launched-done{ background:#16a34a; color:#fff; }
       html[data-basic-theme="claro"] body.basic-mode .basic-sum-row b.meta-done{ color:#16a34a; }
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-warn{ color:var(--warn); }
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-ok{ color:#16a34a; }
@@ -2409,8 +2473,8 @@
           </div>
           <!-- (V147) Item 2: tela cheia "Servicos lancados" — cada linha
                e a mesma linha empilhada do item 1, com -/quantidade/+ e
-               teclado grande; zerar tira da lista com Desfazer. Voltar
-               ou Pronto retorna ao Passo 2 no mesmo ponto. -->
+               teclado grande; zerar tira da lista com Desfazer. A
+               seta de voltar retorna ao Passo 2 no mesmo ponto. -->
           <div class="basic-launched-screen" id="basicLaunchedScreen" role="dialog" aria-modal="true" aria-labelledby="basicLaunchedTitle" hidden>
             <div class="basic-launched-head">
               <div class="basic-launched-head-row">
@@ -2428,7 +2492,6 @@
             <div class="basic-launched-foot">
               <div class="basic-launched-foot-inner">
                 <p class="basic-launched-foot-line" id="basicLaunchedFootLine"></p>
-                <button type="button" class="basic-launched-done" id="basicLaunchedDone">Pronto</button>
               </div>
             </div>
           </div>
@@ -2525,8 +2588,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v147-ask-overlay" hidden>
-          <div class="v147-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v148-ask-overlay" hidden>
+          <div class="v148-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2544,7 +2607,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v147-ask-btns">
+            <div class="v148-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2840,7 +2903,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V147</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V148</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3116,7 +3179,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V147</b></div>
+            <div class="chip"><span>Versão</span><b>V148</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3296,7 +3359,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V147 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v147.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V148 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v148.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3534,8 +3597,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V147";
-        var APP_VERSION_FILE = "v147";
+        var APP_VERSION = "V148";
+        var APP_VERSION_FILE = "v148";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -12998,8 +13061,6 @@
         if (basicLaunchedToggleEl) basicLaunchedToggleEl.addEventListener("click", basicLaunchedOpen);
         var basicLaunchedBackEl = $("basicLaunchedBack");
         if (basicLaunchedBackEl) basicLaunchedBackEl.addEventListener("click", basicLaunchedClose);
-        var basicLaunchedDoneEl = $("basicLaunchedDone");
-        if (basicLaunchedDoneEl) basicLaunchedDoneEl.addEventListener("click", basicLaunchedClose);
         document.addEventListener("keydown", function(e){
           if (e.key === "Escape" && basicLaunchedScreenOpen && !basicKeypadOpen) basicLaunchedClose();
         });
