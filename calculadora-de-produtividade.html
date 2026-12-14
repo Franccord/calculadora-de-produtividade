@@ -63,8 +63,6 @@
       .swatch{ width:20px; height:20px; min-width:20px; border-radius:50%; border:2px solid rgba(0,0,0,.18); }
       .swatch-azul{ background:linear-gradient(135deg,#38bdf8 50%,#082f49 50%); }
       .swatch-original{ background:linear-gradient(135deg,#e4570b 50%,#14231d 50%); }
-      .keep-visible-opt{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:.88rem; cursor:pointer; }
-      .keep-visible-opt input{ width:22px; height:22px; min-height:22px; }
       html{ -webkit-text-size-adjust:100%; }
       body{ margin:0; background:var(--bg); color:var(--ink);
         font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size:16px; line-height:1.45; }
@@ -73,7 +71,6 @@
       .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
 
       /* ---------- Placar ---------- */
-      .score.keep-visible{ position:sticky; top:8px; }
       .score{ position:relative; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
       .score-top{ display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between; }
       .score-label{ font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--score-muted); }
@@ -233,14 +230,16 @@
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
       /* ---------- Botão flutuante de UPS (estilo AssistiveTouch do iPhone) ---------- */
-      /* Sempre visível, começa no topo direito; ao soltar, gruda na
-         borda mais próxima. Um toque volta ao placar do dia. */
+      /* Sempre visível, começa no topo direito e pode ser arrastado para
+         qualquer área da tela: fica exatamente onde a pessoa soltar.
+         A transparência muda em ciclo a cada toque (ver o script). */
       .ups-fab{ position:fixed; top:calc(12px + env(safe-area-inset-top)); right:12px; z-index:60;
         display:flex; flex-direction:column; align-items:center; justify-content:center;
         width:86px; height:86px; min-width:86px; min-height:86px; padding:8px 6px; border-radius:50%;
         border:2px solid var(--sky); background:var(--score-bg); color:var(--score-ink);
         font:inherit; cursor:grab; box-shadow:0 10px 26px rgba(2,32,54,.42);
-        touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+        touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+        transition:opacity .25s ease; }
       .ups-fab:active{ cursor:grabbing; }
       .ups-fab.dragging{ box-shadow:0 16px 34px rgba(2,32,54,.5); }
       .ups-fab-label{ font-size:.6rem; font-weight:800; letter-spacing:.16em; color:var(--score-muted); line-height:1.1; }
@@ -356,7 +355,6 @@
           <button type="button" class="theme-opt" id="themeAzul" aria-pressed="true"><span class="swatch swatch-azul" aria-hidden="true"></span>Azul celeste · atual</button>
           <button type="button" class="theme-opt" id="themeOriginal" aria-pressed="false"><span class="swatch swatch-original" aria-hidden="true"></span>Verde e laranja · anterior</button>
         </div>
-        <label class="keep-visible-opt"><input type="checkbox" id="keepVisible" /> Manter tela e UPS sempre visíveis</label>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
@@ -448,7 +446,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V21</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V22</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -564,7 +562,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados para baixar são: <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V21</b></div>
+            <div class="chip"><span>Versão</span><b>V22</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -604,12 +602,12 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V21 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V22 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
-    <!-- Botão flutuante de UPS: sempre visível e arrastável; ao soltar gruda
-         na borda mais próxima e um toque volta ao placar do dia -->
-    <button type="button" class="ups-fab" id="upsFab" aria-label="UPS do dia. Arraste para mover; ao soltar ele gruda na borda mais próxima. Toque para voltar ao placar do dia.">
+    <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
+         cada toque volta ao início e alterna a transparência em ciclo -->
+    <button type="button" class="ups-fab" id="upsFab" aria-label="UPS do dia. Arraste para mover para qualquer área da tela; toque para voltar ao início e alternar a transparência.">
       <span class="ups-fab-label">UPS DO DIA</span>
       <span class="ups-fab-value" id="upsFabValue">0,00</span>
       <span class="ups-fab-meta" id="upsFabMeta">0,0% da meta</span>
@@ -758,7 +756,7 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V21";
+        var APP_VERSION = "V22";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -1354,19 +1352,22 @@
 
         /* ---------- tabela UPS editável ---------- */
         var upsList = $("upsList");
-        /* Posição do botão flutuante e opção de tela sempre visível:
-           ficam guardadas junto do restante do estado. */
+        /* Posição e transparência do botão flutuante de UPS: ficam guardadas
+           junto do restante do estado, para o botão voltar exatamente onde a
+           pessoa deixou (e com a mesma transparência) ao reabrir. */
         var fabState = (function(){
           var src = (stored && stored.fab) || (seed && seed.fab) || null;
-          var st = { x:null, y:null };
-          if (src && typeof src.x === "number" && typeof src.y === "number"){ st.x = src.x; st.y = src.y; }
+          var st = { x:null, y:null, op:0 };
+          if (src){
+            if (typeof src.x === "number" && typeof src.y === "number"){ st.x = src.x; st.y = src.y; }
+            if (src.op === 1 || src.op === 2) st.op = src.op;
+          }
           return st;
         })();
-        var keepVisibleState = !!((stored && stored.keepVisible) || (seed && seed.keepVisible));
         function syncSeed(){
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
-                       fab: { x: fabState.x, y: fabState.y }, keepVisible: keepVisibleState,
+                       fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        theme: document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul" };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
           /* Gravação automática de verdade: toda edição (UPS, equipes,
@@ -1716,33 +1717,21 @@
 
         var scoreEl = document.querySelector(".score");
 
-        /* Opção de manter tela e UPS sempre visíveis: placar fixo no topo
-           e tela acesa. Começa desmarcada; a escolha fica guardada. */
-        var keepVisibleBox = $("keepVisible"), wakeLock = null;
-        function applyKeepVisible(save){
-          keepVisibleState = !!(keepVisibleBox && keepVisibleBox.checked);
-          if (scoreEl) scoreEl.classList.toggle("keep-visible", keepVisibleState);
-          if (keepVisibleState && navigator.wakeLock)
-            navigator.wakeLock.request("screen").then(function(l){ wakeLock = l; }).catch(function(){});
-          if (!keepVisibleState && wakeLock){ wakeLock.release().catch(function(){}); wakeLock = null; }
-          if (save) syncSeed();
-        }
-        if (keepVisibleBox){
-          keepVisibleBox.checked = keepVisibleState;
-          applyKeepVisible(false);
-          keepVisibleBox.addEventListener("change", function(){ applyKeepVisible(true); });
-        }
-        document.addEventListener("visibilitychange", function(){
-          if (keepVisibleState && document.visibilityState === "visible") applyKeepVisible(false);
-        });
-
         /* ---------- Botão flutuante de UPS (arrastável, estilo AssistiveTouch) ---------- */
-        /* Sempre visível sobre qualquer aba, começa no topo direito. Ao
-           soltar, gruda na borda mais próxima, com a posição guardada.
-           Um toque sem arrastar rola de volta ao placar do dia. */
+        /* Fica sempre visível sobre qualquer aba, começa no topo direito e a
+           pessoa arrasta para qualquer área da tela: ao soltar, ele fica
+           exatamente onde foi solto, sem grudar nas bordas, e a posição fica
+           guardada para voltar igual ao reabrir a calculadora.
+           Um toque sem arrastar volta ao início da página (placar do dia) e
+           avança o ciclo de transparência do botão:
+           1º toque → 50% transparente (opacidade 0,5) · 2º toque → menos
+           transparente, 25% transparente (opacidade 0,75) · 3º toque →
+           transparência normal (opacidade 1,0), e o ciclo recomeça. */
         var upsFab = $("upsFab");
         if (upsFab){
+          var FAB_OPACITY = [1, 0.5, 0.75];
           var fabDrag = null;
+          function fabApplyOpacity(){ upsFab.style.opacity = String(FAB_OPACITY[fabState.op] || 1); }
           function fabClamp(x, y){
             var w = upsFab.offsetWidth, h = upsFab.offsetHeight, m = 8;
             return { x: Math.max(m, Math.min(x, window.innerWidth - w - m)),
@@ -1754,7 +1743,9 @@
             fabState.x = p.x; fabState.y = p.y;
             if (save) syncSeed();
           }
+          /* Restaura a posição e a transparência guardadas da última vez. */
           if (typeof fabState.x === "number" && typeof fabState.y === "number") fabPlace(fabState.x, fabState.y, false);
+          fabApplyOpacity();
           upsFab.addEventListener("pointerdown", function(e){
             var r = upsFab.getBoundingClientRect();
             fabDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
@@ -1772,11 +1763,14 @@
             var wasDrag = fabDrag.moved; fabDrag = null;
             upsFab.classList.remove("dragging");
             if (wasDrag){
-              /* Ao soltar, gruda na borda mais próxima (esquerda ou direita). */
+              /* Fica exatamente onde a pessoa soltou, em qualquer área da tela. */
               var r = upsFab.getBoundingClientRect();
-              var snapX = (r.left + r.width/2 < window.innerWidth/2) ? 8 : window.innerWidth - r.width - 8;
-              fabPlace(snapX, r.top, true);
+              fabPlace(r.left, r.top, true);
             } else {
+              /* Toque: volta ao início e avança o ciclo de transparência. */
+              fabState.op = (fabState.op + 1) % FAB_OPACITY.length;
+              fabApplyOpacity();
+              syncSeed();
               if (scoreEl) scoreEl.scrollIntoView({ behavior: "smooth", block: "start" });
               else window.scrollTo({ top: 0, behavior: "smooth" });
             }
