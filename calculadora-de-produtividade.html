@@ -101,6 +101,7 @@
       .confirm-modal[hidden], #confirmAlt[hidden], #basicReopenBtn[hidden], html[data-mode="avancado"] #basicView,
       html[data-mode="basico"] .wrap > .score, html[data-mode="basico"] .wrap > .theme-bar,
       html[data-mode="basico"] .wrap > nav.tabs, html[data-mode="basico"] .wrap > #closeReminder,
+      html[data-mode="basico"] .wrap > #updateNag, html[data-mode="basico"] .wrap > #backupNag,
       html[data-mode="basico"] .wrap > section.view, html[data-mode="basico"] .wrap > footer,
       html[data-mode="basico"] #upsFab, html[data-mode="basico"] #dayBar, .basic-step[hidden],
       .basic-score-line[hidden], .basic-edit-banner[hidden], .bcal-pick[hidden],
@@ -140,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v159-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v160-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -717,8 +718,10 @@
       .chart-scroll .chart-svg{ min-width:0; max-width:100%; }
       .rel-group-title{ font-size:1.15rem; font-weight:800; color:var(--ink); margin:22px 2px 10px; }
       .rel-group-title:first-of-type, .basic-step{ margin-top:16px; }
-      .fp-chart{ margin:0 0 14px; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--surface); overflow-x:auto; }
-      .fp-chart .chart-svg{ min-width:520px; }
+      .fp-chart{ margin:0 0 14px; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--surface); overflow-x:visible; }
+      /* (V160) Grafico da previa inteiro na tela, sem largura
+         minima cortando a direita (mesmo conserto da V158). */
+      .fp-chart .chart-svg{ min-width:0; max-width:100%; }
       .day-actions-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
       .day-actions-row .btn, #servicesCard .search-row .btn{ flex:1 1 140px; }
       .month-rank-head b::first-letter{ text-transform:uppercase; }
@@ -763,8 +766,11 @@
       .restore-ico{ font-size:1.15em; line-height:1; }
 
       /* ---------- Autorizadores e equipes ---------- */
-      .auth-row{ display:grid; grid-template-columns:1fr auto; gap:8px 12px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center; }
+      .auth-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center; }
       .auth-row input, .team-row input{ font-weight:600; }
+      /* (V160) Nome inteiro na linha com letra grande (cortava
+         "Sebastiao Olivei"): fonte menor so nesta tabela. */
+      .auth-row input{ min-width:0; width:100%; box-sizing:border-box; font-size:12.5px; padding:8px 8px; }
       .team-row{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); align-items:end; }
       .btn.danger{ color:var(--warn); }
       /* (V95) Formulários de adicionar das Tabelas alinhados como os
@@ -876,10 +882,15 @@
         max-width:794px; margin:0 auto 12px; background:var(--surface); color:var(--ink); border-radius:12px; padding:10px 12px; box-shadow:0 8px 26px rgba(0,0,0,.35); }
       .pdf-toolbar b{ font-size:.95rem; }
       .pdf-toolbar small{ display:block; color:var(--muted); font-weight:600; }
-      .pdf-options{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:10px; }
-      .pdf-options label{ font-weight:800; font-size:.9rem; color:var(--ink); }
-      .pdf-options select{ flex:1 1 270px; width:auto; min-width:0; font-weight:700; }
-      .pdf-options small{ flex:1 1 100%; }
+      /* (V160) A caixa de opcoes da previa cabe na tela com letra
+         grande: sem min-width:0, o minimo do item flex era o texto
+         longo da opcao do select e vazava a direita. */
+      .pdf-toolbar > div{ min-width:0; max-width:100%; }
+      .pdf-toolbar .actions{ max-width:100%; }
+      .pdf-options{ flex:1 1 100%; display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:10px; min-width:0; max-width:100%; }
+      .pdf-options label{ font-weight:800; font-size:.9rem; color:var(--ink); min-width:0; }
+      .pdf-options select{ flex:1 1 270px; width:auto; min-width:0; max-width:100%; font-weight:700; }
+      .pdf-options small{ flex:1 1 100%; min-width:0; overflow-wrap:anywhere; }
             .a4-sheet{ background:#ffffff; color:#16222b; width:min(794px,100%); margin:0 auto; box-shadow:0 14px 44px rgba(0,0,0,.45);
         font-family:"Archivo", system-ui, sans-serif; padding:0 0 34px; }
       .rc-head{ background:#082f49; color:#f0f9ff; text-align:center; padding:22px 30px 18px; }
@@ -1536,9 +1547,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v159-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v159-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v159-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v160-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v160-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v160-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1863,6 +1874,10 @@
          largura fluida). */
       html.basic-big-font body:not(.basic-mode):not(.field-mode) .day-bar-in{ flex-wrap:wrap; }
       html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-value{ font-size:20.8px; }
+      /* (V160) Rotulo e meta do flutuante em px fixo com letra
+         grande, para "UPS DO DIA" caber inteiro no circulo. */
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-label{ font-size:10px; letter-spacing:0; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-meta{ font-size:10px; white-space:nowrap; }
       /* ---------- (V125-16) Modo basico em todas as telas ----------
          Hoje o basico foi feito e testado so para o celular (390px, uma
          coluna). Em telas maiores ele aproveita a largura, espelhando
@@ -2001,6 +2016,11 @@
       /* (V158) Item 9: aviso de nova versao na mesma faixa ambar
          do lembrete de backup; so o Baixar e verde. */
       .update-nag .update-go{ background:#16a34a; border-color:#15803d; color:#ffffff; }
+      /* (V160) "Nova versao: V161" numa linha so, como no celular
+         dele; com letra grande quebrava em duas linhas. */
+      .update-nag .nag-text{ flex:1 1 auto; white-space:nowrap; }
+      html.basic-big-font .update-nag{ font-size:13px; }
+      html.basic-big-font .update-nag .update-go{ font-size:13px; padding:8px 14px; }
       .update-nag .update-close{ width:42px; min-width:42px; padding:8px 0; flex:0 0 42px; }
       .basic-edit-banner, .edit-banner{ gap:6px 8px; padding:8px 10px; margin-bottom:10px; font-size:14px; }
       .basic-edit-back, .edit-banner .btn{ min-height:42px; padding:8px 12px; font-size:14px; }
@@ -2009,6 +2029,9 @@
       #basicStep1 .basic-continue{ display:contents; }
       #basicStep1 .basic-continue[hidden]{ display:none !important; }
       #basicStep1 .basic-continue .basic-btn{ flex:1 1 0; width:auto; min-width:0; min-height:48px; margin-top:0; padding:8px 4px; font-size:13px; line-height:1.15; white-space:nowrap; }
+      /* (V160) Com letra grande o texto cortava ("...pare");
+         fonte um pouco menor so nesses botoes, texto inteiro. */
+
       #basicStep1 .basic-card{ padding:12px; margin-bottom:10px; }
       #basicStep1 .basic-field{ margin-bottom:8px; }
       #basicStep1 .basic-field:last-child{ margin-bottom:0; }
@@ -2155,6 +2178,12 @@
         grid-column:2; grid-row:1; }
       #view-turno .leader-add-row .combo-list{
         grid-column:1 / -1; grid-row:2; }
+      /* (V160) A lupa e o x comiam o espaco do nome ("Alvaro
+         Junio" sem o r); sem a lupa nesta caixa e com o x menor,
+         o nome cabe inteiro, igual a caixa do lider. */
+      #view-turno .leader-add-row .search-field{ gap:4px; padding:0 6px; }
+      #view-turno .leader-add-row .search-field .lens{ display:none; }
+      #view-turno .leader-add-row .combo-clear{ width:30px; height:30px; min-height:30px; }
       #view-turno .times-title{ margin:10px 0 6px; font-size:12px; }
       #view-turno .time-grid{ gap:8px; }
       #view-turno .time-card{ border-top-width:4px; padding:8px; }
@@ -2249,7 +2278,7 @@
       html.basic-big-font .basic-mode-btn{ font-size:13.5px; }
       html.basic-big-font .close-reminder{ font-size:14px; }
       html.basic-big-font .close-reminder .btn{ font-size:13.5px; }
-      html.basic-big-font #basicStep1 .basic-continue .basic-btn{ min-height:50px; font-size:13.5px; }
+      html.basic-big-font #basicStep1 .basic-continue .basic-btn{ min-height:50px; font-size:12px; padding:8px 2px; }
       html.basic-big-font #basicStep1 .basic-field-label{ font-size:12.5px; }
       html.basic-big-font #basicStep1 .search-field input,
       html.basic-big-font #basicStep1 .basic-field > input[type="text"],
@@ -2434,6 +2463,9 @@
       .close-reminder > span, .backup-nag .nag-text{
         flex:1 1 170px; min-width:0; white-space:normal;
         overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+      /* (V160) Excecao da faixinha de nova versao: texto curto,
+         numa linha so. */
+      .update-nag .nag-text{ flex:1 1 auto; white-space:nowrap; overflow:visible; }
       .close-reminder .btn{ flex:1 1 auto; min-width:0; white-space:normal; }
       .backup-nag .nag-close{ flex:0 0 42px; }
       .edit-banner > span, .basic-edit-banner > span{
@@ -2441,7 +2473,12 @@
       .basic-tac-warn, .basic-missing, .tac-warn{ overflow-wrap:anywhere; }
       .toast{ overflow-wrap:anywhere; }
       #undoToast > span, .basic-undo-bar > span{
-        flex:1 1 0; min-width:0; overflow-wrap:anywhere; }
+        flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+      /* (V160) O aviso Desfazer colapsava numa coluna estreita
+         (195px, texto silaba a silaba) porque a caixa nao tinha
+         largura; agora ocupa a largura da tela, como a barrinha
+         do basico. */
+      #undoToast{ width:min(92vw, 480px); box-sizing:border-box; text-align:left; }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -2754,8 +2791,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v159-ask-overlay" hidden>
-          <div class="v159-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v160-ask-overlay" hidden>
+          <div class="v160-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2773,7 +2810,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v159-ask-btns">
+            <div class="v160-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2804,6 +2841,15 @@
              NÃO foi criada — o botão canônico de "Salvar alterações" é o
              primário do Passo 2 (#basicFinishBtn, Frente C), que chama
              basicMode.saveEdits() quando basicMode.isEditing(). -->
+      </div>
+      <!-- (V158) Item 9: aviso de nova versao pelo GitHub (mesma faixa
+           do basico). (V160) No topo do avancado, antes do placar,
+           igual a previa aprovada; no basico esta faixa some e vale
+           a do Passo 1, para nao duplicar. -->
+      <div id="updateNag" class="close-reminder backup-nag update-nag" hidden>
+        <span class="nag-text" id="updateNagText"></span>
+        <button class="btn primary update-go" id="updateNagGo" type="button">Baixar</button>
+        <button class="btn nag-close update-close" id="updateNagClose" type="button" aria-label="Fechar o aviso de nova versão">✕</button>
       </div>
       <!-- Placar do dia -->
       <div class="score" aria-live="polite">
@@ -2885,12 +2931,6 @@
       <!-- (V107) Lembrete para fechar o dia: aparece no topo, em qualquer
            aba, depois do horário escolhido, se o dia tem lançamento e
            ainda não foi fechado com Salvar dia. -->
-      <!-- (V158) Item 9: aviso de nova versao pelo GitHub (mesma faixa do basico). -->
-      <div id="updateNag" class="close-reminder backup-nag update-nag" hidden>
-        <span class="nag-text" id="updateNagText"></span>
-        <button class="btn primary update-go" id="updateNagGo" type="button">Baixar</button>
-        <button class="btn nag-close update-close" id="updateNagClose" type="button" aria-label="Fechar o aviso de nova versão">✕</button>
-      </div>
       <div id="closeReminder" class="close-reminder" hidden>
         <span>⚠️ <b>Falta fechar o dia</b></span>
         <button class="btn primary" id="closeReminderGo" type="button">Salvar dia e backup</button>
@@ -3089,7 +3129,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V159</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V160</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3368,7 +3408,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V159</b></div>
+            <div class="chip"><span>Versão</span><b>V160</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3548,7 +3588,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V159 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v159.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V160 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v160.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3786,8 +3826,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V159";
-        var APP_VERSION_FILE = "v159";
+        var APP_VERSION = "V160";
+        var APP_VERSION_FILE = "v160";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7027,6 +7067,18 @@
           } catch(e){ if (timer) clearTimeout(timer); }
         }
         setTimeout(checkForUpdate, 600);
+        /* (V160) Lista de sugestoes (equipe/autorizador) nao passa
+           do rodape: ao abrir, a altura maxima vira o espaco que
+           resta abaixo dela na tela (rola por dentro, como antes). */
+        function fitComboLists(){
+          document.querySelectorAll(".combo-list:not([hidden])").forEach(function(el){
+            var top = el.getBoundingClientRect().top;
+            var room = window.innerHeight - top - 12;
+            el.style.maxHeight = Math.max(120, Math.min(264, room)) + "px";
+          });
+        }
+        document.addEventListener("input", function(){ requestAnimationFrame(fitComboLists); }, true);
+        document.addEventListener("focusin", function(){ requestAnimationFrame(fitComboLists); }, true);
         /* (V52-4) Estado vazio com atalho: sem nenhum dia salvo, o
            gráfico, o relatório mensal e o histórico mostram a explicação
            e um botão que leva direto à Calculadora para salvar o
@@ -7204,11 +7256,17 @@
             catRow.appendChild(catLab); catRow.appendChild(buildCatSelect(s));
             left.appendChild(catRow);
             var edit = document.createElement("div"); edit.className="ups-edit";
-            var inp = document.createElement("input"); inp.type="number"; inp.step="0.01"; inp.min="0"; inp.inputMode="decimal";
-            inp.value = s.ups; inp.setAttribute("aria-label","UPS de " + s.name);
+            var inp = document.createElement("input"); inp.type="text"; inp.inputMode="decimal";
+            /* (V160) Mostra o valor como no resto do programa
+               (2 casas, virgula: "16,85"); antes saia o numero cru
+               com muitas casas e cortava no meio do digito. O valor
+               exato guardado nao muda: so muda se a pessoa editar
+               e confirmar outro numero. */
+            inp.value = fmt(s.ups); inp.title = "Valor exato: " + s.ups + " UPS";
+            inp.setAttribute("aria-label","UPS de " + s.name);
             inp.addEventListener("change", function(){
               var v = parseFloat(String(inp.value).replace(",","."));
-              if (isNaN(v) || v<0){ inp.value = s.ups; return; }
+              if (isNaN(v) || v<0){ inp.value = fmt(s.ups); return; }
               s.ups = v; syncSeed(); renderAll(); renderUps(); scheduleAutoSaveDay(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
             });
             var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
@@ -8771,7 +8829,9 @@
           var rows = [
             /* (V158) Item 7: acentos tambem no PDF (a fonte
                WinAnsi tem) — sem copias sem acento. */
-            { label:"Data", value: (d.date || "—") + (d.weekday ? " · " + d.weekday : "") },
+            /* (V160) Data em DD/MM/AAAA, igual a tela e ao copiar
+               resumo (antes saia AAAA-MM-DD no comprovante). */
+            { label:"Data", value: (d.date ? brDate(d.date) : "—") + (d.weekday ? " · " + d.weekday : "") },
             { label:"Equipe", value: d.team || "— não selecionada —" },
             { label:"Líder da equipe", value: d.leader || "—" },
             { label:"Autorizador TAC", value: d.auth || "—" },
@@ -8857,8 +8917,8 @@
         function buildPdfPreview(r){
           r = r || receiptData();
           var d = r.d, c = r.c;
-          /* Data exatamente como lançada na aba Turno, sem reformatar. */
-          var dateTxt = d.date || "—";
+          /* (V160) Data em DD/MM/AAAA no cabecalho do comprovante. */
+          var dateTxt = d.date ? brDate(d.date) : "—";
           var secs = dayReportSections(r);
           var metaDone = secs.meta.done;
           var metaLine = secs.meta.line;
@@ -9138,7 +9198,7 @@
           var secs = dayReportSections(r);
           var metaDone = secs.meta.done;
           var metaLine = secs.meta.line;
-          var dateTxt = d.date || "—";
+          var dateTxt = d.date ? brDate(d.date) : "—"; /* (V160) */
           var teamName = d.team || "— não selecionada —";
           var headDay = d.date ? ("Dia: " + (d.weekday ? d.weekday + " · " : "") + dateTxt +
             ((d.inTime || d.outTime) ? " · " + (d.inTime || "—") + " às " + (d.outTime || "—") : "")) : "Dia: data não informada";
@@ -9339,7 +9399,7 @@
           var fileName = dayImageName(d);
           function openDayImagePreviewModal(blob){
             openImagePreview({ title: "Prévia — Imagem do relatório do dia", sub: "Confira a imagem do relatório abaixo. Salve o PNG ou envie por WhatsApp.", fileName: fileName, blob: blob, alt: "Imagem do relatório do dia",
-              shareText: "Relatório do dia — " + (d.date || "") + " · " + teamName + " · " + fmtTot(c.totalUps) + " UPS (" + fmt(c.dispMetaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS). Imagem: " + fileName + ".", savedMsg: "Imagem do relatório do dia salva: " + fileName + ". É só anexar no WhatsApp." });
+              shareText: "Relatório do dia — " + (d.date ? brDate(d.date) : "") + " · " + teamName + " · " + fmtTot(c.totalUps) + " UPS (" + fmt(c.dispMetaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS). Imagem: " + fileName + ".", savedMsg: "Imagem do relatório do dia salva: " + fileName + ". É só anexar no WhatsApp." });
           }
           if (canvas.toBlob){
             canvas.toBlob(function(blob){
@@ -9483,8 +9543,8 @@
             y -= 14;
           }
           var d = r.d, c = r.c;
-          /* Data exatamente como lançada na aba Turno, sem reformatar. */
-          var dateTxt = d.date || "-";
+          /* (V160) Data em DD/MM/AAAA no cabecalho do PDF. */
+          var dateTxt = d.date ? brDate(d.date) : "-";
           var secs = dayReportSections(r);
           var metaDone = secs.meta.done;
           /* Página 1: cabeçalho do comprovante — equipe como cadastrada e
@@ -12181,17 +12241,17 @@
           }
           var h = "";
           if (parsed.ups){
-            h += "<strong>Tabela UPS:</strong> " + pv.ups.update.length + (pv.ups.update.length === 1 ? " linha para atualizar" : " linhas para atualizar") + " · " + (pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) + " linhas ignoradas (" + pv.ups.dup.length + " duplicadas, " + pv.ups.invalid.length + " inválidas, " + pv.ups.same.length + " sem mudança).";
+            h += "<strong>Tabela UPS:</strong> " + pv.ups.update.length + (pv.ups.update.length === 1 ? " linha para atualizar" : " linhas para atualizar") + " · " + (pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) + ((pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) === 1 ? " linha ignorada (" : " linhas ignoradas (") + pv.ups.dup.length + (pv.ups.dup.length === 1 ? " duplicada, " : " duplicadas, ") + pv.ups.invalid.length + (pv.ups.invalid.length === 1 ? " inválida, " : " inválidas, ") + pv.ups.same.length + " sem mudança)."; /* (V160) plural */
             h += tablesIgnoredExamples(pv.ups.dup.concat(pv.ups.invalid));
           }
           if (parsed.teams){
             if (h) h += "<br>";
-            h += "<strong>Equipes:</strong> " + pv.teams.add.length + (pv.teams.add.length === 1 ? " equipe nova para entrar" : " equipes novas para entrar") + " · " + (pv.teams.dup.length + pv.teams.invalid.length) + " linhas ignoradas (" + pv.teams.dup.length + " duplicadas, " + pv.teams.invalid.length + " inválidas).";
+            h += "<strong>Equipes:</strong> " + pv.teams.add.length + (pv.teams.add.length === 1 ? " equipe nova para entrar" : " equipes novas para entrar") + " · " + (pv.teams.dup.length + pv.teams.invalid.length) + ((pv.teams.dup.length + pv.teams.invalid.length) === 1 ? " linha ignorada (" : " linhas ignoradas (") + pv.teams.dup.length + (pv.teams.dup.length === 1 ? " duplicada, " : " duplicadas, ") + pv.teams.invalid.length + (pv.teams.invalid.length === 1 ? " inválida)." : " inválidas)."); /* (V160) plural */
             h += tablesIgnoredExamples(pv.teams.dup.concat(pv.teams.invalid));
           }
           if (parsed.auth){
             if (h) h += "<br>";
-            h += "<strong>Autorizadores:</strong> " + pv.auth.add.length + (pv.auth.add.length === 1 ? " autorizador novo para entrar" : " autorizadores novos para entrar") + " · " + (pv.auth.dup.length + pv.auth.invalid.length) + " linhas ignoradas (" + pv.auth.dup.length + " duplicados, " + pv.auth.invalid.length + " inválidos).";
+            h += "<strong>Autorizadores:</strong> " + pv.auth.add.length + (pv.auth.add.length === 1 ? " autorizador novo para entrar" : " autorizadores novos para entrar") + " · " + (pv.auth.dup.length + pv.auth.invalid.length) + ((pv.auth.dup.length + pv.auth.invalid.length) === 1 ? " linha ignorada (" : " linhas ignoradas (") + pv.auth.dup.length + (pv.auth.dup.length === 1 ? " duplicado, " : " duplicados, ") + pv.auth.invalid.length + (pv.auth.invalid.length === 1 ? " inválido)." : " inválidos)."); /* (V160) plural */
             h += tablesIgnoredExamples(pv.auth.dup.concat(pv.auth.invalid));
           }
           if (pv.unknown.length){
