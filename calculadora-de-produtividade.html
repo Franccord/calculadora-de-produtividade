@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v136-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v137-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1272,9 +1272,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v136-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v136-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v136-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v137-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v137-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v137-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1913,8 +1913,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v136-ask-overlay" hidden>
-          <div class="v136-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v137-ask-overlay" hidden>
+          <div class="v137-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1932,7 +1932,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v136-ask-btns">
+            <div class="v137-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2212,7 +2212,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V136</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V137</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2289,6 +2289,9 @@
               <label class="check-line"><input type="checkbox" id="useShiftEndReminder" /> Usar o fim do turno como lembrete</label>
               <p class="sub" id="shiftEndHint" hidden></p>
               <label class="check-line"><input type="checkbox" id="showTacInReport" /> Mostrar violações de TAC no relatório do dia</label>
+              <!-- (V137) Item 1: arredondar o total de UPS do dia — marcada de fábrica. -->
+              <label class="check-line"><input type="checkbox" id="roundUpsTotal" checked /> Arredondar o total de UPS do dia</label>
+              <p class="sub">Com a opção ligada, os totais aparecem sem casas decimais (9,81 vira 10 UPS). Os valores por serviço e os dados salvos continuam exatos.</p>
               <p class="goal-edit-now" id="goalNow">Meta em uso hoje: 42 UPS.</p>
             </div>
           </div>
@@ -2478,7 +2481,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V136</b></div>
+            <div class="chip"><span>Versão</span><b>V137</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2639,11 +2642,11 @@
         <div class="card">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V136 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v136.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V137 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v137.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2842,7 +2845,11 @@
            padrão. Há uma meta geral editável e, se quiser, uma meta
            diferente por equipe — a da equipe vale mais que a geral.
            Tudo fica guardado junto do restante do banco (syncSeed). */
-        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false };
+        /* (V137) Item 1: arredondar o total de UPS do dia — ligada de
+           fábrica (o usuário pediu "já iniciar marcada"). Só muda a
+           exibição dos totais; os valores por serviço e os dados
+           salvos continuam exatos. */
+        var goalSettings = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, roundUps: true };
         (function loadGoals(){
           /* Neste ponto do script o "stored" ainda não foi lido, então a
              leitura do armazenamento é feita aqui direto; o seed do arquivo
@@ -2856,6 +2863,8 @@
           if (typeof src.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.closeReminderTime)) goalSettings.closeReminderTime = src.closeReminderTime;
           if (typeof src.useShiftEndReminder === "boolean") goalSettings.useShiftEndReminder = src.useShiftEndReminder;
           if (typeof src.showTacInReport === "boolean") goalSettings.showTacInReport = src.showTacInReport;
+          /* (V137) Item 1: a opção viaja no backup/restauração. */
+          if (typeof src.roundUps === "boolean") goalSettings.roundUps = src.roundUps;
           if (src.byTeam && typeof src.byTeam === "object"){
             Object.keys(src.byTeam).forEach(function(k){
               var v = Number(src.byTeam[k]);
@@ -2871,8 +2880,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V136";
-        var APP_VERSION_FILE = "v136";
+        var APP_VERSION = "V137";
+        var APP_VERSION_FILE = "v137";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2960,6 +2969,14 @@
 
         var $ = function(id){ return document.getElementById(id); };
         function fmt(n, d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:(d==null?2:d), maximumFractionDigits:(d==null?2:d)}); }
+        /* (V137) Item 1: arredondar o total de UPS do dia (só exibição).
+           Ligado: inteiro, normal (0,5 ou mais sobe) — 9,81 vira 10,
+           4,50 vira 5. Desligado: o valor exato, como antes. fmtTot é
+           o fmt dos TOTAIS; os valores por serviço, o CSV, o backup e
+           os dados salvos continuam usando fmt. */
+        function roundUpsOn(){ return !!goalSettings.roundUps; }
+        function dispUps(n){ return roundUpsOn() ? Math.round(n || 0) : (n || 0); }
+        function fmtTot(n){ return roundUpsOn() ? Math.round(n || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) : fmt(n); }
         function fmtMin(min){
           min = Math.round(min);
           if (min < 60) return min + " min";
@@ -4652,7 +4669,7 @@
           return parts.join(",") + "|" + maneuvers.join(",") + "|" +
             $("fIn").value + "|" + $("fOut").value + "|" + $("fBreakIn").value + "|" + $("fBreakOut").value + "|" + JSON.stringify(validExtraShifts(extraShifts)) + "|" +
             $("fLastEnd").value + "|" + dateInput.value + "|" + teamSel.value + "|" +
-            goalSettings.general + "|" + JSON.stringify(goalSettings.byTeam);
+            goalSettings.general + "|" + JSON.stringify(goalSettings.byTeam) + "|" + (goalSettings.roundUps ? "1" : "0"); /* (V137) Item 1: trocar a opção invalida o cache do calc() */
         }
         function calc(){
           var key = calcKey();
@@ -4693,7 +4710,9 @@
                    intraAllKnown:tacParts.intraAllKnown, intraSegCount:tacParts.intraSegCount,
                    heStartAbs:tacParts.heStartAbs, heEndAbs:tacParts.heEndAbs, retIso:tacParts.retIso, nightOut:nightOut,
                    inMin:tacParts.inMin, outMin:tacParts.outMin, breakInMin:tacParts.breakInMin, breakOutMin:tacParts.breakOutMin, overnight:tacParts.overnight, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
-                   metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps };
+                   metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps,
+                   /* (V137) Item 1: campos de exibição — a % da meta usa o total arredondado. */
+                   dispUps: dispUps(totalUps), dispMetaPct: dispUps(totalUps)/goal*100, dispMetaRemaining: goal - dispUps(totalUps), dispMetaDone: dispUps(totalUps) >= goal };
         }
         /* ---------- (V110) Tipos de Violação de TAC ----------
            Regras (jornada padrão de 8h, confirmada pelo usuário):
@@ -5012,7 +5031,9 @@
         });
         function renderTotals(){
           var c = calc();
-          $("totalUps").textContent = fmt(c.totalUps);
+          /* (V137) Item 1: o placar mostra o total arredondado; a % da
+             meta usa o total arredondado. */
+          $("totalUps").textContent = fmtTot(c.totalUps);
           $("totalMin").textContent = fmtMin(c.totalMin);
           $("tacMin").textContent = c.tac ? fmtMin(c.tac) : "0 min";
           $("totalQty").textContent = c.totalQty;
@@ -5025,15 +5046,15 @@
           fillTacVioList($("tacVioList"), tacViolationsFor(c));
           updateTacOccWarn(c);
           updateNoAuthWarn();
-          var metaPct = c.metaPct;
-          var metaDone = c.totalUps >= c.metaUps;
+          var metaPct = c.dispMetaPct;
+          var metaDone = c.dispMetaDone;
           /* (V52-4/8) Linha única do placar: a % da meta vem no elemento
              metaPct e aqui fica só o complemento — "faltam X UPS para a
              meta de N UPS" (ou "meta atingida"). */
           /* (V123) Placar: junto do que falta em UPS, o tempo de
              producao equivalente (1 UPS = 10 min). So quando falta
              algo; com a meta batida, continua "meta atingida". */
-          var metaDetailTxt = metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS para a meta de " + fmtGoal(c.metaUps) + " UPS · ≈ " + fmtMin(c.metaRemaining * MIN_POR_UPS) + " de produção";
+          var metaDetailTxt = metaDone ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS para a meta de " + fmtGoal(c.metaUps) + " UPS · ≈ " + fmtMin(c.dispMetaRemaining * MIN_POR_UPS) + " de produção";
           var goalK = $("metaGoalK"); if (goalK) goalK.textContent = "% da meta · " + fmtGoal(c.metaUps) + " UPS";
           var goalName = $("metaGoalName"); if (goalName) goalName.textContent = "Meta UPS " + fmtGoal(c.metaUps);
           var goalHead = $("upsMetaGoalLabel"); if (goalHead) goalHead.textContent = "Meta do dia · " + fmtGoal(c.metaUps) + " UPS" + (teamSel.value && teamOwnGoal(teamSel.value) > 0 ? " (desta equipe)" : " (geral)");
@@ -5047,9 +5068,9 @@
           var upsBar = $("upsMetaBar"); if (upsBar) upsBar.style.width = Math.min(100, metaPct) + "%";
           var upsWrap = $("upsMetaBarWrap"); if (upsWrap) upsWrap.classList.toggle("meta-done", metaDone);
           var upsPct = $("upsMetaPct"); if (upsPct) upsPct.textContent = fmt(metaPct,1) + "% realizado";
-          var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS · ≈ " + fmtMin(c.metaRemaining * MIN_POR_UPS) + " de produção");
+          var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmtTot(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS · ≈ " + fmtMin(c.dispMetaRemaining * MIN_POR_UPS) + " de produção");
           /* Botão flutuante de UPS: mesmo total do placar, sempre visível. */
-          var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmt(c.totalUps);
+          var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmtTot(c.totalUps);
           var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.textContent = fmt(metaPct,1) + "% da meta";
           var fabEl = $("upsFab"); if (fabEl) fabEl.classList.toggle("meta-done", metaDone);
           renderRanking(c);
@@ -5108,10 +5129,10 @@
           $("repDate").textContent = dtTxt;
           var inV = $("fIn").value || "—", outV = $("fOut").value || "—";
           $("repShift").textContent = inV + "–" + outV + " · TAC " + fmtMin(c.tac);
-          $("repTotalUps").textContent = fmt(c.totalUps) + " UPS";
+          $("repTotalUps").textContent = fmtTot(c.totalUps) + " UPS";
           $("repTotalMin").textContent = fmtMin(c.totalMin);
           $("repQty").textContent = c.totalQty;
-          $("repMeta").textContent = fmt(c.metaPct,1) + "% realizado" + (c.totalUps >= c.metaUps ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          $("repMeta").textContent = fmt(c.dispMetaPct,1) + "% realizado" + (c.dispMetaDone ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS");
           var repMetaLbl = $("repMetaLabel"); if (repMetaLbl) repMetaLbl.textContent = "Meta UPS " + fmtGoal(c.metaUps);
           var repTacBox = $("repTacVioBox");
           if (repTacBox) repTacBox.hidden = !goalSettings.showTacInReport;
@@ -5175,7 +5196,7 @@
               }
               if (execTotalRow){
                 execTotalRow.hidden = false;
-                $("scoreExecTotalVal").textContent = fmt(c.totalUps) + " UPS · " + fmt(c.metaPct,1) + "% da meta";
+                $("scoreExecTotalVal").textContent = fmtTot(c.totalUps) + " UPS · " + fmt(c.dispMetaPct,1) + "% da meta";
               }
             }
           }
@@ -5432,7 +5453,7 @@
             if (!n){ hs.textContent = "Nenhum dia salvo ainda. Feche um dia na aba Calculadora para começar o banco de dados."; }
             else {
               var tot = history.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
-              hs.textContent = "Total guardado: " + n + (n===1 ? " dia" : " dias") + " · " + fmt(tot) + " UPS somadas no histórico.";
+              hs.textContent = "Total guardado: " + n + (n===1 ? " dia" : " dias") + " · " + fmtTot(tot) + " UPS somadas no histórico.";
             }
           }
         }
@@ -6109,7 +6130,7 @@
               var mb = document.createElement("div"); mb.className = "month-box";
               var h = document.createElement("h3"); h.textContent = "Total de " + label; mb.appendChild(h);
               var nums = document.createElement("div"); nums.className = "month-nums";
-              [["Total do mês", fmt(tot) + " UPS"], ["Dias salvos", String(dayCount)], ["Média por dia", fmt(tot / dayCount) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
+              [["Total do mês", fmtTot(tot) + " UPS"], ["Dias salvos", String(dayCount)], ["Média por dia", fmtTot(tot / dayCount) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
                 var chip = document.createElement("div"); chip.className = "chip";
                 var sp = document.createElement("span"); sp.textContent = pair[0];
                 var b = document.createElement("b"); b.className = "mono"; b.textContent = pair[1];
@@ -6130,7 +6151,7 @@
             var dayNums = document.createElement("div");
             dayNums.style.cssText = "font-weight:700;margin-top:2px";
             var dGoal = (d.goal > 0) ? d.goal : META_UPS;
-            dayNums.textContent = fmt(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(d.totalUps/dGoal*100,1) + "% da meta de " + fmtGoal(dGoal) + " UPS" + " · " + (d.totalQty || 0) + " serviços";
+            dayNums.textContent = fmtTot(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(dispUps(d.totalUps)/dGoal*100,1) + "% da meta de " + fmtGoal(dGoal) + " UPS" + " · " + (d.totalQty || 0) + " serviços";
             left.appendChild(dayNums);
             if (tacViolationsFromDay(d).some(function(v){ return v.status === "bad"; })){
               var tacBadge = document.createElement("div"); tacBadge.className = "hist-tac-badge";
@@ -6142,7 +6163,7 @@
               contBadge.textContent = "↪ TAC continuado em outro turno";
               left.appendChild(contBadge);
             }
-            var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmt(d.totalUps) + " UPS";
+            var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmtTot(d.totalUps) + " UPS";
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             /* (V69) Histórico só com os dias salvos: cada dia traz os três
@@ -6426,7 +6447,7 @@
               /* Meta batida: o total do dia alcança a meta guardada nele
                  (ou a meta geral 42 quando o dia não guardou meta). */
               var g = (d.goal > 0) ? d.goal : META_UPS;
-              if ((d.totalUps || 0) >= g) goalMet[dt] = true;
+              if (dispUps(d.totalUps || 0) >= g) goalMet[dt] = true;
             }
           });
           grid.innerHTML = "";
@@ -6448,10 +6469,10 @@
             var dtTxt = key.split("-").reverse().join("/");
             if (tot > 0){
               cell.classList.add("has");
-              var sm = document.createElement("small"); sm.textContent = fmt(tot); cell.appendChild(sm);
+              var sm = document.createElement("small"); sm.textContent = fmtTot(tot); cell.appendChild(sm);
               if (tacWarn[key]){ var wn = document.createElement("span"); wn.className = prefix + "-warn"; wn.textContent = "⚠"; wn.setAttribute("aria-hidden", "true"); cell.appendChild(wn); }
               if (showGoal && goalMet[key]){ var ok = document.createElement("span"); ok.className = prefix + "-ok"; ok.textContent = "✓"; ok.setAttribute("aria-hidden", "true"); cell.appendChild(ok); }
-              cell.setAttribute("aria-label", "Dia " + dtTxt + ": " + fmt(tot) + " UPS" + (tacWarn[key] ? " com violação de TAC" : "") + (showGoal && goalMet[key] ? " com meta batida" : "") + (showGoal ? ". Toque para escolher editar ou ver o relatório." : ". Toque para ir até o dia no histórico."));
+              cell.setAttribute("aria-label", "Dia " + dtTxt + ": " + fmtTot(tot) + " UPS" + (tacWarn[key] ? " com violação de TAC" : "") + (showGoal && goalMet[key] ? " com meta batida" : "") + (showGoal ? ". Toque para escolher editar ou ver o relatório." : ". Toque para ir até o dia no histórico."));
               (function(k){ cell.addEventListener("click", function(){ onPick(k); }); })(key);
             } else {
               cell.disabled = true;
@@ -6685,17 +6706,17 @@
             var allUps = true;
             sec.shifts.forEach(function(s){ if (s.ups == null) allUps = false; });
             if (allSvc && allUps){
-              sec.shifts.forEach(function(s){ parts.push(s.label + " " + fmt(s.ups) + " UPS"); });
+              sec.shifts.forEach(function(s){ parts.push(s.label + " " + fmtTot(s.ups) + " UPS"); });
             }
-            if (sec.manUps > 0) parts.push("Planos de manobra " + fmt(sec.manUps) + " UPS");
+            if (sec.manUps > 0) parts.push("Planos de manobra " + fmtTot(sec.manUps) + " UPS");
             if (parts.length) lines.push("Turnos do dia: " + parts.join(" · "));
           }
           lines.push("");
-          lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
+          lines.push("TOTAL DO DIA: " + fmtTot(d.totalUps) + " UPS");
           lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
           var sumGoal = (d.goal > 0) ? d.goal : currentGoal();
-          lines.push("Meta UPS " + fmtGoal(sumGoal) + ": " + fmt(d.totalUps) + " de " + fmtGoal(sumGoal) + " UPS · " + fmt(d.totalUps/sumGoal*100,1) + "% realizado" +
-            (d.totalUps >= sumGoal ? " · Meta atingida" : " · Faltam " + fmt(sumGoal - d.totalUps) + " UPS"));
+          lines.push("Meta UPS " + fmtGoal(sumGoal) + ": " + fmtTot(d.totalUps) + " de " + fmtGoal(sumGoal) + " UPS · " + fmt(dispUps(d.totalUps)/sumGoal*100,1) + "% realizado" +
+            (dispUps(d.totalUps) >= sumGoal ? " · Meta atingida" : " · Faltam " + fmt(sumGoal - dispUps(d.totalUps)) + " UPS"));
           if (d.items.length || d.manMin>0){
             lines.push("");
             lines.push("Serviços:");
@@ -6842,14 +6863,16 @@
               return { label: s.label, hours: shiftHoursText(s), ups: upsList[i], extra: !!s.extra };
             }) };
         }
+        /* (V137) Item 1: a meta usa o total arredondado (realizado, % e
+           o que falta) — vale igual na prévia, na imagem e no PDF. */
         function dayMetaSection(r){
-          var c = r.c, done = c.totalUps >= c.metaUps;
+          var c = r.c, done = c.dispMetaDone;
           return { kind:"meta", title:"Meta UPS " + fmtGoal(c.metaUps), done: done,
-            line: fmt(c.metaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS · " + (done ? "meta atingida" : "faltam " + fmt(c.metaRemaining) + " UPS"),
-            linePdf: fmt(c.metaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS - " + (done ? "meta atingida" : "faltam " + fmt(c.metaRemaining) + " UPS"),
-            realizado: fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS",
-            pctLine: fmt(c.metaPct, 1) + "%" + (done ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS"),
-            pctLinePdf: fmt(c.metaPct, 1) + "%" + (done ? " - meta atingida" : " - faltam " + fmt(c.metaRemaining) + " UPS") };
+            line: fmt(c.dispMetaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS · " + (done ? "meta atingida" : "faltam " + fmt(c.dispMetaRemaining) + " UPS"),
+            linePdf: fmt(c.dispMetaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS - " + (done ? "meta atingida" : "faltam " + fmt(c.dispMetaRemaining) + " UPS"),
+            realizado: fmtTot(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS",
+            pctLine: fmt(c.dispMetaPct, 1) + "%" + (done ? " · meta atingida" : " · faltam " + fmt(c.dispMetaRemaining) + " UPS"),
+            pctLinePdf: fmt(c.dispMetaPct, 1) + "%" + (done ? " - meta atingida" : " - faltam " + fmt(c.dispMetaRemaining) + " UPS") };
         }
         function dayReportSections(r){
           var dados = { kind:"dados", title:"Dados do dia", rows: dayDataRows(r) };
@@ -6913,7 +6936,7 @@
             '<div class="rc-body">' +
             '<div class="rc-check">OK</div>' +
             '<div class="rc-amount-label">Total de produtividade do dia</div>' +
-            '<div class="rc-amount">' + fmt(c.totalUps) + " <small>UPS</small></div>" +
+            '<div class="rc-amount">' + fmtTot(c.totalUps) + " <small>UPS</small></div>" +
             '<div class="rc-meta-line">' + escHtml(metaLine) + "</div>" +
             '<hr class="rc-dash" />' +
             '<p class="rc-section">' + secs.dados.title + '</p>' +
@@ -6921,12 +6944,12 @@
             tacPrev +
             '<p class="rc-section">Serviços executados</p>' +
             '<table class="rc-table"><thead><tr><th>Serviço</th><th>Qtd.</th><th>Tempo</th><th>UPS</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-            '<div class="rc-total"><span>Total do dia</span><span>' + fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
+            '<div class="rc-total"><span>Total do dia</span><span>' + fmtTot(c.totalUps) + " UPS · " + fmtMin(c.totalMin) + "</span></div>" +
             shiftsSectionHTML(d, c) +
             '<hr class="rc-dash" />' +
             '<p class="rc-section">' + secs.meta.title + '</p>' +
             '<div class="rc-row"><span>Realizado</span><b>' + secs.meta.realizado + "</b></div>" +
-            '<div class="rc-bar' + (metaDone ? " done" : "") + '"><div style="width:' + Math.min(100, c.metaPct) + '%"></div></div>' +
+            '<div class="rc-bar' + (metaDone ? " done" : "") + '"><div style="width:' + Math.min(100, c.dispMetaPct) + '%"></div></div>' +
             '<div class="rc-row"><span>Percentual da meta</span><b>' + secs.meta.pctLine + "</b></div>" +
             upsSection +
             '<div class="rc-auth">Código de controle<br><span class="mono">' + r.code + "</span><br>Gerado em " + escHtml(r.generated) + "</div>" +
@@ -7063,7 +7086,10 @@
           var c = { totalUps: d.totalUps || 0, totalMin: d.totalMin || 0, totalQty: d.totalQty || 0,
                     manMin: d.manMin || 0, manCount: d.manCount || 0, manUps: manUps,
                     metaUps: goal, metaPct: goal > 0 ? (d.totalUps || 0) / goal * 100 : 0,
-                    metaRemaining: goal - (d.totalUps || 0) };
+                    metaRemaining: goal - (d.totalUps || 0),
+                    /* (V137) Item 1: campos de exibição (os mesmos do calc()). */
+                    dispUps: dispUps(d.totalUps || 0), dispMetaPct: goal > 0 ? dispUps(d.totalUps || 0) / goal * 100 : 0,
+                    dispMetaRemaining: goal - dispUps(d.totalUps || 0), dispMetaDone: dispUps(d.totalUps || 0) >= goal };
           return makeReceipt(d, c, launched);
         }
         function openSavedDayPreview(d){
@@ -7216,11 +7242,11 @@
             y += 6;
             R(PAD, y, CW, 34, "#e0f2fe", "#7dd3fc", 1);
             T("Total do dia", PAD + 12, y + 9, 14, true, "#082f49", "left");
-            T(fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin), W - PAD - 12, y + 9, 14, true, "#082f49", "right");
+            T(fmtTot(c.totalUps) + " UPS · " + fmtMin(c.totalMin), W - PAD - 12, y + 9, 14, true, "#082f49", "right");
             y += 34 + 10;
           }
           function metaBar(){
-            var pct = Math.min(100, c.metaPct);
+            var pct = Math.min(100, c.dispMetaPct);
             y += 4;
             R(PAD, y, CW, 12, null, "#0284c7", 1);
             if (pct > 0) R(PAD, y, CW * pct / 100, 12, metaDone ? "#16a34a" : "#0284c7", null);
@@ -7248,7 +7274,7 @@
           T("OK", W / 2, y + 9, 15, true, "#16a34a", "center");
           y += 34 + 12;
           textLine("TOTAL DE PRODUTIVIDADE DO DIA", 11, true, "#5c6a63", "center");
-          textLine(fmt(c.totalUps) + " UPS", 34, true, "#082f49", "center");
+          textLine(fmtTot(c.totalUps) + " UPS", 34, true, "#082f49", "center");
           textLine(metaLine, 13, true, "#0369a1", "center");
           y += 4;
           rule(true);
@@ -7291,7 +7317,7 @@
             });
             /* (V130) Item 2: linha propria da manobra na imagem. */
             if (sec.manUps > 0) infoRow("Planos de manobra", fmt(sec.manUps) + " UPS");
-            infoRow("Total do dia", fmt(sec.totalUps) + " UPS");
+            infoRow("Total do dia", fmtTot(sec.totalUps) + " UPS");
           })();
           rule(true);
           section(secs.meta.title);
@@ -7332,7 +7358,7 @@
           var fileName = dayImageName(d);
           function openDayImagePreviewModal(blob){
             openImagePreview({ title: "Prévia — Imagem do relatório do dia", sub: "Confira a imagem do relatório abaixo. Salve o PNG ou envie por WhatsApp.", fileName: fileName, blob: blob, alt: "Imagem do relatório do dia",
-              shareText: "Relatório do dia — " + (d.date || "") + " · " + teamName + " · " + fmt(c.totalUps) + " UPS (" + fmt(c.metaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS). Imagem: " + fileName + ".", savedMsg: "Imagem do relatório do dia salva: " + fileName + ". É só anexar no WhatsApp." });
+              shareText: "Relatório do dia — " + (d.date || "") + " · " + teamName + " · " + fmtTot(c.totalUps) + " UPS (" + fmt(c.dispMetaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS). Imagem: " + fileName + ".", savedMsg: "Imagem do relatório do dia salva: " + fileName + ". É só anexar no WhatsApp." });
           }
           if (canvas.toBlob){
             canvas.toBlob(function(blob){
@@ -7491,7 +7517,7 @@
           text("OK", W / 2, y + 8, 10, "bold", "center", 22, 163, 74);
           y -= 22;
           text("TOTAL DE PRODUTIVIDADE DO DIA", W / 2, y, 8, "bold", "center", 92, 106, 99); y -= 30;
-          text(fmt(c.totalUps) + " UPS", W / 2, y, 27, "bold", "center", 8, 47, 73); y -= 17;
+          text(fmtTot(c.totalUps) + " UPS", W / 2, y, 27, "bold", "center", 8, 47, 73); y -= 17;
           text(secs.meta.linePdf, W / 2, y, 9.5, "bold", "center", 3, 105, 161);
           y -= 10; hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
           sectionTitle(secs.dados.title);
@@ -7533,7 +7559,7 @@
           rectFill(M, y - 16, CW, 24, 224, 242, 254);
           rectStroke(M, y - 16, CW, 24, 0.8, 125, 211, 252);
           text("Total do dia", M + 10, y - 8, 10, "bold", "left", 8, 47, 73);
-          text(fmt(c.totalUps) + " UPS - " + fmtMin(c.totalMin), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73);
+          text(fmtTot(c.totalUps) + " UPS - " + fmtMin(c.totalMin), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73);
           y -= 34;
           /* (V127) Item 1: a secao "Turnos do dia" faltava no PDF
              baixado — a (V126) so a pos no relatorio na tela, na previa
@@ -7557,14 +7583,14 @@
             });
             /* (V130) Item 2: linha propria da manobra no PDF baixado. */
             if (sec.manUps > 0) infoRowPdf("Planos de manobra", fmt(sec.manUps) + " UPS");
-            infoRowPdf("Total do dia", fmt(sec.totalUps) + " UPS");
+            infoRowPdf("Total do dia", fmtTot(sec.totalUps) + " UPS");
           })();
           hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
           sectionTitle(secs.meta.title);
           infoRowPdf("Realizado", secs.meta.realizado);
           ensure(20);
           rectStroke(M, y - 8, CW, 10, 0.9, 2, 132, 199);
-          var fillW = CW * Math.min(100, c.metaPct) / 100;
+          var fillW = CW * Math.min(100, c.dispMetaPct) / 100;
           if (fillW > 0) rectFill(M, y - 8, fillW, 10, metaDone ? 22 : 2, metaDone ? 163 : 132, metaDone ? 74 : 199);
           y -= 22;
           infoRowPdf("Percentual da meta", secs.meta.pctLinePdf);
@@ -7659,6 +7685,8 @@
           if (sBtn) sBtn.disabled = !!goalSettings.useShiftEndReminder;
           var tacIn = $("showTacInReport");
           if (tacIn) tacIn.checked = !!goalSettings.showTacInReport;
+          var roundIn = $("roundUpsTotal");
+          if (roundIn) roundIn.checked = !!goalSettings.roundUps; /* (V137) Item 1 */
           var hEl = $("shiftEndHint");
           if (hEl){
             if (goalSettings.useShiftEndReminder){
@@ -7721,6 +7749,15 @@
           goalSettings.showTacInReport = !!showTacBtn.checked;
           syncSeed(); renderGoalUi(); renderReport();
           toast(goalSettings.showTacInReport ? "Violações de TAC vão aparecer no relatório do dia." : "Violações de TAC fora do relatório do dia.");
+        });
+        /* (V137) Item 1: ligar/desligar o arredondamento redesenha o
+           placar, o relatório, o histórico, o mensal e o gráfico. */
+        var roundUpsBtn = $("roundUpsTotal");
+        if (roundUpsBtn) roundUpsBtn.addEventListener("change", function(){
+          goalSettings.roundUps = !!roundUpsBtn.checked;
+          syncSeed(); renderGoalUi(); renderTotals(); renderHistory(); renderMonthlyReport();
+          if (typeof renderBasicScore === "function") renderBasicScore();
+          toast(goalSettings.roundUps ? "Totais de UPS arredondados: 9,81 vira 10 UPS." : "Totais de UPS com o valor exato.");
         });
         var saveGoalTeamBtn = $("saveGoalTeam");
         if (saveGoalTeamBtn) saveGoalTeamBtn.addEventListener("click", function(){
@@ -7943,15 +7980,15 @@
           var head = document.createElement("div"); head.className = "month-rank-head"; head.style.marginTop = "14px";
           var hb = document.createElement("b"); hb.textContent = headTitle;
           var hs = document.createElement("span"); hs.className = "mono"; hs.style.fontWeight = "700";
-          hs.textContent = fmt(periodTotal) + " UPS · " + locRows.length + " localidades";
+          hs.textContent = fmtTot(periodTotal) + " UPS · " + locRows.length + " localidades";
           head.appendChild(hb); head.appendChild(hs); box.appendChild(head);
           var max = locRows[0].ups || 1;
           locRows.forEach(function(lr){
             box.appendChild(rankRow({
               name: lr.loc + " (localidade)",
               width: Math.max(2, lr.ups / max * 100),
-              value: fmt(lr.ups) + " UPS",
-              detail: lr.teams + (lr.teams === 1 ? " equipe" : " equipes") + " · " + lr.days + (lr.days === 1 ? " dia" : " dias") + " · média de " + fmt(lr.days ? lr.ups / lr.days : 0) + " UPS/dia · " + fmt(lr.pct, 1) + "% " + pctLabel
+              value: fmtTot(lr.ups) + " UPS",
+              detail: lr.teams + (lr.teams === 1 ? " equipe" : " equipes") + " · " + lr.days + (lr.days === 1 ? " dia" : " dias") + " · média de " + fmtTot(lr.days ? lr.ups / lr.days : 0) + " UPS/dia · " + fmt(lr.pct, 1) + "% " + pctLabel
             }));
           });
         }
@@ -8047,7 +8084,7 @@
             var dGoal = (d.goal > 0) ? d.goal : goalForTeam(d.team);
             var dtTxt = d.date ? brDate(d.date) : "—";
             html += "<h3>" + escHtml(dtTxt) + (d.weekday ? " · " + escHtml(d.weekday) : "") + " — " + escHtml(d.team || "— sem equipe —") + "</h3>";
-            html += "<p><strong>" + fmt(d.totalUps || 0) + " UPS</strong> · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS" +
+            html += "<p><strong>" + fmtTot(d.totalUps || 0) + " UPS</strong> · " + fmt(dispUps(d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS" +
               " · " + (d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos</p>";
             html += "<p>Líder: " + escHtml((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + escHtml((d.auth && d.auth !== "—") ? d.auth : "—") +
               " · Turno " + escHtml(d.inTime || "—") + " às " + escHtml(d.outTime || "—") + "</p>";
@@ -8075,7 +8112,7 @@
           var head = document.createElement("div"); head.className = "month-rank-head";
           var hb = document.createElement("b"); hb.textContent = "Totais por equipe no período";
           var hs = document.createElement("span"); hs.className = "mono"; hs.style.fontWeight = "700";
-          hs.textContent = fmt(periodTotal) + " UPS · " + rows.length + (rows.length === 1 ? " equipe" : " equipes");
+          hs.textContent = fmtTot(periodTotal) + " UPS · " + rows.length + (rows.length === 1 ? " equipe" : " equipes");
           head.appendChild(hb); head.appendChild(hs); box.appendChild(head);
           var max = rows[0].ups || 1;
           rows.forEach(function(r, i){
@@ -8084,8 +8121,8 @@
               swColor: groups.colorOf[r.team] || CHART_OTHER,
               width: Math.max(2, r.ups / max * 100),
               fillColor: groups.colorOf[r.team] || CHART_OTHER,
-              value: fmt(r.ups) + " UPS",
-              detail: r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " +
+              value: fmtTot(r.ups) + " UPS",
+              detail: r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmtTot(r.ups / r.days) + " UPS/dia · " +
                 fmt(periodTotal ? r.ups / periodTotal * 100 : 0, 1) + "% do período · meta da equipe: " + fmtGoal(goalForTeam(r.team)) + " UPS" +
                 (teamOwnGoal(r.team) > 0 ? " (própria)" : " (geral)")
             }));
@@ -8160,8 +8197,8 @@
             var dt = dateIso(d.date);
             var dLabel = String(dt.getDate()).padStart(2,"0") + "/" + String(dt.getMonth()+1).padStart(2,"0");
             if (bh > 0){
-              svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + dLabel + ", equipe " + team + ": " + fmt(ups) + " UPS") + '" data-chart-idx="' + idx + '" x="' + (cxp - barWI / 2) + '" y="' + by + '" width="' + barWI + '" height="' + bh + '" rx="3" fill="' + color + '"><title>' + escHtml(dLabel + " · " + team + ": " + fmt(ups) + " UPS — toque para o detalhe") + "</title></rect>";
-              svg += '<text x="' + cxp + '" y="' + (by - 4) + '" font-size="' + (cx.entries.length > 14 ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + fmt(ups, ups % 1 ? 1 : 0) + "</text>";
+              svg += '<rect class="bar-hit" tabindex="0" role="button" aria-label="' + escHtml("Detalhe do dia " + dLabel + ", equipe " + team + ": " + fmtTot(ups) + " UPS") + '" data-chart-idx="' + idx + '" x="' + (cxp - barWI / 2) + '" y="' + by + '" width="' + barWI + '" height="' + bh + '" rx="3" fill="' + color + '"><title>' + escHtml(dLabel + " · " + team + ": " + fmtTot(ups) + " UPS — toque para o detalhe") + "</title></rect>";
+              svg += '<text x="' + cxp + '" y="' + (by - 4) + '" font-size="' + (cx.entries.length > 14 ? "8" : "10.5") + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + fmtTot(ups) + "</text>";
               var need = team.length * 5.4 + 8;
               if (bh >= need && barWI >= 13){
                 var midY = by + bh / 2;
@@ -8339,9 +8376,9 @@
           if (!note) return;
           var withDay = entries.length;
           var best = entries.slice().sort(function(a, b){ return (b.totalUps || 0) - (a.totalUps || 0); })[0];
-          note.textContent = chartLast.label + ": " + fmt(periodTotal) + " UPS no período" +
-            (withDay ? " · média de " + fmt(periodTotal / withDay) + " UPS por dia salvo" : "") +
-            (best ? " · maior dia: " + brDate(best.date) + " (" + (best.team || "—") + ") com " + fmt(best.totalUps || 0) + " UPS" : "") +
+          note.textContent = chartLast.label + ": " + fmtTot(periodTotal) + " UPS no período" +
+            (withDay ? " · média de " + fmtTot(periodTotal / withDay) + " UPS por dia salvo" : "") +
+            (best ? " · maior dia: " + brDate(best.date) + " (" + (best.team || "—") + ") com " + fmtTot(best.totalUps || 0) + " UPS" : "") +
             ". Toque numa barra para ver o detalhe do dia.";
         }
         function renderChart(){
@@ -8429,7 +8466,7 @@
               var dGoal = (d.goal > 0) ? d.goal : goalForTeam(d.team);
               var dtTxt = d.date ? brDate(d.date) : "—";
               lines.push({ t:dtTxt + (d.weekday ? " · " + d.weekday : "") + " · " + (d.team || "— sem equipe —"), size:11.5, bold:true, gap:8, rule:i > 0 });
-              lines.push({ t:fmt(d.totalUps || 0) + " UPS · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
+              lines.push({ t:fmtTot(d.totalUps || 0) + " UPS · " + fmt(dispUps(d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
               lines.push({ t:(d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos · Turno " + (d.inTime || "—") + " às " + (d.outTime || "—"), size:9.5, color:[92,106,99] });
             });
           } else {
@@ -8437,7 +8474,7 @@
             rows.forEach(function(r, i){
               var g = goalForTeam(r.team);
               lines.push({ t:(i + 1) + "º · " + r.team, size:11.5, bold:true, gap:8, rule:i > 0 });
-              lines.push({ t:fmt(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " + fmt(periodTotal ? r.ups / periodTotal * 100 : 0, 1) + "% do período · meta da equipe: " + fmtGoal(g) + " UPS" + (teamOwnGoal(r.team) > 0 ? " (própria)" : " (geral)"), size:9.5, color:[92,106,99] });
+              lines.push({ t:fmtTot(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmtTot(r.ups / r.days) + " UPS/dia · " + fmt(periodTotal ? r.ups / periodTotal * 100 : 0, 1) + "% do período · meta da equipe: " + fmtGoal(g) + " UPS" + (teamOwnGoal(r.team) > 0 ? " (própria)" : " (geral)"), size:9.5, color:[92,106,99] });
             });
             pushLocalityPdfLines(lines, localityRows(entries, periodTotal), "Totais por localidade no período:", "do período", false);
           }
@@ -8488,7 +8525,7 @@
                   var cI = hexRgb(groups.colorOf[teamKey(d.team)] || CHART_OTHER);
                   api.setFill(cI[0], cI[1], cI[2]);
                   api.cmd((cx - bw / 2).toFixed(2) + " " + baseY.toFixed(2) + " " + bw.toFixed(2) + " " + bh.toFixed(2) + " re f");
-                  api.text(fmt(ups, ups % 1 ? 1 : 0), cx, baseY + bh + 4, 8, "bold", "center", 22, 34, 43);
+                  api.text(fmtTot(ups), cx, baseY + bh + 4, 8, "bold", "center", 22, 34, 43);
                 }
                 var dtI = dateIso(d.date);
                 api.text(String(dtI.getDate()).padStart(2, "0") + "/" + String(dtI.getMonth() + 1).padStart(2, "0"), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
@@ -8676,8 +8713,8 @@
         function monthGoalText(p){
           var t = fmt(p.pct, 1) + "% da meta do mês de " + fmtGoal(p.goal) + " UPS";
           if (p.done) return t + " — meta do mês batida!";
-          t += " · faltam " + fmt(p.remaining) + " UPS";
-          if (p.daysLeft > 0) t += " · precisa de " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + (p.daysLeft === 1 ? " dia restante" : " dias restantes") + " do mês";
+          t += " · faltam " + fmtTot(p.remaining) + " UPS";
+          if (p.daysLeft > 0) t += " · precisa de " + fmtTot(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + (p.daysLeft === 1 ? " dia restante" : " dias restantes") + " do mês";
           return t;
         }
         /* (V129-3) Blocos do relatorio mensal (Fase 3): meta do mes, mes
@@ -8694,7 +8731,7 @@
           return {
             row: { cls: "rank-row month-total-row", name: "Meta do mês", width: Math.min(100, Math.max(2, p.pct)), value: fmt(p.pct, 1) + "% da meta", detail: monthGoalText(p) },
             csv: csvRow(["META DO MÊS", fmtGoal(p.goal) + " UPS", "Alcançado: " + fmt(totUps || 0) + " UPS", fmt(p.pct, 1) + "%", "Faltam: " + fmt(p.remaining) + " UPS" + (p.daysLeft > 0 ? " · " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + " dias restantes" : "")]),
-            pdf: { t:"Meta do mês: " + fmt(totUps || 0) + " de " + fmtGoal(p.goal) + " UPS (" + fmt(p.pct, 1) + "%)" + (p.done ? " — meta do mês batida!" : " · faltam " + fmt(p.remaining) + " UPS" + (p.daysLeft > 0 ? " · " + fmt(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + " dias restantes do mês" : "")), size:11, bold:true, gap:6 }
+            pdf: { t:"Meta do mês: " + fmtTot(totUps || 0) + " de " + fmtGoal(p.goal) + " UPS (" + fmt(p.pct, 1) + "%)" + (p.done ? " — meta do mês batida!" : " · faltam " + fmtTot(p.remaining) + " UPS" + (p.daysLeft > 0 ? " · " + fmtTot(p.remaining / p.daysLeft) + " UPS/dia nos " + p.daysLeft + " dias restantes do mês" : "")), size:11, bold:true, gap:6 }
           };
         }
         /* (V99) Comparação com o mês passado: quanto o mês fez a mais
@@ -8720,7 +8757,7 @@
         }
         function monthCompareText(p){
           if (p.diff === 0) return "igual ao mês passado (" + p.prevLabel + ": " + fmt(p.prevUps) + " UPS).";
-          var t = fmt(Math.abs(p.diff)) + " UPS " + (p.up ? "acima" : "abaixo") + " (" + p.prevLabel + ": " + fmt(p.prevUps) + " UPS)";
+          var t = fmtTot(Math.abs(p.diff)) + " UPS " + (p.up ? "acima" : "abaixo") + " (" + p.prevLabel + ": " + fmtTot(p.prevUps) + " UPS)";
           if (p.pct != null) t += " · " + fmt(p.pct, 1) + "%";
           return t;
         }
@@ -8728,9 +8765,9 @@
           var p = monthCompareData(key, totUps);
           if (!p) return null;
           return {
-            row: { cls: "rank-row month-total-row", name: "Mês passado", width: 100, value: (p.diff >= 0 ? "+" : "-") + fmt(Math.abs(p.diff)) + " UPS", detail: monthCompareText(p) },
+            row: { cls: "rank-row month-total-row", name: "Mês passado", width: 100, value: (p.diff >= 0 ? "+" : "-") + fmtTot(Math.abs(p.diff)) + " UPS", detail: monthCompareText(p) },
             csv: csvRow(["MÊS PASSADO", p.prevLabel + ": " + fmt(p.prevUps) + " UPS", "Diferença: " + (p.diff >= 0 ? "+" : "-") + fmt(Math.abs(p.diff)) + " UPS" + (p.pct != null ? " (" + fmt(p.pct, 1) + "%)" : "")]),
-            pdf: { t:"Mês passado (" + p.prevLabel + "): " + fmt(p.prevUps) + " UPS · este mês " + (p.diff === 0 ? "igual ao mês passado" : (fmt(Math.abs(p.diff)) + " UPS " + (p.up ? "acima" : "abaixo") + (p.pct != null ? " (" + fmt(p.pct, 1) + "%)" : ""))), size:11, bold:true, gap:6 }
+            pdf: { t:"Mês passado (" + p.prevLabel + "): " + fmtTot(p.prevUps) + " UPS · este mês " + (p.diff === 0 ? "igual ao mês passado" : (fmtTot(Math.abs(p.diff)) + " UPS " + (p.up ? "acima" : "abaixo") + (p.pct != null ? " (" + fmt(p.pct, 1) + "%)" : ""))), size:11, bold:true, gap:6 }
           };
         }
         /* (V113) Violações de TAC no mês: quantos dias tiveram violação
@@ -8800,7 +8837,7 @@
             var iHead = document.createElement("div"); iHead.className = "month-rank-head";
             var iHb = document.createElement("b"); iHb.textContent = "Dias de " + iLabel + " — individual";
             var iHs = document.createElement("span"); iHs.className = "mono"; iHs.style.fontWeight = "700";
-            iHs.textContent = fmt(iTotUps) + " UPS · " + days.length + (days.length === 1 ? " dia" : " dias") + " · média de " + fmt(iTotUps / days.length) + " UPS/dia · " + iTotQty + " serviços";
+            iHs.textContent = fmtTot(iTotUps) + " UPS · " + days.length + (days.length === 1 ? " dia" : " dias") + " · média de " + fmtTot(iTotUps / days.length) + " UPS/dia · " + iTotQty + " serviços";
             iHead.appendChild(iHb); iHead.appendChild(iHs); box.appendChild(iHead);
             var iMax = days.reduce(function(a, d){ return Math.max(a, d.totalUps || 0); }, 0) || 1;
             days.forEach(function(d){
@@ -8812,7 +8849,7 @@
               var bar = document.createElement("div"); bar.className = "rank-bar";
               var fill = document.createElement("div"); fill.style.width = Math.max(2, (d.totalUps || 0) / iMax * 100) + "%"; bar.appendChild(fill);
               var val = document.createElement("div"); val.className = "mono"; val.style.fontWeight = "700"; val.style.textAlign = "right";
-              val.textContent = fmt(d.totalUps || 0) + " UPS";
+              val.textContent = fmtTot(d.totalUps || 0) + " UPS";
               var det = document.createElement("div"); det.style.gridColumn = "1 / -1"; det.style.color = "var(--muted)"; det.style.fontSize = ".82rem";
               det.textContent = (d.weekday ? d.weekday + " · " : "") +
                 "Líder: " + (d.leader && d.leader !== "—" ? d.leader : "—") +
@@ -8842,15 +8879,15 @@
           var head = document.createElement("div"); head.className = "month-rank-head";
           var hb = document.createElement("b"); hb.textContent = "Ranking de " + label;
           var hs = document.createElement("span"); hs.className = "mono"; hs.style.fontWeight = "700";
-          hs.textContent = fmt(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia" : " dias") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes");
+          hs.textContent = fmtTot(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia" : " dias") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes");
           head.appendChild(hb); head.appendChild(hs); box.appendChild(head);
           var max = rows[0].ups || 1;
           rows.forEach(function(r, i){
             box.appendChild(rankRow({
               name: (i + 1) + "º · " + r.team + (r.leader && r.leader !== "—" ? " (" + r.leader + ")" : ""),
               width: Math.max(2, r.ups / max * 100),
-              value: fmt(r.ups) + " UPS",
-              detail: r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " + r.qty + " serviços · " + fmtMin(r.min) + " produzidos · " + fmt(totUps ? r.ups / totUps * 100 : 0, 1) + "% do mês"
+              value: fmtTot(r.ups) + " UPS",
+              detail: r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmtTot(r.ups / r.days) + " UPS/dia · " + r.qty + " serviços · " + fmtMin(r.min) + " produzidos · " + fmt(totUps ? r.ups / totUps * 100 : 0, 1) + "% do mês"
             }));
           });
           /* (V77) Linha própria do total do mês, separada do ranking. */
@@ -8858,8 +8895,8 @@
             cls: "rank-row month-total-row",
             name: "Total do mês",
             width: 100,
-            value: fmt(totUps) + " UPS",
-            detail: totDays + (totDays === 1 ? " dia" : " dias") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes") + " · média de " + fmt(totDays ? totUps / totDays : 0) + " UPS/dia"
+            value: fmtTot(totUps) + " UPS",
+            detail: totDays + (totDays === 1 ? " dia" : " dias") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes") + " · média de " + fmtTot(totDays ? totUps / totDays : 0) + " UPS/dia"
           }));
           /* (V80) Totais por localidade no mês, depois do total geral. */
           appendLocalityBlock(box, localityRows(monthlyIndividualRows(key), totUps), totUps, "Totais por localidade", "do mês");
@@ -8986,7 +9023,7 @@
             var dTotQty = dRows.reduce(function(a, d){ return a + (d.totalQty || 0); }, 0);
             var dLines = [
               { t:"Cada dia salvo do mês listado separadamente, dia a dia, sem somar por equipe.", size:9.5, color:[92,106,99] },
-              { t:"Total do mês: " + fmt(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + " · média de " + fmt(dTotUps / dRows.length) + " UPS/dia · " + dTotQty + " serviços", size:11, bold:true, gap:6 }
+              { t:"Total do mês: " + fmtTot(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + " · média de " + fmtTot(dTotUps / dRows.length) + " UPS/dia · " + dTotQty + " serviços", size:11, bold:true, gap:6 }
             ];
             monthPushPdf(dLines, monthGoalBlock(key, dTotUps));
             monthPushPdf(dLines, monthCompareBlock(key, dTotUps));
@@ -8995,7 +9032,7 @@
               var dGoal = (d.goal > 0) ? d.goal : META_UPS;
               var dtTxt = d.date ? brDate(d.date) : "—";
               dLines.push({ t:dtTxt + (d.weekday ? " · " + d.weekday : "") + " · " + (d.team || "— sem equipe —"), size:11.5, bold:true, gap:8, rule:i > 0 });
-              dLines.push({ t:fmt(d.totalUps || 0) + " UPS · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
+              dLines.push({ t:fmtTot(d.totalUps || 0) + " UPS · " + fmt(dispUps(d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
               dLines.push({ t:(d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos · Turno " + (d.inTime || "—") + " às " + (d.outTime || "—") + " · TAC líquido " + fmtMin(d.tacMin || 0), size:9.5, color:[92,106,99] });
             });
             var dNow = new Date();
@@ -9004,7 +9041,7 @@
             openSimplePdfPreview({ title: "Relatório mensal individual", subtitle: "Mês de " + dLabel + " · dia a dia · papel A4", lines: dLines,
               sub: "Confira o relatório do mês abaixo. Se estiver tudo certo, salve o PDF ou envie por WhatsApp.",
               fileName: monthlyFileName(key, ".pdf"),
-              shareText: "Relatório mensal individual de UPS — " + dLabel + " · " + fmt(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + ". Arquivo: " + monthlyFileName(key, ".pdf") + ".",
+              shareText: "Relatório mensal individual de UPS — " + dLabel + " · " + fmtTot(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + ". Arquivo: " + monthlyFileName(key, ".pdf") + ".",
               savedMsg: "PDF do relatório mensal individual gerado: " + monthlyFileName(key, ".pdf") + "." });
             return;
           }
@@ -9015,14 +9052,14 @@
           var totDays = rows.reduce(function(a, r){ return a + r.days; }, 0);
           var lines = [
             { t:"Totais do mês somados por equipe, do maior para o menor — ranking de produção.", size:9.5, color:[92,106,99] },
-            { t:"Total do mês: " + fmt(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia salvo" : " dias salvos") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes"), size:11, bold:true, gap:6 }
+            { t:"Total do mês: " + fmtTot(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia salvo" : " dias salvos") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes"), size:11, bold:true, gap:6 }
           ];
           monthPushPdf(lines, monthGoalBlock(key, totUps));
           monthPushPdf(lines, monthCompareBlock(key, totUps));
           monthPushPdf(lines, monthTacBlock(key));
           rows.forEach(function(r, i){
             lines.push({ t:(i + 1) + "º · " + r.team + (r.leader && r.leader !== "—" ? " — líder " + r.leader : ""), size:11.5, bold:true, gap:8, rule:i > 0 });
-            lines.push({ t:fmt(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmt(r.ups / r.days) + " UPS/dia · " + r.qty + " serviços · " + fmtMin(r.min) + " produzidos · " + fmt(totUps ? r.ups / totUps * 100 : 0, 1) + "% do total do mês", size:9.5, color:[92,106,99] });
+            lines.push({ t:fmtTot(r.ups) + " UPS · " + r.days + (r.days === 1 ? " dia" : " dias") + " · média de " + fmtTot(r.ups / r.days) + " UPS/dia · " + r.qty + " serviços · " + fmtMin(r.min) + " produzidos · " + fmt(totUps ? r.ups / totUps * 100 : 0, 1) + "% do total do mês", size:9.5, color:[92,106,99] });
           });
           pushLocalityPdfLines(lines, localityRows(monthlyIndividualRows(key), totUps), "Totais por localidade:", "do total do mês", true);
           var nowD = new Date();
@@ -9031,7 +9068,7 @@
           openSimplePdfPreview({ title: "Relatório mensal por equipe", subtitle: "Mês de " + label + " · papel A4", lines: lines,
             sub: "Confira o relatório do mês abaixo. Se estiver tudo certo, salve o PDF ou envie por WhatsApp.",
             fileName: monthlyFileName(key, ".pdf"),
-            shareText: "Relatório mensal de UPS por equipe — " + label + " · " + fmt(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia salvo" : " dias salvos") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes") + ". Arquivo: " + monthlyFileName(key, ".pdf") + ".",
+            shareText: "Relatório mensal de UPS por equipe — " + label + " · " + fmtTot(totUps) + " UPS · " + totDays + (totDays === 1 ? " dia salvo" : " dias salvos") + " · " + rows.length + (rows.length === 1 ? " equipe" : " equipes") + ". Arquivo: " + monthlyFileName(key, ".pdf") + ".",
             savedMsg: "PDF do relatório mensal gerado: " + monthlyFileName(key, ".pdf") + "." });
         });
 
@@ -9549,13 +9586,14 @@
                  para um arquivo estranho não apagar nem misturar os dados. */
               var newTeams = rawTeams.map(function(t){ return { prefix: String((t && t.prefix) || ""), leader: (t && t.leader) || null }; }).filter(function(t){ return t.prefix; });
               var newAuth = rawAuth.map(function(a){ return String(a || ""); }).filter(Boolean);
-              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false };
+              var newGoals = { general: META_UPS, byTeam: {}, month: META_MONTH_UPS, closeReminderTime: "18:00", useShiftEndReminder: true, showTacInReport: false, roundUps: true };
               if (src.goalSettings && typeof src.goalSettings === "object"){
                 if (isFinite(src.goalSettings.general) && src.goalSettings.general > 0) newGoals.general = Number(src.goalSettings.general);
                 if (isFinite(src.goalSettings.month) && src.goalSettings.month >= 0) newGoals.month = Number(src.goalSettings.month);
                 if (typeof src.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(src.goalSettings.closeReminderTime)) newGoals.closeReminderTime = src.goalSettings.closeReminderTime;
                 if (typeof src.goalSettings.useShiftEndReminder === "boolean") newGoals.useShiftEndReminder = src.goalSettings.useShiftEndReminder;
                 if (typeof src.goalSettings.showTacInReport === "boolean") newGoals.showTacInReport = src.goalSettings.showTacInReport;
+                if (typeof src.goalSettings.roundUps === "boolean") newGoals.roundUps = src.goalSettings.roundUps; /* (V137) Item 1 */
                 if (src.goalSettings.byTeam) Object.keys(src.goalSettings.byTeam).forEach(function(k){
                   var v = Number(src.goalSettings.byTeam[k]);
                   if (isFinite(v) && v > 0 && String(k || "").trim()) newGoals.byTeam[teamKey(k)] = v;
@@ -9613,6 +9651,7 @@
               goalSettings.closeReminderTime = newGoals.closeReminderTime;
               goalSettings.useShiftEndReminder = newGoals.useShiftEndReminder;
               goalSettings.showTacInReport = newGoals.showTacInReport;
+              goalSettings.roundUps = newGoals.roundUps;
               /* (V119) Backup sem "closedDay": limpa o dia fechado,
                  em vez de manter o do destino (que deixava o lembrete
                  de fechar o dia desligado para sempre). */
@@ -10234,6 +10273,7 @@
           goalSettings.closeReminderTime = "18:00";
           goalSettings.useShiftEndReminder = true;
           goalSettings.showTacInReport = false;
+          goalSettings.roundUps = true; /* (V137) Item 1: fábrica volta marcada */
           closedDay = "";
           /* (V124) Modo de fábrica: básico (abertura padrão). */
           appMode = "basico"; applyMode("basico", false);
@@ -10268,6 +10308,7 @@
             goalSettings.closeReminderTime = (s.goalSettings && typeof s.goalSettings.closeReminderTime === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.goalSettings.closeReminderTime)) ? s.goalSettings.closeReminderTime : "18:00";
             goalSettings.useShiftEndReminder = !!(s.goalSettings && s.goalSettings.useShiftEndReminder);
             goalSettings.showTacInReport = !!(s.goalSettings && s.goalSettings.showTacInReport);
+            goalSettings.roundUps = (s.goalSettings && typeof s.goalSettings.roundUps === "boolean") ? s.goalSettings.roundUps : true;
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
             /* (V124) Desfazer devolve o modo anterior. */
             if (s.appMode === "basico" || s.appMode === "avancado"){ appMode = s.appMode; applyMode(s.appMode, false); }
@@ -10472,7 +10513,7 @@
           pick.appendChild(t);
           recs.forEach(function(d){
             var b = document.createElement("button"); b.type = "button"; b.className = "basic-btn";
-            b.textContent = (d.team || "") + " · " + fmt(d.totalUps || 0) + " UPS";
+            b.textContent = (d.team || "") + " · " + fmtTot(d.totalUps || 0) + " UPS";
             b.setAttribute("aria-label", (basicCalPickMode === "report" ? "Ver o relatório do dia " : basicCalPickMode === "image" ? "Enviar a imagem do dia " : "Editar o dia ") + dtTxt + " da equipe " + (d.team || ""));
             (function(rec){ b.addEventListener("click", function(){
               if (basicCalPickMode === "report"){
@@ -10950,6 +10991,7 @@
           var sec = dayShiftsSection(d || {}, totalUps);
           listEl.innerHTML = "";
           if (!sec) return false;
+          /* (V137) Item 1: o UPS de cada turno usa a mesma regra do total. */
           sec.shifts.forEach(function(s){
             var row = document.createElement("div"); row.className = "shift-row";
             var chip = document.createElement("span"); chip.className = "shift-chip " + (s.extra ? "shift-chip-extra" : "shift-chip-main"); chip.textContent = s.label;
@@ -10957,7 +10999,7 @@
             row.appendChild(chip); row.appendChild(hrs);
             if (s.ups != null){
               var ub = document.createElement("b"); ub.className = "shift-ups";
-              ub.textContent = (upsSep || " · ") + fmt(s.ups) + " UPS";
+              ub.textContent = (upsSep || " · ") + fmtTot(s.ups) + " UPS";
               row.appendChild(ub);
             }
             listEl.appendChild(row);
@@ -10969,7 +11011,7 @@
             var mRow = document.createElement("div"); mRow.className = "shift-row";
             var mLab = document.createElement("span"); mLab.className = "shift-hours"; mLab.textContent = "Planos de manobra";
             var mUps = document.createElement("b"); mUps.className = "shift-ups";
-            mUps.textContent = (upsSep || " · ") + fmt(sec.manUps) + " UPS";
+            mUps.textContent = (upsSep || " · ") + fmtTot(sec.manUps) + " UPS";
             mRow.appendChild(mLab); mRow.appendChild(mUps);
             listEl.appendChild(mRow);
           }
@@ -10986,27 +11028,27 @@
           sec.shifts.forEach(function(s){
             var cls = s.extra ? "shift-chip-extra" : "shift-chip-main";
             out += '<div class="shift-row"><span class="shift-chip ' + cls + '">' + escHtml(s.label) + '</span><span class="shift-hours">' + escHtml(s.hours) + '</span>';
-            if (s.ups != null) out += '<b class="shift-ups"> — ' + fmt(s.ups) + ' UPS</b>';
+            if (s.ups != null) out += '<b class="shift-ups"> — ' + fmtTot(s.ups) + ' UPS</b>';
             out += '</div>';
           });
           /* (V130) Item 2: linha propria da manobra na previa — mesmo
              conteudo do placar; aparece com manUps > 0 mesmo sem valores
              por turno. */
-          if (sec.manUps > 0) out += '<div class="shift-row"><span class="shift-hours">Planos de manobra</span><b class="shift-ups"> — ' + fmt(sec.manUps) + ' UPS</b></div>';
-          out += '<div class="rc-row"><span>Total do dia</span><b>' + fmt(sec.totalUps) + ' UPS</b></div>';
+          if (sec.manUps > 0) out += '<div class="shift-row"><span class="shift-hours">Planos de manobra</span><b class="shift-ups"> — ' + fmtTot(sec.manUps) + ' UPS</b></div>';
+          out += '<div class="rc-row"><span>Total do dia</span><b>' + fmtTot(sec.totalUps) + ' UPS</b></div>';
           return out;
         }
         function renderBasicScore(){
           var c = calc();
           basicSyncSearchTop();
-          var t = $("basicTotalUps"); if (t) t.textContent = fmt(c.totalUps) + " UPS";
+          var t = $("basicTotalUps"); if (t) t.textContent = fmtTot(c.totalUps) + " UPS";
           var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps) + " UPS";
-          var done = c.totalUps >= c.metaUps;
+          var done = c.dispMetaDone;
           var mr = $("basicMetaRemain");
-          if (mr) mr.textContent = done ? "meta atingida ✓" : "faltam " + fmt(c.metaRemaining) + " UPS";
+          if (mr) mr.textContent = done ? "meta atingida ✓" : "faltam " + fmt(c.dispMetaRemaining) + " UPS";
           var tl = $("basicTimeLine");
           if (tl) tl.textContent = done ? ("≈ " + fmtMin(c.totalMin) + " de produção · meta atingida")
-                                         : ("≈ " + fmtMin(c.metaRemaining * 10) + " de produção para a meta");
+                                         : ("≈ " + fmtMin(c.dispMetaRemaining * 10) + " de produção para a meta");
           /* (Frente D, item 15) "Hoje x ontem": o "hoje" é o total atual
              da tela; o "ontem" soma todas as equipes do dia anterior à
              data da tela. Sem lançamento ontem, só "ontem —"; igual,
@@ -11014,11 +11056,11 @@
           var yl = $("basicYesterdayLine");
           if (yl){
             var y = basicYesterdayTotal();
-            if (!y.found) yl.textContent = "Hoje " + fmt(c.totalUps) + " — ontem —";
+            if (!y.found) yl.textContent = "Hoje " + fmtTot(c.totalUps) + " — ontem —";
             else {
-              var diff = c.totalUps - y.total;
+              var diff = dispUps(c.totalUps) - dispUps(y.total);
               var sign = diff < 0 ? "−" : "+";
-              yl.textContent = "Hoje " + fmt(c.totalUps) + " — ontem " + fmt(y.total) + " (" + sign + fmt(Math.abs(diff)) + ")";
+              yl.textContent = "Hoje " + fmtTot(c.totalUps) + " — ontem " + fmtTot(y.total) + " (" + sign + fmtTot(Math.abs(diff)) + ")";
             }
           }
           /* (V126) Item E: quantidade total de serviços lançados hoje
@@ -11726,7 +11768,7 @@
           basicForceFimCard = false;
           var dateStr = dateInput.value || todayStr();
           var team = teamSel.value || "";
-          var total = fmt(calc().totalUps) + " UPS";
+          var total = fmtTot(calc().totalUps) + " UPS";
           /* (V136) Item 3: o backup ao finalizar virou opcional — o
              programa pergunta antes ("Quer fazer backup?"). Nos dois
              casos o dia e salvo e fechado; so o download do backup
@@ -11753,7 +11795,7 @@
         }
         function basicShowDone(){ basicViewName = "done"; basicRender(); window.scrollTo(0, 0); }
         function renderBasicDone(){
-          var info = basicDoneInfo || { team: teamSel.value || "—", total: fmt(calc().totalUps) + " UPS", time: "", backup: true };
+          var info = basicDoneInfo || { team: teamSel.value || "—", total: fmtTot(calc().totalUps) + " UPS", time: "", backup: true };
           /* (V136) Item 3: sem backup, a linha mostra "Não feito" — o
              turno foi finalizado do mesmo jeito, so nao baixou o backup. */
           var t = $("basicDoneTime"); if (t) t.textContent = info.backup === false ? "Não feito" : (info.time ? ("Backup feito às " + info.time) : "Backup feito");
