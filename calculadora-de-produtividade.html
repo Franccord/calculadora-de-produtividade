@@ -232,6 +232,23 @@
         max-width:92vw; text-align:center; }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+      /* ---------- Botão flutuante de UPS (estilo AssistiveTouch do iPhone) ---------- */
+      /* Sempre visível, começa no topo direito; ao soltar, gruda na
+         borda mais próxima. Um toque volta ao placar do dia. */
+      .ups-fab{ position:fixed; top:calc(12px + env(safe-area-inset-top)); right:12px; z-index:60;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        width:86px; height:86px; min-width:86px; min-height:86px; padding:8px 6px; border-radius:50%;
+        border:2px solid var(--sky); background:var(--score-bg); color:var(--score-ink);
+        font:inherit; cursor:grab; box-shadow:0 10px 26px rgba(2,32,54,.42);
+        touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+      .ups-fab:active{ cursor:grabbing; }
+      .ups-fab.dragging{ box-shadow:0 16px 34px rgba(2,32,54,.5); }
+      .ups-fab-label{ font-size:.6rem; font-weight:800; letter-spacing:.16em; color:var(--score-muted); line-height:1.1; }
+      .ups-fab-value{ font-size:1.28rem; font-weight:800; line-height:1.1; font-family:"IBM Plex Mono", ui-monospace, monospace; }
+      .ups-fab-meta{ font-size:.6rem; font-weight:700; color:var(--score-muted); line-height:1.15; text-align:center; }
+      .ups-fab.meta-done{ border-color:#4ade80; }
+      .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
+
       /* ---------- Tabela UPS ---------- */
       .ups-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:center; }
       .ups-row:last-child{ border-bottom:none; }
@@ -431,7 +448,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V20</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V21</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -547,7 +564,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados para baixar são: <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V20</b></div>
+            <div class="chip"><span>Versão</span><b>V21</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -587,8 +604,16 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V20 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V21 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
+
+    <!-- Botão flutuante de UPS: sempre visível e arrastável; ao soltar gruda
+         na borda mais próxima e um toque volta ao placar do dia -->
+    <button type="button" class="ups-fab" id="upsFab" aria-label="UPS do dia. Arraste para mover; ao soltar ele gruda na borda mais próxima. Toque para voltar ao placar do dia.">
+      <span class="ups-fab-label">UPS DO DIA</span>
+      <span class="ups-fab-value" id="upsFabValue">0,00</span>
+      <span class="ups-fab-meta" id="upsFabMeta">0,0% da meta</span>
+    </button>
 
     <div class="toast" id="toast" role="status"></div>
 
@@ -733,7 +758,7 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V20";
+        var APP_VERSION = "V21";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -1166,6 +1191,10 @@
           var upsWrap = $("upsMetaBarWrap"); if (upsWrap) upsWrap.classList.toggle("meta-done", metaDone);
           var upsPct = $("upsMetaPct"); if (upsPct) upsPct.textContent = fmt(metaPct,1) + "% realizado";
           var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + META_UPS + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          /* Botão flutuante de UPS: mesmo total do placar, sempre visível. */
+          var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmt(c.totalUps);
+          var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.textContent = fmt(metaPct,1) + "% da meta";
+          var fabEl = $("upsFab"); if (fabEl) fabEl.classList.toggle("meta-done", metaDone);
           renderRanking(c);
           renderReport(c);
         }
@@ -1325,12 +1354,19 @@
 
         /* ---------- tabela UPS editável ---------- */
         var upsList = $("upsList");
-        /* Opção de tela sempre visível: fica guardada junto do estado. */
+        /* Posição do botão flutuante e opção de tela sempre visível:
+           ficam guardadas junto do restante do estado. */
+        var fabState = (function(){
+          var src = (stored && stored.fab) || (seed && seed.fab) || null;
+          var st = { x:null, y:null };
+          if (src && typeof src.x === "number" && typeof src.y === "number"){ st.x = src.x; st.y = src.y; }
+          return st;
+        })();
         var keepVisibleState = !!((stored && stored.keepVisible) || (seed && seed.keepVisible));
         function syncSeed(){
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
-                       keepVisible: keepVisibleState,
+                       fab: { x: fabState.x, y: fabState.y }, keepVisible: keepVisibleState,
                        theme: document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul" };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
           /* Gravação automática de verdade: toda edição (UPS, equipes,
@@ -1699,6 +1735,60 @@
         document.addEventListener("visibilitychange", function(){
           if (keepVisibleState && document.visibilityState === "visible") applyKeepVisible(false);
         });
+
+        /* ---------- Botão flutuante de UPS (arrastável, estilo AssistiveTouch) ---------- */
+        /* Sempre visível sobre qualquer aba, começa no topo direito. Ao
+           soltar, gruda na borda mais próxima, com a posição guardada.
+           Um toque sem arrastar rola de volta ao placar do dia. */
+        var upsFab = $("upsFab");
+        if (upsFab){
+          var fabDrag = null;
+          function fabClamp(x, y){
+            var w = upsFab.offsetWidth, h = upsFab.offsetHeight, m = 8;
+            return { x: Math.max(m, Math.min(x, window.innerWidth - w - m)),
+                     y: Math.max(m, Math.min(y, window.innerHeight - h - m)) };
+          }
+          function fabPlace(x, y, save){
+            var p = fabClamp(x, y);
+            upsFab.style.left = p.x + "px"; upsFab.style.top = p.y + "px"; upsFab.style.right = "auto";
+            fabState.x = p.x; fabState.y = p.y;
+            if (save) syncSeed();
+          }
+          if (typeof fabState.x === "number" && typeof fabState.y === "number") fabPlace(fabState.x, fabState.y, false);
+          upsFab.addEventListener("pointerdown", function(e){
+            var r = upsFab.getBoundingClientRect();
+            fabDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+            try { upsFab.setPointerCapture(e.pointerId); } catch(err){}
+          });
+          upsFab.addEventListener("pointermove", function(e){
+            if (!fabDrag) return;
+            if (Math.abs(e.clientX - fabDrag.sx) > 6 || Math.abs(e.clientY - fabDrag.sy) > 6){
+              fabDrag.moved = true; upsFab.classList.add("dragging");
+            }
+            if (fabDrag.moved) fabPlace(e.clientX - fabDrag.dx, e.clientY - fabDrag.dy, false);
+          });
+          function fabEnd(){
+            if (!fabDrag) return;
+            var wasDrag = fabDrag.moved; fabDrag = null;
+            upsFab.classList.remove("dragging");
+            if (wasDrag){
+              /* Ao soltar, gruda na borda mais próxima (esquerda ou direita). */
+              var r = upsFab.getBoundingClientRect();
+              var snapX = (r.left + r.width/2 < window.innerWidth/2) ? 8 : window.innerWidth - r.width - 8;
+              fabPlace(snapX, r.top, true);
+            } else {
+              if (scoreEl) scoreEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              else window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }
+          upsFab.addEventListener("pointerup", fabEnd);
+          upsFab.addEventListener("pointercancel", fabEnd);
+          upsFab.addEventListener("click", function(e){ e.preventDefault(); });
+          window.addEventListener("resize", function(){
+            var r = upsFab.getBoundingClientRect();
+            if (r.width) fabPlace(r.left, r.top, false);
+          });
+        }
 
         /* Manifesto gerado na hora, para o Chrome oferecer a instalação na tela inicial. */
         try {
