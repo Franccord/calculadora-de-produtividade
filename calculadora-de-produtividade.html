@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v174-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v175-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1652,9 +1652,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v174-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v174-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v174-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v175-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v175-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v175-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -3264,8 +3264,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v174-ask-overlay" hidden>
-          <div class="v174-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v175-ask-overlay" hidden>
+          <div class="v175-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3283,7 +3283,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v174-ask-btns">
+            <div class="v175-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3604,7 +3604,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V174</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V175</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3889,7 +3889,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V174</b></div>
+            <div class="chip"><span>Versão</span><b>V175</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -4064,7 +4064,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade<br>Versão V174 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
+      <footer>Calculadora de Produtividade<br>Versão V175 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4302,8 +4302,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V174";
-        var APP_VERSION_FILE = "v174";
+        var APP_VERSION = "V175";
+        var APP_VERSION_FILE = "v175";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4791,12 +4791,12 @@
            Mais abas. Excecao aprovada: a busca continua em lista
            direta. Turno/Ajustes/Instalar continuam cartoes sempre
            abertos (sem redesenho). */
-        function v174CloseScoreDetails(){
+        function v175CloseScoreDetails(){
           var box = $("scoreDetails"), btn = $("scoreDetailsToggle");
           if (box) box.hidden = true;
           if (btn){ btn.setAttribute("aria-expanded", "false"); btn.textContent = "Ver detalhes ▾"; }
         }
-        function v174CloseManobra(exceptBodyId){
+        function v175CloseManobra(exceptBodyId){
           [["manobraBody", "manobraHead", "manobraArrow"],
            ["bManobraBody", "bManobraHead", "bManobraArrow"]].forEach(function(ids){
             if (ids[0] === exceptBodyId) return;
@@ -4806,7 +4806,7 @@
             if (arrow) arrow.textContent = "▾";
           });
         }
-        function v174CloseGroups(exceptGroupEl, persist){
+        function v175CloseGroups(exceptGroupEl, persist){
           var had = false;
           SVC_GROUPS.forEach(function(g){ if (openGroups[g]) had = true; openGroups[g] = false; });
           document.querySelectorAll(".svc-group.open").forEach(function(gr){
@@ -4819,7 +4819,7 @@
         }
         /* (V171) Item 3: a sanfona de Servicos do basico tambem entra
            na regra de uma secao aberta por vez. */
-        function v174CloseBasicServices(){
+        function v175CloseBasicServices(){
           if (typeof basicSvcAccOpen !== "undefined") basicSvcAccOpen = false;
           var body = $("basicSvcAccBody"), head = $("basicSvcAccHead"), arrow = $("basicSvcAccArrow");
           var searching = false;
@@ -4829,12 +4829,12 @@
           if (head) head.setAttribute("aria-expanded", searching ? "true" : "false");
           if (arrow) arrow.textContent = searching ? "▲" : "▾";
         }
-        function v174Accordion(except, exceptEl){
-          if (except !== "basicServices") v174CloseBasicServices();
-          if (except !== "details") v174CloseScoreDetails();
-          v174CloseManobra(except === "manobraAdv" ? "manobraBody"
+        function v175Accordion(except, exceptEl){
+          if (except !== "basicServices") v175CloseBasicServices();
+          if (except !== "details") v175CloseScoreDetails();
+          v175CloseManobra(except === "manobraAdv" ? "manobraBody"
             : except === "manobraBasic" ? "bManobraBody" : null);
-          v174CloseGroups(except === "group" ? exceptEl : null, !!except);
+          v175CloseGroups(except === "group" ? exceptEl : null, !!except);
           if (except !== "more") closeMoreMenus(null);
           document.querySelectorAll("details.more-info[open]").forEach(function(d){
             if (d !== exceptEl) d.removeAttribute("open");
@@ -4845,7 +4845,7 @@
           btn.addEventListener("click", function(){
             var menu = $(btn.getAttribute("data-menu")); if (!menu) return;
             var willOpen = menu.hidden;
-            if (willOpen) v174Accordion("more");
+            if (willOpen) v175Accordion("more");
             closeMoreMenus(menu);
             menu.hidden = !willOpen;
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -5452,7 +5452,11 @@
            normaliza caixa e acentos (authNorm), também usado na
            importacao de tabelas — mais forte que o toLowerCase() do
            "Adicionar autorizador" da aba Tabelas, que nao dobra acentos. */
-        function authNorm(s){ return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        /* (V175) authNorm tambem junta espacos internos repetidos:
+           "ALVARO   JUNIOR" e o mesmo autorizador que "Alvaro
+           Junior" — nao entra duplicado ao adicionar ou importar.
+           Duplicado que ja estiver na lista nao e apagado. */
+        function authNorm(s){ return String(s || "").trim().replace(/\s+/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
         /* (V129) Botão "Adicionar / Selecionar": apagado com o campo
            vazio; o rótulo muda quando o nome já existe (seleciona). */
         function updateAddOrSelectBtn(btn, input, existsFn, selectLabel, addLabel){
@@ -6096,7 +6100,7 @@
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
               if (nowOpen){
-                if (typeof v174Accordion === "function") v174Accordion("group", group);
+                if (typeof v175Accordion === "function") v175Accordion("group", group);
                 accordionOpenGroup(gname);
                 /* (Sanfona) Fecha os outros grupos na tela. Durante a
                    busca nao mexe na tela: a busca mantem abertos todos os
@@ -6472,8 +6476,8 @@
           manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
           if (head && body) head.addEventListener("click", function(){
             var open = body.hidden;
-            if (open && typeof v174Accordion === "function")
-              v174Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
+            if (open && typeof v175Accordion === "function")
+              v175Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
             body.hidden = !open;
             head.setAttribute("aria-expanded", open ? "true" : "false");
             if (arrow) arrow.textContent = open ? "▲" : "▾";
@@ -7924,7 +7928,7 @@
         if (moreTabsBtn && moreTabsBox){
           moreTabsBtn.addEventListener("click", function(){
             var willOpen = moreTabsBox.hidden;
-            if (willOpen && typeof v174Accordion === "function") v174Accordion("moreTabs");
+            if (willOpen && typeof v175Accordion === "function") v175Accordion("moreTabs");
             setMoreTabs(willOpen);
           });
         }
@@ -7940,7 +7944,7 @@
             if (!body) return;
             var willOpen = body.hidden;
             if (willOpen){
-              if (typeof v174Accordion === "function") v174Accordion("card");
+              if (typeof v175Accordion === "function") v175Accordion("card");
               var view = card.closest("section.view");
               if (view){
                 view.querySelectorAll(".card.collapsible").forEach(function(other){
@@ -7970,7 +7974,7 @@
           if (!d.open) return;
           /* (V170) Item 7: um textinho por vez no programa inteiro,
              fechando tambem as outras secoes abertas. */
-          if (typeof v174Accordion === "function") v174Accordion("moreInfo", d);
+          if (typeof v175Accordion === "function") v175Accordion("moreInfo", d);
           else document.querySelectorAll("details.more-info[open]").forEach(function(other){
             if (other !== d) other.removeAttribute("open");
           });
@@ -7994,7 +7998,7 @@
           /* (V170) Item 7: o reset (troca de aba e toque no flutuante)
              fecha tambem Ver detalhes, Planos de manobra, menus
              "Ver mais" e o menu Mais abas. */
-          if (typeof v174Accordion === "function") v174Accordion(null);
+          if (typeof v175Accordion === "function") v175Accordion(null);
           document.querySelectorAll("details[open]").forEach(function(d){ d.removeAttribute("open"); });
           SVC_GROUPS.forEach(function(g){ openGroups[g] = false; });
           openGroupsBeforeField = null;
@@ -12167,13 +12171,17 @@
            vai no nome do arquivo e dentro do JSON, para achar o backup
            certo na pasta de downloads só pelo nome. */
         function backupTeamsList(list){
-          var seen = {}, list = [];
+          /* (V175) A lista de saida chamava "list" igual ao
+             parametro e apagava o historico recebido: backupTeams
+             saia sempre [] no JSON e a previa nunca mostrava as
+             "Equipes incluidas". Agora a saida e "out". */
+          var seen = {}, out = [];
           (list || history).forEach(function(d){
             var raw = String((d && d.team) || "").trim();
             var t = raw ? teamKey(raw) : "";
-            if (t && !seen[t]){ seen[t] = true; list.push(t); }
+            if (t && !seen[t]){ seen[t] = true; out.push(t); }
           });
-          return list;
+          return out;
         }
         function backupTeamLatest(list){
           /* A equipe do dia de data mais recente do histórico (em empate
@@ -12429,6 +12437,14 @@
                    mais antigo; aqui o histórico fica do mais antigo
                    para o mais novo. */
                 newHistory = rawDays.map(function(d){ return convertMainDay(d, newGoals); }).filter(function(d){ return d && d.date; }).reverse(); /* (V158) Item 4 */
+              }
+              /* (V175) Backup valido-porem-vazio (equipes,
+                 autorizadores e historico todos vazios) e recusado
+                 antes de mexer em qualquer coisa: restaurar isso
+                 zerava o aparelho com aviso de sucesso. */
+              if (!newTeams.length && !newAuth.length && !newHistory.length){
+                toast("Este backup está vazio: não tem equipes, autorizadores nem dias salvos. Nada foi alterado.");
+                return;
               }
               /* (V87) Categorias do backup: entram as que faltam aqui e
                  cada serviço traz a categoria que tinha lá. */
@@ -12731,11 +12747,15 @@
                   if (inGoals.byTeam[gk] > 0 && !(goalSettings.byTeam[gk] > 0)) goalSettings.byTeam[gk] = inGoals.byTeam[gk];
                 }
               });
-              var knownAuth = {};
-              authorizers.forEach(function(a){ knownAuth[a] = true; });
+              /* (V175) Na soma, autorizador que so muda caixa,
+                 acento ou espacos internos e o mesmo que ja existe:
+                 nao entra duplicado. */
+              var knownAuth = Object.create(null);
+              authorizers.forEach(function(a){ knownAuth[authNorm(a)] = true; });
               var addedAuth = 0;
               inAuth.forEach(function(a){
-                if (!knownAuth[a]){ knownAuth[a] = true; authorizers.push(a); addedAuth++; }
+                var ak = authNorm(a);
+                if (ak && !knownAuth[ak]){ knownAuth[ak] = true; authorizers.push(a); addedAuth++; }
               });
               /* (V87) Categorias do backup que faltam aqui entram na lista. */
               if (Array.isArray(src.categories)) src.categories.forEach(function(c){ if (typeof c === "string" && c.trim()) ensureCategory(c.trim()); });
@@ -12848,20 +12868,28 @@
           var pv = { ups:{ update:[], dup:[], same:[], invalid:[] },
                      teams:{ add:[], dup:[], invalid:[] },
                      auth:{ add:[], dup:[], invalid:[] }, unknown: parsed.unknown || [] };
-          var svcByName = {};
-          services.forEach(function(s){ svcByName[s.name] = s; });
+          /* (V175) Servico casa sem diferenciar maiuscula/
+             minuscula, acento nem espacos repetidos: "corte no
+             poste" atualiza o CORTE NO POSTE que ja existe (nao
+             cria outro), e a segunda linha do mesmo servico, em
+             qualquer caixa, e duplicada. Categoria igual:
+             "emergencia" vira a "Emergência" que ja existe. */
+          var svcByName = Object.create(null);
+          services.forEach(function(s){ svcByName[authNorm(s.name)] = s; });
           var hasOwn = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); };
-          var seenUps = {};
+          var seenUps = Object.create(null);
           (parsed.ups || []).forEach(function(r){
             var name = String(r[0] == null ? "" : r[0]).trim();
             var v = parseUpsValue(r[1]);
-            if (!name || !hasOwn(svcByName, name) || v == null){ pv.ups.invalid.push(name || "(linha sem serviço)"); return; }
-            if (hasOwn(seenUps, name)){ pv.ups.dup.push(name); return; }
-            seenUps[name] = true;
-            var newCat = String(r[2] == null ? "" : r[2]).trim() || null;
-            var catDiff = !!(newCat && newCat !== svcGroupOf(svcByName[name]));
-            if (svcByName[name].ups === v && !catDiff){ pv.ups.same.push(name); }
-            else pv.ups.update.push({ name:name, from:svcByName[name].ups, to:v, cat:newCat, catDiff:catDiff });
+            var svc = name ? svcByName[authNorm(name)] : null;
+            if (!name || !svc || v == null){ pv.ups.invalid.push(name || "(linha sem serviço)"); return; }
+            if (hasOwn(seenUps, svc.name)){ pv.ups.dup.push(svc.name); return; }
+            seenUps[svc.name] = true;
+            var rawCat = String(r[2] == null ? "" : r[2]).trim() || null;
+            var newCat = rawCat ? (SVC_GROUPS.filter(function(g){ return authNorm(g) === authNorm(rawCat); })[0] || rawCat) : null;
+            var catDiff = !!(newCat && newCat !== svcGroupOf(svc));
+            if (svc.ups === v && !catDiff){ pv.ups.same.push(svc.name); }
+            else pv.ups.update.push({ name:svc.name, from:svc.ups, to:v, cat:newCat, catDiff:catDiff });
           });
           var knownTeams = {};
           teams.forEach(function(t){ knownTeams[teamKey(t.prefix)] = true; });
@@ -12876,9 +12904,9 @@
             seenTeams[prefix] = true;
             pv.teams.add.push({ prefix:prefix, leader: leader || null });
           });
-          var knownAuth = {};
+          var knownAuth = Object.create(null);
           authorizers.forEach(function(a){ knownAuth[authNorm(a)] = true; });
-          var seenAuth = {};
+          var seenAuth = Object.create(null);
           (parsed.auth || []).forEach(function(r){
             var name = String(r[0] == null ? "" : r[0]).trim();
             if (!name){ pv.auth.invalid.push("(linha sem nome)"); return; }
@@ -12944,7 +12972,11 @@
           var svcByName = {};
           services.forEach(function(s){ svcByName[s.name] = s; });
           var upsChanged = 0, catChanged = 0;
-          pv.ups.update.forEach(function(u){ if (svcByName[u.name]){ if (svcByName[u.name].ups !== u.to){ svcByName[u.name].ups = u.to; upsChanged++; } if (u.cat){ ensureCategory(u.cat); svcByName[u.name].cat = u.cat; catChanged++; } } });
+          /* (V175) Grava a categoria na forma certa (a que ja
+             existe, ex.: "Emergência"), nao o texto cru do CSV —
+             antes "emergência" era gravado e a exportacao voltava
+             para a categoria automatica. */
+          pv.ups.update.forEach(function(u){ if (svcByName[u.name]){ if (svcByName[u.name].ups !== u.to){ svcByName[u.name].ups = u.to; upsChanged++; } if (u.cat && u.catDiff){ var canonCat = ensureCategory(u.cat); if (canonCat && svcByName[u.name].cat !== canonCat){ svcByName[u.name].cat = canonCat; catChanged++; } } } });
           pv.teams.add.forEach(function(t){ teams.push({ prefix:t.prefix, leader:t.leader }); });
           pv.auth.add.forEach(function(a){ authorizers.push(a); });
           tablesPending = null;
@@ -13339,7 +13371,7 @@
           if (step !== 1 && step !== 2) return;
           /* (V171) Item 3: entrar no Passo 2 fecha a sanfona de
              Servicos (sempre fechada ao abrir; so abre ao tocar). */
-          if (step === 2 && typeof v174CloseBasicServices === "function") v174CloseBasicServices();
+          if (step === 2 && typeof v175CloseBasicServices === "function") v175CloseBasicServices();
           basicStep = step; basicViewName = "step"; basicRender();
           if (step === 1 && typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
           window.scrollTo(0, 0);
@@ -14042,7 +14074,7 @@
         function basicLaunchedOpen(){
           /* (V170) Item 7: abrir os Servicos lancados fecha a caixa
              de Planos de manobra do basico (e as outras secoes). */
-          if (typeof v174Accordion === "function") v174Accordion("basicLaunched");
+          if (typeof v175Accordion === "function") v175Accordion("basicLaunched");
           basicLaunchedScreenOpen = true;
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
@@ -14685,7 +14717,7 @@
             se.value = ""; basicSvcAccOpen = false; renderBasicSvcList(); return;
           }
           basicSvcAccOpen = !basicSvcAccOpen;
-          if (basicSvcAccOpen && typeof v174Accordion === "function") v174Accordion("basicServices");
+          if (basicSvcAccOpen && typeof v175Accordion === "function") v175Accordion("basicServices");
           basicSvcAccSync();
           if (basicSvcAccOpen) syncBasicListScroll($("basicSvcList"));
         });
@@ -16277,7 +16309,7 @@
         if (scoreDetailsBtn && scoreDetailsBox){
           scoreDetailsBtn.addEventListener("click", function(){
             var open = scoreDetailsBox.hidden;
-            if (open && typeof v174Accordion === "function") v174Accordion("details");
+            if (open && typeof v175Accordion === "function") v175Accordion("details");
             scoreDetailsBox.hidden = !open;
             scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
             scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
