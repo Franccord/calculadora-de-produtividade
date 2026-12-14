@@ -972,7 +972,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V69</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v69.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v69.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V70</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v70.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v70.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
@@ -1029,7 +1029,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v69.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v70.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1106,7 +1106,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v69.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v69.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v69.csv</code>), sempre com a versão V69 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v70.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v70.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v70.csv</code>), sempre com a versão V70 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1167,8 +1167,10 @@
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
             <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup</button>
+            <button class="btn teal" id="shareBackup" type="button">📲 Compartilhar backup</button>
             <button class="btn teal" id="importBackupSumBtn" type="button">➕ Importar e somar (mantém e adiciona)</button>
           </div>
+          <p class="sub" style="margin:8px 0 0">Compartilhar backup envia o arquivo direto pelo compartilhamento do aparelho: escolha o WhatsApp e o backup vai anexado, sem baixar antes. Só baixa o arquivo se o aparelho não permitir o envio direto — e aí a calculadora avisa.</p>
           <p class="sub" style="margin:8px 0 0">Importar e somar mantém tudo o que já está aqui e adiciona o que veio no arquivo: dias novos entram, dias repetidos ficam como estão, e equipes e autorizadores que faltam são adicionados.</p>
           <div class="danger-zone">
             <span class="danger-zone-title">Zona de perigo</span>
@@ -1184,10 +1186,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v69.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v69.csv</code> e <code class="file">historico-produtividade-v69.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v69.html (V69)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v70.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v70.csv</code> e <code class="file">historico-produtividade-v70.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v70.html (V70)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V69</b></div>
+            <div class="chip"><span>Versão</span><b>V70</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1209,7 +1211,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v69.html (V69)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v70.html (V70)</button>
           </div>
         </div>
 
@@ -1327,7 +1329,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V69 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v69.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V70 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v70.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1571,8 +1573,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V69";
-        var APP_VERSION_FILE = "v69";
+        var APP_VERSION = "V70";
+        var APP_VERSION_FILE = "v70";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -4748,6 +4750,7 @@
           $("fpSub").textContent = cfg.sub || "Confira o conteúdo abaixo. Se estiver tudo certo, salve o arquivo ou envie por WhatsApp.";
           $("fpFileName").textContent = cfg.fileName ? ("Arquivo: " + cfg.fileName) : "";
           $("fpSave").textContent = cfg.saveLabel || "⬇ Salvar arquivo";
+          $("fpWhats").textContent = cfg.whatsLabel || "📲 Enviar por WhatsApp";
           $("fpCopy").hidden = !cfg.text;
           var sheet = $("fpSheet");
           sheet.innerHTML = "";
@@ -4778,6 +4781,84 @@
           try { w = window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); } catch(e){ w = null; }
           return !!w;
         }
+        /* (V70) Compartilhamento DIRETO do arquivo, sem baixar antes.
+           Causa do erro corrigido nesta versão: o backup era montado com
+           o tipo “application/json;charset=utf-8” (e os CSVs com
+           “text/csv;charset=utf-8”) e a checagem canShare do Android
+           recusa tipos com “;charset” — e recusa application/json em
+           vários aparelhos. Resultado: o código caía direto no caminho
+           de baixar + abrir o wa.me, então o backup SEMPRE baixava
+           primeiro em vez de abrir o compartilhamento. Agora:
+           1) o tipo do arquivo é limpo (sem parâmetros);
+           2) se o aparelho recusar o tipo natural (.json/.csv/.txt),
+              tenta o MESMO arquivo — mesmo nome, mesmo conteúdo — como
+              texto simples (text/plain), que o compartilhamento do
+              Android aceita; o arquivo chega com o nome normal;
+           3) o navigator.share é chamado na hora do toque, com o arquivo
+              já pronto em memória: NADA é baixado antes do envio;
+           4) cancelar a lista de compartilhamento (AbortError) não
+              baixa nada;
+           5) só quando o aparelho não compartilha arquivos de jeito
+              nenhum é que o chamador usa o caminho reserva (baixar +
+              WhatsApp com o resumo), avisando isso com clareza. */
+        function cleanShareMime(t){
+          var m = String(t || "").split(";")[0].trim().toLowerCase();
+          return m || "application/octet-stream";
+        }
+        function makeShareFile(blob, fileName, mime){
+          try { return new File([blob], fileName, { type: mime || cleanShareMime(blob.type) }); }
+          catch(e){ return null; }
+        }
+        function shareFileDirect(blob, fileName, shareText, onShared, onAbort, onFallback){
+          if (!blob || typeof navigator === "undefined" || !navigator.share){ onFallback(); return; }
+          var candidates = [];
+          var natural = makeShareFile(blob, fileName);
+          if (natural) candidates.push(natural);
+          var lowerName = String(fileName || "").toLowerCase();
+          if (/\.(json|csv|txt)$/.test(lowerName)){
+            var asText = makeShareFile(blob, fileName, "text/plain");
+            if (asText) candidates.push(asText);
+          }
+          var asBinary = makeShareFile(blob, fileName, "application/octet-stream");
+          if (asBinary) candidates.push(asBinary);
+          var payload = null;
+          for (var i = 0; i < candidates.length; i++){
+            var p = { files:[candidates[i]], title: fileName, text: shareText };
+            if (typeof navigator.canShare === "function"){
+              var okShare = false;
+              try { okShare = navigator.canShare(p); } catch(e){ okShare = false; }
+              if (okShare){ payload = p; break; }
+            } else { payload = p; break; }
+          }
+          if (!payload && candidates.length){
+            /* Nenhum formato passou no canShare: tenta uma vez mesmo
+               assim com o arquivo natural — alguns aparelhos respondem
+               errado no canShare mas compartilham. Se falhar, o chamador
+               usa o caminho reserva. */
+            payload = { files:[candidates[0]], title: fileName, text: shareText };
+          }
+          if (!payload){ onFallback(); return; }
+          var result = null;
+          try { result = navigator.share(payload); }
+          catch(e){ onFallback(); return; }
+          if (result && typeof result.then === "function"){
+            result.then(function(){ onShared(); }, function(err){
+              if (err && err.name === "AbortError"){ onAbort(); return; }
+              onFallback();
+            });
+          } else onShared();
+        }
+        /* (V70) Caminho reserva — SÓ quando o aparelho não permite enviar
+           o arquivo direto pelo compartilhamento: baixa o arquivo e abre
+           o WhatsApp com o resumo, dizendo isso com todas as letras. */
+        function fallbackDownloadWhatsApp(blob, fileName, shareText, onDone){
+          downloadBlobFile(blob, fileName);
+          if (onDone) onDone();
+          var opened = openWhatsAppWithText(shareText + " (arquivo baixado neste aparelho: " + fileName + " — é só anexar o arquivo baixado na conversa)");
+          toast(opened
+            ? "Este aparelho não permite enviar o arquivo direto: ele foi baixado para você anexar — o WhatsApp abriu com o resumo, é só anexar o arquivo baixado (" + fileName + ") na conversa."
+            : "Este aparelho não permite enviar o arquivo direto: ele foi baixado para você anexar (" + fileName + "), mas o WhatsApp não abriu neste aparelho — abra o WhatsApp e anexe o arquivo baixado na conversa.");
+        }
         var fpSaveBtn = $("fpSave");
         if (fpSaveBtn) fpSaveBtn.addEventListener("click", function(){
           var cfg = fpCfg; if (!cfg) return;
@@ -4795,37 +4876,21 @@
           fpGetBlob(cfg, function(blob){
             if (!blob){ toast("Não foi possível gerar o arquivo para enviar."); return; }
             var shareText = cfg.shareText || ("Arquivo da Calculadora de Produtividade: " + cfg.fileName);
-            var file = null;
-            try { file = new File([blob], cfg.fileName, { type: blob.type || "application/octet-stream" }); } catch(e){ file = null; }
-            if (file && navigator.canShare && navigator.share){
-              var payload = { files:[file], title: cfg.fileName, text: shareText };
-              var canFiles = false;
-              try { canFiles = navigator.canShare(payload); } catch(e){ canFiles = false; }
-              if (canFiles){
-                navigator.share(payload).then(function(){
-                  if (cfg.onSaved) cfg.onSaved();
-                  toast("Arquivo compartilhado.");
-                }, function(err){
-                  if (err && err.name === "AbortError") return;
-                  /* (V69) Rejeição do compartilhamento: antes só baixava.
-                     Agora baixa E abre o WhatsApp com o resumo, como no
-                     caminho sem Web Share — e confere se abriu. */
-                  downloadBlobFile(blob, cfg.fileName);
-                  if (cfg.onSaved) cfg.onSaved();
-                  var openedR = openWhatsAppWithText(shareText + " (arquivo baixado neste aparelho: " + cfg.fileName + " — é só anexar o arquivo baixado na conversa)");
-                  toast(openedR
-                    ? "Não foi possível compartilhar direto: o arquivo foi baixado e o WhatsApp abriu com o resumo — é só anexar o arquivo baixado na conversa."
-                    : "O arquivo foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o arquivo baixado (" + cfg.fileName + ") na conversa.");
-                });
-                return;
-              }
-            }
-            downloadBlobFile(blob, cfg.fileName);
-            if (cfg.onSaved) cfg.onSaved();
-            var opened = openWhatsAppWithText(shareText + " (arquivo baixado neste aparelho: " + cfg.fileName + " — é só anexar o arquivo baixado na conversa)");
-            toast(opened
-              ? "Este aparelho não compartilha o arquivo direto: o arquivo foi baixado e o WhatsApp abriu com o resumo — é só anexar o arquivo baixado na conversa."
-              : "O arquivo foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o arquivo baixado (" + cfg.fileName + ") na conversa.");
+            /* (V70) Envio DIRETO primeiro: abre a lista de
+               compartilhamento do aparelho com o arquivo já anexado,
+               sem baixar nada antes — é só escolher o WhatsApp. Só cai
+               para baixar + abrir o WhatsApp com o resumo quando o
+               aparelho não permite compartilhar arquivos, e aí avisa
+               com clareza que o arquivo foi baixado para anexar. */
+            shareFileDirect(blob, cfg.fileName, shareText,
+              function(){
+                if (cfg.onSaved) cfg.onSaved();
+                toast("Arquivo compartilhado.");
+              },
+              function(){ toast("Compartilhamento cancelado — nada foi baixado."); },
+              function(){
+                fallbackDownloadWhatsApp(blob, cfg.fileName, shareText, function(){ if (cfg.onSaved) cfg.onSaved(); });
+              });
           });
         });
         var fpCopyBtn = $("fpCopy");
@@ -4895,7 +4960,7 @@
             (backupTeamsList().length > 1 ? infoRow("Equipes incluídas", backupTeamsList().join(", ")) : "") +
             infoRow("Tamanho aproximado", sizeTxt) +
             infoRow("Gerado em", gen) +
-            '<p style="font-size:.85rem;color:#5c6a63;margin:12px 0 0">O arquivo traz o banco inteiro: os dias salvos no histórico, as equipes com os líderes, os autorizadores, a Tabela UPS com as suas edições e as metas. Salve o arquivo ou envie por WhatsApp — o envio compartilha o arquivo quando o aparelho permite; senão, o arquivo é baixado e o WhatsApp abre com o resumo, para anexar o arquivo baixado na conversa.</p>' +
+            '<p style="font-size:.85rem;color:#5c6a63;margin:12px 0 0">O arquivo traz o banco inteiro: os dias salvos no histórico, as equipes com os líderes, os autorizadores, a Tabela UPS com as suas edições e as metas. Toque em Compartilhar backup para enviar o arquivo direto pelo compartilhamento do aparelho — é só escolher o WhatsApp, que o arquivo vai anexado, sem baixar antes. Só se o aparelho não permitir enviar o arquivo direto é que ele é baixado para anexar, com o WhatsApp abrindo com o resumo.</p>' +
             '<div class="rc-sign">Programa gerado por IA com supervisão de Francélio Furtado.</div>' +
             "</div>";
         }
@@ -4909,10 +4974,11 @@
           var sizeTxt = Math.max(1, Math.round(text.length / 1024)) + " KB";
           openFilePreview({
             title: "Prévia do backup",
-            sub: "Confira o resumo do que vai no arquivo. Nada foi baixado ainda — salve o backup ou envie por WhatsApp.",
+            sub: "Confira o resumo do que vai no arquivo. Nada foi baixado ainda — toque em Compartilhar backup para enviar o arquivo direto pelo aparelho, sem baixar antes, ou em Salvar backup para baixar.",
             fileName: fileName,
             saveLabel: "⬇ Salvar backup",
-            blob: new Blob([text], { type:"application/json;charset=utf-8" }),
+            whatsLabel: "📲 Compartilhar backup",
+            blob: new Blob([text], { type:"application/json" }),
             shareText: backupShareText(fileName),
             render: function(el){ el.innerHTML = backupPreviewHtml("Backup completo do banco", fileName, sizeTxt); },
             savedMsg: "Backup completo exportado: " + fileName + ".",
@@ -4931,9 +4997,10 @@
           var sizeTxt = "≈ " + Math.max(1, Math.round(document.documentElement.outerHTML.length / 1024)) + " KB";
           openFilePreview({
             title: "Prévia do backup — arquivo completo",
-            sub: "É a calculadora inteira num arquivo só, já com tudo salvo. Confira o resumo antes de baixar ou enviar.",
+            sub: "É a calculadora inteira num arquivo só, já com tudo salvo. Confira o resumo: Compartilhar backup envia o arquivo direto pelo aparelho, sem baixar antes; Salvar arquivo baixa a cópia.",
             fileName: fileName,
             saveLabel: "⬇ Salvar arquivo",
+            whatsLabel: "📲 Compartilhar backup",
             customSave: function(){ downloadAppFile(); },
             makeBlob: function(cb){ cb(buildAppFileBlob()); },
             shareText: backupShareText(fileName),
@@ -5036,6 +5103,28 @@
              acontece nos botões da prévia, que também marcam o backup
              como feito, como a exportação direta fazia. */
           openBackupPreview();
+        });
+        /* (V70) Compartilhar backup DIRETO: monta o arquivo em memória e
+           abre o compartilhamento do aparelho na hora do toque, sem
+           baixar nada antes e sem passar pela prévia — o usuário escolhe
+           o WhatsApp na lista e o arquivo vai anexado. Só baixa + abre o
+           WhatsApp com o resumo se o aparelho não permitir o envio
+           direto, com o aviso claro do caminho reserva. */
+        var shareBackupBtn = $("shareBackup");
+        if (shareBackupBtn) shareBackupBtn.addEventListener("click", function(){
+          syncSeed();
+          var fileName = backupFileName();
+          var blob = new Blob([buildBackupText()], { type:"application/json" });
+          var shareText = backupShareText(fileName);
+          var markDone = function(){
+            backupState.days = history.length; backupState.at = new Date().toISOString(); syncSeed(); renderBackupReminder();
+            var st = $("backupStatus");
+            if (st) st.textContent = "Backup compartilhado: " + fileName + " — equipes, Tabela UPS, autorizadores, metas e " + history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + " no histórico.";
+          };
+          shareFileDirect(blob, fileName, shareText,
+            function(){ markDone(); toast("Backup compartilhado: " + fileName + "."); },
+            function(){ toast("Compartilhamento cancelado — nada foi baixado."); },
+            function(){ fallbackDownloadWhatsApp(blob, fileName, shareText, markDone); });
         });
         /* Normaliza um dia do histórico desta versão: garante todos os
            campos que as telas usam (itens, totais, dia da semana), para um
@@ -5330,34 +5419,15 @@
             (r.d.date ? new Date(r.d.date + "T12:00:00").toLocaleDateString("pt-BR") : "") + " · " +
             fmt(r.c.totalUps) + " UPS (" + fmt(r.c.metaPct, 1) + "% da meta de " + fmtGoal(r.c.metaUps) + " UPS) · " +
             fmtMin(r.c.totalMin) + " produzidos · " + r.c.totalQty + " serviços.";
-          var file = null;
-          try { file = new File([blob], fileName, { type:"application/pdf" }); } catch(e){ file = null; }
-          if (file && navigator.canShare && navigator.share){
-            var payload = { files:[file], title: fileName, text: shareText };
-            var canFiles = false;
-            try { canFiles = navigator.canShare(payload); } catch(e){ canFiles = false; }
-            if (canFiles){
-              navigator.share(payload).then(function(){
-                toast("Relatório compartilhado.");
-              }, function(err){
-                if (err && err.name === "AbortError") return;
-                /* (V69) Rejeição do compartilhamento: baixa o PDF E abre
-                   o WhatsApp com o resumo (antes só baixava), conferindo
-                   se a aba do WhatsApp abriu de verdade. */
-                downloadBlobFile(blob, fileName, "application/pdf");
-                var openedR = openWhatsAppWithText(shareText + " (PDF baixado neste aparelho: " + fileName + " — é só anexar o PDF baixado na conversa)");
-                toast(openedR
-                  ? "Não foi possível compartilhar direto: o PDF foi baixado e o WhatsApp abriu com o resumo — é só anexar o PDF baixado na conversa."
-                  : "O PDF foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o PDF baixado (" + fileName + ") na conversa.");
-              });
-              return;
-            }
-          }
-          downloadBlobFile(blob, fileName, "application/pdf");
-          var opened = openWhatsAppWithText(shareText + " (PDF baixado neste aparelho: " + fileName + ")");
-          toast(opened
-            ? "Este aparelho não compartilha o arquivo direto: o PDF foi baixado e o WhatsApp abriu com o resumo — é só anexar o PDF baixado na conversa."
-            : "O PDF foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o PDF baixado (" + fileName + ") na conversa.");
+          /* (V70) Envio DIRETO primeiro, igual ao backup: abre o
+             compartilhamento do aparelho com o PDF anexado, sem baixar
+             nada antes — é só escolher o WhatsApp. Só baixa + abre o
+             WhatsApp com o resumo quando o aparelho não permite
+             compartilhar arquivos, avisando isso com clareza. */
+          shareFileDirect(blob, fileName, shareText,
+            function(){ toast("Relatório compartilhado."); },
+            function(){ toast("Compartilhamento cancelado — nada foi baixado."); },
+            function(){ fallbackDownloadWhatsApp(blob, fileName, shareText, null); });
         });
 
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
