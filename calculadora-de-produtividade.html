@@ -308,6 +308,24 @@
       body[data-view="calc"]:not(.field-mode) .day-bar{ display:block; }
       .day-bar-in{ max-width:980px; margin:0 auto; display:flex; gap:10px; }
       .day-bar-in .btn{ flex:1 1 0; min-height:52px; font-size:1rem; }
+      /* (V55) Ajuste "Esconder Copiar resumo / Salvar dia" (marcado por
+         padrão): com ele ativo, a barra fixa some e a altura dela sai das
+         contas de respiro da página, do aviso e do botão flutuante
+         (todos usam --daybar-h). */
+      html[data-daybar="off"]{ --daybar-h:0px; }
+      html[data-daybar="off"] .day-bar{ display:none !important; }
+      /* Linha de ajuste com interruptor (Ajustes, em Relatórios e ajustes) */
+      .setting-row{ display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; padding:10px 12px; box-shadow:var(--shadow); }
+      .setting-text{ flex:1 1 auto; min-width:0; }
+      .setting-label{ display:block; font-weight:800; font-size:.95rem; color:var(--ink); }
+      .setting-hint{ display:block; font-size:.85rem; color:var(--muted); margin-top:2px; }
+      .switch{ position:relative; display:inline-block; flex:0 0 auto; width:56px; height:32px; cursor:pointer; }
+      .switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+      .switch-track{ position:absolute; inset:0; border-radius:999px; background:var(--line); transition:background .2s; pointer-events:none; }
+      .switch-track::after{ content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#ffffff; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:left .2s; }
+      .switch input:checked + .switch-track{ background:var(--sky-strong); }
+      .switch input:checked + .switch-track::after{ left:27px; }
+      .switch input:focus-visible + .switch-track{ outline:3px solid var(--sky); outline-offset:2px; }
       body[data-view="calc"]:not(.field-mode) .toast{ bottom:calc(var(--daybar-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px); }
       /* Na Calculadora, o botão flutuante padrão sobe para não ficar sobre a barra fixa. */
       body[data-view="calc"]:not(.field-mode) .ups-fab{ bottom:calc(var(--daybar-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px); }
@@ -666,8 +684,13 @@
          mesmo banco de dados local da calculadora. */
       try {
         var rawThemePref = window.localStorage ? window.localStorage.getItem("calculadoraProdutividade:v1") : null;
-        if (rawThemePref && JSON.parse(rawThemePref).theme === "original") document.documentElement.setAttribute("data-theme", "original");
-      } catch(e){}
+        var parsedThemePref = rawThemePref ? JSON.parse(rawThemePref) : null;
+        if (parsedThemePref && parsedThemePref.theme === "original") document.documentElement.setAttribute("data-theme", "original");
+        /* (V55) Barra fixa "Copiar resumo / Salvar dia": a opção de
+           esconder começa marcada, então a barra só nasce visível se a
+           preferência salva disser que a opção foi desmarcada. */
+        if (!parsedThemePref || parsedThemePref.hideDayBar !== false) document.documentElement.setAttribute("data-daybar", "off");
+      } catch(e){ document.documentElement.setAttribute("data-daybar", "off"); }
     </script>
   </head>
   <body data-view="turno">
@@ -824,15 +847,15 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V54</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v54.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v54.csv</code>.</p></details>
+          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V55</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v55.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v55.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
             <button class="btn teal" id="closeDayPdf" type="button">🧾 Gerar PDF do dia</button>
-            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V54)</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V54)</button>
+            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V55)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V55)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V54)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V55)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -871,7 +894,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v54.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v55.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -941,14 +964,14 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v54.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v54.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v54.csv</code>), sempre com a versão V54 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v55.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v55.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v55.csv</code>), sempre com a versão V55 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span><button class="btn teal" id="backupReminderBtn" type="button">Exportar backup agora</button></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V54)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V54)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V55)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V55)</button>
           </div>
         </div>
 
@@ -973,8 +996,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V54)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V54)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V55)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V55)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -984,7 +1007,7 @@
           <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V54)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V55)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -995,10 +1018,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v54.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v54.csv</code> e <code class="file">historico-produtividade-v54.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v54.html (V54)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v55.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v55.csv</code> e <code class="file">historico-produtividade-v55.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v55.html (V55)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V54</b></div>
+            <div class="chip"><span>Versão</span><b>V55</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1020,7 +1043,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v54.html (V54)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v55.html (V55)</button>
           </div>
         </div>
 
@@ -1047,8 +1070,8 @@
           <div class="actions" style="margin-bottom:6px">
             <button class="btn primary" id="previewPdfRel" type="button">🧾 PDF do dia — visualizar comprovante</button>
             <button class="btn teal" id="copyReportRel" type="button">Copiar relatório do dia</button>
-            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V54)</button>
-            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V54)</button>
+            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V55)</button>
+            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V55)</button>
           </div>
           <div id="relDaySlot"></div>
           <div id="relMonthSlot"></div>
@@ -1059,20 +1082,30 @@
           <p class="sub">Exporte ou importe a cópia completa dos dados, ou baixe o arquivo único atualizado com tudo salvo.</p>
           <div id="relBackupSlot"></div>
           <div class="actions">
-            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V54)</button>
+            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V55)</button>
           </div>
         </div>
 
         <div class="card">
           <h2>Ajustes</h2>
-          <p class="sub">Meta de UPS, cor do layout e o formato original de fábrica.</p>
+          <p class="sub">Meta de UPS, cor do layout, botões fixos do dia e o formato original de fábrica.</p>
           <div id="relGoalSlot"></div>
           <div id="relThemeSlot" style="margin-top:14px"></div>
+          <div class="setting-row">
+            <div class="setting-text">
+              <span class="setting-label" id="dayBarSettingLabel">Esconder “Copiar resumo” e “Salvar dia” da tela</span>
+              <span class="setting-hint">Marcada, a barra fixa no fim da aba Calculadora fica escondida. Desmarque para os botões Copiar resumo e Salvar dia aparecerem na tela. A escolha fica salva e volta ao reabrir.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="dayBarToggle" checked aria-labelledby="dayBarSettingLabel" />
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
           <div id="relFactorySlot" style="margin-top:14px"></div>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V54 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v54.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V55 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v55.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1099,7 +1132,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V54)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V55)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1285,8 +1318,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V54";
-        var APP_VERSION_FILE = "v54";
+        var APP_VERSION = "V55";
+        var APP_VERSION_FILE = "v55";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2287,11 +2320,18 @@
           }
           return st;
         })();
+        /* (V55) Ajuste da barra fixa "Copiar resumo / Salvar dia": a opção
+           "Esconder" começa MARCADA por padrão, então a barra nasce
+           escondida; ela só aparece se a pessoa desmarcar o interruptor
+           em Relatórios e ajustes → Ajustes. A escolha é salva junto com
+           o restante do banco local. */
+        var hideDayBar = !((stored && stored.hideDayBar === false) || (!stored && seed && seed.hideDayBar === false));
         function syncSeed(){
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
                        lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
+                       hideDayBar: hideDayBar,
                        openGroups: openGroups, lastGroup: lastGroup,
                        backupInfo: { days: backupState.days, at: backupState.at },
                        goalSettings: goalSettings,
@@ -2564,7 +2604,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V54)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V55)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -3676,6 +3716,7 @@
                        lastTeam: teamSel.value, lastAuth: authSel.value,
                        lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
+                       hideDayBar: hideDayBar,
                        theme: document.documentElement.getAttribute("data-theme") === "original" ? "original" : "azul",
                        goalSettings: goalSettings };
           /* Espelho no formato da versão principal do Muse (campos no
@@ -3838,6 +3879,7 @@
               renderTeamSelect(src.lastTeam || "");
               renderAuthSelect(src.lastAuth || "");
               if (src.theme) applyTheme(src.theme, false);
+              if (typeof src.hideDayBar === "boolean") applyDayBar(src.hideDayBar, false);
               syncSeed();
               renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
               var st = $("backupStatus");
@@ -3969,6 +4011,31 @@
           toast(original ? "Cor do layout: azul celeste." : "Cor do layout: verde e laranja.");
         });
 
+        /* ---------- (V55) Esconder a barra fixa do dia ----------
+           Interruptor em Relatórios e ajustes → Ajustes, com a opção
+           "Esconder" MARCADA por padrão: marcada, a barra fixa inferior
+           da Calculadora fica escondida; desmarcada, ela aparece com
+           "Copiar resumo" e "Salvar dia". A escolha vai para o banco
+           local (syncSeed) e volta ao reabrir — inclusive sem piscar,
+           pelo script no cabeçalho que lê a preferência antes da
+           primeira pintura. Os botões do bloco "Fechar o dia" continuam
+           funcionando nos dois casos; só a barra fixa muda. */
+        var dayBarToggle = $("dayBarToggle");
+        function applyDayBar(hide, save){
+          hideDayBar = !!hide;
+          if (hideDayBar) document.documentElement.setAttribute("data-daybar", "off");
+          else document.documentElement.removeAttribute("data-daybar");
+          if (dayBarToggle) dayBarToggle.checked = hideDayBar;
+          if (save) syncSeed();
+        }
+        applyDayBar(hideDayBar, false);
+        if (dayBarToggle) dayBarToggle.addEventListener("change", function(){
+          applyDayBar(dayBarToggle.checked, true);
+          toast(hideDayBar
+            ? "Botões “Copiar resumo” e “Salvar dia” escondidos da tela."
+            : "Botões “Copiar resumo” e “Salvar dia” visíveis na tela.");
+        });
+
         var scoreEl = document.querySelector(".score");
 
         /* ---------- Botão flutuante de UPS (arrastável, estilo AssistiveTouch) ---------- */
@@ -4026,7 +4093,7 @@
             }
             if (fabDrag.moved) fabPlace(e.clientX - fabDrag.dx, e.clientY - fabDrag.dy, false);
           });
-          /* (V54) Voltar ao início de verdade, também na horizontal.
+          /* (V55) Voltar ao início de verdade, também na horizontal.
              Na paisagem (e no computador) o layout divide em duas telas:
              o placar fica fixo (sticky) na esquerda e rola por dentro, e
              o conteúdo de Turno e Calculadora fica no painel da direita,
