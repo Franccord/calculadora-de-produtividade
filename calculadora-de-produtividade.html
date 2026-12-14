@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v156-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v157-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1562,9 +1562,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v156-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v156-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v156-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v157-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v157-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v157-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2801,6 +2801,93 @@
       html[data-mode="avancado"]{ scroll-padding-top:168px; scroll-padding-bottom:96px; }
       #view-calc .svc, #view-calc .card, #view-calc button, #view-calc input{
         scroll-margin-top:64px; }
+      /* (V157) Correcoes dos 3 erros achados no celular.
+         1) Barra das previas do relatorio (PDF, imagem, CSV,
+            mensal, grafico, backup): a regra antiga .pdf-toolbar
+            .actions{width:100%} vencia o left/right da barra fixa
+            da V155, entao a barra media 100% da tela comecando em
+            x=10 e vazava 10px a direita, com o Fechar cortado na
+            borda. width:auto + box-sizing poe a barra inteira
+            dentro da tela, com respiro dos dois lados e da area
+            segura embaixo. Vale para os dois modais de previa. */
+      .pdf-toolbar .actions{ width:auto; box-sizing:border-box;
+        left:10px; right:10px; max-width:774px;
+        margin-left:auto; margin-right:auto;
+        bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .pdf-toolbar .actions .btn{ min-height:52px; font-size:14.5px; }
+      .pdf-modal{ padding-bottom:calc(122px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      /* 2) Botao flutuante no tamanho de ler e tocar: sai a escala
+            .62 (88px viravam 55px visuais, texto de 6px cortado)
+            e ele volta a 92px reais, com rotulo, valor e meta
+            inteiros. Continua sempre visivel, arrastavel e o
+            toque nao abre a Calculadora. Digitando, encolhe so
+            um pouco (.8), sem sumir. */
+      .ups-fab{ width:92px; height:92px; min-width:92px; min-height:92px;
+        transform:none; padding:8px 6px; }
+      body[data-view="relatorios"] .ups-fab{ transform:none; opacity:.96; }
+      body.input-focused .ups-fab{ transform:scale(.8); }
+      .ups-fab-label{ font-size:10.5px; letter-spacing:0; }
+      .ups-fab-value{ font-size:24px; }
+      .ups-fab-meta{ font-size:12px; line-height:1.2; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-value{ font-size:24px; }
+      /* 3) Ajustes sem repeticao: o cartao ja tem o titulo "Cor
+            dos botoes"; o rotulo igual dentro da theme-bar some
+            so ali, e o circulo de cor cresce para tocar facil. */
+      #ajThemeBlock .theme-bar-label{ display:none; }
+      #ajThemeBlock .theme-bar{ margin-top:4px; padding:6px 2px 2px; }
+      #ajThemeBlock .theme-circle{ width:44px; height:44px; min-width:44px; min-height:44px; }
+      /* 4) Dialogo "Dia ja finalizado": os 3 botoes lado a lado
+            com fonte normal de botao e mais largura para o texto
+            comprido, sem quebrar palavra por palavra e esticar
+            a altura. Vale para todo dialogo de confirmacao. */
+      .confirm-box .actions .btn{ font-size:15px; line-height:1.2;
+        min-height:52px; padding:8px 4px; }
+      .confirm-box .actions:has(#confirmAlt:not([hidden])) #confirmCancel{ flex:1 1 0; }
+      .confirm-box .actions:has(#confirmAlt:not([hidden])) #confirmAlt{ flex:1.05 1 0; }
+      .confirm-box .actions:has(#confirmAlt:not([hidden])) #confirmOk{ flex:1.35 1 0; }
+      /* 5) Passo 2 do basico de volta ao desenho da V154 (pedido
+            dele): faixa Continuando alta, placar sem a linha de
+            equipe/lider/autorizador, busca inteira com titulo,
+            contador depois da lista, Voltar/Finalizar no fim da
+            pagina (sem barra fixa) e sem os blocos novos da V155
+            nessa tela. Busca por palavras e numeros certos ficam. */
+      #basicStep2 .basic-resume{ flex-wrap:wrap; padding:7px 10px;
+        margin-bottom:10px; font-size:.85rem; }
+      #basicStep2 .basic-resume > span{ flex:1 1 0; min-width:0;
+        white-space:normal; overflow:visible; text-overflow:clip; }
+      #basicStep2 .basic-resume-btn{ flex:0 1 auto; max-width:94px; text-align:center;
+        white-space:normal; min-height:36px; padding:5px 12px; font-size:.85rem; }
+      #basicStep2 .basic-score-who{ display:none; }
+      #basicStep2 .basic-search-row{ display:block; }
+      #basicStep2 #basicSvcSearchClear{ display:none !important; }
+      #basicStep2 .basic-search, html.basic-big-font #basicStep2 .basic-search{
+        width:100% !important; min-height:46px; height:46px;
+        padding:10px 12px; font-size:15px; box-sizing:border-box; }
+      #basicStep2 .basic-extras, #basicStep2 .basic-leader-auth-line,
+      #basicStep2 .basic-step2-actions, #basicStep2 .basic-top3,
+      #basicStep2 #basicClearQtyBtn, #basicStep2 #bNightNote2,
+      #basicStep2 #bTacWarn2, #basicStep2 #bOccWarn{ display:none !important; }
+      #basicStep2{ padding-bottom:0; }
+      #basicStep2 .basic-step-actions{ position:static; left:auto; right:auto;
+        max-width:none; margin:12px 0 0; background:transparent; border:none;
+        border-radius:0; padding:0; box-shadow:none; flex-wrap:wrap; }
+      body.basic-mode.basic-big-font #basicStep2 .basic-step-actions{ flex-wrap:wrap; }
+      #basicStep2 .basic-step-actions .basic-btn{ flex:1 1 auto; width:auto;
+        min-height:56px; padding:14px 18px; font-size:1.1rem; }
+      #basicStep2 .basic-step-actions .basic-btn:first-child{ flex:0 0 auto; min-width:130px; }
+      body:not(.field-mode) #basicSvcList .svc.has .svc-total{ display:none; }
+      /* 6) Placar do avancado: a linha final do total (com a nota
+            de arredondamento da V155) vazava a direita e quebrava
+            palavra no meio. Agora quebra em linhas inteiras,
+            dentro do cartao. O "Ontem (-5)" do avancado era
+            acrescimo da V155 (na V154 nao tinha) e sai, voltando
+            ao jeito anterior; "aprox. 1h00 de producao" ja existia
+            na V154 e fica. */
+      .score-exec-total{ flex-wrap:wrap; }
+      .score-exec-total > span:first-child{ flex:0 0 auto; }
+      #scoreExecTotalVal{ flex:1 1 190px; min-width:0; text-align:right;
+        white-space:normal; overflow-wrap:break-word; }
+      #scoreYesterday{ display:none !important; }
       @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
     </style>
     <script>
@@ -2966,7 +3053,7 @@
                os servicos lancados moram na tela cheia aberta pelo
                botao do placar; a secao "Lancados hoje" do Passo 2
                saiu, sem perder funcao. -->
-          <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
+          <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou ✓</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
           <p class="basic-night-note" id="bNightNote2" hidden></p>
           <p class="basic-tac-warn" id="bTacWarn2" role="alert" hidden></p>
           <p class="basic-tac-warn" id="bOccWarn" role="alert" hidden>⚠️ Hoje tem violação de TAC e a ocorrência está vazia. Preencha número, motivo e justificativa no modo avançado (aba Turno) antes de fechar o dia.</p>
@@ -3039,7 +3126,8 @@
                  rola sozinha (overscroll-behavior) sem empurrar a página. -->
             <div class="basic-search-sticky">
               
-              <div class="basic-search-row"><input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar… ex.: corte, poda" aria-label="Buscar serviço" autocomplete="off" /><button type="button" class="basic-btn search-clear-btn" id="basicSvcSearchClear" aria-label="Limpar busca de serviço" hidden>×</button></div>
+              <label class="basic-label" for="basicSvcSearch">Buscar serviço</label>
+              <div class="basic-search-row"><input type="search" id="basicSvcSearch" class="basic-search" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" autocomplete="off" /><button type="button" class="basic-btn search-clear-btn" id="basicSvcSearchClear" aria-label="Limpar busca de serviço" hidden>×</button></div>
             </div>
             <!-- (V149) Caixa "Planos de manobra" no Passo 2, abaixo
                  da pesquisa: mesma lista do avancado. -->
@@ -3049,15 +3137,15 @@
                 <div class="manobra-list" id="bManobraList"></div>
                 <p class="manobra-empty" id="bManobraEmpty">Nenhum plano lançado. Digite os minutos e adicione.</p>
                 <div class="manobra-add">
-                  <input type="number" id="bManobraInput" min="0" step="any" inputmode="decimal" placeholder="Minutos (ex.: 45)" aria-label="Minutos do plano de manobra" enterkeyhint="done" />
+                  <input type="number" id="bManobraInput" min="0" step="any" inputmode="decimal" placeholder="Minutos do plano (ex.: 45)" aria-label="Minutos do plano de manobra" enterkeyhint="done" />
                   <button type="button" class="basic-btn basic-btn-primary" id="bManobraAdd">＋ Adicionar plano</button>
                 </div>
                 <p class="manobra-total" id="bManobraTotal"></p>
               </div>
             </div>
             <h2 class="basic-h" id="basicSvcTitle" style="margin-top:14px">Serviços</h2>
-            <p class="basic-sub" id="basicSvcCount"></p>
             <div id="basicSvcList" class="basic-svc-list" tabindex="0" aria-label="Lista de serviços"></div>
+            <p class="basic-sub" id="basicSvcCount"></p>
           </div>
           <div class="basic-extras" id="basicExtrasBox">
             <div id="basicExtrasList"></div>
@@ -3132,8 +3220,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v156-ask-overlay" hidden>
-          <div class="v156-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v157-ask-overlay" hidden>
+          <div class="v157-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p" id="basicAskSub">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3151,7 +3239,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v156-ask-btns">
+            <div class="v157-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3754,7 +3842,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V156</b></div>
+            <div class="chip"><span>Versão</span><b>V157</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3941,7 +4029,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V156 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v156.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V157 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v157.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4180,8 +4268,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V156";
-        var APP_VERSION_FILE = "v156";
+        var APP_VERSION = "V157";
+        var APP_VERSION_FILE = "v157";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -14088,7 +14176,7 @@
           var btn = $("basicLaunchedToggle"), screen = $("basicLaunchedScreen");
           if (!btn || !screen) return;
           var label = $("basicLaunchedToggleLabel");
-          if (label) label.textContent = "Lançados (" + svcPlanLabel(c.qty, c.manCount) + ")"; /* item 47 */
+          if (label) label.textContent = "Serviços lançados (" + c.totalQty + ")"; /* (V157) texto da V154 */
           screen.hidden = !basicLaunchedScreenOpen;
           document.body.classList.toggle("basic-launched-open", basicLaunchedScreenOpen);
           var summary = $("basicLaunchedSummary");
@@ -14327,9 +14415,9 @@
             box.appendChild(wrap);
           }
           var cnt = $("basicSvcCount");
-          if (cnt) cnt.textContent = !shown ? "" : q ? (shown + (shown === 1 ? " encontrado" : " encontrados"))
-                                        : (services.length + " serviços"); /* (V155) Grupo D, item 57 */
-          var svcTitle = $("basicSvcTitle"); if (svcTitle) svcTitle.hidden = !!q; /* item 49 */
+          if (cnt) cnt.textContent = q ? (shown + (shown === 1 ? " serviço encontrado" : " serviços encontrados") + " para o termo buscado")
+                                        : (services.length + " serviços — toque em + para lançar"); /* (V157) texto da V154 */
+          var svcTitle = $("basicSvcTitle"); if (svcTitle) svcTitle.hidden = false; /* (V157) titulo sempre, como na V154 */
           syncBasicListScroll(box); /* (V130) Item 5 */
         }
         /* (V147) Item 2: os servicos lancados moram na tela cheia
