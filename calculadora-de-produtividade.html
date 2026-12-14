@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v143-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v144-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -370,6 +370,22 @@
       .occ-collab .btn{ padding:4px 12px; min-height:36px; }
       .occ-sugg{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
       .occ-sugg button{ padding:6px 10px; min-height:36px; border-radius:999px; border:1px solid var(--sky-border); background:var(--sky-soft); color:var(--sky-dark); font-size:.86rem; font-weight:700; cursor:pointer; }
+      /* (V144) Eletricistas do dia: lista com avatar, nome e ×, nos
+         dois modos; o aviso do minimo de 2 so aparece com 1 nome. */
+      .electrician-list{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+      .electrician-list:empty{ margin:0; }
+      .electrician-row{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; background:var(--surface); color:var(--ink); font-weight:700; }
+      .electrician-avatar{ flex:0 0 auto; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--sky-soft); color:var(--sky-dark); font-weight:800; }
+      .electrician-name{ flex:1; min-width:0; overflow-wrap:anywhere; }
+      .electrician-remove{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--surface2); color:var(--ink); font:inherit; font-size:1.15rem; font-weight:800; cursor:pointer; }
+      .electrician-warn{ background:#fef3c7; border:2px solid #f59e0b; color:#92400e; border-radius:12px; padding:10px 12px; font-weight:800; margin:10px 0 0; }
+      .electrician-warn[hidden], .electrician-sugg[hidden]{ display:none !important; }
+      .electricians-box .sub{ margin:0; }
+      .basic-electricians .basic-sub{ margin:0 0 4px; }
+      .basic-electrician-add > input[type="text"]{ width:100%; min-height:56px; border:2px solid var(--sky-border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:1.15rem; font-weight:700; padding:12px 14px; box-sizing:border-box; margin-bottom:10px; }
+      .basic-electrician-add > input[type="text"]:focus{ outline:3px solid var(--sky-soft); border-color:var(--sky-strong); }
+      .basic-electrician-add .electrician-sugg{ margin:0 0 10px; }
+      .basic-electrician-add .basic-btn{ border-style:dashed; }
       /* (V113) Aviso de ocorrência vazia no cartão Fechar o dia. */
       .tac-warn{ margin:10px 0; border:1px solid #fca5a5; border-left:4px solid #b91c1c; background:#fef2f2; border-radius:10px; padding:10px 12px; font-size:.92rem; color:#7f1d1d; }
       .tac-warn .btn, .basic-field .combo-list, .basic-shifts, .basic-drop{ margin-top:8px; }
@@ -1290,9 +1306,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v143-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v143-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v143-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v144-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v144-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v144-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1817,6 +1833,23 @@
               <button class="basic-btn" id="bAddTeam" type="button" disabled>＋ Adicionar equipe</button>
               <p class="picker-hint" id="bTeamHint"></p>
             </div>
+          </div>
+          <!-- (V144) Eletricistas do dia no Passo 1, entre Equipe e
+               Turno: opcional com zero nomes; com 1 nome so, o
+               Continuar nao avanca (minimo de 2 se colocar algum). -->
+          <div class="basic-card basic-electricians" id="bElectriciansField">
+            <span class="basic-field-label">Eletricistas</span>
+            <p class="basic-sub">Quem trabalhou com você hoje? Os nomes saem no relatório do dia. Opcional: nenhum ou pelo menos 2 nomes.</p>
+            <div class="electrician-list" id="bElectricianList"></div>
+            <div class="basic-electrician-add">
+              <input type="text" id="bElectricianInput" autocomplete="off" placeholder="Nome do eletricista" aria-label="Nome do eletricista" />
+              <div class="occ-sugg electrician-sugg" id="bElectricianSugg" hidden></div>
+              <button type="button" class="basic-btn" id="bElectricianAdd">＋ Adicionar eletricista</button>
+            </div>
+            <p class="electrician-warn" id="bElectricianWarn" role="alert" hidden>Adicione pelo menos 2 eletricistas ou remova o nome.</p>
+          </div>
+          <div class="basic-card">
+            <span class="basic-field-label">Turno</span>
             <div class="basic-field">
               <span class="basic-field-label">Data do turno</span>
               <input type="text" id="bDate" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" aria-label="Data do turno" />
@@ -1956,8 +1989,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v143-ask-overlay" hidden>
-          <div class="v143-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v144-ask-overlay" hidden>
+          <div class="v144-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1975,7 +2008,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v143-ask-btns">
+            <div class="v144-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2158,6 +2191,17 @@
             <input type="hidden" id="fAuth" />
           </div>
 
+          <!-- (V144) Eletricistas do dia no avancado, antes dos
+               horarios: a mesma lista do Passo 1 do basico. -->
+          <div class="picker-block electricians-box" id="electriciansField">
+            <span>Eletricistas</span>
+            <p class="sub">Quem trabalhou com você hoje? Os nomes saem no relatório do dia. Opcional: nenhum ou pelo menos 2 nomes.</p>
+            <div class="electrician-list" id="electricianList"></div>
+            <div class="occ-add-row electrician-add-row"><input type="text" id="electricianInput" autocomplete="off" placeholder="Nome do eletricista" aria-label="Nome do eletricista" /><button class="btn teal" id="electricianAdd" type="button">＋ Adicionar eletricista</button></div>
+            <div class="occ-sugg electrician-sugg" id="electricianSugg" hidden></div>
+            <p class="electrician-warn" id="electricianWarn" role="alert" hidden>Adicione pelo menos 2 eletricistas ou remova o nome.</p>
+          </div>
+
           <div class="times-title">Horários — turno e intervalo</div>
           <div class="time-grid">
             <div class="time-card"><label><span>Início do turno <b>Entrada</b></span><input type="text" id="fIn" value="08:00" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Início do turno - entrada" /></label></div>
@@ -2264,7 +2308,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V143</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V144</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2535,7 +2579,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V143</b></div>
+            <div class="chip"><span>Versão</span><b>V144</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2711,11 +2755,11 @@
         <div class="card">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Também em Ajustes, “Mostrar TAC líquido e tempo produzido no relatório do dia” controla essas duas linhas no relatório (tela, PDF, imagem e texto copiado); vem desmarcada de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "Enviar imagem por WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Também em Ajustes, “Mostrar TAC líquido e tempo produzido no relatório do dia” controla essas duas linhas no relatório (tela, PDF, imagem e texto copiado); vem desmarcada de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "Enviar imagem por WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Eletricistas do dia: no Passo 1 do básico (entre Equipe e Turno) e na aba Turno do avançado dá para adicionar quem trabalhou com você; com 2 ou mais nomes, eles saem no relatório do dia ("Eletricistas: Nome1 / Nome2"). É opcional deixar sem nenhum, mas com 1 nome só o programa não continua nem finaliza — adicione pelo menos 2 ou remova o nome.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V143 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v143.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V144 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v144.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2953,8 +2997,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V143";
-        var APP_VERSION_FILE = "v143";
+        var APP_VERSION = "V144";
+        var APP_VERSION_FILE = "v144";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3000,6 +3044,25 @@
            mudam. */
         function searchNorm(s){ return String(s == null ? "" : s).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
         function searchHit(hay, q){ var nq = searchNorm(q); return !nq || searchNorm(hay).indexOf(nq) > -1; }
+        /* (V144) Eletricistas do dia: lista de nomes sem repetir (sem
+           diferenciar caixa nem acento). Zero nomes e opcional; com
+           exatamente 1 o programa nao aceita continuar/finalizar/
+           fechar — minimo de 2 se colocar algum. */
+        function cleanElectricians(list){
+          var out = [];
+          (Array.isArray(list) ? list : []).forEach(function(n){
+            if (typeof n !== "string") return;
+            var t = n.trim(); if (!t) return;
+            if (!out.some(function(x){ return searchNorm(x) === searchNorm(t); })) out.push(t);
+          });
+          return out;
+        }
+        var electricians = [];
+        function electriciansValid(){ return electricians.length !== 1; }
+        function electriciansReportText(list){
+          var names = cleanElectricians(list);
+          return names.length >= 2 ? names.join(" / ") : "";
+        }
         /* (V142) Correcao 7: data de calendario de verdade
            ("2026-13-40" e "2026-02-30" nao sao dias validos). */
         function validCalDateStr(s){
@@ -3065,6 +3128,7 @@
             c.occCollaborators = (Array.isArray(d.occCollaborators) ? d.occCollaborators : [])
               .filter(function(n){ return typeof n === "string" && n.trim(); })
               .map(function(n){ return n.trim(); });
+            c.electricians = cleanElectricians(d.electricians); /* (V144) */
             out.push(c);
           });
           return out;
@@ -5144,6 +5208,117 @@
         var occInp = $("occCollabInput");
         if (occInp) occInp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addOccCollab(); } });
         if (occInp) occInp.addEventListener("input", renderOccCollabSugg);
+        /* (V144) Eletricistas do dia: a mesma lista nas duas caixas
+           (Passo 1 do basico e aba Turno do avancado). Adicionar e
+           remover guarda na hora (autosave + rascunho do dia) e
+           redesenha o relatorio; o aviso do minimo de 2 aparece nas
+           duas caixas enquanto houver exatamente 1 nome. */
+        var ELECTRICIANS_MIN_MSG = "Adicione pelo menos 2 eletricistas ou remova o nome.";
+        function renderElectricians(){
+          [["electricianList"], ["bElectricianList"]].forEach(function(pair){
+            var box = $(pair[0]); if (!box) return;
+            box.innerHTML = "";
+            electricians.forEach(function(name, idx){
+              var row = document.createElement("div"); row.className = "electrician-row";
+              var av = document.createElement("span"); av.className = "electrician-avatar"; av.setAttribute("aria-hidden", "true");
+              av.textContent = (name.trim().charAt(0) || "?").toUpperCase();
+              var nm = document.createElement("span"); nm.className = "electrician-name"; nm.textContent = name;
+              var rm = document.createElement("button"); rm.type = "button"; rm.className = "electrician-remove"; rm.textContent = "×";
+              rm.setAttribute("aria-label", "Remover " + name);
+              rm.addEventListener("click", function(){
+                electricians.splice(idx, 1);
+                renderElectricians(); scheduleSyncSeed(); scheduleAutoSaveDay(); renderReport();
+              });
+              row.appendChild(av); row.appendChild(nm); row.appendChild(rm); box.appendChild(row);
+            });
+          });
+          var warnHidden = electriciansValid();
+          ["electricianWarn", "bElectricianWarn"].forEach(function(id){
+            var w = $(id); if (w) w.hidden = warnHidden;
+          });
+          if (typeof basicStep1UpdateContinue === "function") basicStep1UpdateContinue();
+        }
+        /* Sugestoes: nomes ja usados como eletricistas ou colaboradores
+           da ocorrencia em dias salvos (mesmo padrao da ocorrencia);
+           sem preenchimento automatico — so sugere ao digitar. */
+        function electricianHistoryNames(){
+          var seen = [], out = [];
+          history.forEach(function(d){
+            cleanElectricians(d.electricians).concat(cleanElectricians(d.occCollaborators)).forEach(function(n){
+              if (seen.indexOf(searchNorm(n)) === -1){ seen.push(searchNorm(n)); out.push(n); }
+            });
+          });
+          out.sort(function(a, b){ return a.localeCompare(b, "pt-BR"); });
+          return out;
+        }
+        function hideElectricianSugg(){
+          ["electricianSugg", "bElectricianSugg"].forEach(function(id){
+            var box = $(id); if (box){ box.innerHTML = ""; box.hidden = true; }
+          });
+        }
+        function renderElectricianSugg(inp, box){
+          if (!box || !inp) return;
+          var q = searchNorm(inp.value);
+          box.innerHTML = "";
+          if (q.length < 2){ box.hidden = true; return; }
+          var matches = electricianHistoryNames().filter(function(n){
+            return searchNorm(n).indexOf(q) !== -1 &&
+              !electricians.some(function(x){ return searchNorm(x) === searchNorm(n); });
+          }).slice(0, 6);
+          if (!matches.length){ box.hidden = true; return; }
+          matches.forEach(function(name){
+            var b = document.createElement("button"); b.type = "button"; b.textContent = name;
+            b.setAttribute("aria-label", "Adicionar eletricista " + name);
+            b.addEventListener("click", function(){ inp.value = name; addElectricianFrom(inp); });
+            box.appendChild(b);
+          });
+          box.hidden = false;
+        }
+        function addElectricianFrom(inp){
+          if (!inp) return;
+          var name = inp.value.trim();
+          if (!name){ inp.focus(); return; }
+          if (electricians.some(function(n){ return searchNorm(n) === searchNorm(name); })){
+            toast("Esse eletricista já está na lista."); hideElectricianSugg(); return;
+          }
+          electricians.push(name); inp.value = ""; hideElectricianSugg();
+          renderElectricians(); scheduleSyncSeed(); scheduleAutoSaveDay(); renderReport();
+          inp.focus();
+        }
+        function bindElectricianBox(inputId, btnId, suggId){
+          var inp = $(inputId), btn = $(btnId), sugg = $(suggId);
+          if (btn) btn.addEventListener("click", function(){ addElectricianFrom(inp); });
+          if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addElectricianFrom(inp); } });
+          if (inp) inp.addEventListener("input", function(){ renderElectricianSugg(inp, sugg); });
+        }
+        bindElectricianBox("electricianInput", "electricianAdd", "electricianSugg");
+        bindElectricianBox("bElectricianInput", "bElectricianAdd", "bElectricianSugg");
+        /* (V144) Trava do minimo de 2 nas acoes de continuar/finalizar/
+           salvar/fechar (e gerar PDF/imagem do dia atual): com
+           exatamente 1 nome avisa e nao avanca, levando a pessoa para
+           a caixa do modo em que ela esta. Zero ou 2+ passa. */
+        function requireElectricians(){
+          if (electriciansValid()) return true;
+          toast(ELECTRICIANS_MIN_MSG);
+          renderElectricians();
+          if (appMode === "basico"){
+            if (typeof basicGoStep === "function") basicGoStep(1);
+            setTimeout(function(){
+              var box = $("bElectriciansField");
+              if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+              var inp = $("bElectricianInput"); if (inp) inp.focus();
+            }, 60);
+          } else {
+            var turnoTab = document.querySelector('.tab[data-view="turno"]');
+            if (turnoTab) turnoTab.click();
+            setTimeout(function(){
+              var box = $("electriciansField");
+              if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+              var inp = $("electricianInput"); if (inp) inp.focus();
+            }, 60);
+          }
+          return false;
+        }
         /* (V117) Turnos extras do dia: cada linha tem os 4 horarios e
            um × para tirar. A linha so e redesenhada ao adicionar,
            tirar ou carregar um dia — digitar nao redesenha, para nao
@@ -5304,6 +5479,23 @@
           var repAuth = $("repAuth");
           repAuth.textContent = authName || "— nenhum autorizador selecionado —";
           repAuth.classList.toggle("missing", !authName);
+          /* (V144) Eletricistas no relatorio da tela, depois do
+             autorizador: o campo so existe com 2+ nomes. */
+          var repElecTxt = electriciansReportText(electricians);
+          var repElecField = $("repElectriciansField");
+          if (repElecTxt && !repElecField){
+            repElecField = document.createElement("div");
+            repElecField.className = "report-field wide"; repElecField.id = "repElectriciansField";
+            var repElecLbl = document.createElement("span"); repElecLbl.textContent = "Eletricistas";
+            var repElecVal = document.createElement("b"); repElecVal.id = "repElectricians";
+            repElecField.appendChild(repElecLbl); repElecField.appendChild(repElecVal);
+            var repDateField = $("repDate") ? $("repDate").parentNode : null;
+            if (repDateField && repDateField.parentNode) repDateField.parentNode.insertBefore(repElecField, repDateField);
+          }
+          if (repElecField){
+            if (repElecTxt){ var repElecEl = $("repElectricians"); if (repElecEl) repElecEl.textContent = repElecTxt; }
+            else repElecField.remove();
+          }
           /* Os mesmos três nomes no topo do placar, como no print do usuário:
              EQUIPE e LÍDER ao lado de RESULTADO DO DIA, mais o autorizador. */
           /* (V52-8) Faixa Equipe · Líder · Autorizador some quando os
@@ -5562,7 +5754,7 @@
           return { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                    teams: teams, authorizers: authorizers, history: hist,
                    lastTeam: teamSel.value, lastAuth: authSel.value,
-                   lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
+                   lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts), electricians: electricians.slice() },
                    fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                    hideDayBar: hideDayBar,
                    appMode: appMode,
@@ -6280,6 +6472,7 @@
                    extraShifts: validExtraShifts(extraShifts),
                    occNumber: $("occNumber").value.trim(), occMotive: $("occMotive").value, occJustification: $("occJustification").value.trim(),
                    occCollaborators: occCollabs.slice(),
+                   electricians: electricians.slice(), /* (V144) */
                    tacMin: c.tac, breakMin: c.breakMin, goal: c.metaUps,
                    totalUps: c.totalUps, totalMin: c.totalMin, manMin: c.manMin, manCount: c.manCount, manUps: c.manUps, totalQty: c.totalQty,
                    items: services.filter(function(s){ return s.qty>0; }).map(function(s){
@@ -6305,6 +6498,7 @@
             d.date || "", d.team || "", d.leader || "", d.auth || "",
             d.inTime || "", d.outTime || "", d.breakIn || "", d.breakOut || "", d.lastEnd || "", JSON.stringify(d.extraShifts || []),
             d.occNumber || "", d.occMotive || "", d.occJustification || "", JSON.stringify(d.occCollaborators || []),
+            JSON.stringify(cleanElectricians(d.electricians)), /* (V144) */
             round2(d.tacMin), round2(d.breakMin), round2(d.goal), round4(d.totalUps), round2(d.totalMin),
             d.manMin || 0, d.manCount || 0, round4(d.manUps), d.totalQty || 0,
             items
@@ -6643,6 +6837,7 @@
           $("occMotive").value = d.occMotive || "";
           $("occJustification").value = d.occJustification || "";
           occCollabs = (d.occCollaborators || []).slice(); renderOccCollabs();
+          electricians = cleanElectricians(d.electricians); renderElectricians(); /* (V144) */
           /* (V122) A data da tela vai ANTES de desenhar os extras: o
              campo "Data" dos extras sem data propria mostra a data da
              tela — desenhando antes, mostrava a data antiga da tela. */
@@ -6683,6 +6878,7 @@
             maneuvers = [0,0,0,0,0]; refreshManobraUi();
             $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
             occCollabs = []; renderOccCollabs();
+            electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
             extraShifts = []; renderExtraShifts();
             $("fLastEnd").value = lastShiftEndBefore(today) || "";
             dateInput.value = today; syncWeekday();
@@ -6881,6 +7077,7 @@
         });
         $("saveDay").addEventListener("click", function(){
           if (!requireTeamFor("para salvar o dia no histórico")) return;
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var d = dayData();
           if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           var resSave = saveDayToHistory(d);
@@ -6903,6 +7100,7 @@
            botão de baixar o backup pedia. */
         $("saveDayBackup").addEventListener("click", function(){
           if (!requireTeamFor("para salvar o dia no histórico")) return;
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var d = dayData();
           if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           var resSave = saveDayToHistory(d);
@@ -7006,6 +7204,9 @@
           lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
+          /* (V144) Eletricistas no texto copiado, depois do autorizador. */
+          var elecCopyTxt = electriciansReportText(d.electricians);
+          if (elecCopyTxt) lines.push("Eletricistas: " + elecCopyTxt);
           /* (V143) Item 1: o texto copiado segue a mesma opção. */
           lines.push("Turno: " + dayTurnoText(d, "–", "") + " · Intervalo: " + fmtMin(d.breakMin) + (goalSettings.showTacTimeInReport ? " · TAC líquido: " + fmtMin(d.tacMin) : ""));
           /* (V131) Item 4: "Copiar resumo" com o UPS de cada turno.
@@ -7150,6 +7351,10 @@
             { label:"Tempo produzido", value: fmtMin(c.totalMin) },
             { label:"Serviços lançados", pdfLabel:"Servicos lancados", value: String(c.totalQty) }
           ];
+          /* (V144) Eletricistas em Dados do dia, depois do
+             Autorizador TAC e antes do Turno (so com 2+ nomes). */
+          var elecRowTxt = electriciansReportText(d.electricians);
+          if (elecRowTxt) rows.splice(4, 0, { label:"Eletricistas", value: elecRowTxt });
           /* (V143) Item 1: desmarcada, TAC líquido e tempo produzido
              fora da prévia, do PDF e da imagem do dia (dia da tela e
              dia salvo — "Meus dias", finalizar turno e Histórico). */
@@ -7359,6 +7564,7 @@
         function openPdfPreview(){
           pdfSavedDay = null;
           if (!requireTeamFor("para gerar o relatório PDF")) return;
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           /* (V68) O botão Gerar PDF fica sempre visível; sem nenhum
              lançamento, em vez de abrir um comprovante vazio, a
              calculadora explica o que falta. */
@@ -7462,6 +7668,7 @@
         }
         function openDayImagePreview(onReady){
           if (!requireTeamFor("para gerar a imagem do relatório do dia")) return;
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           /* Sem nenhum lançamento, em vez de abrir uma imagem vazia, a
              calculadora explica o que falta — igual ao "Gerar PDF". */
           if (!(calc().totalQty > 0)){ toast("Nenhum serviço lançado ainda: lance um serviço ou um plano de manobra na aba Calculadora para gerar a imagem do relatório do dia."); return; }
@@ -9810,6 +10017,7 @@
                    occMotive: d.occMotive || null,
                    occJustification: d.occJustification || null,
                    occCollaborators: Array.isArray(d.occCollaborators) ? d.occCollaborators.slice() : [],
+                   electricians: cleanElectricians(d.electricians), /* (V144) */
                    extraShifts: validExtraShifts(d.extraShifts || []) };
         }
         function buildBackupText(histDays, exportedAtIso){
@@ -9890,6 +10098,7 @@
                    occNumber: String(d[f.occNumber] || "").trim(), occMotive: String(d[f.occMotive] || "").trim(),
                    occJustification: String(d[f.occJustification] || "").trim(),
                    occCollaborators: dedupOccCollabs(Array.isArray(d[f.occCollaborators]) ? d[f.occCollaborators] : []),
+                   electricians: cleanElectricians(d[f.electricians]), /* (V144) */
                    tacMin: numOrZero(d[f.tacMin]), breakMin: numOrZero(d[f.breakMin]),
                    goal: f.goal, totalUps: numOrZero(d[f.totalUps]), totalMin: numOrZero(d[f.totalMin]),
                    manMin: f.manMin, manCount: f.manCount, manUps: f.manUps,
@@ -9901,7 +10110,7 @@
         function normalizeDay(d){
           if (!d || typeof d !== "object" || Array.isArray(d) || !validCalDateStr(d.date)) return null; /* (V142) Correcao 7 */
           return assembleDay(d, { team:"team", leader:"leader", auth:"auth", inTime:"inTime", outTime:"outTime", breakIn:"breakIn", breakOut:"breakOut", lastEnd:"lastEnd",
-            extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators",
+            extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators", electricians:"electricians",
             tacMin:"tacMin", breakMin:"breakMin", totalUps:"totalUps", totalMin:"totalMin", totalQty:"totalQty",
             goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
             manMin: numOrZero(d.manMin), manCount: numOrZero(d.manCount), manUps: numOrZero(d.manUps),
@@ -9915,7 +10124,7 @@
           var manArr = Array.isArray(d.maneuvers) ? d.maneuvers.map(numOrZero) : [];
           var manMin = manArr.reduce(function(a, v){ return a + v; }, 0);
           return assembleDay(d, { team:"teamPrefix", leader:"leader", auth:"authorizer", inTime:"entryTime", outTime:"exitTime", breakIn:"breakStart", breakOut:"breakEnd", lastEnd:"lastShiftEnd",
-            extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators",
+            extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators", electricians:"electricians",
             tacMin:"tacMinutes", breakMin:"restMinutes", totalUps:"totalUps", totalMin:"totalMinutes", totalQty:"totalServices",
             goal: (isFinite(defaultGoal) && defaultGoal > 0) ? Number(defaultGoal) : META_UPS,
             manMin: manMin, manCount: manArr.filter(function(v){ return v > 0; }).length, manUps: manMin / 10,
@@ -10116,6 +10325,11 @@
                  destino (mesma regra dos favoritos, V119). O syncSeed()
                  logo abaixo grava o modo restaurado no aparelho. */
               if (src.appMode === "basico" || src.appMode === "avancado") applyMode(src.appMode, false);
+              /* (V144) Eletricistas da tela na restauracao: so os do
+                 rascunho do dia da tela; sem isso, tela sem nomes. */
+              electricians = (src.lastTimes && src.lastTimes.date === dateInput.value)
+                ? cleanElectricians(src.lastTimes.electricians) : [];
+              renderElectricians();
               syncSeed();
               renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory(); syncFavFilterUi();
               var st = $("backupStatus");
@@ -10664,7 +10878,8 @@
             lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
             /* (V121) A-E4: a ocorrencia da tela viaja no Desfazer — sem
                isso, Restaurar fabrica + Desfazer perdia a ocorrencia. */
-            occNumber: $("occNumber").value, occMotive: $("occMotive").value, occJustification: $("occJustification").value, occCollaborators: occCollabs.slice()
+            occNumber: $("occNumber").value, occMotive: $("occMotive").value, occJustification: $("occJustification").value, occCollaborators: occCollabs.slice(),
+            electricians: electricians.slice() /* (V144) */
           });
           var factoryCopyAt = new Date().toISOString();
           downloadBlobFile(buildBackupText(null, factoryCopyAt), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
@@ -10709,6 +10924,7 @@
           $("fLastEnd").value = "";
           $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
           occCollabs = []; renderOccCollabs(); updateTacOccWarn();
+          electricians = []; renderElectricians(); /* (V144) */
           extraShifts = []; renderExtraShifts();
           syncSeed(); renderBackupReminder();
           renderTeamSelect("");
@@ -10756,6 +10972,7 @@
             /* (V121) A-E4: Desfazer devolve a ocorrencia da tela. */
             $("occNumber").value = s.occNumber || ""; $("occMotive").value = s.occMotive || ""; $("occJustification").value = s.occJustification || "";
             occCollabs = (s.occCollaborators || []).slice(); renderOccCollabs(); updateTacOccWarn();
+            electricians = cleanElectricians(s.electricians); renderElectricians(); /* (V144) */
             extraShifts = validExtraShifts(bootExtrasFrom(s.lastTimes, history.length ? history[history.length - 1] : null, dateInput.value)); renderExtraShifts();
             syncSeed(); renderBackupReminder();
             renderTeamSelect(s.lastTeam || "");
@@ -11029,6 +11246,7 @@
         }
         function basicSaveEdits(){
           if (!basicEdit) return;
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var dt = brDate(basicEdit.date);
           var d = dayData();
           var res = saveDayToHistory(d);
@@ -12229,6 +12447,7 @@
             return;
           }
           if (!basicHasLaunch()){ toast("Nada lançado hoje — lance um serviço antes de finalizar o turno."); return; }
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var missing = basicMissingLeaderAuth();
           if (missing.length){ basicAskMissingShow(missing); return; }
           basicDoFinish();
@@ -12248,6 +12467,7 @@
             { label: "Não, só finalizar", cb: function(){ basicFinishSave(dateStr, team, total, false); } });
         }
         function basicFinishSave(dateStr, team, total, withBackup){
+          if (!requireElectricians()) return; /* (V144) minimo de 2 */
           var b = $(withBackup ? "saveDayBackup" : "saveDay");
           if (!b){ toast("Não foi possível finalizar agora."); return; }
           /* Com backup: "Salvar dia e backup" do avancado — salva o dia,
@@ -12428,6 +12648,7 @@
           maneuvers = [0,0,0,0,0]; refreshManobraUi();
           $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
           occCollabs = []; renderOccCollabs();
+          electricians = []; renderElectricians(); /* (V144) dia novo sem autofill */
           extraShifts = []; renderExtraShifts();
           var today = todayStr();
           $("fLastEnd").value = lastShiftEndBefore(today) || "";
@@ -12723,12 +12944,15 @@
            disabled): com disabled o toque não chegava e o campo que
            falta não piscava nem mostrava a mensagem (melhoria 2). */
         function basicStep1Complete(){
-          return !!(teamSel.value && basicTimeOk(bIn && bIn.value) && basicTimeOk(bOut && bOut.value));
+          /* (V144) Com exatamente 1 eletricista o Continuar nao
+             avanca (minimo de 2 se colocar algum; zero e opcional). */
+          return !!(teamSel.value && basicTimeOk(bIn && bIn.value) && basicTimeOk(bOut && bOut.value) && electriciansValid());
         }
         function basicStep1FirstMissing(){
           if (!teamSel.value) return { field: "bTeamField", input: bTeamPick, msg: "Falta a equipe do turno" };
           if (!basicTimeOk(bIn && bIn.value)) return { field: "bInField", input: bIn, msg: "Falta a entrada do turno" };
           if (!basicTimeOk(bOut && bOut.value)) return { field: "bOutField", input: bOut, msg: "Falta a saída do turno" };
+          if (!electriciansValid()) return { field: "bElectriciansField", input: $("bElectricianInput"), msg: ELECTRICIANS_MIN_MSG }; /* (V144) */
           return null;
         }
         function basicStep1UpdateContinue(){
@@ -13235,6 +13459,9 @@
              como antes. */
           extraShifts = validExtraShifts(bootExtrasFrom(lt, lastDay, todayStr()));
           renderExtraShifts();
+          /* (V144) Eletricistas do rascunho so quando sao de hoje. */
+          electricians = (lt && lt.date === todayStr()) ? cleanElectricians(lt.electricians) : [];
+          renderElectricians();
           var vLastEnd = lastShiftEndBefore(todayStr());
           if (vLastEnd && !$("fLastEnd").value) $("fLastEnd").value = vLastEnd;
           /* (V123) Fechamento automático do dia anterior: quando o
