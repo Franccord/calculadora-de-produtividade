@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da V14 (o arquivo original não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da V15 (o arquivo original não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -288,7 +288,7 @@
           <div class="picker-block">
             <span>Autorizador TAC</span>
             <div class="combo" id="authCombo">
-              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Ancelmo bosco" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Álvaro Junior" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
               <div class="combo-list" id="authComboList" role="listbox" aria-label="Autorizadores TAC" hidden></div>
             </div>
             <p class="picker-hint" id="authPickHint"></p>
@@ -343,7 +343,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V14</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V15</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -382,7 +382,7 @@
         <div class="card">
           <h2>Autorizador TAC</h2>
           <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, use Remover para excluir ou adicione um novo abaixo. A lista é a mesma do campo “Autorizador TAC” na Calculadora, atualiza na hora e salva automaticamente neste navegador.</p>
-          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="🔎 Pesquisar autorizador… (ex.: Ancelmo bosco, Felipe)" aria-label="Pesquisar autorizador" /></div>
+          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="🔎 Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
           <div id="authList"></div>
           <div class="search-row add-row">
             <input type="text" id="newAuthName" placeholder="Nome do novo autorizador…" aria-label="Nome do novo autorizador" />
@@ -428,10 +428,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code> (versão <strong>V14</strong>). Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados são <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code> (versão <strong>V15</strong>). Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados são <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V14</b></div>
+            <div class="chip"><span>Versão</span><b>V15</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -471,7 +471,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V14 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V15 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -542,7 +542,7 @@
 {"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},
 {"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}
 ],
-"authorizers":["Ancelmo bosco","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
+"authorizers":["Álvaro Junior","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
     </script>
 
     <script type="application/json" id="seedData">
@@ -602,7 +602,7 @@
 {"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},
 {"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}
 ],
-"authorizers":["Ancelmo bosco","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
+"authorizers":["Álvaro Junior","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
     </script>
 
     <script>
@@ -616,7 +616,7 @@
            aqui ao fechar e reabrir a calculadora. O arquivo baixado continua
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
-        var APP_VERSION = "V14";
+        var APP_VERSION = "V15";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -661,6 +661,14 @@
         var teamSel = $("fTeam");
         var authSel = $("fAuth");
         var authorizers = (storedArray("authorizers") || seed.authorizers).slice();
+        /* Migração de fábrica: o autorizador antigo saiu da lista
+           e "Álvaro Junior" entrou como autorizador nativo. Quem já tinha a
+           lista antiga guardada neste navegador recebe a troca ao abrir, sem
+           perder equipes, UPS nem histórico. */
+        authorizers = authorizers.map(function(a){ return (a || "").trim().toLowerCase() === "ancelmo bosco" ? "Álvaro Junior" : a; })
+          .filter(function(a, i, arr){ return arr.map(function(x){ return (x || "").toLowerCase(); }).indexOf((a || "").toLowerCase()) === i; });
+        if (authorizers.indexOf("Álvaro Junior") === -1) authorizers.unshift("Álvaro Junior");
+        if (stored && (stored.lastAuth || "").trim().toLowerCase() === "ancelmo bosco") stored.lastAuth = "Álvaro Junior";
         /* Uma caixa para equipe e uma caixa para autorizador: cada caixa
            pesquisa e escolhe ao mesmo tempo, igual à busca dos serviços —
            tocar na caixa abre a lista completa para escolher; digitar
