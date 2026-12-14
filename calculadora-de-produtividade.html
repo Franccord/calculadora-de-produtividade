@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v141-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v142-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -214,8 +214,12 @@
          (.calc-team-pin, top:196px, ate ~180px de altura com a letra
          grande) tambem prende: la a margem e 390px (196+180+14). So
          afeta para onde se rola; nao muda layout, posicao nem tamanho. */
-      section.view .btn, section.view .card, section.view input, section.view select, section.view textarea, section.view .day, section.view .extra-shift-row{ scroll-margin-top:320px; }
-      #view-calc .btn, #view-calc .card, #view-calc input, #view-calc select, #view-calc textarea{ scroll-margin-top:390px; }
+      section.view .btn, section.view .card, section.view input, section.view select, section.view textarea, section.view .day, section.view .extra-shift-row, section.view .fav-star, section.view .stepper button, section.view .svc-group-head, section.view button{ scroll-margin-top:320px; }
+      /* (V142) Correcao 6: a estrela, o -/+ e o cabecalho do grupo nao
+         tem .btn e ficavam fora da regra — a rolagem podia pousar com
+         eles sob a barra fixa e o toque acertava a barra (ex.: trocar
+         de modo). Todo botao da Calculadora entra na margem maior. */
+      #view-calc .btn, #view-calc .card, #view-calc input, #view-calc select, #view-calc textarea, #view-calc .fav-star, #view-calc .stepper button, #view-calc .svc-group-head, #view-calc button{ scroll-margin-top:390px; }
       .tabs-primary{ display:flex; gap:6px; }
       .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
         border-radius:12px; padding:9px 8px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.2; text-align:center; cursor:pointer; min-height:48px; }
@@ -483,8 +487,12 @@
          o botão "Desfazer" em telas estreitas. Com 70, fica acima do
          flutuante e da barra do dia, e abaixo dos modais (90/95). */
       #undoToast{ display:flex; align-items:center; gap:12px; z-index:70; }
-      #undoToast.show{ pointer-events:auto; }
-      #undoToastBtn{ background:var(--bg); color:var(--ink); font-weight:800; border:none; border-radius:8px; padding:6px 12px; flex-shrink:0; }
+      /* (V142) Correcao 5: o aviso do Desfazer nao pode bloquear os
+         toques no que esta embaixo dele — o conteiner e o texto passam
+         o toque (pointer-events:none) e so o botao Desfazer captura. */
+      #undoToast.show{ pointer-events:none; }
+      #undoToastBtn{ background:var(--bg); color:var(--ink); font-weight:800; border:none; border-radius:8px; padding:6px 12px; flex-shrink:0; pointer-events:none; }
+      #undoToast.show #undoToastBtn{ pointer-events:auto; }
 
       /* ---------- Botão flutuante de UPS (estilo AssistiveTouch do iPhone) ---------- */
       /* Sempre visível, começa no topo direito e pode ser arrastado para
@@ -1152,8 +1160,9 @@
       .basic-keypad-grid button{ min-height:56px; font-size:1.5rem; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--surface2, var(--surface)); color:var(--ink); cursor:pointer; }
       #basicKeypadBack, #basicKeypadClear, #basicNewShiftForm .basic-btn-primary{ font-size:1.15rem; }
       .basic-keypad-done{ width:100%; min-height:56px; margin-top:8px; border-radius:12px; border:2px solid #16a34a; background:#16a34a; color:#fff; font:inherit; font-size:1.15rem; font-weight:800; cursor:pointer; }
-      .basic-undo-bar{ position:fixed; left:12px; right:12px; bottom:96px; /* (V130) Item 4: barrinha mais acima — nao cobre o rodape nem o "Finalizar turno" */ z-index:70; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1f2937; color:#fff; border-radius:12px; padding:12px 14px; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.3); }
-      .basic-undo-bar button{ border:none; background:none; color:#4ade80; font:inherit; font-weight:800; font-size:1rem; cursor:pointer; padding:8px 6px; min-height:44px; }
+      .basic-undo-bar{ position:fixed; left:12px; right:12px; bottom:96px; /* (V130) Item 4: barrinha mais acima — nao cobre o rodape nem o "Finalizar turno" */ z-index:70; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1f2937; color:#fff; border-radius:12px; padding:12px 14px; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.3); pointer-events:none; /* (V142) Correcao 5: a barrinha passa o toque; so o botao Desfazer captura (abaixo) */ }
+      .basic-undo-bar button{ border:none; background:none; color:#4ade80; font:inherit; font-weight:800; font-size:1rem; cursor:pointer; padding:8px 6px; min-height:44px; pointer-events:none; }
+      .basic-undo-bar:not([hidden]) button{ pointer-events:auto; }
       body.basic-keypad-open .basic-undo-bar{ bottom:392px; }
             .basic-step-actions, .basic-fim-btns{ display:flex; gap:10px; }
       .basic-step-actions .basic-btn{ flex:1 1 auto; }
@@ -1281,9 +1290,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v141-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v141-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v141-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v142-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v142-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v142-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1943,8 +1952,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v141-ask-overlay" hidden>
-          <div class="v141-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v142-ask-overlay" hidden>
+          <div class="v142-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1962,7 +1971,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v141-ask-btns">
+            <div class="v142-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2251,7 +2260,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V141</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V142</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2520,7 +2529,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V141</b></div>
+            <div class="chip"><span>Versão</span><b>V142</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2700,7 +2709,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V141 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v141.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V142 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v142.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2934,8 +2943,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V141";
-        var APP_VERSION_FILE = "v141";
+        var APP_VERSION = "V142";
+        var APP_VERSION_FILE = "v142";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2975,7 +2984,115 @@
                    originalUps: (s.name in factoryUps) ? factoryUps[s.name] : s.ups, qty:0 };
         });
         var maneuvers = [0,0,0,0,0];
-        var history = (stored && Array.isArray(stored.history)) ? stored.history : (Array.isArray(seed.history) ? seed.history : []);
+        /* (V142) Correcao 4: busca sem acento e sem caixa — "religação"
+           e "religacao" acham os mesmos servicos/nomes. So a BUSCA usa
+           esta normalizacao; nomes, dados e regras de duplicidade nao
+           mudam. */
+        function searchNorm(s){ return String(s == null ? "" : s).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function searchHit(hay, q){ var nq = searchNorm(q); return !nq || searchNorm(hay).indexOf(nq) > -1; }
+        /* (V142) Correcao 7: data de calendario de verdade
+           ("2026-13-40" e "2026-02-30" nao sao dias validos). */
+        function validCalDateStr(s){
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+          if (!m) return false;
+          var y = +m[1], mo = +m[2], d = +m[3];
+          return mo >= 1 && mo <= 12 && d >= 1 && d <= new Date(y, mo, 0).getDate();
+        }
+        /* (V142) Correcao 7: historico corrompido (null, objetos
+           invalidos, datas impossiveis, campos com tipo errado) nao
+           pode quebrar o boot nem apagar dia valido: cada dia valido e
+           copiado com todos os campos que tinha (inclusive extras com
+           snapUps/snapSvc) e so o campo quebrado volta ao padrao seguro
+           que as telas esperam. Dia sem data valida nao entra. */
+        function sanitizeHistoryList(list){
+          if (!Array.isArray(list)) return [];
+          var out = [];
+          list.forEach(function(d){
+            if (!d || typeof d !== "object" || Array.isArray(d)) return;
+            if (!validCalDateStr(d.date)) return;
+            var c = {};
+            Object.keys(d).forEach(function(k){ c[k] = d[k]; });
+            c.date = d.date;
+            c.weekday = weekdayOf(d.date);
+            ["team", "inTime", "outTime", "breakIn", "breakOut", "lastEnd",
+             "occNumber", "occMotive", "occJustification"].forEach(function(k){
+              c[k] = (typeof d[k] === "string") ? d[k] : "";
+            });
+            c.leader = (typeof d.leader === "string" && d.leader) ? d.leader : "—";
+            c.auth = (typeof d.auth === "string" && d.auth) ? d.auth : "—";
+            ["tacMin", "breakMin", "totalUps", "totalMin", "manMin",
+             "manCount", "manUps", "totalQty"].forEach(function(k){
+              var n = Number(d[k]);
+              c[k] = isFinite(n) ? n : 0;
+            });
+            var g = Number(d.goal);
+            c.goal = (isFinite(g) && g > 0) ? g : META_UPS;
+            c.items = (Array.isArray(d.items) ? d.items : []).filter(function(it){
+              return it && typeof it === "object" && !Array.isArray(it) && typeof it.name === "string" && it.name;
+            }).map(function(it){
+              var o = {};
+              Object.keys(it).forEach(function(k){ o[k] = it[k]; });
+              var qty = Number(it.qty), ups = Number(it.ups), unit = Number(it.upsUnit);
+              o.qty = isFinite(qty) ? qty : 0;
+              o.ups = isFinite(ups) ? ups : 0;
+              o.upsUnit = (it.upsUnit != null && isFinite(unit)) ? unit : (o.qty ? o.ups / o.qty : 0);
+              return o;
+            });
+            c.extraShifts = (Array.isArray(d.extraShifts) ? d.extraShifts : []).filter(function(x){
+              return x && typeof x === "object" && !Array.isArray(x);
+            }).map(function(x){
+              var o = {};
+              Object.keys(x).forEach(function(k){ o[k] = x[k]; });
+              ["inTime", "outTime", "breakIn", "breakOut"].forEach(function(k){
+                o[k] = (typeof x[k] === "string") ? x[k] : "";
+              });
+              if (!validCalDateStr(x.date)) delete o.date;
+              ["snapUps", "snapSvc"].forEach(function(k){
+                if (!(typeof x[k] === "number" && isFinite(x[k]) && x[k] >= 0)) delete o[k];
+              });
+              return o;
+            });
+            c.occCollaborators = (Array.isArray(d.occCollaborators) ? d.occCollaborators : [])
+              .filter(function(n){ return typeof n === "string" && n.trim(); })
+              .map(function(n){ return n.trim(); });
+            out.push(c);
+          });
+          return out;
+        }
+        /* (V142) Correcoes 1/2: leitura da data de backup. Data so-dia
+           ("AAAA-MM-DD") vale como data LOCAL (meio-dia local), nunca
+           vira o dia anterior em UTC-3; data impossivel nao vale; data
+           no futuro tem clamp para agora, para nao desligar o lembrete
+           por anos. */
+        function backupDateValue(v){
+          if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
+          if (typeof v === "number" && isFinite(v)){
+            var dn = new Date(v);
+            return isNaN(dn.getTime()) ? null : dn;
+          }
+          if (typeof v !== "string") return null;
+          var s = v.trim();
+          if (!s) return null;
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+          if (m){
+            if (!validCalDateStr(s)) return null;
+            return new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0, 0);
+          }
+          var dm = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s);
+          if (dm){
+            if (!validCalDateStr(dm[1])) return null;
+            if (+dm[2] > 23 || +dm[3] > 59 || (dm[4] != null && +dm[4] > 59)) return null;
+          }
+          var d = new Date(s);
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function backupDateClamped(v){
+          var d = backupDateValue(v);
+          if (!d) return null;
+          var now = Date.now();
+          return d.getTime() > now ? new Date(now) : d;
+        }
+        var history = sanitizeHistoryList((stored && Array.isArray(stored.history)) ? stored.history : (Array.isArray(seed.history) ? seed.history : []));
         /* (V99) Serviços favoritos: nomes marcados com a estrela ★.
            Viajam no backup e na restauração; "Importar e somar" junta
            os favoritos do arquivo com os daqui. favOnly lembra se a
@@ -3629,9 +3746,9 @@
         var teamHint = $("teamPickHint"), authHint = $("authPickHint");
         var teamClear = $("teamPickClear"), authClear = $("authPickClear");
         function matchList(list, q, fields){
-          q = (q || "").trim().toLowerCase();
+          q = searchNorm(q);
           if (!q) return list.slice();
-          return list.filter(function(x){ return fields(x).some(function(f){ return (f || "").toLowerCase().indexOf(q) > -1; }); });
+          return list.filter(function(x){ return fields(x).some(function(f){ return searchNorm(f).indexOf(q) > -1; }); });
         }
         function teamMatches(q){ return matchList(teams, q, function(t){ return [t.prefix, t.leader]; }); }
         function authMatches(q){ return matchList(authorizers, q, function(a){ return [a]; }); }
@@ -3736,9 +3853,9 @@
           if (!authorizers.length){
             emptyPara(authList, "Nenhum autorizador cadastrado. Adicione um nome no campo abaixo para voltar a usar a lista."); return;
           }
-          var aqEl=$("authSearchTab"); var aq=aqEl?aqEl.value.trim().toLowerCase():""; var shownAuth=0;
+          var aqEl=$("authSearchTab"); var aq=aqEl?searchNorm(aqEl.value):""; var shownAuth=0;
           authorizers.forEach(function(a, i){
-            if(aq && a.toLowerCase().indexOf(aq)===-1) return; shownAuth++;
+            if(aq && searchNorm(a).indexOf(aq)===-1) return; shownAuth++;
             var row=document.createElement("div"); row.className="auth-row";
             var inp=document.createElement("input"); inp.type="text"; inp.value=a;
             inp.setAttribute("aria-label","Nome do autorizador " + (i+1));
@@ -3908,12 +4025,12 @@
         var teamList = $("teamList");
         function renderTeamList(){
           if (!viewRendered.tabelas) return;
-          var q = $("teamSearch").value.trim().toLowerCase();
+          var q = searchNorm($("teamSearch").value);
           teamList.innerHTML = "";
           $("teamCount").textContent = teams.length + (teams.length===1 ? " equipe cadastrada" : " equipes cadastradas") + " · toque nos campos para editar";
           var shown = 0;
           teams.forEach(function(t, i){
-            if (q && t.prefix.toLowerCase().indexOf(q)===-1 && (t.leader||"").toLowerCase().indexOf(q)===-1) return;
+            if (q && searchNorm(t.prefix).indexOf(q)===-1 && searchNorm(t.leader||"").indexOf(q)===-1) return;
             shown++;
             var row=document.createElement("div"); row.className="team-row";
             var labP=document.createElement("label"); labP.innerHTML="<span>Prefixo</span>";
@@ -4337,7 +4454,7 @@
              No avancado, confirma primeiro (o valor digitado vale e o
              teclado fecha) e ai reconstrói. */
           if (basicKeypadOpen && document.documentElement.getAttribute("data-mode") === "avancado") basicConfirmKeypad();
-          var q = $("svcSearch").value.trim().toLowerCase();
+          var q = searchNorm($("svcSearch").value);
           svcRowUpdaters = {};
           svcList.innerHTML = "";
           /* (V134) Item 1: com "Favoritos" ligado a lista e plana
@@ -4353,7 +4470,7 @@
             favorites.forEach(function(nm){
               var sv = services.filter(function(x){ return x.name === nm; })[0];
               if (!sv) return;
-              if (q && sv.name.toLowerCase().indexOf(q) === -1) return;
+              if (q && searchNorm(sv.name).indexOf(q) === -1) return;
               shown++;
               svcList.appendChild(buildSvcRow(sv, !!q));
             });
@@ -4361,7 +4478,7 @@
           SVC_GROUPS.forEach(function(gname){
             if (favOnly) return;
             var members = services.filter(function(s){ return svcGroupOf(s) === gname; })
-              .filter(function(s){ return (!favOnly || isFav(s.name)) && (!q || s.name.toLowerCase().indexOf(q) > -1); });
+              .filter(function(s){ return (!favOnly || isFav(s.name)) && (!q || searchNorm(s.name).indexOf(q) > -1); });
             if (!members.length) return;
             var launchedQty = members.reduce(function(a, s){ return a + (s.qty || 0); }, 0);
             var isOpen = !!q || !!openGroups[gname];
@@ -4584,7 +4701,7 @@
            tira dos favoritos. */
         function renderFavList(){
           var list = $("favList"); if (!list) return;
-          var q = ($("favSearch") ? $("favSearch").value : "").trim().toLowerCase();
+          var q = searchNorm($("favSearch") ? $("favSearch").value : "");
           list.innerHTML = "";
           var count = $("favCount");
           if (count) count.textContent = favorites.length + (favorites.length === 1 ? " favorito" : " favoritos");
@@ -4592,7 +4709,7 @@
           favorites.forEach(function(nm){
             var s = services.filter(function(x){ return x.name === nm; })[0];
             if (!s) return;
-            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            if (q && searchNorm(s.name).indexOf(q) === -1) return;
             shown++;
             var row = document.createElement("div"); row.className = "fav-row";
             row.dataset.name = s.name;
@@ -4928,8 +5045,11 @@
         ["occNumber", "occMotive", "occJustification"].forEach(function(id){
           var el = $(id);
           if (el){
-            el.addEventListener("input", function(){ scheduleAutoSaveDay(); updateTacOccWarn(); });
-            el.addEventListener("change", function(){ scheduleAutoSaveDay(); updateTacOccWarn(); });
+            /* (V142) Correcao 3: digitar/alterar a ocorrencia redesenha
+               o relatorio do dia na tela na hora (o PDF e o dado salvo
+               ja estavam certos; so a secao TAC da tela ficava velha). */
+            el.addEventListener("input", function(){ scheduleAutoSaveDay(); updateTacOccWarn(); renderReport(); });
+            el.addEventListener("change", function(){ scheduleAutoSaveDay(); updateTacOccWarn(); renderReport(); });
           }
         });
         /* (V111) Colaboradores da ocorrência: mais de um nome. A lista
@@ -4942,7 +5062,7 @@
             var row = document.createElement("div"); row.className = "occ-collab";
             var nm = document.createElement("span"); nm.textContent = name;
             var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover " + name);
-            rm.addEventListener("click", function(){ occCollabs.splice(idx, 1); renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn(); });
+            rm.addEventListener("click", function(){ occCollabs.splice(idx, 1); renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn(); renderReport(); }); /* (V142) Correcao 3 */
             row.appendChild(nm); row.appendChild(rm); box.appendChild(row);
           });
         }
@@ -4971,11 +5091,11 @@
         function renderOccCollabSugg(){
           var box = $("occCollabSugg"), inp = $("occCollabInput");
           if (!box || !inp) return;
-          var q = inp.value.trim().toLowerCase();
+          var q = searchNorm(inp.value);
           box.innerHTML = "";
           if (q.length < 2){ box.hidden = true; return; }
           var matches = occHistoryNames().filter(function(n){
-            return n.toLowerCase().indexOf(q) !== -1 &&
+            return searchNorm(n).indexOf(q) !== -1 &&
               !occCollabs.some(function(x){ return x.toLowerCase() === n.toLowerCase(); });
           }).slice(0, 6);
           if (!matches.length){ box.hidden = true; return; }
@@ -4992,7 +5112,7 @@
           var name = inp.value.trim();
           if (!name) return;
           if (occCollabs.some(function(n){ return n.toLowerCase() === name.toLowerCase(); })){ toast("Esse colaborador já está na lista."); hideOccCollabSugg(); return; }
-          occCollabs.push(name); inp.value = ""; hideOccCollabSugg(); renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn();
+          occCollabs.push(name); inp.value = ""; hideOccCollabSugg(); renderOccCollabs(); scheduleAutoSaveDay(); updateTacOccWarn(); renderReport(); /* (V142) Correcao 3 */
         }
         var occAddBtn = $("occCollabAdd");
         if (occAddBtn) occAddBtn.addEventListener("click", addOccCollab);
@@ -5458,11 +5578,29 @@
           var n = history.length;
           var lastTxt = "ainda não feito";
           if (backupState.at){
-            var ld = new Date(backupState.at);
-            if (!isNaN(ld.getTime())) lastTxt = brDateTime(ld);
+            var ld = backupDateClamped(backupState.at);
+            if (ld) lastTxt = brDateTime(ld);
           }
           var g = (typeof currentGoal === "function") ? currentGoal() : goalSettings.general;
           el.textContent = n + (n === 1 ? " dia salvo" : " dias salvos") + " · Último backup: " + lastTxt + " · Meta atual: " + fmtGoal(g) + " UPS";
+        }
+        /* (V142) Correcao 1: marca o backup como feito no estado local
+           — so depois de salvar/enviar de verdade (nunca ao montar o
+           arquivo ou abrir a previa; cancelar nao marca). */
+        function markBackupDone(atIso){
+          backupState.days = history.length;
+          backupState.at = atIso || new Date().toISOString();
+          syncSeed(); renderBackupReminder();
+        }
+        /* (V142) Correcao 2: data de backup no futuro e corrigida para
+           agora e gravada (no boot), para o clamp do calculo nao
+           empurrar o lembrete um dia a cada abertura. */
+        function clampFutureBackupState(){
+          var d = backupDateValue(backupState.at);
+          if (d && d.getTime() > Date.now()){
+            backupState.at = new Date().toISOString();
+            syncSeed(); renderBackupReminder();
+          }
         }
         function renderBackupReminder(){
           /* (V66-8) Avisos só quando precisa: o lembrete só aparece quando
@@ -5511,8 +5649,8 @@
           if (!history.length) return null;
           var ref = "", never = false;
           if (backupState.at){
-            var d = new Date(backupState.at);
-            if (!isNaN(d.getTime())) ref = dateStrOf(d);
+            var d = backupDateClamped(backupState.at);
+            if (d) ref = dateStrOf(d);
           }
           if (!ref){
             never = true;
@@ -5692,11 +5830,11 @@
 
         function renderUps(){
           if (!viewRendered.tabelas) return;
-          var q = $("upsSearch").value.trim().toLowerCase();
+          var q = searchNorm($("upsSearch").value);
           upsList.innerHTML = "";
           var shown = 0;
           services.forEach(function(s, i){
-            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            if (q && searchNorm(s.name).indexOf(q) === -1) return;
             shown++;
             var row = document.createElement("div"); row.className="ups-row";
             /* (V87, ideia 3) Linha recolhida por padrão: tocar nela abre
@@ -6741,8 +6879,9 @@
           if (d.date === todayStr()){ closedDay = d.date + "|" + teamKey(d.team); syncSeed(); checkCloseReminder(); }
           if (resSave !== "unchanged"){ syncSeed(); renderHistory(); }
           var fileName = backupFileName();
-          downloadBlobFile(buildBackupText(), fileName, "application/json");
-          backupState.days = history.length; backupState.at = new Date().toISOString(); syncSeed(); renderBackupReminder();
+          var bkAt = new Date().toISOString();
+          downloadBlobFile(buildBackupText(null, bkAt), fileName, "application/json");
+          markBackupDone(bkAt);
           var st = $("backupStatus");
           if (st) st.textContent = "Backup exportado: " + fileName + " — equipes, Tabela UPS, autorizadores, metas e " + history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + " no histórico. Guarde o arquivo fora do navegador.";
           toast("Dia salvo e backup baixado: " + fileName + ". Guarde o arquivo fora do navegador.");
@@ -9506,7 +9645,8 @@
         function openBackupPreview(){
           syncSeed();
           var fileName = backupFileName();
-          var text = buildBackupText();
+          var bkAt = new Date().toISOString();
+          var text = buildBackupText(null, bkAt);
           var sizeTxt = Math.max(1, Math.round(text.length / 1024)) + " KB";
           openFilePreview({
             title: "Prévia do backup",
@@ -9518,7 +9658,7 @@
             render: function(el){ el.innerHTML = backupPreviewHtml("Backup completo do banco", fileName, sizeTxt); },
             savedMsg: "Backup completo exportado: " + fileName + ".",
             onSaved: function(){
-              backupState.days = history.length; backupState.at = new Date().toISOString(); syncSeed(); renderBackupReminder();
+              markBackupDone(bkAt);
               var st = $("backupStatus");
               if (st) st.textContent = "Backup exportado: " + fileName + " — equipes, Tabela UPS, autorizadores, metas e " + history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + " no histórico. Guarde o arquivo fora do navegador.";
             }
@@ -9538,6 +9678,7 @@
             customSave: function(){ downloadAppFile(); },
             makeBlob: function(cb){ cb(buildAppFileBlob()); },
             shareText: backupShareText(fileName),
+            onSaved: function(){ markBackupDone(appBlobBackupAt); },
             render: function(el){ el.innerHTML = backupPreviewHtml("Arquivo completo da calculadora", fileName, sizeTxt); }
           });
         }
@@ -9622,9 +9763,19 @@
                    occCollaborators: Array.isArray(d.occCollaborators) ? d.occCollaborators.slice() : [],
                    extraShifts: validExtraShifts(d.extraShifts || []) };
         }
-        function buildBackupText(histDays){
+        function buildBackupText(histDays, exportedAtIso){
           var hist = histDays || history;
+          var exportedAt = exportedAtIso || new Date().toISOString();
           var data = currentStateData(hist);
+          /* (V142) Correcao 1: o arquivo carrega o backupInfo DELE —
+             antes ia o estado velho e restaurar um backup recem-gerado
+             podia mostrar a faixa de dias sem backup na hora. Backup
+             completo: days = dias do historico e at = o mesmo instante
+             do exportedAt. Arquivo parcial (arquivar meses): days = so
+             os dias que vao no arquivo e o estado LOCAL nao muda (nao
+             finge backup completo aqui). Montar o texto nao marca nada:
+             quem marca e salvar/enviar (markBackupDone). */
+          data.backupInfo = { days: hist.length, at: exportedAt };
           /* Espelho no formato da versão principal do Muse (campos no
              nível de cima do arquivo): o mesmo backup exportado aqui
              também é aceito na restauração de lá, e o de lá é aceito aqui. */
@@ -9634,7 +9785,7 @@
                          days: hist.map(dayToMainFormat),
                          defaultGoal: goalSettings.general,
                          teamGoals: goalSettings.byTeam };
-          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(),
+          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: exportedAt,
                                   backupTeam: backupTeamLatest(hist), backupTeams: backupTeamsList(hist), data: data,
                                   services: mirror.services, teams: mirror.teams, authorizers: mirror.authorizers,
                                   days: mirror.days, defaultGoal: mirror.defaultGoal, teamGoals: mirror.teamGoals }, null, 2);
@@ -9681,10 +9832,11 @@
           return out;
         }
         function assembleDay(d, f){
+          var str = function(v){ return (typeof v === "string") ? v : ""; };
           return { date: String(d.date || ""), weekday: weekdayOf(d.date),
-                   team: String(d[f.team] || ""), leader: d[f.leader] || "—", auth: d[f.auth] || "—",
-                   inTime: d[f.inTime] || "", outTime: d[f.outTime] || "",
-                   breakIn: d[f.breakIn] || "", breakOut: d[f.breakOut] || "", lastEnd: d[f.lastEnd] || "",
+                   team: str(d[f.team]), leader: str(d[f.leader]) || "—", auth: str(d[f.auth]) || "—",
+                   inTime: str(d[f.inTime]), outTime: str(d[f.outTime]),
+                   breakIn: str(d[f.breakIn]), breakOut: str(d[f.breakOut]), lastEnd: str(d[f.lastEnd]),
                    extraShifts: validExtraShifts(d[f.extraShifts] || []),
                    occNumber: String(d[f.occNumber] || "").trim(), occMotive: String(d[f.occMotive] || "").trim(),
                    occJustification: String(d[f.occJustification] || "").trim(),
@@ -9698,7 +9850,7 @@
            campos que as telas usam (itens, totais, dia da semana), para um
            backup antigo ou vindo de fora nunca quebrar a restauração. */
         function normalizeDay(d){
-          if (!d || typeof d !== "object") return null;
+          if (!d || typeof d !== "object" || Array.isArray(d) || !validCalDateStr(d.date)) return null; /* (V142) Correcao 7 */
           return assembleDay(d, { team:"team", leader:"leader", auth:"auth", inTime:"inTime", outTime:"outTime", breakIn:"breakIn", breakOut:"breakOut", lastEnd:"lastEnd",
             extraShifts:"extraShifts", occNumber:"occNumber", occMotive:"occMotive", occJustification:"occJustification", occCollaborators:"occCollaborators",
             tacMin:"tacMin", breakMin:"breakMin", totalUps:"totalUps", totalMin:"totalMin", totalQty:"totalQty",
@@ -9710,7 +9862,7 @@
            (campos "days": teamPrefix, authorizer, lines, maneuvers) para
            o formato de histórico desta versão. */
         function convertMainDay(d, defaultGoal){
-          if (!d || typeof d !== "object") return null;
+          if (!d || typeof d !== "object" || Array.isArray(d) || !validCalDateStr(d.date)) return null; /* (V142) Correcao 7 */
           var manArr = Array.isArray(d.maneuvers) ? d.maneuvers.map(numOrZero) : [];
           var manMin = manArr.reduce(function(a, v){ return a + v; }, 0);
           return assembleDay(d, { team:"teamPrefix", leader:"leader", auth:"authorizer", inTime:"entryTime", outTime:"exitTime", breakIn:"breakStart", breakOut:"breakEnd", lastEnd:"lastShiftEnd",
@@ -9861,10 +10013,15 @@
                  antigo sem a data marca "agora" (ele acabou de
                  restaurar e tem o arquivo na mão). O dia do ✕ da
                  faixa viaja junto; sem o campo, mantém o do destino. */
-              var bkAt = (src.backupInfo && typeof src.backupInfo === "object") ? src.backupInfo.at : null;
-              if (bkAt && !isNaN(new Date(bkAt).getTime())){
-                if (isFinite(src.backupInfo.days) && src.backupInfo.days >= 0) backupState.days = Math.floor(src.backupInfo.days);
-                backupState.at = bkAt;
+              var bkInfo = (src.backupInfo && typeof src.backupInfo === "object" && !Array.isArray(src.backupInfo)) ? src.backupInfo : null;
+              var bkDates = [backupDateValue(bkInfo && bkInfo.at),
+                             backupDateValue(parsed.exportedAt || src.exportedAt)]
+                .filter(function(x){ return !!x; });
+              if (bkDates.length){
+                var bkLatest = bkDates.reduce(function(a, b){ return b.getTime() > a.getTime() ? b : a; });
+                backupState.at = new Date(Math.min(bkLatest.getTime(), Date.now())).toISOString();
+                backupState.days = (bkInfo && isFinite(bkInfo.days) && bkInfo.days >= 0)
+                  ? Math.floor(bkInfo.days) : history.length;
               } else {
                 backupState.days = history.length;
                 backupState.at = new Date().toISOString();
@@ -10374,14 +10531,26 @@
         /* (V67) Monta o arquivo completo em memória: as prévias abertas
            são escondidas durante a montagem, para a cópia baixada abrir
            limpa, sem modal na frente. */
+        var appBlobBackupAt = null;
         function buildAppFileBlob(){
-          backupState.days = history.length; backupState.at = new Date().toISOString();
-          syncSeed();
+          /* (V142) Correcao 1: a copia baixada carrega o backupInfo do
+             momento em que foi montada, mas montar nao marca o estado
+             local — o seed da copia e escrito so no texto do arquivo e
+             o seed da tela volta ao que era; salvar/enviar e que marca
+             (onSaved da previa, com este mesmo instante). */
+          appBlobBackupAt = new Date().toISOString();
+          var seedEl = $("seedData");
+          var seedBefore = seedEl ? seedEl.textContent : null;
+          var stBefore = { days: backupState.days, at: backupState.at };
+          backupState.days = history.length; backupState.at = appBlobBackupAt;
+          if (seedEl) seedEl.textContent = "\n" + JSON.stringify(currentStateData()) + "\n";
+          backupState.days = stBefore.days; backupState.at = stBefore.at;
           var panel = $("csvPanel"); var wasHidden = panel.hidden; panel.hidden = true;
           var fpModal = $("filePreviewModal"); var fpWasHidden = fpModal ? fpModal.hidden : true; if (fpModal) fpModal.hidden = true;
           var dayModal = $("pdfModal"); var dayWasHidden = dayModal ? dayModal.hidden : true; if (dayModal) dayModal.hidden = true;
           var prevOverflow = document.body.style.overflow; document.body.style.overflow = "";
           var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          if (seedEl) seedEl.textContent = seedBefore;
           panel.hidden = wasHidden;
           if (fpModal) fpModal.hidden = fpWasHidden;
           if (dayModal) dayModal.hidden = dayWasHidden;
@@ -10428,6 +10597,9 @@
             services: services, teams: teams, authorizers: authorizers,
             categories: categories, history: history,
             goalSettings: goalSettings, maneuvers: maneuvers, closedDay: closedDay,
+            /* (V142) Correcao 8: o Desfazer devolve tambem o estado de
+               backup e o dia do X da faixa. */
+            backupState: { days: backupState.days, at: backupState.at }, backupNagOff: backupNagOff,
             /* (V124) Modo: o Desfazer devolve o modo anterior. */
             appMode: appMode,
             /* (V140) Item 2: o Desfazer devolve o tema anterior. */
@@ -10443,7 +10615,8 @@
                isso, Restaurar fabrica + Desfazer perdia a ocorrencia. */
             occNumber: $("occNumber").value, occMotive: $("occMotive").value, occJustification: $("occJustification").value, occCollaborators: occCollabs.slice()
           });
-          downloadBlobFile(buildBackupText(), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
+          var factoryCopyAt = new Date().toISOString();
+          downloadBlobFile(buildBackupText(null, factoryCopyAt), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
           services.forEach(function(s){ s.ups = s.originalUps; s.cat = null; s.qty = 0; });
           setCategories(FACTORY_CATEGORIES);
           teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
@@ -10464,6 +10637,13 @@
           try { window.localStorage.setItem(BASIC_THEME_KEY, "auto"); } catch(e){}
           applyBasicTheme();
           closedDay = "";
+          /* (V142) Correcao 8: depois do reset, a referencia de backup
+             e a copia de seguranca que acabou de baixar (historico novo
+             com 0 dias) — salvar o primeiro dia nao nasce com faixa
+             falsa por causa da data antiga. O dia do X da faixa zera
+             junto, como o dia fechado. */
+          backupState.days = 0; backupState.at = factoryCopyAt;
+          backupNagOff = "";
           /* (V124) Modo de fábrica: básico (abertura padrão). */
           appMode = "basico"; applyMode("basico", false);
           favorites.length = 0; favOnly = false;
@@ -10478,7 +10658,7 @@
           $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
           occCollabs = []; renderOccCollabs(); updateTacOccWarn();
           extraShifts = []; renderExtraShifts();
-          syncSeed();
+          syncSeed(); renderBackupReminder();
           renderTeamSelect("");
           renderAuthSelect("");
           renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory(); syncFavFilterUi();
@@ -10499,6 +10679,12 @@
             goalSettings.showTacInReport = !!(s.goalSettings && s.goalSettings.showTacInReport);
             goalSettings.roundUps = (s.goalSettings && typeof s.goalSettings.roundUps === "boolean") ? s.goalSettings.roundUps : true;
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
+            /* (V142) Correcao 8: Desfazer devolve os dados e um estado
+               de backup coerente — a copia baixada no reset e um backup
+               completo justamente destes dados, entao vale o instante
+               dela com os dias devolvidos; o dia do X volta ao que era. */
+            backupState.days = history.length; backupState.at = factoryCopyAt;
+            backupNagOff = (typeof s.backupNagOff === "string") ? s.backupNagOff : "";
             /* (V124) Desfazer devolve o modo anterior. */
             if (s.appMode === "basico" || s.appMode === "avancado"){ appMode = s.appMode; applyMode(s.appMode, false); }
             /* (V140) Item 2: Desfazer devolve o tema anterior (o
@@ -10518,7 +10704,7 @@
             $("occNumber").value = s.occNumber || ""; $("occMotive").value = s.occMotive || ""; $("occJustification").value = s.occJustification || "";
             occCollabs = (s.occCollaborators || []).slice(); renderOccCollabs(); updateTacOccWarn();
             extraShifts = validExtraShifts(bootExtrasFrom(s.lastTimes, history.length ? history[history.length - 1] : null, dateInput.value)); renderExtraShifts();
-            syncSeed();
+            syncSeed(); renderBackupReminder();
             renderTeamSelect(s.lastTeam || "");
             renderAuthSelect(s.lastAuth || "");
             renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
@@ -11333,13 +11519,13 @@
         }
         function renderBasicSvcList(){
           var box = $("basicSvcList"); if (!box) return;
-          var q = ($("basicSvcSearch").value || "").trim().toLowerCase();
+          var q = searchNorm($("basicSvcSearch").value || "");
           basicSvcRowUpdaters = {};
           basicSvcListBuiltFor = q;
           box.innerHTML = "";
           var shown = 0;
           services.forEach(function(s){
-            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            if (q && searchNorm(s.name).indexOf(q) === -1) return;
             shown++;
             box.appendChild(basicBuildSvcRow(s, true, { big: !!q, query: q }));
           });
@@ -11432,7 +11618,7 @@
             });
             return;
           }
-          var q = ($("basicSvcSearch").value || "").trim().toLowerCase();
+          var q = searchNorm($("basicSvcSearch").value || "");
           if (basicSvcListBuiltFor !== q) renderBasicSvcList();
           else {
             Object.keys(basicSvcRowUpdaters).forEach(function(n){
@@ -11459,15 +11645,27 @@
            usuário; todas as ocorrências da palavra saem em negrito. */
         function basicSetSvcName(el, name, q){
           el.textContent = "";
-          if (!q){ el.textContent = name; return; }
-          var low = name.toLowerCase(), ql = q.toLowerCase();
-          var pos = 0, idx;
-          while ((idx = low.indexOf(ql, pos)) !== -1){
-            if (idx > pos) el.appendChild(document.createTextNode(name.slice(pos, idx)));
+          var ql = searchNorm(q);
+          if (!ql){ el.textContent = name; return; }
+          /* (V142) Correcao 4: o negrito segue a busca sem acento — o
+             nome e normalizado letra a letra guardando de onde cada
+             letra normalizada veio, para destacar o trecho certo do
+             nome original. */
+          var norm = "", map = [];
+          for (var i = 0; i < name.length; i++){
+            var piece = name.charAt(i).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            for (var j = 0; j < piece.length; j++){ norm += piece.charAt(j); map.push(i); }
+          }
+          var pos = 0, npos = 0, idx;
+          while ((idx = norm.indexOf(ql, npos)) !== -1){
+            var start = map[idx];
+            var end = map[idx + ql.length - 1] + 1;
+            if (start > pos) el.appendChild(document.createTextNode(name.slice(pos, start)));
             var b = document.createElement("b");
-            b.textContent = name.slice(idx, idx + ql.length);
+            b.textContent = name.slice(start, end);
             el.appendChild(b);
-            pos = idx + ql.length;
+            pos = end;
+            npos = idx + ql.length;
           }
           if (pos < name.length) el.appendChild(document.createTextNode(name.slice(pos)));
         }
@@ -12184,8 +12382,8 @@
         }
         function basicAskRenderLeaderDrop(){
           var drop = $("basicAskLeaderDrop"); if (!drop) return;
-          var q = ($("basicAskLeader").value || "").trim().toLowerCase();
-          var list = basicLeaderCandidates().filter(function(n){ return !q || n.toLowerCase().indexOf(q) > -1; });
+          var q = searchNorm($("basicAskLeader").value || "");
+          var list = basicLeaderCandidates().filter(function(n){ return !q || searchNorm(n).indexOf(q) > -1; });
           basicFillDrop(drop, list.map(function(n){ return { label: n, value: n, selected: n === ($("fLeader").value || "") }; }),
             function(it){ basicAskPickLeader(it.value); }, "Nenhum líder conhecido — digite o nome e toque em Continuar para salvar na equipe.");
         }
@@ -13213,6 +13411,7 @@
         }
         /* (V107) Lembrete para fechar o dia: checa na abertura, a cada segundo
            e quando a aba volta a aparecer. */
+        clampFutureBackupState(); /* (V142) Correcao 2 */
         checkCloseReminder();
         /* (V121) A-E2: o intervalo era de 1 minuto, então a faixa não
            aparecia sozinha quando o horário do lembrete passava com o
