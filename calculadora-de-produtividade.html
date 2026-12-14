@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V8 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da versão V9 (o arquivo original da época não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -259,7 +259,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no histórico e baixa o arquivo atualizado (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro — é esse arquivo baixado que guarda tudo para a próxima abertura. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo.</p>
+          <p class="sub">Salvar o dia grava o fechamento no histórico, guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui, sem forçar download de arquivo. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo. Aviso importante: os dados ficam neste navegador e neste aparelho — limpar os dados do navegador apaga tudo, e o arquivo baixado é a cópia de segurança.</p>
           <p class="save-status" id="saveStatus">Salvo.</p>
           <p class="save-status" id="dbStatus">Nenhum dia salvo ainda.</p>
           <div class="actions">
@@ -268,6 +268,15 @@
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
             <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
+          </div>
+          <div class="csv-panel" id="csvPanel" hidden>
+            <p><strong>CSV do dia pronto.</strong> Se o download não começar sozinho neste aparelho, tente baixar de novo pelo botão abaixo ou copie o conteúdo e cole numa planilha (ou salve como arquivo .csv).</p>
+            <textarea id="csvText" readonly aria-label="Conteúdo do CSV do dia"></textarea>
+            <div class="actions">
+              <button class="btn teal" id="csvDownloadAgain" type="button">Tentar baixar de novo (.csv)</button>
+              <button class="btn" id="csvCopy" type="button">Copiar CSV</button>
+              <button class="btn" id="csvClose" type="button">Fechar</button>
+            </div>
           </div>
         </div>
       </section>
@@ -320,7 +329,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Dias fechados nesta cópia da calculadora. O histórico vai dentro do arquivo baixado em “Salvar tudo no arquivo”: abra esse arquivo da próxima vez para continuar com os dias salvos. Também dá para baixar o CSV de todo o histórico.</p>
+          <p class="sub">Dias fechados guardados automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo, o CSV de um dia ou o CSV de todo o histórico.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
@@ -335,10 +344,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações e o histórico ficam guardados no arquivo baixado em “Salvar tudo no arquivo”: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V8</b></div>
+            <div class="chip"><span>Versão</span><b>V9</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -378,7 +387,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V8 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V9 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -512,14 +521,20 @@
         "use strict";
         var seed = JSON.parse(document.getElementById("seedData").textContent);
         var factory = JSON.parse(document.getElementById("factoryData").textContent);
-        /* Sem banco de dados no navegador nesta versão: o estado vive embutido
-           no arquivo (seedData) e é guardado ao baixar a cópia atualizada
-           em \u201CSalvar tudo no arquivo\u201D, que já abre com tudo salvo. */
-        var APP_VERSION = "V8";
+        /* Banco de dados local: edições de UPS, equipes, autorizadores e o
+           histórico de dias salvos ficam no armazenamento do navegador
+           (localStorage) e voltam ao reabrir a página. O estado embutido
+           no arquivo (seedData) é a cópia de segurança baixada. */
+        var APP_VERSION = "V9";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
+        var LS_KEY = "calculadoraProdutividade:v1";
         var stored = null;
+        try {
+          var rawStored = window.localStorage ? window.localStorage.getItem(LS_KEY) : null;
+          if (rawStored) stored = JSON.parse(rawStored);
+        } catch(e){ stored = null; }
         function storedArray(key){
           return (stored && Array.isArray(stored[key]) && stored[key].length) ? stored[key] : null;
         }
@@ -842,15 +857,15 @@
 
         /* ---------- salvamento do estado ---------- */
         function syncSeed(){
-          /* Salvamento corrigido: UPS, equipes, autorizadores e histórico
-             salvam sozinhos ao digitar ou sair do campo, com o indicador
-             Salvando... / Salvo. O estado fica embutido nesta cópia e vai
-             junto no arquivo baixado. */
           var ss0 = $("saveStatus");
           if (ss0 && booted) ss0.textContent = "Salvando...";
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
+          /* Gravação automática: toda edição vai para o localStorage na hora,
+             e é de lá que a página recarrega tudo ao abrir de novo. */
+          try { if (window.localStorage) window.localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+          catch(e){ /* armazenamento indisponível: o arquivo baixado segue como guarda */ }
           var ss = $("saveStatus");
           if (ss && booted){
             var now = new Date();
@@ -862,7 +877,7 @@
           var n = history.length;
           var st = $("dbStatus");
           if (st){
-            st.textContent = "Histórico: " + n + (n===1 ? " dia salvo" : " dias salvos") + ". As edições salvam sozinhas nesta cópia; baixe \u201CSalvar tudo no arquivo\u201D para guardar no aparelho.";
+            st.textContent = "Banco de dados: " + n + (n===1 ? " dia salvo" : " dias salvos") + ", guardado automaticamente neste navegador — pode fechar e reabrir que continua aqui.";
           }
           var hs = $("histSummary");
           if (hs){
@@ -964,6 +979,14 @@
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
 
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia";
+            csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || ""));
+            csvDay.addEventListener("click", function(){
+              offerCsv(buildDayCsv(d), dayCsvName(d.date));
+              document.querySelector('.tab[data-view="calc"]').click();
+              toast("CSV do dia " + dt + " gerado: " + dayCsvName(d.date) + ". Se o download não começar, use o painel em Fechar o dia.");
+            });
+            dayActions.appendChild(csvDay);
             var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger"; rmDay.textContent="Remover do histórico";
             rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
             rmDay.addEventListener("click", function(){
@@ -986,7 +1009,7 @@
           var d = dayData();
           if (d.totalQty<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           history.push(d); syncSeed(); renderHistory();
-          downloadAppFile("Dia salvo no histórico: " + fmt(d.totalUps) + " UPS. Arquivo atualizado baixado com o histórico dentro.");
+          toast("Dia salvo no histórico: " + fmt(d.totalUps) + " UPS. Guardado automaticamente neste navegador — pode fechar e reabrir.");
         });
         $("resetDay").addEventListener("click", function(){
           services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0];
@@ -1013,13 +1036,30 @@
           setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
         }
 
-        function offerCsv(text, filename){ downloadTextFile(text, filename); }
+        /* CSV com painel de conteúdo para copiar e tentar baixar de novo. */
+        var lastCsv = { text:"", filename:"" };
+        function offerCsv(text, filename){
+          lastCsv = { text:text, filename:filename };
+          downloadTextFile(text, filename);
+          $("csvText").value = text.replace(/^\ufeff/, "");
+          $("csvPanel").hidden = false;
+        }
         $("exportCsv").addEventListener("click", function(){
           var d = dayData();
           offerCsv(buildDayCsv(d), dayCsvName(d.date));
-          toast("CSV do dia gerado: " + dayCsvName(d.date) + ".");
+          toast("CSV do dia gerado: " + dayCsvName(d.date) + ". Se o download não começar sozinho, use o painel logo abaixo dos botões.");
         });
 
+        $("csvDownloadAgain").addEventListener("click", function(){
+          if (lastCsv.text) downloadTextFile(lastCsv.text, lastCsv.filename);
+        });
+        $("csvCopy").addEventListener("click", function(){
+          var txt = $("csvText").value;
+          function done(){ toast("CSV copiado. Cole numa planilha ou salve como arquivo .csv."); }
+          function fallbackCopy(){ $("csvText").select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Selecione o texto do painel e copie manualmente."); } }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(); }); } else fallbackCopy();
+        });
+        $("csvClose").addEventListener("click", function(){ $("csvPanel").hidden = true; });
         $("exportAllCsv").addEventListener("click", function(){
           if (!history.length){ toast("Nenhum dia salvo ainda para exportar."); return; }
           var lines = [csvRow(["Data","Dia da semana","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)","Total UPS do dia"])];
@@ -1071,9 +1111,9 @@
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
         function downloadAppFile(msg){
           syncSeed();
-
+          var panel = $("csvPanel"); var wasHidden = panel.hidden; panel.hidden = true;
           var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-
+          panel.hidden = wasHidden;
           var blob = new Blob([html], { type:"text/html;charset=utf-8" });
           var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
           a.download = appFileName(); document.body.appendChild(a); a.click();
