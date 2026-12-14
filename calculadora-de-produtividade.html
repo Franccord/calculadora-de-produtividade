@@ -265,6 +265,67 @@
       .ups-fab.meta-done{ border-color:#4ade80; }
       .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
 
+      /* ---------- Placar limpo: destaques + "ver detalhes" (V32) ---------- */
+      .score-details-btn{ margin-top:14px; width:100%; background:rgba(255,255,255,.12); color:var(--score-ink);
+        border:2px solid rgba(255,255,255,.45); border-radius:12px; padding:11px 14px; font:inherit; font-weight:800;
+        font-size:.92rem; cursor:pointer; min-height:48px; }
+      .score-details-btn:active{ transform:scale(.99); }
+      .score-details{ margin-top:12px; }
+      .score-details-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; }
+      .score-details-grid .k{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--score-muted); }
+      .score-details-grid .v{ font-size:1.25rem; font-weight:700; }
+
+      /* ---------- Serviços por grupo: seções que abrem e fecham (V32) ---------- */
+      .svc-group{ border:2px solid var(--sky-border); border-radius:14px; margin-top:12px; overflow:hidden; background:var(--surface); }
+      .svc-group-head{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--sky-soft);
+        color:var(--sky-dark); border:none; padding:14px; font:inherit; font-weight:800; font-size:1rem; cursor:pointer; min-height:54px; }
+      .svc-group-head .g-arrow{ margin-left:auto; font-size:1.05rem; transition:transform .2s ease; }
+      .svc-group.open .svc-group-head .g-arrow{ transform:rotate(180deg); }
+      .svc-group-count{ background:var(--sky-strong); color:#fff; border-radius:99px; padding:2px 10px; font-size:.78rem; font-weight:800; white-space:nowrap; }
+      .svc-group-count:empty{ display:none; }
+      .svc-group-body{ display:none; padding:2px 12px 8px; }
+      .svc-group.open .svc-group-body{ display:block; }
+
+      /* ---------- Botões rápidos do plano de manobra: 30 / 60 / 90 min (V32) ---------- */
+      .manobra-quick{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+      .manobra-quick button{ flex:1 1 0; min-height:52px; border-radius:12px; border:2px solid var(--sky-border);
+        background:var(--sky-soft); color:var(--sky-dark); font:inherit; font-weight:800; font-size:1rem; cursor:pointer; padding:8px 4px; }
+      .manobra-quick button.active{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; box-shadow:0 4px 12px rgba(56,189,248,.4); }
+      .manobra-quick button.clear{ flex:0 0 auto; padding:8px 12px; }
+      .manobra-val{ font-size:.85rem; font-weight:700; color:var(--sky-dark); min-height:1.2em; margin:2px 0 6px; }
+
+      /* ---------- Modo campo: tela só de lançamento, botões grandes e contraste alto (V32) ---------- */
+      .field-bar{ display:none; }
+      body.field-mode{ background:#000000; }
+      body.field-mode .wrap{ padding-top:10px; }
+      body.field-mode nav.tabs, body.field-mode .theme-bar, body.field-mode footer,
+      body.field-mode #view-calc .card:not(#servicesCard):not(#manobraCard),
+      body.field-mode #view-ups, body.field-mode #view-autorizador, body.field-mode #view-equipes,
+      body.field-mode #view-hist, body.field-mode #view-install,
+      body.field-mode .score-details, body.field-mode .score-details-btn, body.field-mode .score-exec{ display:none !important; }
+      body.field-mode .field-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#000; color:#fff;
+        border:3px solid #ffd60a; border-radius:14px; padding:12px; margin-bottom:12px; }
+      body.field-mode .field-bar b{ font-size:1.05rem; }
+      body.field-mode .field-bar .btn{ background:#ffd60a; border-color:#ffd60a; color:#000; font-size:1rem; margin-left:auto; }
+      body.field-mode .score{ background:#000; border:3px solid #ffffff; box-shadow:none; }
+      body.field-mode .card{ background:#000; color:#fff; border:3px solid #fff; box-shadow:none; }
+      body.field-mode .card h2, body.field-mode .svc-name{ color:#fff; }
+      body.field-mode .card .sub, body.field-mode .svc-meta, body.field-mode .svc-total{ color:#e8e8e8; }
+      body.field-mode .svc{ border-bottom:2px solid #555; padding:18px 2px; }
+      body.field-mode .svc-name{ font-size:1.28rem; font-weight:800; }
+      body.field-mode .svc-meta{ font-size:1rem; }
+      body.field-mode .stepper{ gap:12px; }
+      body.field-mode .stepper button{ width:84px; height:84px; min-width:84px; font-size:2.4rem; border-radius:16px;
+        background:#fff; color:#000; border:3px solid #fff; }
+      body.field-mode .stepper button.plus{ background:#ffd60a; border-color:#ffd60a; color:#000; }
+      body.field-mode .stepper input{ width:76px; height:84px; font-size:1.5rem; background:#fff; color:#000; border:3px solid #fff; }
+      body.field-mode .svc-group{ border-color:#fff; background:#000; }
+      body.field-mode .svc-group-head{ background:#1a1a1a; color:#ffd60a; font-size:1.15rem; min-height:64px; }
+      body.field-mode .manobra-quick button{ min-height:68px; font-size:1.2rem; background:#fff; color:#000; border-color:#fff; }
+      body.field-mode .manobra-quick button.active{ background:#ffd60a; border-color:#ffd60a; color:#000; box-shadow:none; }
+      body.field-mode .manobra-val{ color:#ffd60a; font-size:1rem; }
+      body.field-mode input{ background:#fff; color:#000; }
+
       /* ---------- Tabela UPS ---------- */
       .ups-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:center; }
       .ups-row:last-child{ border-bottom:none; }
@@ -396,18 +457,23 @@
             <div class="score-big"><span id="totalUps">0,00</span> <small>UPS</small></div>
           </div>
           <div class="score-side">
-            <div><div class="k">Tempo produzido</div><div class="v mono" id="totalMin">0 min</div></div>
-            <div><div class="k">TAC líquido</div><div class="v mono" id="tacMin">0 min</div></div>
             <div><div class="k">% da meta · 42 UPS</div><div class="v mono" id="metaPctTop">0,0%</div></div>
-            <div><div class="k">Serviços lançados</div><div class="v mono" id="totalQty">0</div></div>
+            <div><div class="k">Tempo produzido</div><div class="v mono" id="totalMin">0 min</div></div>
           </div>
         </div>
         <div class="bar" id="metaBarWrap" role="progressbar" aria-label="Progresso da meta de 42 UPS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="metaBar"></div></div>
         <div class="bar-row"><span>Meta UPS 42 · <span id="metaDetail">0,00 de 42 UPS</span></span><strong id="metaPct">0,0% da meta</strong></div>
-        <div class="score-exec">
-          <div class="score-exec-title">Serviços executados</div>
-          <div id="scoreExecList"><p class="score-exec-empty">Nenhum serviço lançado ainda.</p></div>
-          <div class="score-exec-total" id="scoreExecTotal" hidden><span>Total do dia</span><span id="scoreExecTotalVal">0,00 UPS · 0,0% da meta</span></div>
+        <button type="button" class="score-details-btn" id="scoreDetailsToggle" aria-expanded="false" aria-controls="scoreDetails">Ver detalhes ▾</button>
+        <div class="score-details" id="scoreDetails" hidden>
+          <div class="score-details-grid">
+            <div><div class="k">TAC líquido</div><div class="v mono" id="tacMin">0 min</div></div>
+            <div><div class="k">Serviços lançados</div><div class="v mono" id="totalQty">0</div></div>
+          </div>
+          <div class="score-exec">
+            <div class="score-exec-title">Serviços executados</div>
+            <div id="scoreExecList"><p class="score-exec-empty">Nenhum serviço lançado ainda.</p></div>
+            <div class="score-exec-total" id="scoreExecTotal" hidden><span>Total do dia</span><span id="scoreExecTotalVal">0,00 UPS · 0,0% da meta</span></div>
+          </div>
         </div>
         <span id="manobraUps" hidden></span>
       </div>
@@ -430,7 +496,7 @@
       <section class="view active" id="view-calc">
         <div class="card">
           <h2>Turno e TAC</h2>
-          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso.</p>
+          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. Entrada, saída e intervalo já abrem preenchidos com os horários do último dia salvo — só mude se o turno de hoje for diferente.</p>
           <div class="grid" style="grid-template-columns:1fr 1fr">
             <label class="field"><span>Data do turno</span><input type="date" id="fDate" /></label>
             <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
@@ -484,12 +550,17 @@
           <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo. Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades — depois ajuste só o que mudou.</p>
         </div>
 
-        <div class="card">
+        <div class="card" id="servicesCard">
+          <div class="field-bar">
+            <b>🏗️ Modo campo ligado — tela só de lançamento</b>
+            <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
+          </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Os serviços que você mais usa, pelo histórico de dias salvos, ficam fixos no topo da lista com a marca “Frequente”.</p>
+          <p class="sub">Os serviços estão separados por grupo — Emergência, Corte, Ligação nova, Vistoria e Manobra. Toque no nome do grupo para abrir ou fechar a seção, ou use a busca no topo para achar direto. Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente”.</p>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="🔎 Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
+            <button class="btn primary" id="fieldModeOn" type="button">🏗️ Modo campo</button>
           </div>
           <div id="svcList"></div>
         </div>
@@ -500,9 +571,9 @@
           <div id="ranking"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima e o ranking aparece aqui.</p></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="manobraCard">
           <h2>Planos de manobra</h2>
-          <p class="sub">Informe os minutos de cada plano (1 a 5). A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
+          <p class="sub">Toque num botão rápido de 30, 60 ou 90 minutos em cada plano (1 a 5) — sem precisar digitar. Se o plano tiver outro tempo, ajuste no campo de minutos. A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
           <div class="manobra" id="manobraInputs"></div>
           <div class="derived">
             <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
@@ -511,13 +582,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v31.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v31.csv</code> — ou copiar o resumo. Versão atual: <strong>V31</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v32.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v32.csv</code> — ou copiar o resumo. Versão atual: <strong>V32</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V31)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V32)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V31)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V32)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -556,7 +627,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v31.pdf</code>.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o dia conforme lançado na calculadora (dia da semana e data do turno), junto com os dados do dia, serviços executados, totais, meta de 42 UPS e a tabela UPS completa. Ele abre a pré-visualização primeiro — você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo <code class="file">relatorio-ups-AAAA-MM-DD-v32.pdf</code>.</p>
         </div>
 
         <div class="card">
@@ -612,13 +683,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v31.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v31.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v31.csv</code>), sempre com a versão V31 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v32.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v32.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v32.csv</code>), sempre com a versão V32 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V31)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V31)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V32)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V32)</button>
           </div>
         </div>
       </section>
@@ -627,10 +698,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v31.html</code> — o nome do arquivo já traz a versão <strong>V31</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v31.csv</code> e <code class="file">historico-produtividade-v31.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v31.html (V31)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v32.html</code> — o nome do arquivo já traz a versão <strong>V32</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v32.csv</code> e <code class="file">historico-produtividade-v32.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v32.html (V32)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V31</b></div>
+            <div class="chip"><span>Versão</span><b>V32</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -652,7 +723,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v31.html (V31)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v32.html (V32)</button>
           </div>
         </div>
 
@@ -670,7 +741,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V31 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v31.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V32 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v32.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -687,7 +758,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V31)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V32)</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
       </div>
@@ -837,8 +908,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V31";
-        var APP_VERSION_FILE = "v31";
+        var APP_VERSION = "V32";
+        var APP_VERSION_FILE = "v32";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1231,7 +1302,23 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços ---------- */
+        /* ---------- serviços por grupo (V32) ---------- */
+        /* Cada serviço cai num grupo pela palavra-chave do nome:
+           Emergência, Corte, Ligação nova, Vistoria ou Manobra.
+           As seções abrem e fecham; o grupo de um serviço lançado
+           abre sozinho, e a busca no topo mostra só os grupos com
+           resultado, já abertos. */
+        var SVC_GROUPS = ["Emergência", "Corte", "Ligação nova", "Vistoria", "Manobra"];
+        function svcGroupOf(name){
+          var n = " " + name.toUpperCase() + " ";
+          if (n.indexOf("MANOBRA") > -1 || n.indexOf("MISCELANEA") > -1 || n.indexOf("5S/TPM") > -1) return "Manobra";
+          if (n.indexOf("EMERGENCIA") > -1 || n.indexOf("ASSISTENCIA NR") > -1 || n.indexOf("CHAVE RELIGADORA") > -1 || n.indexOf("ALVO DE FISCALIZ") > -1) return "Emergência";
+          if (n.indexOf("CORTE") > -1 || n.indexOf("RELIGACAO") > -1 || n.indexOf("DEBITO PAGO") > -1 || n.indexOf("DESLIGAMENTO DE UC") > -1) return "Corte";
+          if (n.indexOf(" LN ") > -1 || n.indexOf("LIGACAO") > -1 || n.indexOf("PADRAO") > -1 || n.indexOf("PENDÊNCIA DE CONEXÃO") > -1 ||
+              n.indexOf("DESLOCAMENTO DE RAMAL") > -1 || n.indexOf("SUBSTITUICAO DE RAMAL") > -1 || n.indexOf("RAMAL RETIRADO") > -1 || n.indexOf("MUDANCA DE MEDIDOR") > -1) return "Ligação nova";
+          return "Vistoria";
+        }
+        var openGroups = { "Emergência": true };
         var svcList = $("svcList");
         function renderServices(){
           var q = $("svcSearch").value.trim().toLowerCase();
@@ -1239,49 +1326,104 @@
           var shown = 0;
           var freq = {};
           history.forEach(function(d){ (d.items || []).forEach(function(it){ freq[it.name] = (freq[it.name] || 0) + (it.qty || 0); }); });
-          var ordered = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
-            .sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); });
-          var topNames = ordered.filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
-          ordered.forEach(function(o){
-            var s = o.s;
-            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
-            shown++;
-            var row = document.createElement("div");
-            row.className = "svc" + (s.qty>0 ? " has" : " zero");
-            var left = document.createElement("div");
-            left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
-            left.querySelector(".svc-name").textContent = s.name;
-            if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; left.querySelector(".svc-name").appendChild(badge); }
-            left.querySelector("b").textContent = fmt(s.ups);
-            left.querySelector("span").textContent = fmt(s.ups*10,1);
-            var total = document.createElement("div");
-            total.className = "svc-total";
-            total.innerHTML = s.qty>0 ? ("= <b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10)) : "";
-            var stepper = document.createElement("div");
-            stepper.className = "stepper";
-            var minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Diminuir " + s.name);
-            var input = document.createElement("input"); input.type="number"; input.min="0"; input.inputMode="numeric"; input.value=s.qty; input.setAttribute("aria-label","Quantidade de " + s.name);
-            var plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.className="plus"; plus.setAttribute("aria-label","Aumentar " + s.name);
-            minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty-1); renderAll(); });
-            plus.addEventListener("click", function(){ s.qty = s.qty+1; renderAll(); });
-            input.addEventListener("change", function(){ var v=parseInt(input.value,10); s.qty = isNaN(v)||v<0 ? 0 : v; renderAll(); });
-            stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
-            row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
-            svcList.appendChild(row);
+          var topNames = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
+            .sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); })
+            .filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
+          SVC_GROUPS.forEach(function(gname){
+            var members = services.filter(function(s){ return svcGroupOf(s.name) === gname; })
+              .filter(function(s){ return !q || s.name.toLowerCase().indexOf(q) > -1; });
+            if (!members.length) return;
+            var launchedQty = members.reduce(function(a, s){ return a + (s.qty || 0); }, 0);
+            var isOpen = !!q || !!openGroups[gname] || members.some(function(s){ return s.qty > 0; }) || document.body.classList.contains("field-mode");
+            var group = document.createElement("div");
+            group.className = "svc-group" + (isOpen ? " open" : "");
+            var head = document.createElement("button");
+            head.type = "button"; head.className = "svc-group-head";
+            head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            var gTitle = document.createElement("span"); gTitle.textContent = gname;
+            var gCount = document.createElement("span"); gCount.className = "svc-group-count";
+            gCount.textContent = launchedQty > 0 ? (launchedQty + (launchedQty === 1 ? " lançado" : " lançados")) : "";
+            var gArrow = document.createElement("span"); gArrow.className = "g-arrow"; gArrow.setAttribute("aria-hidden", "true"); gArrow.textContent = "▾";
+            head.appendChild(gTitle); head.appendChild(gCount); head.appendChild(gArrow);
+            head.addEventListener("click", function(){
+              var nowOpen = !group.classList.contains("open");
+              group.classList.toggle("open", nowOpen);
+              head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+              openGroups[gname] = nowOpen;
+            });
+            group.appendChild(head);
+            var body = document.createElement("div"); body.className = "svc-group-body";
+            members.forEach(function(s){
+              shown++;
+              var row = document.createElement("div");
+              row.className = "svc" + (s.qty>0 ? " has" : " zero");
+              var left = document.createElement("div");
+              left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
+              left.querySelector(".svc-name").textContent = s.name;
+              if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; left.querySelector(".svc-name").appendChild(badge); }
+              left.querySelector("b").textContent = fmt(s.ups);
+              left.querySelector("span").textContent = fmt(s.ups*10,1);
+              var total = document.createElement("div");
+              total.className = "svc-total";
+              total.innerHTML = s.qty>0 ? ("= <b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10)) : "";
+              var stepper = document.createElement("div");
+              stepper.className = "stepper";
+              var minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Diminuir " + s.name);
+              var input = document.createElement("input"); input.type="number"; input.min="0"; input.inputMode="numeric"; input.value=s.qty; input.setAttribute("aria-label","Quantidade de " + s.name);
+              var plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.className="plus"; plus.setAttribute("aria-label","Aumentar " + s.name);
+              minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty-1); renderAll(); });
+              plus.addEventListener("click", function(){ s.qty = s.qty+1; renderAll(); });
+              input.addEventListener("change", function(){ var v=parseInt(input.value,10); s.qty = isNaN(v)||v<0 ? 0 : v; renderAll(); });
+              stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
+              row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
+              body.appendChild(row);
+            });
+            group.appendChild(body);
+            svcList.appendChild(group);
           });
           if (!shown){ var p=document.createElement("p"); p.className="empty"; p.textContent="Nenhum serviço encontrado para essa busca."; svcList.appendChild(p); }
         }
         $("svcSearch").addEventListener("input", renderServices);
         $("clearQty").addEventListener("click", function(){ services.forEach(function(s){ s.qty=0; }); renderAll(); toast("Quantidades zeradas."); });
 
-        /* ---------- manobras ---------- */
+        /* ---------- manobras: botões rápidos de 30 / 60 / 90 min (V32) ---------- */
         var manWrap = $("manobraInputs");
+        var manobraUi = [];
+        function refreshManobraUi(){
+          manobraUi.forEach(function(ui, i){
+            var v = maneuvers[i] || 0;
+            ui.inp.value = v > 0 ? v : "";
+            ui.val.textContent = v > 0 ? ("Plano " + (i+1) + ": " + fmtMin(v) + " · " + fmt(v/10) + " UPS") : "";
+            ui.btns.forEach(function(b){
+              b.classList.toggle("active", v === parseFloat(b.getAttribute("data-min")));
+            });
+          });
+        }
         maneuvers.forEach(function(_, i){
           var lab = document.createElement("label"); lab.className="field";
-          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " (min)</span>";
-          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="0";
-          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; renderTotals(); });
-          lab.appendChild(inp); manWrap.appendChild(lab);
+          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " — toque no tempo</span>";
+          var quick = document.createElement("div"); quick.className = "manobra-quick";
+          var btns = [];
+          [30, 60, 90].forEach(function(mins){
+            var b = document.createElement("button"); b.type = "button"; b.textContent = mins + " min";
+            b.setAttribute("data-min", String(mins));
+            b.setAttribute("aria-label", "Plano de manobra " + (i+1) + " com " + mins + " minutos");
+            b.addEventListener("click", function(){
+              maneuvers[i] = (maneuvers[i] === mins) ? 0 : mins;
+              refreshManobraUi(); renderTotals();
+            });
+            quick.appendChild(b); btns.push(b);
+          });
+          var clearB = document.createElement("button"); clearB.type = "button"; clearB.className = "clear"; clearB.textContent = "Limpar";
+          clearB.setAttribute("aria-label", "Limpar plano de manobra " + (i+1));
+          clearB.addEventListener("click", function(){ maneuvers[i] = 0; refreshManobraUi(); renderTotals(); });
+          quick.appendChild(clearB);
+          var val = document.createElement("div"); val.className = "manobra-val"; val.setAttribute("aria-live", "polite");
+          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Outro tempo (min)";
+          inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — outro tempo em minutos");
+          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; refreshManobraUi(); renderTotals(); });
+          lab.appendChild(quick); lab.appendChild(val); lab.appendChild(inp); manWrap.appendChild(lab);
+          manobraUi.push({ inp: inp, val: val, btns: btns });
         });
 
         /* ---------- cálculos (fórmulas da planilha) ---------- */
@@ -1489,7 +1631,13 @@
             box.appendChild(row);
           });
         }
-        ["fIn","fOut","fBreakIn","fBreakOut","fLastEnd"].forEach(function(id){ $(id).addEventListener("input", renderTotals); });
+        ["fIn","fOut","fBreakIn","fBreakOut","fLastEnd"].forEach(function(id){
+          $(id).addEventListener("input", renderTotals);
+          /* Horários automáticos (V32): ao mudar um horário, ele fica
+             guardado como o horário do último dia e já abre preenchido
+             na próxima vez — só muda se precisar. */
+          $(id).addEventListener("change", function(){ if (booted) syncSeed(); });
+        });
         dateInput.addEventListener("input", renderTotals);
         function renderAll(){ renderServices(); renderTotals(); }
 
@@ -1510,6 +1658,7 @@
         function syncSeed(){
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
+                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        theme: document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul" };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
@@ -1594,7 +1743,9 @@
           var c = calc();
           return { date: dateInput.value, weekday: $("fWeekday").value, team: teamSel.value,
                    leader: $("fLeader").value || "—", auth: authSel.value || "—",
-                   inTime: $("fIn").value, outTime: $("fOut").value, tacMin: c.tac, breakMin: c.breakMin,
+                   inTime: $("fIn").value, outTime: $("fOut").value,
+                   breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value,
+                   tacMin: c.tac, breakMin: c.breakMin,
                    totalUps: c.totalUps, totalMin: c.totalMin, manMin: c.manMin, manCount: c.manCount, manUps: c.manUps, totalQty: c.totalQty,
                    items: services.filter(function(s){ return s.qty>0; }).map(function(s){
                      return { name:s.name, qty:s.qty, upsUnit:s.ups, ups:s.qty*s.ups };
@@ -1644,7 +1795,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V31)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V32)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -1678,11 +1829,13 @@
           });
           maneuvers = [0,0,0,0,0];
           if (d.manMin > 0) maneuvers[0] = d.manMin;
-          manWrap.querySelectorAll("input").forEach(function(inp, i){ inp.value = maneuvers[i] > 0 ? maneuvers[i] : ""; });
+          refreshManobraUi();
           if (d.team) renderTeamSelect(d.team);
           if (d.auth) renderAuthSelect(d.auth);
           if (d.inTime) $("fIn").value = d.inTime;
           if (d.outTime) $("fOut").value = d.outTime;
+          if (d.breakIn) $("fBreakIn").value = d.breakIn;
+          if (d.breakOut) $("fBreakOut").value = d.breakOut;
           dateInput.value = todayStr(); syncWeekday();
           syncSeed(); renderAll();
           toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste o que mudou e salve o dia de hoje.");
@@ -1695,7 +1848,7 @@
         });
         $("resetDay").addEventListener("click", function(){
           services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0];
-          manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
+          refreshManobraUi();
           renderAll(); toast("Dia limpo. A Tabela UPS foi mantida.");
         });
         /* ---------- CSV: do dia, de um dia do histórico e do histórico todo ---------- */
@@ -2172,7 +2325,7 @@
           authorizers = factory.authorizers.slice();
           history = [];
           maneuvers = [0,0,0,0,0];
-          manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
+          refreshManobraUi();
           $("fLastEnd").value = "";
           syncSeed();
           renderTeamSelect("");
@@ -2286,6 +2439,55 @@
           document.head.appendChild(mlink);
         } catch(e){ /* instalação manual pela tela inicial continua disponível */ }
 
+        /* ---------- Horários automáticos do último dia (V32, item 7) ---------- */
+        /* Entrada, saída e intervalo abrem preenchidos com os horários do
+           último dia: primeiro os guardados a cada mudança de horário
+           (lastTimes), senão os do último dia salvo no histórico. */
+        (function applyLastTimes(){
+          var lt = (stored && stored.lastTimes) || null;
+          var lastDay = history.length ? history[history.length-1] : null;
+          function pick(key, dayKey){
+            if (lt && lt[key]) return lt[key];
+            if (lastDay && lastDay[dayKey || key]) return lastDay[dayKey || key];
+            return "";
+          }
+          var vIn = pick("inTime"), vOut = pick("outTime"), vBIn = pick("breakIn"), vBOut = pick("breakOut");
+          if (vIn) $("fIn").value = vIn;
+          if (vOut) $("fOut").value = vOut;
+          if (vBIn) $("fBreakIn").value = vBIn;
+          if (vBOut) $("fBreakOut").value = vBOut;
+        })();
+
+        /* ---------- Placar limpo: botão "Ver detalhes" (V32, item 3) ---------- */
+        var scoreDetailsBtn = $("scoreDetailsToggle");
+        var scoreDetailsBox = $("scoreDetails");
+        if (scoreDetailsBtn && scoreDetailsBox){
+          scoreDetailsBtn.addEventListener("click", function(){
+            var open = scoreDetailsBox.hidden;
+            scoreDetailsBox.hidden = !open;
+            scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
+          });
+        }
+
+        /* ---------- Modo campo (V32, item 4) ---------- */
+        /* Uma tela só de lançamento: botões bem grandes e contraste alto
+           (fundo preto, letras brancas e destaque amarelo) para usar com
+           sol na tela e com pressa. Entrar abre todos os grupos de
+           serviços; sair volta à tela normal sem perder nada lançado. */
+        function setFieldMode(on){
+          document.body.classList.toggle("field-mode", on);
+          if (on){ SVC_GROUPS.forEach(function(g){ openGroups[g] = true; }); }
+          renderServices();
+          window.scrollTo(0, 0);
+          toast(on ? "Modo campo ligado: botões grandes e contraste alto, só lançamento." : "Modo campo desligado.");
+        }
+        var fieldOnBtn = $("fieldModeOn");
+        if (fieldOnBtn) fieldOnBtn.addEventListener("click", function(){ setFieldMode(true); });
+        var fieldOffBtn = $("fieldModeOff");
+        if (fieldOffBtn) fieldOffBtn.addEventListener("click", function(){ setFieldMode(false); });
+
+        refreshManobraUi();
         renderAll(); renderUps(); renderHistory(); renderAuthList(); renderTeamList();
         booted = true; renderDbStatus();
       })();
