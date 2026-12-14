@@ -283,6 +283,7 @@
       .time-card input{ background:#fff; font-size:1.25rem; font-weight:800; text-align:center; height:56px; min-height:56px; border-color:var(--sky); color:var(--sky-dark); min-width:0; max-width:100%; }
       @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
       .time-full{ margin-top:10px; }
+      .night-note{ margin:8px 2px 0; font-size:13px; }
       .derived{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
       .chip{ background:var(--teal-soft); color:var(--ink); border-radius:10px; padding:9px 13px; font-size:.9rem; }
       .chip b{ font-size:1.02rem; }
@@ -1074,6 +1075,7 @@
             <div class="time-card break"><label><span>Início do intervalo <b>Começa</b></span><input type="text" id="fBreakIn" value="12:00" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Início do intervalo" /></label></div>
             <div class="time-card break"><label><span>Fim do intervalo <b>Termina</b></span><input type="text" id="fBreakOut" value="14:00" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="hh:mm" aria-label="Fim do intervalo" /></label></div>
           </div>
+          <p class="night-note" id="nightNote" hidden>🌙 Turno da noite: termina no dia seguinte às <b id="nightNoteTime"></b>.</p>
           <div class="time-full">
             <label class="field"><span>Fim do último turno</span><input type="text" id="fLastEnd" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa hh:mm" aria-label="Fim do último turno" /></label>
           </div>
@@ -1159,7 +1161,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V115</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V116</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1427,7 +1429,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V115</b></div>
+            <div class="chip"><span>Versão</span><b>V116</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1579,7 +1581,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V115 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v115.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V116 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v116.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1832,8 +1834,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V115";
-        var APP_VERSION_FILE = "v115";
+        var APP_VERSION = "V116";
+        var APP_VERSION_FILE = "v116";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2024,6 +2026,26 @@
           document.body.classList.toggle("no-history", !history.length);
         }
         function timeToMin(v){ if(!v) return null; var p=v.split(":"); return (+p[0])*60 + (+p[1]); }
+        /* ---------- (V116) Turno da noite: quando a saída é antes da
+           entrada (ex.: 16:00 às 04:00), o turno termina no dia
+           seguinte. A saída ganha +24h e o intervalo é trazido para
+           dentro da linha do turno, para o TAC líquido, a HE e o
+           descanso saírem certos. A conta é feita só dos horários
+           guardados, então dias antigos ganham o acerto sozinhos. */
+        function isOvernight(inTime, outTime){ var a = timeToMin(inTime), b = timeToMin(outTime); return a != null && b != null && b < a; }
+        function nextDayIso(iso){ var p = String(iso || "").split("-"); if (p.length !== 3) return iso; var dt = new Date(+p[0], +p[1] - 1, +p[2] + 1); return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+        function shiftTimes(inMin, outMin, breakInMin, breakOutMin){
+          var o = { inMin:inMin, outMin:outMin, breakInMin:breakInMin, breakOutMin:breakOutMin, overnight:false };
+          if (inMin != null && outMin != null && outMin < inMin){
+            o.overnight = true;
+            o.outMin = outMin + 1440;
+            if (breakInMin != null && breakOutMin != null){
+              if (breakInMin < inMin){ o.breakInMin = breakInMin + 1440; o.breakOutMin = breakOutMin + 1440; }
+              if (o.breakOutMin < o.breakInMin) o.breakOutMin = o.breakOutMin + 1440;
+            }
+          }
+          return o;
+        }
 
         /* ---------- Data e hora sempre em pt-BR, 24h (correção V52) ----------
            Os campos nativos de data/hora são desenhados no idioma do
@@ -3008,8 +3030,9 @@
           var totalQty = qty + manCount;
           var inM = timeToMin($("fIn").value), outM = timeToMin($("fOut").value);
           var bIn = timeToMin($("fBreakIn").value), bOut = timeToMin($("fBreakOut").value);
-          var breakMin = (bIn!=null && bOut!=null) ? Math.max(0, bOut-bIn) : 0;
-          var tac = (inM!=null && outM!=null) ? Math.max(0, outM-inM-breakMin) : 0;
+          var sh = shiftTimes(inM, outM, bIn, bOut);
+          var breakMin = (sh.breakInMin!=null && sh.breakOutMin!=null) ? Math.max(0, sh.breakOutMin-sh.breakInMin) : 0;
+          var tac = (sh.inMin!=null && sh.outMin!=null) ? Math.max(0, sh.outMin-sh.inMin-breakMin) : 0;
           var restMin = null;
           if ($("fLastEnd").value && dateInput.value && $("fIn").value){
             var start = new Date(dateInput.value+"T"+$("fIn").value+":00");
@@ -3021,7 +3044,7 @@
           return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
                    totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
                    breakKnown:(bIn!=null && bOut!=null), tacKnown:(inM!=null && outM!=null),
-                   inMin:inM, outMin:outM, breakInMin:bIn, breakOutMin:bOut, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
+                   inMin:sh.inMin, outMin:sh.outMin, breakInMin:sh.breakInMin, breakOutMin:sh.breakOutMin, overnight:sh.overnight, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
                    metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps };
         }
         /* ---------- (V110) Tipos de Violação de TAC ----------
@@ -3078,8 +3101,13 @@
               heStart = first >= TAC_STD_MIN ? o.inMin + TAC_STD_MIN : o.breakOutMin + (TAC_STD_MIN - first);
             } else heStart = o.inMin + TAC_STD_MIN;
           }
-          var hePeriod = (heStart != null) ? ("HE das " + fmtClock(heStart) + " às " + fmtClock(o.outMin)) : "";
-          var hePdfRow = (heStart != null) ? { label:"HE - início/fim", value: (o.dateStr ? tacBrDate(o.dateStr) + " " : "") + fmtClock(heStart) + " ate " + (o.dateStr ? tacBrDate(o.dateStr) + " " : "") + fmtClock(o.outMin) } : null;
+          /* (V116) Turno da noite: a HE pode começar e terminar depois
+             da meia-noite — o relógio volta para 00:00 e a data ganha
+             um dia, na tela e no PDF. */
+          var heStartIso = (heStart != null && heStart >= 1440 && o.dateStr) ? nextDayIso(o.dateStr) : o.dateStr;
+          var heEndIso = (o.overnight && o.dateStr) ? nextDayIso(o.dateStr) : o.dateStr;
+          var hePeriod = (heStart != null) ? ("HE das " + fmtClock(heStart % 1440) + " às " + fmtClock(o.outMin % 1440)) : "";
+          var hePdfRow = (heStart != null) ? { label:"HE - início/fim", value: (heStartIso ? tacBrDate(heStartIso) + " " : "") + fmtClock(heStart % 1440) + " ate " + (heEndIso ? tacBrDate(heEndIso) + " " : "") + fmtClock(o.outMin % 1440) } : null;
           out.push({ key:"he", name:"TAC HE",
             status: !o.tacKnown ? "na" : (t > TAC_HE_MIN ? "bad" : "ok"),
             hl: (!o.tacKnown || t <= TAC_HE_MIN) ? null : fmtMin(extra) + " de extra",
@@ -3092,8 +3120,10 @@
         }
         function tacViolationsFromDay(d){
           var bIn = timeToMin(d.breakIn), bOut = timeToMin(d.breakOut);
+          var inM = timeToMin(d.inTime), outM = timeToMin(d.outTime);
+          var sh = shiftTimes(inM, outM, bIn, bOut);
           var breakKnown = bIn != null && bOut != null;
-          var breakMin = breakKnown ? Math.max(0, bOut - bIn) : 0;
+          var breakMin = breakKnown ? Math.max(0, sh.breakOutMin - sh.breakInMin) : 0;
           var restMin = null;
           if (d.lastEnd && d.date && d.inTime){
             var start = new Date(d.date + "T" + d.inTime + ":00");
@@ -3101,11 +3131,10 @@
             var diff = Math.round((start - last) / 60000);
             if (!isNaN(diff) && diff >= 0) restMin = diff;
           }
-          var inM = timeToMin(d.inTime), outM = timeToMin(d.outTime);
           var tacKnown = inM != null && outM != null;
-          var tacMin = tacKnown ? Math.max(0, outM - inM - breakMin) : 0;
+          var tacMin = tacKnown ? Math.max(0, sh.outMin - sh.inMin - breakMin) : 0;
           return tacViolationsFor({ breakMin:breakMin, breakKnown:breakKnown, restMin:restMin, tac:tacMin, tacKnown:tacKnown,
-            inMin:inM, outMin:outM, breakInMin:bIn, breakOutMin:bOut, dateStr:d.date || "", lastEndStr:d.lastEnd || "" });
+            inMin:sh.inMin, outMin:sh.outMin, breakInMin:sh.breakInMin, breakOutMin:sh.breakOutMin, overnight:sh.overnight, dateStr:d.date || "", lastEndStr:d.lastEnd || "" });
         }
         function fillTacVioList(el, list){
           if (!el) return;
@@ -3221,6 +3250,7 @@
           $("dBreak").textContent = fmtMin(c.breakMin);
           $("dTac").textContent = fmtMin(c.tac);
           $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
+          var nn = $("nightNote"); if (nn){ nn.hidden = !c.overnight; var nt = $("nightNoteTime"); if (nt) nt.textContent = $("fOut").value || ""; }
           $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
           fillTacVioList($("tacVioList"), tacViolationsFor(c));
           updateTacOccWarn(c);
@@ -3456,7 +3486,9 @@
         function autoLastEnd(){
           var prev = (stored && stored.lastTimes && stored.lastTimes.lastEnd) || "";
           var dt = dateInput.value, out = $("fOut").value;
-          var auto = (out && dt) ? dt + "T" + out : "";
+          var inM = timeToMin($("fIn").value), outM = timeToMin(out);
+          var endDt = (inM != null && outM != null && outM < inM) ? nextDayIso(dt) : dt;
+          var auto = (out && dt) ? endDt + "T" + out : "";
           if (auto && (!prev || auto >= prev)) return auto;
           var typed = $("fLastEnd").value;
           if (typed && dt === todayStr() && (!prev || typed >= prev)) return typed;
@@ -4438,7 +4470,7 @@
           lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
-          lines.push("Turno: " + d.inTime + "–" + d.outTime + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
+          lines.push("Turno: " + d.inTime + "–" + d.outTime + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : "") + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
           lines.push("");
           lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
           lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
@@ -4606,7 +4638,7 @@
             infoRow("Equipe", d.team || "— não selecionada —") +
             infoRow("Líder da equipe", d.leader || "—") +
             infoRow("Autorizador TAC", d.auth || "—") +
-            infoRow("Turno", (d.inTime || "—") + " às " + (d.outTime || "—")) +
+            infoRow("Turno", (d.inTime || "—") + " às " + (d.outTime || "—") + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : "")) +
             infoRow("Intervalo", fmtMin(d.breakMin)) +
             infoRow("TAC líquido", fmtMin(d.tacMin)) +
             infoRow("Tempo produzido", fmtMin(c.totalMin)) +
@@ -4886,7 +4918,7 @@
           infoRowPdf("Equipe", d.team || "- nao selecionada -");
           infoRowPdf("Lider da equipe", d.leader || "-");
           infoRowPdf("Autorizador TAC", d.auth || "-");
-          infoRowPdf("Turno", (d.inTime || "-") + " as " + (d.outTime || "-"));
+          infoRowPdf("Turno", (d.inTime || "-") + " as " + (d.outTime || "-") + (isOvernight(d.inTime, d.outTime) ? " (dia seguinte)" : ""));
           infoRowPdf("Intervalo", fmtMin(d.breakMin));
           infoRowPdf("TAC liquido", fmtMin(d.tacMin));
           infoRowPdf("Tempo produzido", fmtMin(c.totalMin));
@@ -7986,11 +8018,13 @@
            último turno guardado a cada mudança de horário, desde que
            seja de um dia anterior. */
         function lastShiftEndBefore(dateStr){
-          var best = "";
+          var best = "", bestDate = "";
           history.forEach(function(d){
             if (d && d.date && d.date < dateStr && d.outTime){
-              var v = d.date + "T" + d.outTime;
-              if (!best || d.date > best.slice(0, 10)) best = v;
+              var dIn = timeToMin(d.inTime), dOut = timeToMin(d.outTime);
+              var endDate = (dIn != null && dOut != null && dOut < dIn) ? nextDayIso(d.date) : d.date;
+              var v = endDate + "T" + d.outTime;
+              if (!best || d.date > bestDate){ best = v; bestDate = d.date; }
             }
           });
           if (best) return best;
