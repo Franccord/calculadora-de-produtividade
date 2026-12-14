@@ -735,6 +735,10 @@
       .more-menu .actions{ margin-top:0; }
       .btn.big-close{ flex:1 1 190px; min-height:58px; font-size:1.05rem; }
       .danger-zone{ margin-top:12px; border:2px solid #b91c1c; background:rgba(185,28,28,.07); border-radius:12px; padding:10px 12px; }
+      .edit-banner{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; background:var(--sky-soft); border:1px solid var(--sky-border); border-radius:12px; padding:10px 12px; margin:0 0 14px; }
+      .edit-banner[hidden]{ display:none; }
+      .archive-zone{ margin-top:12px; border:2px solid var(--sky-border); background:var(--sky-soft); border-radius:12px; padding:10px 12px; }
+      .archive-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:8px; }
       .danger-zone-title{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#b91c1c; margin-bottom:8px; }
       .btn.danger-solid{ background:#b91c1c; border-color:#b91c1c; color:#ffffff; }
       .btn.danger-solid:active{ transform:scale(.98); }
@@ -928,6 +932,10 @@
           <div class="actions" style="margin:0 0 14px">
             <button class="btn" id="repeatDay" type="button">Repetir o dia anterior</button>
           </div>
+          <div id="editDayBanner" class="edit-banner" hidden>
+            <span>✏️ Editando o dia <b id="editDayLabel"></b> — ajuste os serviços e salve; o dia salvo será atualizado, sem duplicar.</span>
+            <button class="btn" id="editDayBackToday" type="button">Voltar para hoje</button>
+          </div>
           <p class="sub">Equipe, autorizador, horários e descanso — os campos do cabeçalho da planilha.</p><details class="more-info"><summary>Ver detalhes</summary><p>Entrada, saída e intervalo já abrem preenchidos com os horários do último dia salvo — só mude se o turno de hoje for diferente.</p></details>
           <div class="grid" style="grid-template-columns:1fr 1fr">
             <label class="field"><span>Data do turno</span><input type="text" id="fDate" lang="pt-BR" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" aria-label="Data do turno" /></label>
@@ -1017,12 +1025,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V92</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V93</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
             <button class="btn teal big-close" id="closeDayPdf" type="button">🧾 Gerar PDF</button>
+            <button class="btn teal big-close" id="saveDayBackup" type="button">💾 Salvar dia e backup</button>
           </div>
           <div class="more-wrap">
             <button class="btn more-toggle adv-action" id="closeDayMoreToggle" type="button" data-menu="closeDayMore" aria-expanded="false" aria-controls="closeDayMore">Ver mais ▾</button>
@@ -1221,6 +1230,12 @@
             <button class="btn danger-solid" id="importBackupBtn" type="button">⬆ Restaurar backup (substitui tudo)</button>
             <p class="sub" style="margin:8px 0 0">Substitui tudo o que está neste aparelho pelos dados do arquivo escolhido.</p>
           </div>
+          <div class="archive-zone">
+            <span class="archive-zone-title">Arquivar meses antigos</span>
+            <p class="sub" style="margin:0 0 8px">Tira os meses antigos do programa e baixa um arquivo com eles, para o arquivo ficar leve. Os meses arquivados saem do histórico, do gráfico e do relatório mensal — dá para trazer de volta com “Importar e somar”.</p>
+            <button class="btn" id="archiveOldBtn" type="button">🗄 Arquivar meses antigos</button>
+            <div id="archivePreview" hidden></div>
+          </div>
           <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           <input type="file" id="backupFileSum" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar e somar" />
         </div>
@@ -1253,7 +1268,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V92</b></div>
+            <div class="chip"><span>Versão</span><b>V93</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1397,11 +1412,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v92.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v93.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1648,8 +1663,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V92";
-        var APP_VERSION_FILE = "v92";
+        var APP_VERSION = "V93";
+        var APP_VERSION_FILE = "v93";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2300,7 +2315,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V92) ---------- */
+        /* ---------- serviços por grupo (V32, V93) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2316,7 +2331,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V92: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V93: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3397,6 +3412,22 @@
                 "CSV de produtividade — " + (d.team || "equipe") + " · " + dt + " · " + fmt(d.totalUps) + " UPS · " + (d.totalQty || 0) + " serviços. Arquivo: " + dayCsvName(d.date) + ".");
             });
             dayBtns.appendChild(csvDay);
+            var editDay = document.createElement("button"); editDay.type="button"; editDay.className="btn"; editDay.textContent="✏️ Editar dia";
+            editDay.setAttribute("aria-label", "Editar o dia " + (d.date || "") + " da equipe " + (d.team || ""));
+            editDay.addEventListener("click", function(){
+              function doLoad(){
+                var unmatched = loadDayToScreen(d, d.date);
+                editingDay = { date: d.date, team: teamKey(d.team) };
+                showEditBanner();
+                var turnoTab = document.querySelector('.tab[data-view="turno"]');
+                if (turnoTab) turnoTab.click();
+                toast("Dia " + dt + " carregado para editar (" + fmt(d.totalUps) + " UPS). Ajuste os serviços e salve — o dia salvo será atualizado, sem duplicar." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
+              }
+              if (currentDayUnsaved()){
+                askConfirm("Carregar o dia para editar?", "Você tem lançamentos no dia atual que ainda não estão salvos. Carregar o dia " + dt + " vai substituir a tela. Salve o dia atual antes, se quiser guardar esses lançamentos.", "Carregar para editar", doLoad);
+              } else doLoad();
+            });
+            dayBtns.appendChild(editDay);
             var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger-solid"; rmDay.textContent="🗑 Remover dia";
             rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
             rmDay.addEventListener("click", function(){
@@ -3424,13 +3455,17 @@
           });
           renderChart(); renderMonthlyReport();
         }
-        $("repeatDay").addEventListener("click", function(){
-          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
-          var d = history[history.length-1];
+        /* (V93) Carregar um dia salvo na tela: quantidades, manobras,
+           equipe, autorizador e horários — o mesmo que “Repetir o dia
+           anterior” fazia, agora reutilizado por ele, pela edição de
+           um dia salvo e pelo “Voltar para hoje”. Serviços do dia que
+           não existem mais na Tabela UPS são contados e não entram. */
+        function loadDayToScreen(d, dateStr){
+          var unmatched = 0;
           services.forEach(function(s){ s.qty = 0; });
           (d.items || []).forEach(function(it){
             var found = services.filter(function(s){ return s.name === it.name; })[0];
-            if (found) found.qty = it.qty;
+            if (found) found.qty = it.qty; else unmatched++;
           });
           maneuvers = [0,0,0,0,0];
           if (d.manMin > 0) maneuvers[0] = d.manMin;
@@ -3441,8 +3476,61 @@
           if (d.outTime) $("fOut").value = d.outTime;
           if (d.breakIn) $("fBreakIn").value = d.breakIn;
           if (d.breakOut) $("fBreakOut").value = d.breakOut;
-          dateInput.value = todayStr(); syncWeekday();
+          if (d.lastEnd) $("fLastEnd").value = d.lastEnd;
+          dateInput.value = dateStr; syncWeekday();
           syncSeed(); renderAll();
+          return unmatched;
+        }
+        /* (V93) Editar um dia salvo: a tela passa a mostrar aquele dia
+           (data e equipe dele) e salvar — botão, PDF ou automático —
+           atualiza o dia no histórico, sem duplicar. A faixa some
+           quando a data ou a equipe mudam na mão, ou em “Voltar para
+           hoje”. */
+        var editingDay = null;
+        function showEditBanner(){
+          var b = $("editDayBanner"), lab = $("editDayLabel");
+          if (!b) return;
+          if (editingDay && lab){
+            var dtE = new Date(editingDay.date + "T12:00:00").toLocaleDateString("pt-BR");
+            lab.textContent = dtE + " · " + editingDay.team;
+          }
+          b.hidden = false;
+        }
+        function hideEditBanner(){ editingDay = null; var b = $("editDayBanner"); if (b) b.hidden = true; }
+        dateInput.addEventListener("change", function(){ if (editingDay && dateInput.value !== editingDay.date) hideEditBanner(); });
+        teamSel.addEventListener("change", function(){ if (editingDay && teamKey(teamSel.value) !== editingDay.team) hideEditBanner(); });
+        var editBackBtn = $("editDayBackToday");
+        if (editBackBtn) editBackBtn.addEventListener("click", function(){
+          var today = todayStr();
+          var todayDay = null;
+          for (var i = history.length - 1; i >= 0; i--){ if ((history[i].date || "") === today){ todayDay = history[i]; break; } }
+          if (todayDay) loadDayToScreen(todayDay, today);
+          else {
+            services.forEach(function(s){ s.qty = 0; });
+            maneuvers = [0,0,0,0,0]; refreshManobraUi();
+            dateInput.value = today; syncWeekday();
+            syncSeed(); renderAll();
+          }
+          hideEditBanner();
+          toast("De volta ao dia de hoje.");
+        });
+        /* (V93) A tela atual tem lançamentos que ainda não estão salvos
+           no histórico? Serve para avisar antes de carregar um dia
+           para editar por cima do trabalho do dia atual. */
+        function currentDayUnsaved(){
+          var cur = dayData();
+          if (!(cur.totalQty > 0)) return false;
+          var saved = null;
+          for (var i = 0; i < history.length; i++){
+            if ((history[i].date || "") === (cur.date || "") && teamKey(history[i].team) === teamKey(cur.team)){ saved = history[i]; break; }
+          }
+          if (!saved) return true;
+          return daySignature(saved) !== daySignature(cur);
+        }
+        $("repeatDay").addEventListener("click", function(){
+          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
+          var d = history[history.length-1];
+          loadDayToScreen(d, todayStr());
           toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste os serviços na aba Calculadora e salve o dia de hoje.");
         });
         $("saveDay").addEventListener("click", function(){
@@ -3459,6 +3547,24 @@
           } else {
             toast("Nada mudou: já existe um dia salvo nesta data para esta equipe com exatamente os mesmos valores, então o dia que já estava no histórico foi mantido, sem duplicar.");
           }
+        });
+        /* (V93) Salvar dia e backup num toque só: salva o dia no
+           histórico e já baixa o backup — o arquivo já inclui o dia
+           que acabou de ser salvo. Sem prévia: é direto, como o
+           botão de baixar o backup pedia. */
+        $("saveDayBackup").addEventListener("click", function(){
+          if (!requireTeamForSave()) return;
+          var d = dayData();
+          if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
+          var resSave = saveDayToHistory(d);
+          if (resSave === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
+          if (resSave !== "unchanged"){ syncSeed(); renderHistory(); }
+          var fileName = backupFileName();
+          downloadBlobFile(buildBackupText(), fileName, "application/json");
+          backupState.days = history.length; backupState.at = new Date().toISOString(); syncSeed(); renderBackupReminder();
+          var st = $("backupStatus");
+          if (st) st.textContent = "Backup exportado: " + fileName + " — equipes, Tabela UPS, autorizadores, metas e " + history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + " no histórico. Guarde o arquivo fora do navegador.";
+          toast("Dia salvo e backup baixado: " + fileName + ". Guarde o arquivo fora do navegador.");
         });
         $("resetDay").addEventListener("click", function(){
           askConfirm("Limpar o dia?", "Apaga os lançamentos do dia atual: quantidades e planos de manobra. Os dias já salvos no histórico não mudam, e a Tabela UPS é mantida.", "Limpar o dia", function(){
@@ -5580,20 +5686,20 @@
            Com várias equipes no histórico, todas são listadas. O prefixo
            vai no nome do arquivo e dentro do JSON, para achar o backup
            certo na pasta de downloads só pelo nome. */
-        function backupTeamsList(){
+        function backupTeamsList(list){
           var seen = {}, list = [];
-          history.forEach(function(d){
+          (list || history).forEach(function(d){
             var raw = String((d && d.team) || "").trim();
             var t = raw ? teamKey(raw) : "";
             if (t && !seen[t]){ seen[t] = true; list.push(t); }
           });
           return list;
         }
-        function backupTeamLatest(){
+        function backupTeamLatest(list){
           /* A equipe do dia de data mais recente do histórico (em empate
              de data, vale o último salvo naquela data). */
           var best = "", bestDate = "";
-          history.forEach(function(d){
+          (list || history).forEach(function(d){
             var raw = String((d && d.team) || "").trim();
             var t = raw ? teamKey(raw) : "";
             var dt = String((d && d.date) || "");
@@ -5636,9 +5742,10 @@
                    }),
                    maneuvers: manMin > 0 ? [manMin] : [] };
         }
-        function buildBackupText(){
+        function buildBackupText(histDays){
+          var hist = histDays || history;
           var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
-                       teams: teams, authorizers: authorizers, history: history,
+                       teams: teams, authorizers: authorizers, history: hist,
                        lastTeam: teamSel.value, lastAuth: authSel.value,
                        lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
@@ -5651,11 +5758,11 @@
           var mirror = { services: services.map(function(s, i){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null, origin:"planilha", sortOrder:i }; }),
                          teams: teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; }),
                          authorizers: authorizers.slice(),
-                         days: history.map(dayToMainFormat),
+                         days: hist.map(dayToMainFormat),
                          defaultGoal: goalSettings.general,
                          teamGoals: goalSettings.byTeam };
           return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(),
-                                  backupTeam: backupTeamLatest(), backupTeams: backupTeamsList(), data: data,
+                                  backupTeam: backupTeamLatest(hist), backupTeams: backupTeamsList(hist), data: data,
                                   services: mirror.services, teams: mirror.teams, authorizers: mirror.authorizers,
                                   days: mirror.days, defaultGoal: mirror.defaultGoal, teamGoals: mirror.teamGoals }, null, 2);
         }
@@ -5857,6 +5964,63 @@
            aparelho são mantidos; só a equipe nova que vier no backup
            traz junto a meta própria dela, se tiver uma. No fim, mostra
            o resumo da soma no status do backup e num aviso. */
+        /* (V93) Arquivar meses antigos: tira os meses completos do
+           programa e baixa um arquivo com eles, para o arquivo ficar
+           leve. O arquivo é um backup normal só com aqueles dias —
+           dá para trazer de volta com “Importar e somar” — e o
+           Desfazer de 8 segundos devolve os dias se foi sem querer. */
+        var archiveOldBtn = $("archiveOldBtn");
+        if (archiveOldBtn) archiveOldBtn.addEventListener("click", function(){
+          var curMonth = todayStr().slice(0, 7);
+          var months = {};
+          history.forEach(function(d){ var k = (d.date || "").slice(0, 7); if (k && k < curMonth){ months[k] = months[k] || []; months[k].push(d); } });
+          var keys = Object.keys(months).sort();
+          var prev = $("archivePreview");
+          if (!keys.length){ toast("Nada para arquivar: só há dias do mês atual no histórico."); if (prev) prev.hidden = true; return; }
+          if (!prev) return;
+          prev.innerHTML = "";
+          var totalDays = 0, totalUps = 0;
+          keys.forEach(function(k){
+            var days = months[k], tot = days.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+            totalDays += days.length; totalUps += tot;
+            var label = new Date(k + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+            var p = document.createElement("p"); p.className = "sub"; p.style.margin = "4px 0";
+            p.textContent = label + ": " + days.length + (days.length === 1 ? " dia" : " dias") + " · " + fmt(tot) + " UPS";
+            prev.appendChild(p);
+          });
+          var totP = document.createElement("p"); totP.className = "sub"; totP.style.margin = "8px 0";
+          var totB = document.createElement("b"); totB.textContent = "Total a arquivar: " + totalDays + (totalDays === 1 ? " dia" : " dias") + " · " + fmt(totalUps) + " UPS";
+          totP.appendChild(totB); prev.appendChild(totP);
+          var row = document.createElement("div"); row.className = "actions";
+          var applyBtn = document.createElement("button"); applyBtn.type = "button"; applyBtn.className = "btn primary"; applyBtn.textContent = "⬇ Baixar arquivo e arquivar";
+          var cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "btn"; cancelBtn.textContent = "Cancelar";
+          row.appendChild(applyBtn); row.appendChild(cancelBtn); prev.appendChild(row);
+          prev.hidden = false;
+          cancelBtn.addEventListener("click", function(){ prev.hidden = true; prev.innerHTML = ""; });
+          applyBtn.addEventListener("click", function(){
+            var archived = history.filter(function(d){ var k = (d.date || "").slice(0, 7); return k && k < curMonth; });
+            if (!archived.length){ prev.hidden = true; return; }
+            var firstM = keys[0], lastM = keys[keys.length - 1];
+            var fileName = firstM === lastM ? "arquivo-meses-antigos-" + firstM + "-" + APP_VERSION_FILE + ".json" : "arquivo-meses-antigos-" + firstM + "-a-" + lastM + "-" + APP_VERSION_FILE + ".json";
+            downloadBlobFile(buildBackupText(archived), fileName, "application/json");
+            var removed = [];
+            for (var i = history.length - 1; i >= 0; i--){
+              var k2 = (history[i].date || "").slice(0, 7);
+              if (k2 && k2 < curMonth){ removed.unshift([i, history[i]]); history.splice(i, 1); }
+            }
+            syncSeed(); renderHistory(); renderBackupReminder();
+            prev.hidden = true; prev.innerHTML = "";
+            toast("Meses antigos arquivados: " + archived.length + (archived.length === 1 ? " dia" : " dias") + " baixados no arquivo " + fileName + ". Dá para desfazer no aviso que aparece depois.");
+            showUndo("Meses antigos arquivados (" + archived.length + (archived.length === 1 ? " dia" : " dias") + ").", function(){
+              removed.forEach(function(pair){
+                var exists = history.some(function(x){ return (x.date || "") === (pair[1].date || "") && teamKey(x.team) === teamKey(pair[1].team); });
+                if (!exists) history.splice(Math.min(pair[0], history.length), 0, pair[1]);
+              });
+              syncSeed(); renderHistory(); renderBackupReminder();
+              toast("Meses antigos de volta no histórico.");
+            });
+          });
+        });
         var importSumBtn = $("importBackupSumBtn"), backupFileSumInput = $("backupFileSum");
         if (importSumBtn && backupFileSumInput) importSumBtn.addEventListener("click", function(){
           askConfirm("Importar e somar (mantém e adiciona)?", "O backup escolhido será somado ao que já está neste aparelho, sem apagar nada: dias novos entram no histórico, dias repetidos (mesma data e mesma equipe) ficam como já estão, e equipes e autorizadores que faltam são adicionados. Os UPS editados e as metas deste aparelho não mudam. O arquivo é o mesmo do backup normal — o que muda é só a importação.", "Escolher arquivo", function(){ backupFileSumInput.click(); });
