@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v166-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v167-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -158,6 +158,55 @@
       .score-exec-ups{ font-weight:800; white-space:nowrap; font-size:.92rem; }
       .score-exec-total{ display:flex; justify-content:space-between; gap:12px; margin-top:8px; padding-top:9px; border-top:2px solid rgba(255,255,255,.35); font-weight:800; font-size:.95rem; }
       .score-exec-total span:last-child, .tac-row b, .shift-ups{ white-space:nowrap; }
+      /* (V167) Ver detalhes com ajuste dentro, desenho aprovado. */
+      #scoreExecList{ display:grid; gap:5px; margin-top:2px; }
+      #scoreExecList .svc{ display:grid; grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"svc-name svc-name" "svc-meta svc-meta" "svc-total svc-stepper";
+        gap:0 10px; align-items:center; box-sizing:border-box; max-width:100%;
+        margin:0; padding:6px 12px; border:1px solid rgba(125,211,252,.35);
+        border-radius:14px; background:rgba(255,255,255,.06); color:var(--score-ink); }
+      #scoreExecList .svc-left{ display:contents; }
+      #scoreExecList .svc-name{ grid-area:svc-name; min-width:0; font-size:18px;
+        font-weight:800; line-height:1.15; min-height:calc(2 * 1.15em);
+        display:flex; align-items:center; overflow-wrap:break-word; color:var(--score-ink); }
+      #scoreExecList .svc-name-text{ flex:1 1 auto; min-width:0; display:block;
+        overflow:visible; overflow-wrap:break-word; word-break:normal; }
+      #scoreExecList .svc-meta{ grid-area:svc-meta; min-width:0; margin-top:1px;
+        font-size:14.5px; line-height:1.2; color:var(--score-muted); white-space:normal; }
+      #scoreExecList .svc-meta b{ color:var(--score-muted); font-size:14.5px; }
+      #scoreExecList .svc-total{ display:block; grid-area:svc-total; justify-self:start;
+        align-self:center; margin-top:4px; font-size:17px; font-weight:900;
+        line-height:1.2; color:var(--score-ink); white-space:nowrap; }
+      #scoreExecList .svc-total b{ font-size:17px; color:inherit; }
+      #scoreExecList .svc-total small{ font-size:14.5px; font-weight:800; color:var(--score-muted); }
+      #scoreExecList .stepper{ grid-area:svc-stepper; justify-self:end; align-self:center;
+        display:flex; align-items:center; gap:5px; margin-top:4px; }
+      #scoreExecList .stepper button{ width:38px; height:38px; min-width:38px; min-height:38px;
+        padding:0; border-radius:10px; font-size:20px; font-weight:900; line-height:1;
+        background:rgba(255,255,255,.08); border:1.5px solid rgba(125,211,252,.45); color:var(--score-ink); }
+      #scoreExecList .stepper button.plus{ background:#22c55e; border-color:#22c55e; color:#fff; }
+      #scoreExecList .stepper button:disabled{ opacity:.42; cursor:default; }
+      #scoreExecList .stepper input{ width:40px; height:38px; min-height:38px; padding:0 2px;
+        border:1.5px solid var(--score-muted); border-radius:10px; background:rgba(255,255,255,.06);
+        color:var(--score-muted); font-size:17px; font-weight:800; text-align:center; cursor:pointer; }
+      #scoreExecList .score-exec-row{ border:1px solid rgba(125,211,252,.35); border-radius:14px;
+        background:rgba(255,255,255,.06); padding:10px 12px; }
+      /* (V167) So no avancado claro: caixas brancas/fundo claro com
+         texto escuro, mesmos tamanhos, seguindo o tema existente. */
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc,
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .score-exec-row{
+        background:#ffffff; border-color:#bae6fd; color:#0c2233; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc-name{ color:#0c2233; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc-meta{ color:#3a576b; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc-meta b{ color:#0369a1; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc-total{ color:#0c2233; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .svc-total small{ color:#0369a1; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .stepper button{
+        background:#f0f9ff; border-color:#7dd3fc; color:#0c2233; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .stepper button.plus{
+        background:#16a34a; border-color:#16a34a; color:#ffffff; }
+      html[data-mode="avancado"][data-basic-theme="claro"] #scoreExecList .stepper input{
+        background:#ffffff; border-color:#0369a1; color:#0369a1; }
       .bar{ margin-top:16px; height:14px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; border:1px solid var(--sky); }
       .bar > div{ height:100%; width:0%; border-radius:99px; background:var(--sky); transition:width .35s ease; }
       .bar-row{ display:flex; justify-content:space-between; gap:10px; margin-top:7px; font-size:.9rem; color:var(--score-muted); flex-wrap:wrap; }
@@ -1234,12 +1283,12 @@
       .basic-score-bar{ height:6px; margin-top:3px; border-radius:999px;
         background:rgba(127,127,127,.35); overflow:hidden; }
       .basic-score-bar-fill{ height:100%; width:0; border-radius:999px; background:#22c55e; }
-      /* (V166) Cartao baixo, numa linha so, mesmo com letra grande:
+      /* (V167) Cartao baixo, numa linha so, mesmo com letra grande:
          texto, "Ver turno" sem quebrar e x para fechar. Tocar no
          cartao tambem fecha e o placar sobe. */
       #basicStep2 .basic-resume{ flex-wrap:nowrap; gap:6px; padding:5px 6px 5px 10px; margin-bottom:10px; font-size:.85rem; cursor:pointer; }
       #basicStep2 .basic-resume > span{ flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; line-height:1.2; }
-      /* (V166) "Ver turno" sem bolha: so o texto tocavel, discreto,
+      /* (V167) "Ver turno" sem bolha: so o texto tocavel, discreto,
          para a barra ficar bem baixinha. A funcao continua igual. */
       #basicStep2 .basic-resume-btn{ flex:0 0 auto; white-space:nowrap; background:transparent; border:none; border-radius:0; color:inherit; text-decoration:underline; text-underline-offset:3px; font-size:13px; line-height:1.15; font-weight:800; min-height:32px; padding:4px 2px; margin-left:0; }
       #basicStep2 .basic-resume-close{ flex:0 0 32px; width:32px; height:32px; min-height:32px; padding:0; border:none; border-radius:50%; background:rgba(127,127,127,.16); color:inherit; font-size:19px; line-height:1; font-weight:800; cursor:pointer; }
@@ -1297,63 +1346,6 @@
       #basicStep2 .basic-score-pct{ font-size:13px; }
       #basicStep2 .basic-shifts{ font-size:13px; }
       #basicStep2 .basic-launched-toggle{ font-size:15px; }
-      /* (V166) Mesma linha no placar do avancado, mantendo o
-         "Ver detalhes" logo acima dela. */
-      .score .adv-launched-toggle{ color:var(--score-muted); font-size:15px; margin-top:2px; }
-      .score .adv-launched-toggle .basic-launched-toggle-arrow{ color:var(--score-muted); }
-      /* (V166) Cor do avancado (azul do placar dele), nao o verde do
-         basico: so o desenho/funcao e igual. */
-      html[data-mode="avancado"] #basicLaunchedScreen .basic-launched-summary b,
-      html[data-mode="avancado"] #basicLaunchedScreen .basic-launched-preview-ups,
-      html[data-mode="avancado"][data-basic-theme] body:not(.field-mode) #basicLaunchedList .svc-meta b,
-      html[data-mode="avancado"] #basicLaunchedScreen .basic-launched-foot-line b{ color:var(--score-muted); }
-      html[data-mode="avancado"] #basicLaunchedScreen .basic-launched-back{ color:var(--score-muted); border-color:var(--score-muted); }
-      /* (V166) Gaveta dentro do placar azul do avancado: a lista
-         editavel expande ali dentro, nas cores azuis do placar. */
-      .adv-launched-drawer{ margin-top:6px; padding-top:10px; border-top:1px solid rgba(125,211,252,.35); }
-      .adv-launched-drawer[hidden]{ display:none; }
-      .adv-launched-summary{ color:var(--score-muted); font-weight:700; margin:0 0 10px; font-size:14px; }
-      .adv-launched-summary b{ color:var(--score-muted); }
-      #advLaunchedList .svc{ grid-template-columns:minmax(0,1fr) auto; box-sizing:border-box; max-width:100%; }
-      #advLaunchedList .svc > div{ min-width:0; overflow-wrap:anywhere; }
-      /* Mesmo stepper compacto das listas do basico/avancado: sem
-         isso o nome quebrava no meio dentro do placar. */
-      #advLaunchedList .stepper{ gap:5px; }
-      #advLaunchedList .stepper button{ width:45px; height:45px; min-width:45px; min-height:45px; border-radius:12px; font-size:24px; }
-      #advLaunchedList .stepper input{ width:47px; height:45px; min-height:45px; padding:6px 2px; border-radius:12px; font-size:18px; font-weight:800; }
-      #advLaunchedList{ display:grid; gap:10px; }
-      #advLaunchedList .svc{ border:1px solid rgba(125,211,252,.35); border-radius:14px;
-        background:rgba(255,255,255,.06); padding:12px; color:var(--score-ink); }
-      #advLaunchedList .svc-name{ color:var(--score-ink); font-size:17px; }
-      #advLaunchedList .svc-meta{ font-size:12.3px; }
-      #advLaunchedList .svc-meta{ color:var(--score-muted); }
-      html[data-mode="avancado"][data-basic-theme] body:not(.field-mode) #advLaunchedList .svc-meta b{ color:var(--score-muted); }
-      #advLaunchedList .stepper button{ background:rgba(255,255,255,.08); border-color:rgba(125,211,252,.45); color:var(--score-ink); }
-      #advLaunchedList .stepper button.plus{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; }
-      #advLaunchedList .stepper input{ background:rgba(255,255,255,.06); border-color:var(--score-muted); color:var(--score-muted); }
-      .adv-launched-foot{ color:var(--score-ink); font-weight:700; margin:10px 0 2px; font-size:14px; }
-      .adv-launched-foot b{ color:var(--score-muted); }
-      .adv-launched-foot .basic-launched-foot-remain{ color:#fbbf24; }
-      /* (V166) So no avancado claro: gaveta branca/fundo claro com
-         texto escuro, seguindo o tema existente. Basico intacto. */
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-drawer{
-        background:#ffffff; border:1px solid #bae6fd; border-radius:14px; padding:10px 8px; }
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-summary,
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-summary b{ color:#0369a1; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .svc{
-        background:#ffffff; border-color:#bae6fd; color:#0c2233; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .svc-name{ color:#0c2233; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .svc-meta{ color:#3a576b; }
-      html[data-mode="avancado"][data-basic-theme="claro"] body:not(.field-mode) #advLaunchedList .svc-meta b{ color:#0369a1; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .stepper button{
-        background:#f0f9ff; border-color:#7dd3fc; color:#0c2233; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .stepper button.plus{
-        background:#0369a1; border-color:#0369a1; color:#ffffff; }
-      html[data-mode="avancado"][data-basic-theme="claro"] #advLaunchedList .stepper input{
-        background:#ffffff; border-color:#0369a1; color:#0369a1; }
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-foot{ color:#0c2233; }
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-foot b{ color:#0369a1; }
-      html[data-mode="avancado"][data-basic-theme="claro"] .adv-launched-foot .basic-launched-foot-remain{ color:#b45309; }
       /* (V148) Item 2: rodape da tela cheia sem o botao "Pronto"
          (volta so pela seta no topo); linha do total enxuta, em px
          fixo, sem ocupar espaco a toa. */
@@ -1658,9 +1650,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v166-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v166-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v166-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v167-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v167-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v167-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2902,8 +2894,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v166-ask-overlay" hidden>
-          <div class="v166-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v167-ask-overlay" hidden>
+          <div class="v167-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2921,7 +2913,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v166-ask-btns">
+            <div class="v167-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2998,12 +2990,6 @@
             <div id="scoreExecList"><p class="score-exec-empty">Nenhum serviço lançado ainda.</p></div>
             <div class="score-exec-total" id="scoreExecTotal" hidden><span>Total do dia</span><span id="scoreExecTotalVal">0,00 UPS · 0,0% da meta</span></div>
           </div>
-        </div>
-        <button type="button" class="basic-launched-toggle adv-launched-toggle" id="advLaunchedToggle" aria-expanded="false" aria-controls="advLaunchedDrawer"><span id="advLaunchedToggleLabel">Serviços lançados (0)</span><span class="basic-launched-toggle-arrow" id="advLaunchedArrow" aria-hidden="true">▾</span></button>
-        <div class="adv-launched-drawer" id="advLaunchedDrawer" hidden>
-          <p class="adv-launched-summary" id="advLaunchedSummary"></p>
-          <div id="advLaunchedList"></div>
-          <p class="adv-launched-foot" id="advLaunchedFoot"></p>
         </div>
         <span id="manobraUps" hidden></span>
       </div>
@@ -3197,7 +3183,7 @@
       <!-- ============ CALCULADORA ============ -->
       <section class="view" id="view-calc">
         <div class="calc-team-pin"><span>Equipe do dia</span><b id="calcTeamName">— nenhuma equipe selecionada —</b><button type="button" class="btn" id="calcTeamChange">Trocar no Turno</button></div>
-        <!-- (V166) Caixa "Lancados hoje" removida a pedido dele. -->
+        <!-- (V167) Caixa "Lancados hoje" removida a pedido dele. -->
         <div class="card" id="servicesCard">
           <div class="field-bar">
             <b>Modo campo ligado — tela só de lançamento</b>
@@ -3241,7 +3227,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V166</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V167</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3526,7 +3512,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V166</b></div>
+            <div class="chip"><span>Versão</span><b>V167</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3701,7 +3687,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V166 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v166.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V167 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v167.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3939,8 +3925,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V166";
-        var APP_VERSION_FILE = "v166";
+        var APP_VERSION = "V167";
+        var APP_VERSION_FILE = "v167";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -6708,7 +6694,7 @@
           }
           var box = $("repList");
           var launched = services.filter(function(s){ return s.qty>0; })
-            .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups }; })
+            .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups, svc:s }; })
             .sort(function(a,b){ return b.total-a.total; });
           /* Resumo dos serviços executados dentro do próprio placar,
              sob o título SERVIÇOS EXECUTADOS — como no print do usuário. */
@@ -6721,15 +6707,12 @@
             } else {
               execBox.innerHTML = "";
               launched.forEach(function(it){
-                var erow = document.createElement("div"); erow.className = "score-exec-row";
-                var enm = document.createElement("div"); enm.className = "score-exec-name";
-                enm.textContent = it.name;
-                var esm = document.createElement("small");
-                esm.textContent = it.qty + " × " + fmt(it.unit) + " UPS · " + fmtMin(it.total*MIN_POR_UPS);
-                enm.appendChild(esm);
-                var eup = document.createElement("div"); eup.className = "score-exec-ups mono";
-                eup.textContent = fmt(it.total) + " UPS";
-                erow.appendChild(enm); erow.appendChild(eup);
+                /* (V167) Linha editavel dentro do Ver detalhes. */
+                var erow = buildSvcRowUnified(it.svc, { basicName: true, readOnly: true, keypad: true, undoRun: false, register: "basic", registerUpdater: false }); /* Desfazer geral do avancado ao zerar */
+                var emeta = erow.querySelector(".svc-meta");
+                if (emeta) emeta.textContent = it.qty + " × " + fmt(it.unit) + " UPS · " + fmtMin(it.total*MIN_POR_UPS);
+                var etot = erow.querySelector(".svc-total");
+                if (etot) etot.innerHTML = fmt(it.total) + " <small>UPS</small>";
                 execBox.appendChild(erow);
               });
               if (c.manUps>0){
@@ -13546,9 +13529,6 @@
           if (!btn || !screen) return;
           var label = $("basicLaunchedToggleLabel");
           if (label) label.textContent = "Serviços lançados (" + c.totalQty + ")";
-          var advLabel = $("advLaunchedToggleLabel"); /* (V166) mesma linha no avancado */
-          if (advLabel) advLabel.textContent = "Serviços lançados (" + c.totalQty + ")";
-          renderAdvLaunchedDrawer(c); /* (V166) gaveta do placar azul */
           screen.hidden = !basicLaunchedScreenOpen;
           document.body.classList.toggle("basic-launched-open", basicLaunchedScreenOpen);
           var summary = $("basicLaunchedSummary");
@@ -13587,72 +13567,8 @@
             foot.appendChild(remain);
           }
         }
-        /* (V166) Gaveta "Servicos lancados" dentro do placar azul do
-           avancado: expande ali dentro (nao e tela cheia separada),
-           lista editavel igual a do basico, cores azuis do placar.
-           O "Ver detalhes" fica como esta. */
-        function renderAdvLaunchedDrawer(c){
-          var drawer = $("advLaunchedDrawer"); if (!drawer) return;
-          c = c || calc();
-          var summary = $("advLaunchedSummary");
-          if (summary){
-            summary.textContent = "";
-            summary.appendChild(document.createTextNode(
-              c.totalQty + (c.totalQty === 1 ? " serviço" : " serviços") + " · "));
-            var sb = document.createElement("b");
-            sb.textContent = fmtTot(c.totalUps) + " UPS";
-            summary.appendChild(sb);
-          }
-          var box = $("advLaunchedList");
-          if (box){
-            box.innerHTML = "";
-            var launched = services.filter(function(s){ return s.qty > 0; });
-            if (!launched.length && !(c.manUps > 0)){
-              var p = document.createElement("p");
-              p.className = "adv-launched-summary";
-              p.textContent = "Nenhum serviço lançado ainda.";
-              box.appendChild(p);
-            }
-            launched.forEach(function(s){ box.appendChild(basicBuildSvcRow(s, false)); });
-            if (c.manUps > 0){
-              var mp = document.createElement("p");
-              mp.className = "adv-launched-summary";
-              mp.textContent = "Planos de manobra ×" + c.manCount + " · " + fmt(c.manUps) + " UPS";
-              box.appendChild(mp);
-            }
-          }
-          var foot = $("advLaunchedFoot");
-          if (foot){
-            foot.textContent = "";
-            foot.appendChild(document.createTextNode("Total: "));
-            var fb = document.createElement("b");
-            fb.textContent = fmtTot(c.totalUps) + " UPS";
-            foot.appendChild(fb);
-            foot.appendChild(document.createTextNode(" · "));
-            var remain = document.createElement("span");
-            remain.className = "basic-launched-foot-remain";
-            remain.textContent = c.dispMetaDone ? metaDoneText(c)
-              : ("faltam " + fmt(c.dispMetaRemaining) + " UPS pra meta");
-            foot.appendChild(remain);
-          }
-        }
-        function advLaunchedToggleDrawer(){
-          var drawer = $("advLaunchedDrawer"), btn = $("advLaunchedToggle");
-          if (!drawer) return;
-          drawer.hidden = !drawer.hidden;
-          if (btn) btn.setAttribute("aria-expanded", drawer.hidden ? "false" : "true");
-          var arrow = $("advLaunchedArrow");
-          if (arrow) arrow.textContent = drawer.hidden ? "▾" : "▴";
-          if (!drawer.hidden) renderAdvLaunchedDrawer(calc());
-        }
         function basicLaunchedOpen(){
           basicLaunchedScreenOpen = true;
-          /* (V166) A tela cheia e a mesma nos dois modos: fora da
-             #basicView, senao ela sumiria junto com ela no avancado
-             (mesmo cuidado do teclado grande). */
-          var screen = $("basicLaunchedScreen");
-          if (screen && screen.parentNode !== document.body) document.body.appendChild(screen);
-          renderBasicLaunched();
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
           var back = $("basicLaunchedBack"); if (back) back.focus();
@@ -13660,9 +13576,7 @@
         function basicLaunchedClose(){
           basicLaunchedScreenOpen = false;
           renderBasicScore();
-          var btn = document.documentElement.getAttribute("data-mode") === "avancado"
-            ? $("advLaunchedToggle") : $("basicLaunchedToggle");
-          if (btn) btn.focus();
+          var btn = $("basicLaunchedToggle"); if (btn) btn.focus();
         }
         function renderBasicScore(){
           var c = calc();
@@ -14232,7 +14146,7 @@
         if (basicFinishBtnEl) basicFinishBtnEl.addEventListener("click", basicFinishTap);
         var basicResumeBtn = $("basicResumeGoTurno");
         if (basicResumeBtn) basicResumeBtn.addEventListener("click", function(){ basicResumed = false; basicGoStep(1); });
-        /* (V166) Tocar no cartao (fora dos botoes) ou no x fecha o
+        /* (V167) Tocar no cartao (fora dos botoes) ou no x fecha o
            aviso na hora e ele nao volta nesta abertura: basicResumed
            falso e o que o renderBasicStep2 le para esconder. */
         function basicResumeClose(){
@@ -14263,8 +14177,6 @@
         });
         var basicLaunchedToggleEl = $("basicLaunchedToggle");
         if (basicLaunchedToggleEl) basicLaunchedToggleEl.addEventListener("click", basicLaunchedOpen);
-        var advLaunchedToggleEl = $("advLaunchedToggle"); /* (V166) igual ao basico */
-        if (advLaunchedToggleEl) advLaunchedToggleEl.addEventListener("click", advLaunchedToggleDrawer);
         var basicLaunchedBackEl = $("basicLaunchedBack");
         if (basicLaunchedBackEl) basicLaunchedBackEl.addEventListener("click", basicLaunchedClose);
         document.addEventListener("keydown", function(e){
