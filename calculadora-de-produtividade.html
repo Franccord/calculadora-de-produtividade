@@ -1185,7 +1185,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V117</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V118</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1453,7 +1453,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V117</b></div>
+            <div class="chip"><span>Versão</span><b>V118</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1605,7 +1605,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V117 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v117.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V118 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v118.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1858,8 +1858,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V117";
-        var APP_VERSION_FILE = "v117";
+        var APP_VERSION = "V118";
+        var APP_VERSION_FILE = "v118";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7019,6 +7019,15 @@
                    inTime: d.inTime || "", outTime: d.outTime || "",
                    breakIn: d.breakIn || "", breakOut: d.breakOut || "", lastEnd: d.lastEnd || "",
                    extraShifts: validExtraShifts(d.extraShifts || []),
+                   /* (V118) A ocorrencia de violacao de TAC viajava no
+                      backup (o dia salvo a tem, e o texto do backup
+                      tambem), mas normalizeDay nao a devolvia: restaurar
+                      backup / Importar e somar perdiam numero, motivo,
+                      justificativa e colaboradores. Mesmo defeito que os
+                      turnos extras tinham na versao anterior. */
+                   occNumber: String(d.occNumber || "").trim(), occMotive: String(d.occMotive || ""),
+                   occJustification: String(d.occJustification || "").trim(),
+                   occCollaborators: (Array.isArray(d.occCollaborators) ? d.occCollaborators : []).filter(function(n){ return typeof n === "string" && n.trim(); }).map(function(n){ return n.trim(); }),
                    tacMin: num(d.tacMin), breakMin: num(d.breakMin),
                    goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
                    totalUps: num(d.totalUps), totalMin: num(d.totalMin),
