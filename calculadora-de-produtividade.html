@@ -302,12 +302,12 @@
       .fav-star.on{ color:#f5a623; }
       .fav-star.big{ font-size:1.6rem; }
       .fav-filter{ display:flex; gap:8px; margin:10px 0 0; }
-      .fav-row{ display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); }
+      .fav-row{ display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
       .fav-row:last-child{ border-bottom:none; }
       .fav-row-name{ flex:1; font-weight:600; font-size:.96rem; }
       /* (V100) Setas para mudar a ordem dos favoritos. */
-      .fav-move{ background:var(--sky-soft); border:2px solid var(--sky-border); border-radius:10px; width:40px; height:40px; font-size:1.1rem; cursor:pointer; color:inherit; }
-      .fav-move:disabled{ opacity:.35; cursor:default; }
+      /* (V101) Linha sendo arrastada: fica mais luminosa. */
+      .fav-row.dragging{ position:relative; z-index:5; background:#fff3bf; border-radius:12px; box-shadow:0 0 0 2px #f5a623, 0 10px 24px rgba(0,0,0,.30); cursor:grabbing; }
       .svc:last-child{ border-bottom:none; }
       .svc-name{ font-weight:600; font-size:.96rem; }
       .svc-meta{ color:var(--muted); font-size:.9rem; }
@@ -1078,7 +1078,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V100</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V101</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1217,7 +1217,7 @@
       <section class="view" id="view-fav">
         <div class="card">
           <h2>Serviços favoritos</h2>
-          <p class="sub">Só os seus favoritos, sem grupos. Toque na estrela ★ de um serviço na Calculadora para favoritar. Use as setas ↑ ↓ para mudar a ordem — a Calculadora mostra os favoritos nessa mesma ordem.</p>
+          <p class="sub">Só os seus favoritos, sem grupos. Segure um favorito e arraste para mudar a ordem — ele fica mais claro enquanto você arrasta. A Calculadora mostra os favoritos nessa mesma ordem.</p>
           <div class="search-row">
             <input type="search" id="favSearch" placeholder="Buscar nos favoritos…" aria-label="Buscar nos favoritos" />
           </div>
@@ -1346,7 +1346,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V100</b></div>
+            <div class="chip"><span>Versão</span><b>V101</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1494,7 +1494,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v100.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V97 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v101.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1744,8 +1744,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V100";
-        var APP_VERSION_FILE = "v100";
+        var APP_VERSION = "V101";
+        var APP_VERSION_FILE = "v101";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2417,7 +2417,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V100) ---------- */
+        /* ---------- serviços por grupo (V32, V101) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2433,7 +2433,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V100: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V101: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -2643,21 +2643,77 @@
           }
         }
         $("svcSearch").addEventListener("input", renderServices);
-        /* (V99) Tela de Favoritos: busca + lista de todos os serviços
-           com a estrela para favoritar ou tirar. */
-        /* (V100) Mover um favorito para cima (-1) ou para baixo (+1). */
-        function moveFavorite(name, dir){
-          var i = favorites.indexOf(name);
-          var j = i + dir;
-          if (i < 0 || j < 0 || j >= favorites.length) return;
-          var tmp = favorites[i]; favorites[i] = favorites[j]; favorites[j] = tmp;
-          syncSeed();
-          renderFavList();
-          renderServices();
+        /* (V101) Segurar e arrastar um favorito para mudar a ordem:
+           segurar ~250ms sem mexer o dedo acende a linha (fica mais
+           luminosa) e ela passa a seguir o dedo; ao soltar, a ordem
+           nova fica guardada. Um toque curto não faz nada; a estrela
+           continua tirando dos favoritos. */
+        function favDragRow(row, name){
+          var startY = 0, startX = 0, pid = null, timer = null, dragging = false, moved = false;
+          var listEl = null, dragIdx = -1, rowH = 56;
+          function cancelTimer(){ if (timer){ clearTimeout(timer); timer = null; } }
+          function beginDrag(ev){
+            dragging = true;
+            listEl = row.parentNode;
+            dragIdx = favorites.indexOf(name);
+            rowH = row.offsetHeight || 56;
+            row.classList.add("dragging");
+            try { row.setPointerCapture(ev.pointerId); } catch (e) {}
+          }
+          row.addEventListener("pointerdown", function(ev){
+            if (ev.target && ev.target.closest && ev.target.closest(".fav-star")) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            startY = ev.clientY; startX = ev.clientX; pid = ev.pointerId; moved = false;
+            cancelTimer();
+            timer = setTimeout(function(){ if (!moved) beginDrag(ev); }, 250);
+          });
+          row.addEventListener("pointermove", function(ev){
+            if (ev.pointerId !== pid) return;
+            if (!dragging){
+              if (Math.abs(ev.clientY - startY) > 12 || Math.abs(ev.clientX - startX) > 12){ moved = true; cancelTimer(); }
+              return;
+            }
+            if (ev.cancelable) ev.preventDefault();
+            var dy = ev.clientY - startY;
+            row.style.transform = "translateY(" + dy + "px)";
+            var r = row.getBoundingClientRect();
+            var center = r.top + r.height / 2;
+            var rows = Array.prototype.slice.call(listEl.querySelectorAll(".fav-row"));
+            var target = dragIdx;
+            rows.forEach(function(other, i){
+              if (other === row) return;
+              var o = other.getBoundingClientRect();
+              var oc = o.top + o.height / 2;
+              if (center < oc && i < dragIdx) target = Math.min(target, i);
+              if (center > oc && i > dragIdx) target = Math.max(target, i);
+            });
+            if (target !== dragIdx){
+              var k = Math.abs(target - dragIdx);
+              if (target < dragIdx){ listEl.insertBefore(row, rows[target]); startY -= rowH * k; }
+              else { listEl.insertBefore(row, rows[target].nextSibling); startY += rowH * k; }
+              dragIdx = target;
+            }
+          });
+          function endDrag(){
+            cancelTimer();
+            if (!dragging) return;
+            dragging = false;
+            row.classList.remove("dragging");
+            row.style.transform = "";
+            var newOrder = Array.prototype.slice.call(listEl.querySelectorAll(".fav-row")).map(function(rr){ return rr.dataset.name; });
+            if (newOrder.length === favorites.length && newOrder.join("|") !== favorites.join("|")){
+              favorites = newOrder;
+              syncSeed();
+              renderServices();
+            }
+            renderFavList();
+          }
+          row.addEventListener("pointerup", endDrag);
+          row.addEventListener("pointercancel", endDrag);
         }
-        /* (V100) Tela de Favoritos: só os favoritos, sem grupos, na
-           ordem guardada, com setas ↑ ↓ para mudar a ordem e a
-           estrela para tirar dos favoritos. */
+        /* (V101) Tela de Favoritos: só os favoritos, sem grupos, na
+           ordem guardada. Segurar e arrastar muda a ordem; a estrela
+           tira dos favoritos. */
         function renderFavList(){
           var list = $("favList"); if (!list) return;
           var q = ($("favSearch") ? $("favSearch").value : "").trim().toLowerCase();
@@ -2665,30 +2721,22 @@
           var count = $("favCount");
           if (count) count.textContent = favorites.length + (favorites.length === 1 ? " favorito" : " favoritos");
           var shown = 0;
-          favorites.forEach(function(nm, idx){
+          favorites.forEach(function(nm){
             var s = services.filter(function(x){ return x.name === nm; })[0];
             if (!s) return;
             if (q && s.name.toLowerCase().indexOf(q) === -1) return;
             shown++;
             var row = document.createElement("div"); row.className = "fav-row";
+            row.dataset.name = s.name;
             var nmEl = document.createElement("div"); nmEl.className = "fav-row-name";
             nmEl.textContent = s.name + " · " + fmt(s.ups) + " UPS";
-            var up = document.createElement("button");
-            up.type = "button"; up.className = "fav-move"; up.textContent = "↑";
-            up.setAttribute("aria-label", "Mover para cima: " + s.name);
-            up.disabled = (idx === 0);
-            up.addEventListener("click", function(){ moveFavorite(s.name, -1); });
-            var down = document.createElement("button");
-            down.type = "button"; down.className = "fav-move"; down.textContent = "↓";
-            down.setAttribute("aria-label", "Mover para baixo: " + s.name);
-            down.disabled = (idx === favorites.length - 1);
-            down.addEventListener("click", function(){ moveFavorite(s.name, 1); });
             var b = document.createElement("button");
             b.type = "button"; b.className = "fav-star big on";
             b.textContent = "★";
             b.setAttribute("aria-label", "Remover dos favoritos: " + s.name);
             b.addEventListener("click", function(){ toggleFavorite(s.name); });
-            row.appendChild(nmEl); row.appendChild(up); row.appendChild(down); row.appendChild(b); list.appendChild(row);
+            row.appendChild(nmEl); row.appendChild(b); list.appendChild(row);
+            favDragRow(row, s.name);
           });
           if (!shown){
             var p = document.createElement("p"); p.className = "empty";
