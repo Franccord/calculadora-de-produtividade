@@ -220,13 +220,15 @@
       /* Horários lado a lado — bem visível */
       .times-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 8px; display:flex; align-items:center; gap:8px; }
       .times-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
-      .time-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-      .time-card{ background:var(--sky-soft); border:2px solid var(--sky-border); border-top:6px solid var(--sky-strong); border-radius:14px; padding:10px 10px 12px; }
+      .time-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+      .time-card{ min-width:0; background:var(--sky-soft); border:2px solid var(--sky-border); border-top:6px solid var(--sky-strong); border-radius:14px; padding:10px 10px 12px; }
+      .time-card label{ display:block; min-width:0; }
+      .grid > *{ min-width:0; }
       .time-card.break{ border-top-color:var(--sky); background:#f0f9ff; }
       @media (prefers-color-scheme: dark){ .time-card.break{ background:var(--sky-soft); } }
       .time-card span{ display:block; font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:6px; line-height:1.25; }
       .time-card span b{ display:block; font-size:.92rem; color:var(--ink); letter-spacing:0; text-transform:none; }
-      .time-card input{ background:#fff; font-size:1.25rem; font-weight:800; text-align:center; min-height:56px; border-color:var(--sky); color:var(--sky-dark); }
+      .time-card input{ background:#fff; font-size:1.25rem; font-weight:800; text-align:center; min-height:56px; border-color:var(--sky); color:var(--sky-dark); min-width:0; max-width:100%; }
       @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
       .time-full{ margin-top:10px; }
       .derived{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
@@ -408,6 +410,11 @@
       .month-rank-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
       .month-rank-head b{ font-size:1rem; }
       .month-rank-head b::first-letter{ text-transform:uppercase; }
+
+      /* ---------- Relatório mensal de UPS: por equipe ou individual (V46) ---------- */
+      .month-mode-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+      .month-mode-row .btn{ flex:1 1 170px; }
+      .month-mode-note{ margin:0 0 12px; font-size:.88rem; font-weight:700; color:var(--sky-dark); }
 
       /* ---------- Tabela UPS ---------- */
       .ups-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:center; }
@@ -655,13 +662,13 @@
       <section class="view" id="view-calc">
         <div class="card" id="servicesCard">
           <div class="field-bar">
-            <b>🏗️ Modo campo ligado — tela só de lançamento</b>
+            <b>Modo campo ligado — tela só de lançamento</b>
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
           <p class="sub">Os serviços estão separados por grupo — Emergência, Corte, Ligação, Vistoria e Manobra. Toque no nome do grupo para abrir ou fechar a seção, ou use a busca no topo para achar direto. Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente”.</p>
           <div class="search-row">
-            <input type="search" id="svcSearch" placeholder="🔎 Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
+            <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
             <button class="btn primary" id="fieldModeOn" type="button">🏗️ Modo campo</button>
           </div>
@@ -685,13 +692,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v45.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v45.csv</code> — ou copiar o resumo. Versão atual: <strong>V45</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v46.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v46.csv</code> — ou copiar o resumo. Versão atual: <strong>V46</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V45)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V46)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V45)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V46)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -727,10 +734,10 @@
             <div class="chip"><span id="repMetaLabel">Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
           </div>
           <div class="actions" style="margin-top:14px">
-            <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
+            <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v45.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v46.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
         </div>
 
         <div class="card">
@@ -758,7 +765,7 @@
           <div class="search-row">
             <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
             <button class="btn" id="resetUps" type="button">Restaurar valores da planilha</button>
-            <button class="btn primary" id="previewPdfUps2" type="button">📄 PDF A4 do menu UPS</button>
+            <button class="btn primary" id="previewPdfUps2" type="button">📑 PDF A4 do menu UPS</button>
           </div>
           <div id="upsList"></div>
         </div>
@@ -769,7 +776,7 @@
         <div class="card">
           <h2>Autorizador TAC</h2>
           <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, use Remover para excluir ou adicione um novo abaixo. A lista é a mesma do campo “Autorizador TAC” na aba Turno, atualiza na hora e salva automaticamente neste navegador.</p>
-          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="🔎 Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
+          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
           <div id="authList"></div>
           <div class="search-row add-row">
             <input type="text" id="newAuthName" placeholder="Nome do novo autorizador…" aria-label="Nome do novo autorizador" />
@@ -784,7 +791,7 @@
           <h2>Equipes</h2>
           <p class="sub">Prefixo e líder de cada equipe da planilha. Edite direto nos campos, remova o que não usa mais ou adicione uma equipe nova — a lista da aba Turno atualiza na hora e as edições salvam automaticamente neste navegador.</p>
           <div class="search-row">
-            <input type="search" id="teamSearch" placeholder="🔎 Buscar equipe ou líder… (ex.: PA-PAP)" aria-label="Buscar equipe" />
+            <input type="search" id="teamSearch" placeholder="Buscar equipe ou líder… (ex.: PA-PAP)" aria-label="Buscar equipe" />
           </div>
           <p class="empty" id="teamCount" style="padding-bottom:0"></p>
           <div id="teamList"></div>
@@ -800,13 +807,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v45.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v45.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v45.csv</code>), sempre com a versão V45 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v46.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v46.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v46.csv</code>), sempre com a versão V46 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V45)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V45)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V46)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V46)</button>
           </div>
         </div>
 
@@ -822,12 +829,17 @@
         </div>
 
         <div class="card">
-          <h2>Relatório mensal por equipe</h2>
-          <p class="sub">Totais do mês escolhido somados por equipe, com o ranking de quem mais produziu: UPS, dias trabalhados, serviços e média por dia. Baixe em CSV para abrir na planilha ou em PDF para guardar e compartilhar.</p>
+          <h2>Relatório mensal de UPS</h2>
+          <p class="sub">Escolha como quer o relatório de UPS do mês: <strong>Por equipe</strong> soma os dias de cada equipe num ranking de quem mais produziu (UPS, dias trabalhados, serviços e média por dia); <strong>Individual</strong> mostra cada dia salvo separadamente, um por um, com data, equipe, líder, autorizador, UPS e o % da meta daquele dia. O CSV e o PDF saem do jeito escolhido aqui.</p>
+          <div class="month-mode-row" role="group" aria-label="Tipo do relatório de UPS: por equipe ou individual">
+            <button class="btn primary" id="monthModeTeam" type="button" aria-pressed="true">Por equipe</button>
+            <button class="btn" id="monthModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
+          </div>
+          <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
-            <input type="month" id="monthPick" aria-label="Mês do relatório mensal por equipe" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V45)</button>
-            <button class="btn primary" id="monthPdf" type="button">📄 Gerar PDF do mês (V45)</button>
+            <input type="month" id="monthPick" aria-label="Mês do relatório mensal de UPS" />
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V46)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V46)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -837,7 +849,7 @@
           <p class="sub">Exporte todos os dados num arquivo só — equipes e líderes, Tabela UPS, autorizadores, metas de UPS e todo o histórico de dias salvos — e importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">⬇ Exportar backup completo (V45)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V46)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -848,10 +860,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v45.html</code> — o nome do arquivo já traz a versão <strong>V45</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v45.csv</code> e <code class="file">historico-produtividade-v45.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v45.html (V45)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v46.html</code> — o nome do arquivo já traz a versão <strong>V46</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v46.csv</code> e <code class="file">historico-produtividade-v46.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v46.html (V46)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V45</b></div>
+            <div class="chip"><span>Versão</span><b>V46</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -873,7 +885,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v45.html (V45)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v46.html (V46)</button>
           </div>
         </div>
 
@@ -891,7 +903,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V45 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v45.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V46 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v46.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -908,7 +920,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V45)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V46)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1094,8 +1106,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V45";
-        var APP_VERSION_FILE = "v45";
+        var APP_VERSION = "V46";
+        var APP_VERSION_FILE = "v46";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2013,7 +2025,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V45)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V46)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -2661,7 +2673,7 @@
           toast("Equipe " + team + " voltou a usar a meta geral de " + fmtGoal(goalSettings.general) + " UPS.");
         });
 
-        /* ---------- Gráfico de evolução + relatório mensal por equipe (V44) ---------- */
+        /* ---------- Gráfico de evolução + relatório mensal (V44; escolha por equipe ou individual na V46) ---------- */
         var chartMode = "week";
         function upsByDate(){
           var map = {};
@@ -2765,11 +2777,74 @@
           });
           return Object.keys(byTeam).map(function(k){ return byTeam[k]; }).sort(function(a, b){ return b.ups - a.ups; });
         }
+        /* ---------- Relatório de UPS: por equipe ou individual (V46) ----------
+           "team" soma os dias do mês por equipe (ranking, como era desde a
+           V44). "individual" lista cada dia salvo separadamente, em ordem
+           de data, sem somar por equipe: um dia por linha, com equipe,
+           líder, autorizador, UPS e o % da meta daquele dia. A escolha
+           vale para a tela e também para o CSV e o PDF do mês. */
+        var monthReportMode = "team";
+        function monthlyIndividualRows(key){
+          return history.filter(function(d){ return d.date && d.date.slice(0, 7) === key; })
+            .slice().sort(function(a, b){
+              if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+              return String(a.team || "").localeCompare(String(b.team || ""));
+            });
+        }
+        function monthlyHasData(key){
+          return monthReportMode === "individual" ? monthlyIndividualRows(key).length > 0 : monthlyTeamRows(key).length > 0;
+        }
+        function syncMonthModeUi(){
+          var tBtn = $("monthModeTeam"), iBtn = $("monthModeIndividual"), note = $("monthModeNote");
+          if (tBtn){ tBtn.className = "btn" + (monthReportMode === "team" ? " primary" : ""); tBtn.setAttribute("aria-pressed", monthReportMode === "team" ? "true" : "false"); }
+          if (iBtn){ iBtn.className = "btn" + (monthReportMode === "individual" ? " primary" : ""); iBtn.setAttribute("aria-pressed", monthReportMode === "individual" ? "true" : "false"); }
+          if (note) note.textContent = monthReportMode === "individual"
+            ? "Modo atual: Individual — cada dia salvo do mês aparece separadamente, dia a dia."
+            : "Modo atual: Por equipe — totais do mês somados por equipe, em ranking.";
+        }
         function renderMonthlyReport(){
           var box = $("monthReport"); if (!box) return;
+          syncMonthModeUi();
           var pick = $("monthPick");
           if (pick && !pick.value) pick.value = monthKeyDefault();
           var key = pick ? pick.value : monthKeyDefault();
+          if (monthReportMode === "individual"){
+            var days = monthlyIndividualRows(key);
+            if (!days.length){
+              box.innerHTML = '<p class="empty">Nenhum dia salvo neste mês. Escolha outro mês ou salve dias no histórico.</p>';
+              return;
+            }
+            var iTotUps = days.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+            var iTotQty = days.reduce(function(a, d){ return a + (d.totalQty || 0); }, 0);
+            var iLabel = new Date(key + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+            box.innerHTML = "";
+            var iHead = document.createElement("div"); iHead.className = "month-rank-head";
+            var iHb = document.createElement("b"); iHb.textContent = "Dias de " + iLabel + " — individual";
+            var iHs = document.createElement("span"); iHs.className = "mono"; iHs.style.fontWeight = "700";
+            iHs.textContent = fmt(iTotUps) + " UPS · " + days.length + (days.length === 1 ? " dia" : " dias") + " · média de " + fmt(iTotUps / days.length) + " UPS/dia · " + iTotQty + " serviços";
+            iHead.appendChild(iHb); iHead.appendChild(iHs); box.appendChild(iHead);
+            var iMax = days.reduce(function(a, d){ return Math.max(a, d.totalUps || 0); }, 0) || 1;
+            days.forEach(function(d){
+              var dGoal = (d.goal > 0) ? d.goal : META_UPS;
+              var row = document.createElement("div"); row.className = "rank-row";
+              var nm = document.createElement("div");
+              var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+              nm.textContent = dtTxt + " · " + (d.team || "— sem equipe —");
+              var bar = document.createElement("div"); bar.className = "rank-bar";
+              var fill = document.createElement("div"); fill.style.width = Math.max(2, (d.totalUps || 0) / iMax * 100) + "%"; bar.appendChild(fill);
+              var val = document.createElement("div"); val.className = "mono"; val.style.fontWeight = "700"; val.style.textAlign = "right";
+              val.textContent = fmt(d.totalUps || 0) + " UPS";
+              var det = document.createElement("div"); det.style.gridColumn = "1 / -1"; det.style.color = "var(--muted)"; det.style.fontSize = ".82rem";
+              det.textContent = (d.weekday ? d.weekday + " · " : "") +
+                "Líder: " + (d.leader && d.leader !== "—" ? d.leader : "—") +
+                " · Autorizador: " + (d.auth && d.auth !== "—" ? d.auth : "—") +
+                " · " + (d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos · " +
+                fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS";
+              row.appendChild(nm); row.appendChild(bar); row.appendChild(val); row.appendChild(det);
+              box.appendChild(row);
+            });
+            return;
+          }
           var rows = monthlyTeamRows(key);
           if (!rows.length){
             box.innerHTML = '<p class="empty">Nenhum dia salvo neste mês. Escolha outro mês ou salve dias no histórico.</p>';
@@ -2801,8 +2876,26 @@
         }
         var monthPickEl = $("monthPick");
         if (monthPickEl) monthPickEl.addEventListener("change", renderMonthlyReport);
-        function monthlyCsvName(key){ return "relatorio-mensal-equipes-" + key + "-" + APP_VERSION_FILE + ".csv"; }
+        var monthModeTeamBtn = $("monthModeTeam"), monthModeIndBtn = $("monthModeIndividual");
+        if (monthModeTeamBtn) monthModeTeamBtn.addEventListener("click", function(){ monthReportMode = "team"; renderMonthlyReport(); });
+        if (monthModeIndBtn) monthModeIndBtn.addEventListener("click", function(){ monthReportMode = "individual"; renderMonthlyReport(); });
+        function monthlyCsvName(key){ return (monthReportMode === "individual" ? "relatorio-mensal-individual-" : "relatorio-mensal-equipes-") + key + "-" + APP_VERSION_FILE + ".csv"; }
         function buildMonthlyCsv(key){
+          var label0 = new Date(key + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+          if (monthReportMode === "individual"){
+            var dRows = monthlyIndividualRows(key);
+            var dTot = dRows.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+            var dLines = [csvRow(["Relatório mensal individual (dia a dia) — " + label0 + " (" + APP_VERSION + ")"]),
+              csvRow(["Data","Dia da semana","Equipe","Líder","Autorizador TAC","Entrada","Saída","Total UPS","Tempo produzido (min)","Serviços","Meta UPS","% da meta"])];
+            dRows.forEach(function(d){
+              var dGoal = (d.goal > 0) ? d.goal : META_UPS;
+              dLines.push(csvRow([d.date || "", d.weekday || "", d.team || "", (d.leader && d.leader !== "—") ? d.leader : "", (d.auth && d.auth !== "—") ? d.auth : "", d.inTime || "", d.outTime || "", fmt(d.totalUps || 0), fmt(d.totalMin || 0, 1), String(d.totalQty || 0), fmtGoal(dGoal), fmt((d.totalUps || 0) / dGoal * 100, 1) + "%"]));
+            });
+            dLines.push(csvRow(["", "", "TOTAL DO MÊS", "", "", "", "", fmt(dTot), "", String(dRows.reduce(function(a, d){ return a + (d.totalQty || 0); }, 0)), "", ""]));
+            dLines.push("");
+            dLines.push(csvRow(["Programa gerado por IA com supervisão de Francélio Furtado."]));
+            return "\ufeff" + dLines.join("\r\n");
+          }
           var rows = monthlyTeamRows(key);
           var label = new Date(key + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
           var totUps = rows.reduce(function(a, r){ return a + r.ups; }, 0);
@@ -2819,9 +2912,9 @@
         var monthCsvBtn = $("monthCsv");
         if (monthCsvBtn) monthCsvBtn.addEventListener("click", function(){
           var key = ($("monthPick") && $("monthPick").value) || monthKeyDefault();
-          if (!monthlyTeamRows(key).length){ toast("Nenhum dia salvo neste mês para gerar o CSV."); return; }
+          if (!monthlyHasData(key)){ toast("Nenhum dia salvo neste mês para gerar o CSV."); return; }
           downloadTextFile(buildMonthlyCsv(key), monthlyCsvName(key));
-          toast("CSV do relatório mensal gerado: " + monthlyCsvName(key) + ".");
+          toast("CSV do relatório mensal " + (monthReportMode === "individual" ? "individual" : "por equipe") + " gerado: " + monthlyCsvName(key) + ".");
         });
         /* PDF simples de texto (A4), para o relatório mensal: monta o arquivo
            no aparelho, sem biblioteca externa, como o comprovante do dia. */
@@ -2895,10 +2988,37 @@
           for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 0xff;
           return new Blob([bytes], { type:"application/pdf" });
         }
-        function monthlyPdfName(key){ return "relatorio-mensal-equipes-" + key + "-" + APP_VERSION_FILE + ".pdf"; }
+        function monthlyPdfName(key){ return (monthReportMode === "individual" ? "relatorio-mensal-individual-" : "relatorio-mensal-equipes-") + key + "-" + APP_VERSION_FILE + ".pdf"; }
         var monthPdfBtn = $("monthPdf");
         if (monthPdfBtn) monthPdfBtn.addEventListener("click", function(){
           var key = ($("monthPick") && $("monthPick").value) || monthKeyDefault();
+          if (monthReportMode === "individual"){
+            var dRows = monthlyIndividualRows(key);
+            if (!dRows.length){ toast("Nenhum dia salvo neste mês para gerar o PDF."); return; }
+            var dLabel = new Date(key + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+            var dTotUps = dRows.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+            var dTotQty = dRows.reduce(function(a, d){ return a + (d.totalQty || 0); }, 0);
+            var dLines = [
+              { t:"Cada dia salvo do mês listado separadamente, dia a dia, sem somar por equipe.", size:9.5, color:[92,106,99] },
+              { t:"Total do mês: " + fmt(dTotUps) + " UPS · " + dRows.length + (dRows.length === 1 ? " dia salvo" : " dias salvos") + " · média de " + fmt(dTotUps / dRows.length) + " UPS/dia · " + dTotQty + " serviços", size:11, bold:true, gap:6 }
+            ];
+            dRows.forEach(function(d, i){
+              var dGoal = (d.goal > 0) ? d.goal : META_UPS;
+              var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
+              dLines.push({ t:dtTxt + (d.weekday ? " · " + d.weekday : "") + " · " + (d.team || "— sem equipe —"), size:11.5, bold:true, gap:8, rule:i > 0 });
+              dLines.push({ t:fmt(d.totalUps || 0) + " UPS · " + fmt((d.totalUps || 0) / dGoal * 100, 1) + "% da meta de " + fmtGoal(dGoal) + " UPS · Líder: " + ((d.leader && d.leader !== "—") ? d.leader : "—") + " · Autorizador: " + ((d.auth && d.auth !== "—") ? d.auth : "—"), size:9.5, color:[92,106,99] });
+              dLines.push({ t:(d.totalQty || 0) + " serviços · " + fmtMin(d.totalMin || 0) + " produzidos · Turno " + (d.inTime || "—") + " às " + (d.outTime || "—") + " · TAC líquido " + fmtMin(d.tacMin || 0), size:9.5, color:[92,106,99] });
+            });
+            var dNow = new Date();
+            dLines.push({ t:"Gerado em " + dNow.toLocaleDateString("pt-BR") + " às " + String(dNow.getHours()).padStart(2,"0") + ":" + String(dNow.getMinutes()).padStart(2,"0") + " · Versão " + APP_VERSION, size:8.5, color:[92,106,99], gap:12, rule:true });
+            var dBlob = buildSimplePdfBlob("Relatório mensal individual", "Mês de " + dLabel + " · dia a dia · papel A4", dLines);
+            var dA = document.createElement("a");
+            dA.href = URL.createObjectURL(dBlob); dA.download = monthlyPdfName(key);
+            document.body.appendChild(dA); dA.click();
+            setTimeout(function(){ URL.revokeObjectURL(dA.href); dA.remove(); }, 600);
+            toast("PDF do relatório mensal individual gerado: " + monthlyPdfName(key) + ".");
+            return;
+          }
           var rows = monthlyTeamRows(key);
           if (!rows.length){ toast("Nenhum dia salvo neste mês para gerar o PDF."); return; }
           var label = new Date(key + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
