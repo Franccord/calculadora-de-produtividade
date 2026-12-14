@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v173-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v174-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1350,7 +1350,9 @@
          (volta so pela seta no topo); linha do total enxuta, em px
          fixo, sem ocupar espaco a toa. */
       .basic-launched-foot{ padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
-      #basicLaunchedScreen .basic-launched-foot-line{ margin:0; font-size:15px; line-height:1.3; }
+      /* (V174) Rodape dos lancados em duas linhas: respiro maior
+         entre o total e a linha da meta. */
+      #basicLaunchedScreen .basic-launched-foot-line{ margin:0; font-size:15px; line-height:1.45; }
       /* (V148) Item 4: textos do "Ver detalhes" do placar do avancado
          no mesmo espirito do item 3: px fixo, compactos, alinhados e
          legiveis mesmo com a letra grande, combinando com o placar
@@ -1650,9 +1652,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v173-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v173-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v173-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v174-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v174-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v174-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -3262,8 +3264,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v173-ask-overlay" hidden>
-          <div class="v173-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v174-ask-overlay" hidden>
+          <div class="v174-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -3281,7 +3283,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v173-ask-btns">
+            <div class="v174-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3602,7 +3604,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V173</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V174</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3887,7 +3889,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V173</b></div>
+            <div class="chip"><span>Versão</span><b>V174</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -4062,7 +4064,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade<br>Versão V173 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
+      <footer>Calculadora de Produtividade<br>Versão V174 · 1 UPS = 10 minutos<br>Programa gerado por IA<br>Supervisão de Francélio Furtado</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -4300,8 +4302,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V173";
-        var APP_VERSION_FILE = "v173";
+        var APP_VERSION = "V174";
+        var APP_VERSION_FILE = "v174";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4789,12 +4791,12 @@
            Mais abas. Excecao aprovada: a busca continua em lista
            direta. Turno/Ajustes/Instalar continuam cartoes sempre
            abertos (sem redesenho). */
-        function v173CloseScoreDetails(){
+        function v174CloseScoreDetails(){
           var box = $("scoreDetails"), btn = $("scoreDetailsToggle");
           if (box) box.hidden = true;
           if (btn){ btn.setAttribute("aria-expanded", "false"); btn.textContent = "Ver detalhes ▾"; }
         }
-        function v173CloseManobra(exceptBodyId){
+        function v174CloseManobra(exceptBodyId){
           [["manobraBody", "manobraHead", "manobraArrow"],
            ["bManobraBody", "bManobraHead", "bManobraArrow"]].forEach(function(ids){
             if (ids[0] === exceptBodyId) return;
@@ -4804,7 +4806,7 @@
             if (arrow) arrow.textContent = "▾";
           });
         }
-        function v173CloseGroups(exceptGroupEl, persist){
+        function v174CloseGroups(exceptGroupEl, persist){
           var had = false;
           SVC_GROUPS.forEach(function(g){ if (openGroups[g]) had = true; openGroups[g] = false; });
           document.querySelectorAll(".svc-group.open").forEach(function(gr){
@@ -4817,7 +4819,7 @@
         }
         /* (V171) Item 3: a sanfona de Servicos do basico tambem entra
            na regra de uma secao aberta por vez. */
-        function v173CloseBasicServices(){
+        function v174CloseBasicServices(){
           if (typeof basicSvcAccOpen !== "undefined") basicSvcAccOpen = false;
           var body = $("basicSvcAccBody"), head = $("basicSvcAccHead"), arrow = $("basicSvcAccArrow");
           var searching = false;
@@ -4827,12 +4829,12 @@
           if (head) head.setAttribute("aria-expanded", searching ? "true" : "false");
           if (arrow) arrow.textContent = searching ? "▲" : "▾";
         }
-        function v173Accordion(except, exceptEl){
-          if (except !== "basicServices") v173CloseBasicServices();
-          if (except !== "details") v173CloseScoreDetails();
-          v173CloseManobra(except === "manobraAdv" ? "manobraBody"
+        function v174Accordion(except, exceptEl){
+          if (except !== "basicServices") v174CloseBasicServices();
+          if (except !== "details") v174CloseScoreDetails();
+          v174CloseManobra(except === "manobraAdv" ? "manobraBody"
             : except === "manobraBasic" ? "bManobraBody" : null);
-          v173CloseGroups(except === "group" ? exceptEl : null, !!except);
+          v174CloseGroups(except === "group" ? exceptEl : null, !!except);
           if (except !== "more") closeMoreMenus(null);
           document.querySelectorAll("details.more-info[open]").forEach(function(d){
             if (d !== exceptEl) d.removeAttribute("open");
@@ -4843,7 +4845,7 @@
           btn.addEventListener("click", function(){
             var menu = $(btn.getAttribute("data-menu")); if (!menu) return;
             var willOpen = menu.hidden;
-            if (willOpen) v173Accordion("more");
+            if (willOpen) v174Accordion("more");
             closeMoreMenus(menu);
             menu.hidden = !willOpen;
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -6094,7 +6096,7 @@
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
               if (nowOpen){
-                if (typeof v173Accordion === "function") v173Accordion("group", group);
+                if (typeof v174Accordion === "function") v174Accordion("group", group);
                 accordionOpenGroup(gname);
                 /* (Sanfona) Fecha os outros grupos na tela. Durante a
                    busca nao mexe na tela: a busca mantem abertos todos os
@@ -6470,8 +6472,8 @@
           manobraUi.push({ title: $(titleId), list: $(listId), empty: $(emptyId), total: $(totalId) });
           if (head && body) head.addEventListener("click", function(){
             var open = body.hidden;
-            if (open && typeof v173Accordion === "function")
-              v173Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
+            if (open && typeof v174Accordion === "function")
+              v174Accordion(bodyId === "manobraBody" ? "manobraAdv" : "manobraBasic");
             body.hidden = !open;
             head.setAttribute("aria-expanded", open ? "true" : "false");
             if (arrow) arrow.textContent = open ? "▲" : "▾";
@@ -7922,7 +7924,7 @@
         if (moreTabsBtn && moreTabsBox){
           moreTabsBtn.addEventListener("click", function(){
             var willOpen = moreTabsBox.hidden;
-            if (willOpen && typeof v173Accordion === "function") v173Accordion("moreTabs");
+            if (willOpen && typeof v174Accordion === "function") v174Accordion("moreTabs");
             setMoreTabs(willOpen);
           });
         }
@@ -7938,7 +7940,7 @@
             if (!body) return;
             var willOpen = body.hidden;
             if (willOpen){
-              if (typeof v173Accordion === "function") v173Accordion("card");
+              if (typeof v174Accordion === "function") v174Accordion("card");
               var view = card.closest("section.view");
               if (view){
                 view.querySelectorAll(".card.collapsible").forEach(function(other){
@@ -7968,7 +7970,7 @@
           if (!d.open) return;
           /* (V170) Item 7: um textinho por vez no programa inteiro,
              fechando tambem as outras secoes abertas. */
-          if (typeof v173Accordion === "function") v173Accordion("moreInfo", d);
+          if (typeof v174Accordion === "function") v174Accordion("moreInfo", d);
           else document.querySelectorAll("details.more-info[open]").forEach(function(other){
             if (other !== d) other.removeAttribute("open");
           });
@@ -7992,7 +7994,7 @@
           /* (V170) Item 7: o reset (troca de aba e toque no flutuante)
              fecha tambem Ver detalhes, Planos de manobra, menus
              "Ver mais" e o menu Mais abas. */
-          if (typeof v173Accordion === "function") v173Accordion(null);
+          if (typeof v174Accordion === "function") v174Accordion(null);
           document.querySelectorAll("details[open]").forEach(function(d){ d.removeAttribute("open"); });
           SVC_GROUPS.forEach(function(g){ openGroups[g] = false; });
           openGroupsBeforeField = null;
@@ -13337,7 +13339,7 @@
           if (step !== 1 && step !== 2) return;
           /* (V171) Item 3: entrar no Passo 2 fecha a sanfona de
              Servicos (sempre fechada ao abrir; so abre ao tocar). */
-          if (step === 2 && typeof v173CloseBasicServices === "function") v173CloseBasicServices();
+          if (step === 2 && typeof v174CloseBasicServices === "function") v174CloseBasicServices();
           basicStep = step; basicViewName = "step"; basicRender();
           if (step === 1 && typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
           window.scrollTo(0, 0);
@@ -14026,7 +14028,10 @@
             var fb = document.createElement("b");
             fb.textContent = fmtTot(c.totalUps) + " UPS";
             foot.appendChild(fb);
-            foot.appendChild(document.createTextNode(" · "));
+            /* (V174) Rodape em duas linhas, do jeito do print
+               aprovado: "Total: X UPS" e embaixo a linha da meta
+               (batida ou quanto falta), sem o separador. */
+            foot.appendChild(document.createElement("br"));
             var remain = document.createElement("span");
             remain.className = "basic-launched-foot-remain";
             remain.textContent = c.dispMetaDone ? metaDoneText(c)
@@ -14037,7 +14042,7 @@
         function basicLaunchedOpen(){
           /* (V170) Item 7: abrir os Servicos lancados fecha a caixa
              de Planos de manobra do basico (e as outras secoes). */
-          if (typeof v173Accordion === "function") v173Accordion("basicLaunched");
+          if (typeof v174Accordion === "function") v174Accordion("basicLaunched");
           basicLaunchedScreenOpen = true;
           renderBasicScore();
           var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
@@ -14680,7 +14685,7 @@
             se.value = ""; basicSvcAccOpen = false; renderBasicSvcList(); return;
           }
           basicSvcAccOpen = !basicSvcAccOpen;
-          if (basicSvcAccOpen && typeof v173Accordion === "function") v173Accordion("basicServices");
+          if (basicSvcAccOpen && typeof v174Accordion === "function") v174Accordion("basicServices");
           basicSvcAccSync();
           if (basicSvcAccOpen) syncBasicListScroll($("basicSvcList"));
         });
@@ -16272,7 +16277,7 @@
         if (scoreDetailsBtn && scoreDetailsBox){
           scoreDetailsBtn.addEventListener("click", function(){
             var open = scoreDetailsBox.hidden;
-            if (open && typeof v173Accordion === "function") v173Accordion("details");
+            if (open && typeof v174Accordion === "function") v174Accordion("details");
             scoreDetailsBox.hidden = !open;
             scoreDetailsBtn.setAttribute("aria-expanded", open ? "true" : "false");
             scoreDetailsBtn.textContent = open ? "Ocultar detalhes ▴" : "Ver detalhes ▾";
