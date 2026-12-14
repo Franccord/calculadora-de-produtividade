@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v130-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v131-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -191,7 +191,15 @@
       /* Abas em destaque: Turno e Calculadora ficam sempre visíveis, grandes.
          As demais abas ficam escondidas atrás do botão "Mais abas", no mesmo
          esquema do "Ver detalhes" do placar (V36). */
-      nav.tabs{ position:relative; z-index:5; display:flex; flex-direction:column; gap:6px; margin:14px -14px 0; padding:10px 14px;
+      /* (V131) Itens 2-3: a barra de abas e sticky — o botao "Aa" (na
+         linha do "Mais abas") nao some ao rolar. z-index 40: acima do
+         placar (30), abaixo dos modais (90/95), do flutuante (60) e
+         da barrinha Desfazer (70). Nos dois paineis (paisagem >=560px
+         e computador >=1100px) a nav e um item do grid e o sticky nao
+         prende (a area do grid tem a altura do conteudo) — la o botao
+         rola junto com a pagina, como antes. O .calc-team-pin teve o
+         top subido para 196px para nao sumir atras desta barra. */
+      nav.tabs{ position:sticky; top:0; z-index:40; display:flex; flex-direction:column; gap:6px; margin:14px -14px 0; padding:10px 14px;
         background:var(--bg); }
       .tabs-primary{ display:flex; gap:6px; }
       .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
@@ -352,6 +360,12 @@
       .btn.teal{ background:var(--sky); border-color:var(--sky); color:#082f49; }
       .btn:active, .btn.danger-solid:active, .basic-btn:active{ transform:scale(.98); }
       .svc{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:13px 2px; border-bottom:1px solid var(--line); align-items:center; }
+      /* (V131) Item 5: com o botao do teclado o stepper fica mais largo
+         (4 botoes); a coluna do nome pode encolher e a palavra comprida
+         quebra, em vez de empurrar o stepper para fora da tela no
+         celular — o mesmo conserto da (V125-16) nas listas do basico. */
+      #svcList .svc, #launchedList .svc{ grid-template-columns:minmax(0,1fr) auto; }
+      #svcList .svc > div, #launchedList .svc > div{ min-width:0; overflow-wrap:anywhere; }
       /* (V99) Estrela de favorito nas linhas de serviço. */
       .fav-star{ background:none; border:none; font-size:1.3rem; line-height:1; cursor:pointer; color:var(--muted); padding:2px 6px; vertical-align:middle; }
       .fav-star.on{ color:#f5a623; }
@@ -369,6 +383,11 @@
       .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--sky-border); background:var(--sky-soft);
         color:var(--sky-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
       .stepper button.plus{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; }
+      /* (V131) Item 5: botao do teclado grande no avancado — abre o
+         mesmo teclado do basico. So existe nas linhas editaveis do
+         avancado (o.stepper do basico nao tem ele: la o toque no
+         numero ja abre o teclado). */
+      .stepper button.kbd-btn{ width:44px; min-width:44px; font-size:1.3rem; background:var(--surface); color:var(--sky-dark); }
       .stepper input{ width:64px; height:58px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
       .svc-total{ font-size:.92rem; color:var(--muted); }
       .svc-total b{ color:var(--ink); font-size:.95rem; }
@@ -462,7 +481,13 @@
       body.input-focused .ups-fab{ opacity:.88 !important; visibility:visible; pointer-events:none; transform:scale(.55); transform-origin:center; }
       /* (V52-11) Equipe do dia fixada no topo da Calculadora: quem está
          lançando vê a equipe sem voltar à aba Turno. */
-      .calc-team-pin{ position:sticky; top:8px; z-index:25; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      /* (V131) Itens 2-3: o top era 8px; com a nav.tabs sticky (188px
+         quando presa), o pin deslizava para tras dela e sumia. 196px =
+         188px da barra presa + 8px de respiro: ele prende logo abaixo
+         dela. Com o "Mais abas" aberto a barra tem ~290px e o pin pode
+         ficar atras das fileiras abertas enquanto rola — some quando
+         fecha o menu ou escolhe uma aba. */
+      .calc-team-pin{ position:sticky; top:196px; z-index:25; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
         background:var(--score-bg); color:var(--score-ink); border-radius:12px; padding:10px 14px; margin-bottom:14px;
         box-shadow:0 6px 18px rgba(2,32,54,.3); }
       .calc-team-pin span{ font-size:.82rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--score-muted); }
@@ -909,8 +934,9 @@
          cabeçalho) esconde a interface avançada sem piscar; o JS só
          mantém o atributo e a classe body.basic-mode em sincronia.
          No avançado nada muda: as regras abaixo só valem com
-         data-mode="basico" / body.basic-mode. O avançado continua
-         claro como hoje — o escuro aqui é SÓ do básico. */
+         data-mode="basico" / body.basic-mode. (V131) O avançado ganhou
+         o próprio escuro (itens 2-3): o escuro aqui continua sendo SÓ
+         do básico; o do avançado vive no bloco (V131) mais abaixo. */
       /* (V124) No básico o botão flutuante e a barra fixa do dia somem:
          o básico tem o próprio botão "Fechar o dia" (outra frente). */
       #basicView{ padding-top:6px; }
@@ -1043,6 +1069,9 @@
       .basic-empty{ padding:14px 4px; text-align:center; }
       body.basic-keypad-lock{ overflow:hidden; }
       body.basic-keypad-open .basic-svc-list, body.basic-keypad-open .basic-launched-list{ padding-bottom:380px; }
+      /* (V131) Item 5: o mesmo respiro embaixo nas listas do avancado,
+         para a ultima linha rolar para cima do teclado. */
+      body.basic-keypad-open #svcList, body.basic-keypad-open #launchedList{ padding-bottom:380px; }
       .basic-keypad{ position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--surface); border-top:2px solid var(--sky-border); box-shadow:0 -6px 24px rgba(0,0,0,.25); padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
       .basic-keypad-display{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:2px 4px 10px; }
       .basic-keypad-prev{ font-size:.92rem; }
@@ -1181,9 +1210,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v130-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v130-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v130-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v131-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v131-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v131-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1231,6 +1260,33 @@
         body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
         body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
         body.basic-mode .basic-continue{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
+        /* (V131) Itens 2-3: no Automatico com o telefone escuro, o
+           avancado ja seguia as variaveis acima — mas varios textos e
+           botoes ficavam com contraste ruim (texto branco sobre o azul
+           claro --sky-strong; verde/vermelho escuros do TAC sobre o
+           fundo escuro). Estas regras cobrem o avancado no escuro
+           automatico; as MESMAS regras se repetem no bloco (V131)
+           para o Escuro forcado (fora do @media elas nao valeriam com
+           o telefone claro) e o Claro forcado restaura os valores
+           claros. So avancado: body:not(.basic-mode) — o basico nao
+           muda. O papel do relatorio (.a4-sheet/.rc-*) continua branco. */
+        body:not(.basic-mode):not(.field-mode) .tab[aria-selected="true"]{ color:#082f49; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .tab[aria-selected="true"]{ color:#14231d; }
+        body:not(.basic-mode):not(.field-mode) .btn.primary{ color:#082f49; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .btn.primary{ color:#14231d; }
+        body:not(.basic-mode):not(.field-mode) .stepper button.plus{ color:#082f49; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .stepper button.plus{ color:#14231d; }
+        body:not(.basic-mode):not(.field-mode) .svc-group-count{ color:#082f49; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .svc-group-count{ color:#14231d; }
+        body:not(.basic-mode):not(.field-mode) .steps li::before{ color:#082f49; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .steps li::before{ color:#14231d; }
+        body:not(.basic-mode):not(.field-mode) .tac-ok{ color:#4ade80; }
+        body:not(.basic-mode):not(.field-mode) .tac-bad, body:not(.basic-mode):not(.field-mode) #repTacVioList .tac-hl{ color:#fca5a5; }
+        body:not(.basic-mode):not(.field-mode) .tac-occ textarea:focus{ background:var(--surface); }
+        body:not(.basic-mode):not(.field-mode) .tac-warn{ background:#3b1111; border-color:#7f1d1d; border-left-color:#dc2626; color:#fca5a5; }
+        body:not(.basic-mode):not(.field-mode) .danger-zone-title{ color:#fca5a5; }
+        body:not(.basic-mode):not(.field-mode) .req-star{ color:#fca5a5; }
+        :root[data-theme="original"] body:not(.basic-mode):not(.field-mode) .btn.teal{ color:#14231d; }
       }
       /* ---------- (V130) Item 6 (Opcao B): tema do basico — Claro / Escuro / Automatico ----------
          O tema vive na linha "Tema" do menu "Aa". O estado fica em
@@ -1306,6 +1362,152 @@
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-warn{ color:var(--warn); }
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-ok{ color:#16a34a; }
       html[data-basic-theme="claro"] body.basic-mode .basic-continue{ background:#dcfce7; border:2px solid #16a34a; color:#14532d; }
+      /* ---------- (V131) Itens 2-3: tema e letra maior tambem no avancado ----------
+         Uma so preferencia para o programa inteiro (basico e avancado):
+         as MESMAS chaves de sempre — calculadoraProdutividade:basicTheme
+         ("auto"/"claro"/"escuro") e calculadoraProdutividade:basicFont
+         ("big"/"normal") — e o MESMO atributo html[data-basic-theme]. O
+         nome "basic" e historico (nasceu no menu "Aa" do basico, V130
+         item 6); o sentido do valor guardado NAO muda: quem esta em
+         Escuro no basico abre o avancado em Escuro, e vice-versa; mudar
+         num modo muda no outro (applyBasicFont/applyBasicTheme
+         sincronizam os dois menus). Nenhuma migracao: nao ha chave nova
+         nem valor novo. O avancado segue o telefone no Automatico (o
+         @media prefers-color-scheme: dark ja existia); Claro forca claro
+         e Escuro forca escuro com os MESMOS valores do @media (nada de
+         paleta nova). As variaveis sao postas no body (que vence o :root
+         herdado) e as regras de componente com cor fixa do @media sao
+         duplicadas aqui — fora dele elas nao valeriam com o telefone
+         claro. O claro forcado restaura os valores claros de fabrica
+         (num telefone escuro, sem isto o @media escureceria tudo).
+         Nao muda o basico (regras com body.basic-mode intactas), nem o
+         papel do relatorio (.a4-sheet/.rc-* continua branco), nem o
+         field-mode (modo antigo de alto contraste, fora do escopo). */
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode){
+        color-scheme:light;
+        --bg:#eef6fb; --surface:#ffffff; --surface2:#f0f9ff; --ink:#0c2233; --muted:#3a576b;
+        --line:#bae6fd; --accent:#0284c7; --teal-soft:#e0f2fe;
+        --sky:#38bdf8; --sky-strong:#0284c7; --sky-dark:#0369a1; --sky-soft:#e0f2fe; --sky-border:#7dd3fc;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc; --warn:#b45309;
+        --shadow:0 1px 2px rgba(2,132,199,.08),0 6px 18px rgba(2,132,199,.08);
+      }
+      html[data-basic-theme="claro"][data-theme="original"] body:not(.basic-mode):not(.field-mode){
+        color-scheme:light;
+        --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14231d; --muted:#5c6a63;
+        --line:#d8ded8; --accent:#e4570b; --teal-soft:#fdeee2;
+        --sky:#e4570b; --sky-strong:#e4570b; --sky-dark:#b23e04; --sky-soft:#fdeee2; --sky-border:#eebd97;
+        --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0;
+        --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
+      }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode){
+        color-scheme:dark;
+        --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
+        --line:#1e4a66; --accent:#0ea5e9; --teal-soft:#0c2f47;
+        --sky:#38bdf8; --sky-strong:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:#0c2f47; --sky-border:#0369a1;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
+        --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+      }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode){
+        color-scheme:dark;
+        --bg:#0d1511; --surface:#182420; --surface2:#1f2f28; --ink:#e9f0ea; --muted:#9db3a8;
+        --line:#2c3d35; --accent:#f0732a; --teal-soft:#3a2412;
+        --sky:#f0732a; --sky-strong:#e4570b; --sky-dark:#f5a06b; --sky-soft:#2e2013; --sky-border:#8a4515;
+        --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
+        --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+      }
+      /* Escuro forcado: regras de componente com cor fixa do @media (Grupo 1). */
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) input:focus, html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) select:focus{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .search-field{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .picker-block select{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .req-note{ color:#fca5a5; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .picker-block.required-error{ background:#3b1111; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .leader-add-row input{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .combo-list{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .time-card.break{ background:var(--sky-soft); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .time-card input{ background:var(--surface); color:var(--ink); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .backup-reminder{ background:#3a2a12; color:#f5c98a; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .save-status.pending{ background:#3a2a12; color:#f5c98a; }
+      /* Escuro forcado: contraste que faltava no avancado (Grupo 2 — as
+         mesmas regras do @media acima). */
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .tab[aria-selected="true"]{ color:#082f49; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .tab[aria-selected="true"]{ color:#14231d; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .btn.primary{ color:#082f49; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .btn.primary{ color:#14231d; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .stepper button.plus{ color:#082f49; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .stepper button.plus{ color:#14231d; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .svc-group-count{ color:#082f49; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .svc-group-count{ color:#14231d; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .steps li::before{ color:#082f49; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .steps li::before{ color:#14231d; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .tac-ok{ color:#4ade80; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .tac-bad, html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) #repTacVioList .tac-hl{ color:#fca5a5; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .tac-occ textarea:focus{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .tac-warn{ background:#3b1111; border-color:#7f1d1d; border-left-color:#dc2626; color:#fca5a5; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .danger-zone-title{ color:#fca5a5; }
+      html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode) .req-star{ color:#fca5a5; }
+      html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .btn.teal{ color:#14231d; }
+      /* Claro forcado: as mesmas, com os valores claros de fabrica. */
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) input:focus, html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) select:focus{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .search-field{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .picker-block select{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .req-note{ color:#b91c1c; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .picker-block.required-error{ background:#fef2f2; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .leader-add-row input{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .combo-list{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .time-card.break{ background:#f0f9ff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .time-card input{ background:#fff; color:var(--sky-dark); }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .backup-reminder{ background:#fdf0dd; color:#7c3f06; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .save-status.pending{ background:#fdf0dd; color:#7c3f06; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .tab[aria-selected="true"]{ color:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .btn.primary{ color:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .stepper button.plus{ color:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .svc-group-count{ color:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .steps li::before{ color:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .tac-ok{ color:#15803d; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .tac-bad, html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) #repTacVioList .tac-hl{ color:#b91c1c; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .tac-occ textarea:focus{ background:#fff; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .tac-warn{ background:#fef2f2; border-color:#fca5a5; border-left-color:#b91c1c; color:#7f1d1d; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .danger-zone-title{ color:#b91c1c; }
+      html[data-basic-theme="claro"] body:not(.basic-mode):not(.field-mode) .req-star{ color:#dc2626; }
+      html[data-basic-theme="claro"][data-theme="original"] body:not(.basic-mode):not(.field-mode) .btn.teal{ color:#ffffff; }
+      /* (V131) Itens 2-3: botao "Aa" do avancado — no mesmo estilo do
+         do basico (redondo, 48px, contorno azul). Fica na linha do
+         "Mais abas" (nao aperta Turno/Calculadora); a nav.tabs e sticky
+         (ver acima), entao ele nao some ao rolar. O menu e o mesmo
+         desenho do basico (letra maior + tema) e ancora na linha
+         (.tabs-more-row, position:relative) — a direita do menu e a
+         direita da linha, dentro da tela. O wrap NAO pode ser
+         position:relative (mesma licao do conserto do menu do basico
+         na V130 item 7). */
+      .tabs-more-row{ position:relative; display:flex; gap:6px; }
+      .tabs-more-row .more-tabs-btn{ flex:1 1 0; min-width:0; width:auto; }
+      .adv-aa-wrap{ flex:0 0 auto; }
+      .adv-aa-btn{ width:48px; height:48px; min-width:48px; min-height:48px; border-radius:50%; border:2px solid var(--sky-strong); background:var(--surface); color:var(--sky-dark); font:inherit; font-weight:800; font-size:1.05rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+      .adv-aa-menu{ position:absolute; top:calc(100% + 8px); right:0; min-width:240px; max-width:calc(100vw - 24px); background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; box-shadow:var(--shadow); z-index:60; padding:6px; box-sizing:border-box; }
+      .adv-aa-menu[hidden]{ display:none; }
+      .adv-aa-item{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:52px; padding:10px 12px; background:none; border:none; border-radius:8px; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; text-align:left; }
+      .adv-aa-item:active{ background:var(--surface2); }
+      .adv-aa-item + .adv-aa-item{ border-top:1px solid var(--line); }
+      .adv-aa-item-state{ color:var(--sky-dark); font-weight:800; display:flex; align-items:center; justify-content:center; min-width:24px; }
+      .adv-aa-item-state svg{ width:22px; height:22px; display:block; }
+      /* (V131) Item 3: letra maior tambem no avancado — cresce pela BASE
+         como no basico (V130 item 7): a classe no <html> sobe a raiz para
+         20,48px (+28%) e o body para 20,48px; todo rem e todo texto herdado
+         cresce junto. Os unicos textos do avancado com tamanho fixo em px
+         sao o .night-note (13px) e o .close-reminder (15px) — ganham regra
+         propria (+28%). O valor do botao flutuante NAO cresce: o circulo
+         tem 96px fixos (V122 item 9) e "123,45" cortaria com a letra
+         maior; o flutuante e um indicador compacto, nao texto da tela. */
+      html.basic-big-font body:not(.basic-mode):not(.field-mode){ font-size:20.48px; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .night-note{ font-size:16.64px; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .close-reminder{ font-size:19.2px; }
+      /* Layout com a letra ligada: a barra fixa da Calculadora empilha os
+         botoes se nao couberem lado a lado (em vez de cortar o segundo
+         na borda). O resto ja quebra sozinho (abas, cartoes, placar e
+         linhas usam flex-wrap ou grid auto-fit; tabelas e modais usam
+         largura fluida). */
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .day-bar-in{ flex-wrap:wrap; }
+      html.basic-big-font body:not(.basic-mode):not(.field-mode) .ups-fab-value{ font-size:20.8px; }
       /* ---------- (V125-16) Modo basico em todas as telas ----------
          Hoje o basico foi feito e testado so para o celular (390px, uma
          coluna). Em telas maiores ele aproveita a largura, espelhando
@@ -1599,8 +1801,13 @@
              barrinha Desfazer. O teclado e unico e fixo na parte de baixo
              da tela; abre ao tocar no numero da quantidade (lista de
              servicos e "Lancados hoje"). A barrinha aparece ao zerar um
-             servico e some sozinha em 5 segundos. Ficam dentro da
-             #basicView, entao o avancado nunca os ve. -->
+             servico e some sozinha em 5 segundos. (V131) Item 5: o
+             teclado agora serve tambem o avancado (botao ⌨ nas linhas da
+             Calculadora e toque no campo em "Lancados hoje"); na hora de
+             abrir, o proprio programa tira ele da #basicView e poe no
+             <body>, porque dentro da #basicView ele sumiria no avancado.
+             A barrinha Desfazer continua so no basico, dentro da
+             #basicView. -->
         <div id="basicKeypad" class="basic-keypad" hidden role="dialog" aria-label="Teclado numerico para a quantidade">
           <div class="basic-keypad-display"><div class="basic-keypad-info"><span id="basicKeypadName"></span><span id="basicKeypadPrev" class="basic-keypad-prev"></span></div><b id="basicKeypadValue">0</b></div>
           <div class="basic-keypad-grid">
@@ -1641,8 +1848,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v130-ask-overlay" hidden>
-          <div class="v130-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v131-ask-overlay" hidden>
+          <div class="v131-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1660,7 +1867,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v130-ask-btns">
+            <div class="v131-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -1740,7 +1947,21 @@
           <button class="tab tab-primary" role="tab" aria-selected="true" data-view="turno">Turno</button>
           <button class="tab tab-primary" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
         </div>
-        <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
+        <div class="tabs-more-row">
+          <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
+          <!-- (V131) Itens 2-3: menu "Aa" do avancado — o mesmo do basico
+               (letra maior + tema, uma so preferencia para o programa
+               inteiro). O botao e redondo, 48px, no mesmo estilo do "Aa"
+               do basico; a linha nao aperta Turno/Calculadora nem o
+               "Mais abas"; a nav e sticky, entao ele nao some ao rolar. -->
+          <div class="adv-aa-wrap" id="advAaWrap">
+            <button type="button" class="adv-aa-btn" id="advAaBtn" aria-label="Opções de exibição: letra maior e tema" aria-haspopup="true" aria-expanded="false" title="Letra maior e tema">Aa</button>
+            <div class="adv-aa-menu" id="advAaMenu" hidden>
+              <button type="button" class="adv-aa-item" id="advAaFontBtn" aria-pressed="false"><span>A+ Letra maior</span><span class="adv-aa-item-state" id="advAaFontState" aria-hidden="true"></span></button>
+              <button type="button" class="adv-aa-item" id="advAaThemeBtn"><span id="advAaThemeLabel">Tema: Automático</span><span class="adv-aa-item-state" id="advAaThemeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="advClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="advClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#advClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#advClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></span></button>
+            </div>
+          </div>
+        </div>
         <!-- (V124) Alternância de modo no avançado: volta ao básico. No básico
              este botão some junto com nav.tabs e vale o #modeToggle do topo. -->
         <button type="button" class="mode-toggle-adv" id="modeToggleAdv">⇄ Modo básico</button>
@@ -1916,7 +2137,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V130</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V131</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2182,7 +2403,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V130</b></div>
+            <div class="chip"><span>Versão</span><b>V131</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2347,7 +2568,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V130 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v130.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V131 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v131.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2571,8 +2792,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V130";
-        var APP_VERSION_FILE = "v130";
+        var APP_VERSION = "V131";
+        var APP_VERSION_FILE = "v131";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -3770,16 +3991,25 @@
           if (allNew) return false;
           return invalidateShiftSnaps();
         }
-        function afterQtyChange(s){
+        function afterQtyChange(s, keepGroups){
           invalidateShiftSnaps(); /* (V127) Item 2: mudar a quantidade em edicao invalida os congelados */
           /* (V52-5) Lançar um serviço marca o grupo dele como o último
              usado: ele abre sozinho na hora. (V120) Na próxima abertura
              da aba, os grupos começam fechados de novo. */
           var gname = svcGroupOf(s);
-          accordionOpenGroup(gname);
+          /* (V131) Item 6: a secao "Lancados hoje" do avancado ajusta a
+             quantidade SEM abrir os grupos — e o subtitulo da secao
+             promete isso ("sem abrir os grupos nem buscar"). Com
+             keepGroups, nem o estado da sanfona (accordionOpenGroup:
+             openGroups/lastGroup) nem a tela (updateGroupBadges) mudam;
+             os selos de quantidade dos grupos continuam sendo
+             atualizados (o "" so desliga o abre/fecha). Sem o
+             parametro, tudo como antes: lancar na lista principal ou
+             na busca continua abrindo o grupo do servico. */
+          if (!keepGroups) accordionOpenGroup(gname);
           var ups = svcRowUpdaters[s.name] || [];
           ups.forEach(function(fn){ fn(); });
-          updateGroupBadges(gname);
+          updateGroupBadges(keepGroups ? "" : gname);
           renderTotals();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
@@ -3830,6 +4060,7 @@
           if (o.readOnly){ input.readOnly = true; input.tabIndex = -1; }
           if (o.enterKeyHint) input.enterKeyHint = "done";
           var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.className = "plus"; plus.setAttribute("aria-label", "Aumentar " + s.name);
+          var kbdBtn = null; /* (V131) Item 5: botao do teclado grande (so no avancado editavel) */
           /* (V52-5) Na busca, a linha mostra a quantidade atual e a UPS do
              serviço mesmo sem abrir grupo nenhum — inclusive com
              quantidade zero, para conferir antes de lançar. */
@@ -3856,13 +4087,13 @@
                  confirmação do teclado encerra a sequência. */
               if (basicUndoRunSvc !== s){ basicUndoRunSvc = s; basicUndoRunBase = prev; }
               s.qty = Math.max(0, s.qty - 1);
-              afterQtyChange(s);
+              afterQtyChange(s, o.keepGroups); /* (V131) Item 6: o - da secao "Lancados hoje" do avancado nao abre/fecha grupos */
               if (prev > 0 && s.qty === 0) basicShowUndo(s, basicUndoRunBase);
-            } else { s.qty = Math.max(0, s.qty - 1); afterQtyChange(s); }
+            } else { s.qty = Math.max(0, s.qty - 1); afterQtyChange(s, o.keepGroups); /* (V131) Item 6 */ }
           });
           plus.addEventListener("click", function(){
             if (o.undoRun) basicUndoRunSvc = null;
-            s.qty = s.qty + 1; afterQtyChange(s);
+            s.qty = s.qty + 1; afterQtyChange(s, o.keepGroups); /* (V131) Item 6: o + da secao "Lancados hoje" do avancado nao abre/fecha grupos */
           });
           if (o.editable){
             input.addEventListener("change", function(){ var v = parseInt(input.value, 10); s.qty = isNaN(v) || v < 0 ? 0 : v; afterQtyChange(s); });
@@ -3895,10 +4126,25 @@
                 input.blur();
               }
             });
+            /* (V131) Item 5: botao do teclado grande no avancado — abre o
+               mesmo teclado do basico (nome do servico + "Quantidade
+               atual" no cabecalho). E um botao a parte, nao o campo: o
+               campo continua editavel e a digitacao direta nao muda — se
+               o teclado abrisse ao tocar no campo, o teclado do sistema
+               abriria junto no celular. Em "Lancados hoje" do avancado o
+               campo e so-leitura, entao la o toque no campo abre o
+               teclado (opcao keypad, abaixo). */
+            kbdBtn = document.createElement("button");
+            kbdBtn.type = "button"; kbdBtn.className = "kbd-btn";
+            kbdBtn.textContent = "⌨";
+            kbdBtn.setAttribute("aria-label", "Abrir teclado grande para " + s.name);
+            kbdBtn.setAttribute("title", "Teclado grande");
+            kbdBtn.addEventListener("click", function(){ basicOpenKeypad(s, input, row); });
           } else if (o.keypad){
             input.addEventListener("click", function(){ basicOpenKeypad(s, input, row); });
           }
           stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
+          if (kbdBtn) stepper.appendChild(kbdBtn); /* (V131) Item 5: o ⌨ vai depois do + */
           row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
           /* (V105) Com "Favoritos" ligado, o ⋮⋮ muda a ordem dos
              favoritos direto na Calculadora, sem precisar ir na aba
@@ -3918,6 +4164,11 @@
           return buildSvcRowUnified(s, { star: true, editable: true, enterKeyHint: true, inSearch: inSearch, register: "adv" });
         }
         function renderServices(){
+          /* (V131) Item 5: reconstruir a lista com o teclado aberto
+             destruiria a linha (e o campo focado) no meio da digitacao.
+             No avancado, confirma primeiro (o valor digitado vale e o
+             teclado fecha) e ai reconstrói. */
+          if (basicKeypadOpen && document.documentElement.getAttribute("data-mode") === "avancado") basicConfirmKeypad();
           var q = $("svcSearch").value.trim().toLowerCase();
           svcRowUpdaters = {};
           svcList.innerHTML = "";
@@ -3994,7 +4245,11 @@
            atualizacao. Nao respeita o filtro de favoritos nem a busca:
            mostra tudo o que foi lancado hoje. O campo de quantidade e
            so leitura (aqui so os botoes ajustam) e usa o mesmo estilo
-           .stepper das linhas dos grupos, inclusive no modo campo. */
+           .stepper das linhas dos grupos, inclusive no modo campo.
+           (V131) Item 6: a secao NAO entra na sanfona — nao e
+           recolhivel, abrir/fechar grupos nao a afeta, e o -/+ daqui
+           nao abre nem fecha grupo nenhum (keepGroups: true): so a
+           quantidade muda, no mesmo dado da lista principal. */
         function renderLaunchedToday(){
           var box = $("launchedList");
           if (!box) return;
@@ -4004,7 +4259,7 @@
             emptyPara(box, "Nenhum serviço lançado ainda.");
             return;
           }
-          launched.forEach(function(s){ box.appendChild(buildSvcRowUnified(s, { readOnly: true })); });
+          launched.forEach(function(s){ box.appendChild(buildSvcRowUnified(s, { readOnly: true, keypad: true, keepGroups: true })); }); /* (V131) Item 5: o campo e so-leitura, entao o toque nele abre o teclado grande — igual ao basico */ /* (V131) Item 6: o -/+ daqui ajusta a quantidade sem abrir/fechar grupos */
         }
         $("svcSearch").addEventListener("input", renderServices);
         /* (V101) Segurar e arrastar um favorito para mudar a ordem:
@@ -6127,6 +6382,32 @@
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
           lines.push("Turno: " + dayTurnoText(d, "–", "") + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
+          /* (V131) Item 4: "Copiar resumo" com o UPS de cada turno.
+             Com 2 ou mais turnos, o resumo ganha a linha "Turnos do
+             dia: ..." logo depois da linha do Turno (antes do total),
+             com os MESMOS valores do relatorio: o UPS de cada turno
+             sai do congelado novo (snapSvc, so os servicos) e a
+             manobra sai como linha propria (valor exato). Sem snapSvc
+             em TODOS os extras (dia antigo V127/V128, congelado
+             invalidado ou sem congelado), NAO ha valores por turno —
+             so a linha da manobra, quando houver. Com 1 turno so, o
+             resumo continua exatamente como hoje (dayShiftsSection
+             devolve null). O PDF, a previa, a imagem e o relatorio na
+             tela NAO mudam: so o texto copiado. */
+          var sec = dayShiftsSection(d, d.totalUps);
+          if (sec){
+            var parts = [];
+            var xs = validExtraShifts(d.extraShifts || []);
+            var allSvc = xs.length === sec.shifts.length - 1 && xs.length > 0;
+            xs.forEach(function(x){ if (typeof x.snapSvc !== "number" || !isFinite(x.snapSvc) || x.snapSvc < 0) allSvc = false; });
+            var allUps = true;
+            sec.shifts.forEach(function(s){ if (s.ups == null) allUps = false; });
+            if (allSvc && allUps){
+              sec.shifts.forEach(function(s){ parts.push(s.label + " " + fmt(s.ups) + " UPS"); });
+            }
+            if (sec.manUps > 0) parts.push("Planos de manobra " + fmt(sec.manUps) + " UPS");
+            if (parts.length) lines.push("Turnos do dia: " + parts.join(" · "));
+          }
           lines.push("");
           lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
           lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
@@ -9818,13 +10099,18 @@
         function basicGoBack(){ basicViewName = "step"; basicRender(); window.scrollTo(0, 0); }
         function applyMode(mode, save){
           if (mode !== "basico" && mode !== "avancado") mode = "basico";
+          /* (V131) Item 5: trocar de modo com o teclado aberto confirma a
+             quantidade antes (o teclado agora vive fora da #basicView e
+             ficaria visivel no outro modo). */
+          if (typeof basicKeypadOpen !== "undefined" && basicKeypadOpen) basicConfirmKeypad();
           appMode = mode;
           document.documentElement.setAttribute("data-mode", mode);
           document.body.classList.toggle("basic-mode", mode === "basico");
-          /* (V130) Item 7: ao trocar de modo, ressincroniza a letra
-             maior — a classe no <html> (que sobe a raiz) so pode
-             existir no basico; sem isto, o avancado cresceria junto
-             com a letra ligada no basico. */
+          /* (V131) Item 3: ao trocar de modo, ressincroniza a letra
+             maior — a classe no <html> (que sobe a raiz) vale nos dois
+             modos agora; sem isto, trocar de modo com a letra ligada
+             deixaria um modo crescido e o outro nao. (V130 item 7: a
+             classe so podia existir no basico.) */
           if (typeof applyBasicFont === "function") applyBasicFont();
           var t = $("modeToggle"); if (t) t.textContent = mode === "basico" ? "⇄ Avançado" : "⇄ Básico";
           var sel = $("modeSelect"); if (sel) sel.value = mode;
@@ -10046,32 +10332,48 @@
           var big = false;
           try { big = window.localStorage && window.localStorage.getItem(BASIC_FONT_KEY) === "big"; } catch(e){}
           document.body.classList.toggle("basic-big-font", big);
-          /* (V130) Item 7: a classe no <html> sobe a raiz para 20,48px
-             (+28%) — e ela que faz os textos em rem crescerem. So vale
-             no basico: sem body.basic-mode a classe sai (o avancado
-             nao muda). O applyMode() chama applyBasicFont() a cada
-             troca de modo, para ressincronizar. */
-          document.documentElement.classList.toggle("basic-big-font", big && document.body.classList.contains("basic-mode"));
+          /* (V131) Item 3: a classe no <html> sobe a raiz para 20,48px
+             (+28%) — e ela que faz os textos em rem crescerem. Vale nos
+             DOIS modos agora (V130 item 7: so no basico): a preferencia
+             e uma so, e o avancado cresce junto quando ligada. O
+             applyMode() chama applyBasicFont() a cada troca de modo. */
+          document.documentElement.classList.toggle("basic-big-font", big);
           /* (V130) Item 6 (Opcao B): o estado da letra maior agora aparece
              na linha "A+ Letra maior" do menu "Aa" (✓ quando ligada). */
           var b = $("basicAaFontBtn");
           if (b){ b.setAttribute("aria-pressed", big ? "true" : "false"); }
           var st = $("basicAaFontState");
           if (st) st.textContent = big ? "✓" : "";
+          /* (V131) Itens 2-3: o mesmo estado no menu "Aa" do avancado. */
+          var b2 = $("advAaFontBtn");
+          if (b2){ b2.setAttribute("aria-pressed", big ? "true" : "false"); }
+          var st2 = $("advAaFontState");
+          if (st2) st2.textContent = big ? "✓" : "";
           return big;
         }
-        /* ----- (V130) Item 6 (Opcao B): menu "Aa" + tema do basico ----- */
+        /* ----- (V130) Item 6 (Opcao B): menu "Aa" + tema — (V131) Itens 2-3:
+           o menu agora existe tambem no avancado, com as mesmas linhas,
+           a mesma chave e as mesmas funcoes (applyBasicFont/applyBasicTheme
+           sincronizam os dois menus): mudar num modo muda no outro. ----- */
         /* O menu abre no "Aa" e fecha ao escolher uma opcao, ao tocar fora
            dele ou com Esc. "A+ Letra maior" liga/desliga a letra maior
            (mesma classe basic-big-font e mesma chave do A+ antigo). "Tema"
            mostra o estado atual e cada toque gira o ciclo Automatico ->
            Claro -> Escuro -> Automatico; a escolha fica numa chave propria
-           no aparelho (fora do seed e do backup). O avancado nao muda. */
+           no aparelho (fora do seed e do backup). */
         var BASIC_THEME_KEY = "calculadoraProdutividade:basicTheme";
         var BASIC_THEME_NEXT = { auto: "claro", claro: "escuro", escuro: "auto" };
         var BASIC_THEME_LABEL = { auto: "Automático", claro: "Claro", escuro: "Escuro" };
         var BASIC_THEME_ICONS = {
           auto: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="btClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="btClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#btClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#btClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg>',
+          claro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+          escuro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        };
+        /* (V131) Itens 2-3: icones do menu "Aa" do avancado — os mesmos
+           do basico; o de Automatico usa ids proprios (advClipL/R) para
+           nao duplicar os ids btClipL/R do menu do basico no documento. */
+        var ADV_THEME_ICONS = {
+          auto: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="advClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="advClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#advClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#advClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg>',
           claro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
           escuro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
         };
@@ -10087,6 +10389,12 @@
           if (lb) lb.textContent = "Tema: " + BASIC_THEME_LABEL[st];
           var ic = $("basicAaThemeIcon");
           if (ic) ic.innerHTML = BASIC_THEME_ICONS[st];
+          /* (V131) Itens 2-3: o mesmo estado no menu "Aa" do avancado —
+             uma so preferencia: mudar num modo muda no outro. */
+          var lb2 = $("advAaThemeLabel");
+          if (lb2) lb2.textContent = "Tema: " + BASIC_THEME_LABEL[st];
+          var ic2 = $("advAaThemeIcon");
+          if (ic2) ic2.innerHTML = ADV_THEME_ICONS[st];
           return st;
         }
         function basicAaMenuClose(){
@@ -10126,7 +10434,50 @@
           basicAaMenuClose();
         });
         document.addEventListener("keydown", function(ev){
-          if (ev && ev.key === "Escape") basicAaMenuClose();
+          if (ev && ev.key === "Escape"){ basicAaMenuClose(); advAaMenuClose(); } /* (V131) Itens 2-3: Esc fecha os dois menus */
+        });
+        /* ----- (V131) Itens 2-3: menu "Aa" do avancado ----- */
+        /* O mesmo menu do basico, na linha do "Mais abas" (nav.tabs, que
+           agora e sticky para o botao nao sumir ao rolar). Mesmas linhas
+           ("A+ Letra maior" e "Tema"), mesmas chaves e mesmas funcoes
+           applyBasicFont/applyBasicTheme — por isso mudar aqui muda la
+           tambem, e vice-versa. Abre no "Aa" e fecha ao escolher uma
+           opcao, ao tocar fora dele ou com Esc. */
+        function advAaMenuClose(){
+          var m = $("advAaMenu");
+          if (m) m.hidden = true;
+          var b = $("advAaBtn");
+          if (b) b.setAttribute("aria-expanded", "false");
+        }
+        function advAaMenuToggle(){
+          var m = $("advAaMenu");
+          if (!m) return;
+          m.hidden = !m.hidden;
+          var b = $("advAaBtn");
+          if (b) b.setAttribute("aria-expanded", m.hidden ? "false" : "true");
+        }
+        var advAaBtnEl = $("advAaBtn");
+        if (advAaBtnEl) advAaBtnEl.addEventListener("click", function(){ advAaMenuToggle(); });
+        var advAaFontBtnEl = $("advAaFontBtn");
+        if (advAaFontBtnEl) advAaFontBtnEl.addEventListener("click", function(){
+          var big = !document.body.classList.contains("basic-big-font");
+          try { window.localStorage.setItem(BASIC_FONT_KEY, big ? "big" : "normal"); } catch(e){}
+          applyBasicFont();
+          advAaMenuClose();
+        });
+        var advAaThemeBtnEl = $("advAaThemeBtn");
+        if (advAaThemeBtnEl) advAaThemeBtnEl.addEventListener("click", function(){
+          var next = BASIC_THEME_NEXT[basicThemeGet()];
+          try { window.localStorage.setItem(BASIC_THEME_KEY, next); } catch(e){}
+          applyBasicTheme();
+          advAaMenuClose();
+        });
+        document.addEventListener("click", function(ev){
+          var m = $("advAaMenu");
+          if (!m || m.hidden) return;
+          var wrap = $("advAaWrap");
+          if (wrap && wrap.contains(ev.target)) return;
+          advAaMenuClose();
         });
 
         /* ----- Passo 2: placar (total/meta/tempo, item 6 da V123) ----- */
@@ -10567,6 +10918,13 @@
         var basicKeypadBuffer = "0";
         var basicKeypadSelected = false;
         var basicKeypadPrevQty = 0;
+        /* (V131) Item 5: o modo do teclado ("basic" ou "adv") — lido do
+           data-mode ao abrir. Decide o ao-vivo (placar do basico ou do
+           avancado) e se o Desfazer do basico aparece ao zerar. E se o
+           campo era editavel antes de abrir (para devolver a digitacao
+           direta ao fechar). */
+        var basicKeypadMode = "basic";
+        var basicKeypadInputWasReadOnly = true;
         function basicKeypadValue(){
           var v = parseInt(basicKeypadBuffer, 10);
           return isNaN(v) || v < 0 ? 0 : v;
@@ -10582,6 +10940,20 @@
              ativa no lugar e o placar; agenda o autosave (900 ms) e o
              sync — sem afterQtyChange, que reconstruiria as listas. */
           if (!basicKeypadSvc) return;
+          if (basicKeypadMode === "adv"){
+            /* (V131) Item 5: no avancado, o ao-vivo atualiza a linha no
+               lugar (svcRowUpdaters, como o afterQtyChange) e o placar
+               do avancado (renderTotals) — sem reconstruir as listas,
+               para o campo nao perder o foco e o valor nao se perder.
+               A lista "Lancados hoje" do avancado so se atualiza no
+               Pronto (afterQtyChange -> renderLaunchedToday). */
+            var ups = svcRowUpdaters[basicKeypadSvc.name] || [];
+            ups.forEach(function(fn){ fn(); });
+            renderTotals();
+            scheduleSyncSeed();
+            scheduleAutoSaveDay();
+            return;
+          }
           renderBasicScore();
           if (basicKeypadRow && basicKeypadRow._basicRefresh) basicKeypadRow._basicRefresh();
           scheduleSyncSeed();
@@ -10594,6 +10966,15 @@
           basicKeypadSelected = true;
           basicKeypadPrevQty = s.qty || 0;
           basicKeypadOpen = true;
+          /* (V131) Item 5: o modo do teclado vem do modo atual da tela.
+             No avancado, o campo fica so-leitura enquanto o teclado
+             esta aberto — para o teclado do sistema nao abrir junto no
+             celular — e volta a ser editavel ao fechar (basicCloseKeypad).
+             A digitacao direta continua normal com o teclado fechado. O
+             foco continua no campo: e ele que mostra o valor digitado. */
+          basicKeypadMode = (document.documentElement.getAttribute("data-mode") === "avancado") ? "adv" : "basic";
+          basicKeypadInputWasReadOnly = input ? !!input.readOnly : true;
+          if (basicKeypadMode === "adv" && input && !input.readOnly) input.readOnly = true;
           var kp = $("basicKeypad");
           if (kp) kp.hidden = false;
           var nm = $("basicKeypadName");
@@ -10649,6 +11030,10 @@
           } catch(e){}
         }
         function basicCloseKeypad(){
+          /* (V131) Item 5: devolve a digitacao direta ao campo do avancado
+             (o campo ficou so-leitura com o teclado aberto para o teclado
+             do sistema nao abrir junto). */
+          if (basicKeypadInput && basicKeypadMode === "adv" && !basicKeypadInputWasReadOnly) basicKeypadInput.readOnly = false;
           basicKeypadOpen = false;
           basicKeypadSvc = null; basicKeypadInput = null; basicKeypadRow = null;
           var kp = $("basicKeypad");
@@ -10665,13 +11050,16 @@
           var prev = basicKeypadPrevQty;
           var v = basicKeypadValue();
           var input = basicKeypadInput;
+          var mode = basicKeypadMode; /* (V131) Item 5: o modo e lido antes de fechar */
           basicUndoRunSvc = null;
           basicCloseKeypad();
           if (input) input.blur();
           if (!s) return;
           s.qty = v;
           afterQtyChange(s);
-          if (prev > 0 && v === 0) basicShowUndo(s, prev);
+          /* (V131) Item 5: o Desfazer do basico so no basico — no avancado,
+             zerar pelo teclado e como zerar pelo stepper: sem barrinha. */
+          if (mode === "basic" && prev > 0 && v === 0) basicShowUndo(s, prev);
         }
         function basicKeypadDigit(d){
           if (!basicKeypadOpen || !basicKeypadSvc) return;
@@ -10740,6 +11128,13 @@
         (function(){
           var kp = $("basicKeypad");
           if (!kp) return;
+          /* (V131) Item 5: o teclado sai da #basicView e vai para o <body>.
+             Dentro da #basicView ele sumiria junto com ela no avancado
+             (html[data-mode="avancado"] #basicView some). Fora dela ele
+             funciona nos dois modos; e position:fixed, entao o lugar no
+             DOM nao muda nada no visual. A barrinha Desfazer do basico
+             (#basicUndoBar) fica onde esta — so o basico usa ela. */
+          if (kp.parentElement && kp.parentElement.id === "basicView") document.body.appendChild(kp);
           kp.addEventListener("mousedown", function(e){ if (e.target && e.target.tagName === "BUTTON") e.preventDefault(); });
           Array.prototype.forEach.call(kp.querySelectorAll("[data-basic-digit]"), function(b){
             b.addEventListener("click", function(){ basicKeypadDigit(b.getAttribute("data-basic-digit")); });
