@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V9 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da versão V10 (o arquivo original da época não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -21,7 +21,7 @@
         color-scheme: light dark;
         --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14231d; --muted:#5c6a63;
         --line:#d8ded8; --accent:#e4570b; --accent-dark:#b23e04; --accent-soft:#fdeee2; --accent-border:#eebd97;
-        --teal:#0f766e; --teal-soft:#e6f2ee;
+        --teal:#e4570b; --teal-soft:#e6f2ee;
         --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0; --warn:#b45309;
         --radius:14px; --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
       }
@@ -42,7 +42,7 @@
       .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
 
       /* ---------- Placar do dia ---------- */
-      .score{ position:relative; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
+      .score{ position:sticky; top:8px; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
       .score-top{ display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between; }
       .score-label{ font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--score-muted); }
       .score-big{ font-size:clamp(3rem,11vw,4.6rem); font-weight:800; line-height:1; margin-top:4px; }
@@ -95,10 +95,10 @@
       .svc-sub{ color:var(--muted); font-size:.82rem; }
       .svc-sub b{ color:var(--accent); }
       .stepper{ display:flex; align-items:center; gap:8px; grid-row:span 2; }
-      .stepper button{ width:46px; height:46px; min-width:46px; border-radius:14px; border:2px solid var(--accent-border); background:var(--accent-soft);
+      .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--accent-border); background:var(--accent-soft);
         color:var(--accent-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
       .stepper button.plus{ background:var(--accent); border-color:var(--accent); color:#fff; }
-      .stepper input{ width:64px; height:46px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
+      .stepper input{ width:64px; height:58px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
       .svc-total{ font-size:.85rem; color:var(--muted); }
       .svc-total b{ color:var(--ink); font-size:.95rem; }
       .svc.zero{ opacity:.62; }
@@ -198,6 +198,7 @@
         </div>
         <div class="bar" id="tacBarWrap" role="progressbar" aria-label="Aproveitamento do TAC" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tacBar"></div></div>
         <div class="bar-row"><span id="tacDetail">0 min produzidos de 8h00 de TAC líquido</span><strong id="tacPct">0,0% do TAC</strong></div>
+        <p class="tac-warn" id="tacWarn" hidden></p>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
@@ -213,7 +214,7 @@
       <section class="view active" id="view-calc">
         <div class="card">
           <h2>Turno e TAC</h2>
-          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. A calculadora abre em branco, como a folha de dezembro: data atual, equipe e autorizador sem seleção e fim do último turno vazio.</p>
+          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. Equipe e autorizador já vêm lembrados do último dia salvo.</p>
           <div class="grid2">
             <label class="field"><span>Data do turno</span><input type="date" id="fDate" /></label>
             <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
@@ -231,20 +232,25 @@
             <div class="chip"><span>TAC líquido</span><b class="mono" id="dTac">8h00</b></div>
             <div class="chip"><span>Descanso desde o último turno</span><b class="mono" id="dRest">—</b></div>
           </div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" id="repeatDay" type="button">Repetir o dia anterior</button>
+          </div>
+          <p class="sub" style="margin:10px 0 0">Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades do último dia salvo — depois ajuste só o que mudou.</p>
         </div>
 
         <div class="card">
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos.</p>
+          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Os serviços que você mais usa, pelo histórico de dias salvos, ficam fixos no topo da lista com o selo “Frequente”.</p>
           <div class="search-row">
+            <input type="search" id="svcSearch" placeholder="🔎 Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
           </div>
           <div id="svcList"></div>
         </div>
 
         <div class="card">
-          <h2>Ranking de contribuições</h2>
-          <p class="sub">Os serviços que mais pesaram no dia, do maior para o menor, incluindo os planos de manobra.</p>
+          <h2>Top 3 do dia</h2>
+          <p class="sub">Só os 3 serviços que mais pesaram no dia, incluindo os planos de manobra — o resto é detalhe.</p>
           <div id="ranking"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima e o ranking aparece aqui.</p></div>
         </div>
 
@@ -259,7 +265,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no histórico, guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui, sem forçar download de arquivo. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo. Aviso importante: os dados ficam neste navegador e neste aparelho — limpar os dados do navegador apaga tudo, e o arquivo baixado é a cópia de segurança.</p>
+          <p class="sub">Salvar o dia grava o fechamento no histórico, guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui, sem forçar download de arquivo. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo.</p>
           <p class="save-status" id="saveStatus">Salvo.</p>
           <p class="save-status" id="dbStatus">Nenhum dia salvo ainda.</p>
           <div class="actions">
@@ -329,9 +335,9 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Dias fechados guardados automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo, o CSV de um dia ou o CSV de todo o histórico.</p>
+          <p class="sub">Dias fechados guardados automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. O histórico também mostra o total de cada mês. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo, o CSV de um dia ou o CSV de todo o histórico.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
-          
+          <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
             <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico</button>
@@ -347,7 +353,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V9</b></div>
+            <div class="chip"><span>Versão</span><b>V10</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -387,7 +393,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V9 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V10 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -525,7 +531,7 @@
            histórico de dias salvos ficam no armazenamento do navegador
            (localStorage) e voltam ao reabrir a página. O estado embutido
            no arquivo (seedData) é a cópia de segurança baixada. */
-        var APP_VERSION = "V9";
+        var APP_VERSION = "V10";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -598,8 +604,11 @@
           authSel.value = authorizers.indexOf(current) >= 0 ? current : "";
         }
 
-        renderTeamSelect("");
-        renderAuthSelect("");
+        /* Equipe e autorizador lembrados do último dia salvo. */
+        var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
+        var rememberedTeam = (stored && stored.lastTeam) || (history.length ? (history[history.length-1].team || "") : "");
+        renderTeamSelect(rememberedTeam);
+        renderAuthSelect(rememberedAuth);
         teamSel.addEventListener("change", function(){ syncLeader(); if (booted) syncSeed(); });
         authSel.addEventListener("change", function(){ if (booted) syncSeed(); });
 
@@ -743,12 +752,24 @@
         var svcList = $("svcList");
 
         function renderServices(){
+          var q = $("svcSearch").value.trim().toLowerCase();
           svcList.innerHTML = "";
-          services.forEach(function(s){
+          var shown = 0;
+          /* Serviços mais usados, pelo histórico de dias salvos, fixos no topo. */
+          var freq = {};
+          history.forEach(function(d){ (d.items || []).forEach(function(it){ freq[it.name] = (freq[it.name] || 0) + (it.qty || 0); }); });
+          var ordered = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
+            .sort(function(a,b){ return (b.f - a.f) || (a.i - b.i); });
+          var topNames = ordered.filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
+          ordered.forEach(function(o){
+            var s = o.s;
+            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            shown++;
             var row = document.createElement("div");
             row.className = "svc" + (s.qty>0 ? " has" : " zero");
             var left = document.createElement("div");
             var nm = document.createElement("div"); nm.className="svc-name"; nm.textContent = s.name;
+            if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; nm.appendChild(badge); }
             var sub = document.createElement("div"); sub.className="svc-sub";
             sub.innerHTML = "<b>" + fmt(s.ups) + " UPS</b> por serviço · " + fmt(s.ups*10,1) + " min";
             left.appendChild(nm); left.appendChild(sub);
@@ -767,9 +788,10 @@
             row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
             svcList.appendChild(row);
           });
+          if (!shown){ var p=document.createElement("p"); p.className="empty"; p.textContent="Nenhum serviço encontrado para essa busca."; svcList.appendChild(p); }
         }
 
-
+        $("svcSearch").addEventListener("input", renderServices);
         $("clearQty").addEventListener("click", function(){ services.forEach(function(s){ s.qty=0; }); renderAll(); toast("Quantidades zeradas."); });
 
         /* ---------- planos de manobra ---------- */
@@ -826,6 +848,20 @@
           $("tacPct").textContent = fmt(c.tacPct,1) + "% do TAC";
           $("tacDetail").textContent = fmtMin(c.totalMin) + " produzidos de " + fmtMin(c.tac) + " de TAC líquido";
 
+          /* Aviso do TAC: com lançamentos e tempo produzido abaixo do TAC
+             líquido, mostra quanto falta nos dois formatos. Em dia vazio,
+             o aviso não aparece. */
+          var warnEl = $("tacWarn");
+          if (warnEl){
+            var faltaMin = Math.round(c.tac - c.totalMin);
+            if (c.totalQty>0 && c.tac>0 && faltaMin>0){
+              warnEl.hidden = false;
+              warnEl.textContent = "Aviso do TAC: faltam " + fmtMin(faltaMin) + " (" + faltaMin + " min) para o TAC líquido.";
+            } else {
+              warnEl.hidden = true;
+              warnEl.textContent = "";
+            }
+          }
           renderRanking(c);
         }
         function renderRanking(pre){
@@ -836,7 +872,7 @@
             ranked.push({ name:"Planos de manobra", ups:c.manUps, qty:c.manCount,
               label:"Planos de manobra ×" + c.manCount + " (" + fmtMin(c.manMin) + ")" });
           }
-          ranked = ranked.sort(function(a,b){ return b.ups-a.ups; }).slice(0, 999);
+          ranked = ranked.sort(function(a,b){ return b.ups-a.ups; }).slice(0, 3);
           var box = $("ranking");
           if (!ranked.length){ box.innerHTML = '<p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima ou informe um plano de manobra e o ranking aparece aqui.</p>'; return; }
           var max = ranked[0].ups;
@@ -860,7 +896,7 @@
           var ss0 = $("saveStatus");
           if (ss0 && booted) ss0.textContent = "Salvando...";
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
-                       teams: teams, authorizers: authorizers, history: history };
+                       teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
           /* Gravação automática: toda edição vai para o localStorage na hora,
              e é de lá que a página recarrega tudo ao abrir de novo. */
@@ -956,10 +992,31 @@
         function renderHistory(){
           renderDbStatus();
           var box = $("histList");
-
-          if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda.</p>'; return; }
+          var mBox = $("monthSummary");
+          if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda.</p>'; if (mBox) mBox.innerHTML=""; return; }
           box.innerHTML = "";
 
+          if (mBox){
+            mBox.innerHTML = "";
+            var months = {};
+            history.forEach(function(d){ var k = (d.date || "").slice(0,7); if (k) months[k] = months[k] || []; if (k) months[k].push(d); });
+            Object.keys(months).sort().reverse().forEach(function(k){
+              var days = months[k];
+              var tot = days.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+              var totMin = days.reduce(function(a, d){ return a + (d.totalMin || 0); }, 0);
+              var label = new Date(k + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+              var mb = document.createElement("div"); mb.className = "month-box";
+              var h = document.createElement("h3"); h.textContent = "Total de " + label; mb.appendChild(h);
+              var nums = document.createElement("div"); nums.className = "month-nums";
+              [["Total do mês", fmt(tot) + " UPS"], ["Dias salvos", String(days.length)], ["Média por dia", fmt(tot / days.length) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
+                var chip = document.createElement("div"); chip.className = "chip";
+                var sp = document.createElement("span"); sp.textContent = pair[0];
+                var b = document.createElement("b"); b.className = "mono"; b.textContent = pair[1];
+                chip.appendChild(sp); chip.appendChild(b); nums.appendChild(chip);
+              });
+              mb.appendChild(nums); mBox.appendChild(mb);
+            });
+          }
           history.slice().reverse().forEach(function(d, ri){
             var realIdx = history.length - 1 - ri;
             var el = document.createElement("div"); el.className="day";
@@ -1005,6 +1062,28 @@
           });
         }
 
+        $("repeatDay").addEventListener("click", function(){
+          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
+          var d = history[history.length-1];
+          services.forEach(function(s){ s.qty = 0; });
+          (d.items || []).forEach(function(it){
+            var found = services.filter(function(s){ return s.name === it.name; })[0];
+            if (found) found.qty = it.qty;
+          });
+          maneuvers = [0,0,0,0,0];
+          if (Array.isArray(d.maneuvers)) d.maneuvers.forEach(function(m, i){ if (i<5) maneuvers[i] = m || 0; });
+          else if (d.manMin > 0) maneuvers[0] = d.manMin;
+          manWrap.querySelectorAll("input").forEach(function(inp, i){ inp.value = maneuvers[i] > 0 ? maneuvers[i] : ""; });
+          if (d.team) renderTeamSelect(d.team);
+          if (d.auth) renderAuthSelect(d.auth);
+          if (d.inTime) $("fIn").value = d.inTime;
+          if (d.outTime) $("fOut").value = d.outTime;
+          if (d.breakIn) $("fBreakIn").value = d.breakIn;
+          if (d.breakOut) $("fBreakOut").value = d.breakOut;
+          dateInput.value = todayStr(); syncWeekday();
+          syncSeed(); renderAll();
+          toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste o que mudou e salve o dia de hoje.");
+        });
         $("saveDay").addEventListener("click", function(){
           var d = dayData();
           if (d.totalQty<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
