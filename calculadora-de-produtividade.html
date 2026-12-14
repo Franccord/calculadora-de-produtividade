@@ -124,6 +124,18 @@
       @media (max-width:620px){
         .score-pdf-btn{ margin-left:0; width:100%; justify-content:center; margin-top:4px; }
       }
+      /* (V59) Ícone pequeno de tela cheia no placar "Resultado do dia":
+         clicar entra em tela cheia, clicar de novo volta à tela normal.
+         O ícone troca conforme o estado (expandir / recolher), seguindo a
+         classe is-fullscreen que o bloco de tela cheia mantém no body. */
+      .score-fs-btn{ margin-left:auto; align-self:flex-start; flex:none; display:inline-flex; align-items:center; justify-content:center;
+        width:42px; height:42px; min-height:42px; padding:0; background:rgba(255,255,255,.14); color:var(--score-ink);
+        border:2px solid rgba(255,255,255,.45); border-radius:12px; cursor:pointer; }
+      .score-fs-btn svg{ width:20px; height:20px; display:block; }
+      .score-fs-btn:active{ transform:scale(.94); }
+      .score-fs-btn .fs-ico-exit{ display:none; }
+      body.is-fullscreen .score-fs-btn .fs-ico-enter{ display:none; }
+      body.is-fullscreen .score-fs-btn .fs-ico-exit{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
       .score-exec{ margin-top:14px; border-top:1px solid rgba(255,255,255,.22); padding-top:12px; }
       .score-exec-title{ font-size:.82rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--score-muted); text-align:center; margin-bottom:4px; }
@@ -374,13 +386,15 @@
       .calc-team-pin b{ font-size:1.05rem; font-weight:800; overflow-wrap:anywhere; }
       .calc-team-pin .btn{ margin-left:auto; min-height:44px; background:#ffffff; color:#082f49; border-color:#ffffff; }
       body.field-mode .calc-team-pin{ display:none !important; }
-      /* ---------- (V58) Tela cheia sem ícone ----------
-         Não há mais botão/ícone de tela cheia (o da V57 foi removido):
-         ao abrir, o primeiro clique/toque na tela entra em tela cheia e
-         a saída é só pelo navegador — Esc no computador ou o botão
-         Voltar do navegador/celular. Em tela cheia a página continua
-         rolando normalmente por dentro: rolar, movimentar a tela,
-         lançar serviços e trocar de aba não saem do modo. */
+      /* ---------- (V59) Tela cheia com ícone no placar ----------
+         O placar "Resultado do dia" tem um ícone pequeno de tela cheia:
+         clicar nele entra em tela cheia e clicar de novo volta à tela
+         normal. Mantidos os comportamentos da V58: ao abrir, o primeiro
+         clique/toque na tela entra em tela cheia, e a saída também vale
+         pela tecla Esc no computador ou pelo botão Voltar do
+         navegador/celular. Em tela cheia a página continua rolando
+         normalmente por dentro: rolar, movimentar a tela, lançar
+         serviços e trocar de aba não saem do modo. */
       :fullscreen{ background:var(--bg); }
       :fullscreen .wrap{ min-height:100%; }
       :-webkit-full-screen{ background:var(--bg); }
@@ -723,6 +737,7 @@
           <div class="score-side">
             <div><div class="k">Tempo produzido</div><div class="v mono" id="totalMin">0 min</div></div>
           </div>
+          <button type="button" class="score-fs-btn" id="fsToggle" aria-label="Entrar em tela cheia" title="Tela cheia"><svg class="fs-ico-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
         </div>
         <div class="bar" id="metaBarWrap" role="progressbar" aria-label="Progresso da meta de 42 UPS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="metaBar"></div></div>
         <div class="bar-row"><span><strong id="metaPct">0,0% da meta</strong><span id="metaDetail"> · faltam 42,00 UPS para a meta de 42 UPS</span></span><span id="metaGoalName" hidden>Meta UPS 42</span></div>
@@ -832,7 +847,7 @@
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Os mais usados ficam fixados no topo. Digite a quantidade e tecle Enter para concluir o lançamento. Ao abrir, o primeiro toque ou clique na tela entra em tela cheia. Para sair, aperte Esc no computador ou toque em Voltar no celular.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os grupos são Emergência, Corte, Ligação, Vistoria e Manobra. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
+          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Os mais usados ficam fixados no topo. Digite a quantidade e tecle Enter para concluir o lançamento. Ao abrir, o primeiro toque ou clique na tela entra em tela cheia. O ícone de tela cheia no placar “Resultado do dia” também entra e sai do modo: toque nele para entrar e toque de novo para voltar à tela normal. Para sair também valem Esc no computador ou Voltar no celular.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os grupos são Emergência, Corte, Ligação, Vistoria e Manobra. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -858,15 +873,15 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V58</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v58.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v58.csv</code>.</p></details>
+          <p class="sub">Tudo do fechamento num bloco só: salvar o dia, gerar o PDF, baixar o CSV, copiar o resumo e fazer backup. Versão atual: <strong>V59</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios, backup e ajustes completos ficam na aba “Relatórios e ajustes”, em “Mais abas”. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v59.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v59.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
             <button class="btn teal" id="closeDayPdf" type="button">🧾 Gerar PDF do dia</button>
-            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V58)</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V58)</button>
+            <button class="btn" id="closeDayBackup" type="button">💾 Exportar backup completo (V59)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V59)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V58)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V59)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -905,7 +920,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v58.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v59.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -975,14 +990,14 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v58.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v58.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v58.csv</code>), sempre com a versão V58 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v59.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v59.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v59.csv</code>), sempre com a versão V59 no nome. Backup completo fica na aba “Relatórios e ajustes”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span><button class="btn teal" id="backupReminderBtn" type="button">Exportar backup agora</button></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V58)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V58)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V59)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V59)</button>
           </div>
         </div>
 
@@ -1007,8 +1022,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V58)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V58)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V59)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V59)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -1018,7 +1033,7 @@
           <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V58)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V59)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -1029,10 +1044,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v58.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v58.csv</code> e <code class="file">historico-produtividade-v58.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v58.html (V58)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v59.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v59.csv</code> e <code class="file">historico-produtividade-v59.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v59.html (V59)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V58</b></div>
+            <div class="chip"><span>Versão</span><b>V59</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1054,7 +1069,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v58.html (V58)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v59.html (V59)</button>
           </div>
         </div>
 
@@ -1081,8 +1096,8 @@
           <div class="actions" style="margin-bottom:6px">
             <button class="btn primary" id="previewPdfRel" type="button">🧾 PDF do dia — visualizar comprovante</button>
             <button class="btn teal" id="copyReportRel" type="button">Copiar relatório do dia</button>
-            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V58)</button>
-            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V58)</button>
+            <button class="btn" id="exportCsvRel" type="button">Baixar CSV do dia (V59)</button>
+            <button class="btn" id="exportAllCsvRel" type="button">Baixar CSV de todo o histórico (V59)</button>
           </div>
           <div id="relDaySlot"></div>
           <div id="relMonthSlot"></div>
@@ -1093,7 +1108,7 @@
           <p class="sub">Exporte ou importe a cópia completa dos dados, ou baixe o arquivo único atualizado com tudo salvo.</p>
           <div id="relBackupSlot"></div>
           <div class="actions">
-            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V58)</button>
+            <button class="btn teal" id="saveRelFile" type="button">Salvar tudo no arquivo (V59)</button>
           </div>
         </div>
 
@@ -1116,7 +1131,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V58 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v58.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V59 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v59.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1143,7 +1158,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V58)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V59)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1329,8 +1344,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V58";
-        var APP_VERSION_FILE = "v58";
+        var APP_VERSION = "V59";
+        var APP_VERSION_FILE = "v59";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2615,7 +2630,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V58)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V59)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -4047,8 +4062,11 @@
             : "Botões “Copiar resumo” e “Salvar dia” visíveis na tela.");
         });
 
-        /* ---------- (V58) Tela cheia sem ícone: 1º toque entra; Esc ou Voltar sai ----------
-           Não há mais ícone/botão de tela cheia (o da V57 foi removido).
+        /* ---------- (V59) Tela cheia: ícone no placar alterna; 1º toque entra; Esc ou Voltar sai ----------
+           O placar "Resultado do dia" tem um ícone pequeno de tela cheia
+           (botão #fsToggle): clicar nele entra em tela cheia e clicar de
+           novo nele sai, voltando à tela normal — os dois sentidos.
+           Mantidos os comportamentos da V58:
            Ao abrir o programa, o PRIMEIRO clique/toque na tela entra em
            tela cheia: o navegador só permite tela cheia a partir de um
            gesto da pessoa, então a tentativa automática ao abrir é só
@@ -4056,25 +4074,27 @@
            (pointerdown ou tecla, exceto Esc). Depois de entrar, a
            entrada automática desarma nesta sessão: se a pessoa sair,
            toques seguintes NÃO forçam a tela cheia de novo; para entrar
-           outra vez é reabrir o programa e tocar na tela.
-           A saída é só do navegador, nunca de um controle do programa:
+           outra vez sem reabrir o programa, é pelo ícone do placar.
+           A saída pelo navegador continua valendo:
            • Esc no computador — o próprio navegador sai da tela cheia
              ao apertar Esc (comportamento nativo, o programa nem chama
              exitFullscreen nesse caso);
            • Voltar (botão voltar do navegador ou do celular) — ao
              entrar em tela cheia o programa empilha um estado no
              histórico (pushState); apertar Voltar dispara popstate e
-             ESTE é o único ponto do código que chama exitFullscreen,
-             saindo da tela cheia sem sair da página. Se o pushState for
-             recusado (iframe sem permissão), vale o comportamento
-             nativo: no Chrome do Android o Voltar também sai da tela
-             cheia por conta do navegador.
+             chama exitFullscreen, saindo da tela cheia sem sair da
+             página. Se o pushState for recusado (iframe sem permissão),
+             vale o comportamento nativo: no Chrome do Android o Voltar
+             também sai da tela cheia por conta do navegador.
+           A saída pelo ícone usa o mesmo fsExitFullscreen; ao sair, o
+           estado empilhado é retirado do histórico (history.back com
+           supressão do popstate resultante), igual à saída por Esc.
            Quando a saída é por Esc, o estado empilhado é retirado do
            histórico (history.back com supressão do popstate resultante)
            para o próximo Voltar não ficar "preso" nesse estado.
            Rolar a página, movimentar a tela, lançar serviços, tocar em
-           botões e trocar de aba NUNCA saem da tela cheia: nenhum outro
-           ponto do programa chama exitFullscreen. */
+           outros botões e trocar de aba NUNCA saem da tela cheia:
+           exitFullscreen só é chamado pelo Voltar e pelo ícone. */
         var fsArmed = true;        /* armado até a 1ª entrada nesta sessão */
         var fsToastShown = false;
         var fsHistPushed = false;  /* estado de histórico da tela cheia ativo */
@@ -4084,7 +4104,13 @@
           return !!(document.fullscreenElement || document.webkitFullscreenElement);
         }
         function fsSyncBody(){
-          document.body.classList.toggle("is-fullscreen", isFullscreen());
+          var fsOn = isFullscreen();
+          document.body.classList.toggle("is-fullscreen", fsOn);
+          var fsBtn = document.getElementById("fsToggle");
+          if (fsBtn){
+            fsBtn.setAttribute("aria-label", fsOn ? "Sair da tela cheia" : "Entrar em tela cheia");
+            fsBtn.title = fsOn ? "Sair da tela cheia" : "Tela cheia";
+          }
         }
         function tryEnterFullscreen(){
           if (isFullscreen()){ fsSyncBody(); return; }
@@ -4112,12 +4138,12 @@
           if (isFullscreen()){
             fsArmed = false; /* entrou: novos toques não reentram à força */
             if (!fsHistPushed){
-              try { history.pushState({ calcFsV58: true }, ""); fsHistPushed = true; }
+              try { history.pushState({ calcFsV59: true }, ""); fsHistPushed = true; }
               catch(e){ fsHistPushed = false; }
             }
             if (!fsToastShown){
               fsToastShown = true;
-              toast("Tela cheia ativada. Para sair, aperte Esc ou toque em Voltar.");
+              toast("Tela cheia ativada. Para sair, toque no ícone de tela cheia do placar, aperte Esc ou toque em Voltar.");
             }
           } else {
             /* Saiu (Esc, Voltar ou gesto do sistema). */
@@ -4138,7 +4164,8 @@
           /* Erro sem gesto (tentativa de abertura): silêncio — o
              primeiro toque na tela tenta de novo. */
         });
-        /* Voltar = sair da tela cheia (único exitFullscreen do programa). */
+        /* Voltar = sair da tela cheia (o outro exitFullscreen é o do
+           ícone do placar, V59). */
         window.addEventListener("popstate", function(){
           if (fsSuppressPop){ fsSuppressPop = false; return; }
           if (isFullscreen()){
@@ -4159,6 +4186,19 @@
         document.addEventListener("pointerdown", fsFirstGesture, true);
         document.addEventListener("keydown", fsFirstGesture, true);
         fsSyncBody();
+
+        /* (V59) Ícone de tela cheia no placar "Resultado do dia": um
+           clique entra em tela cheia, outro clique sai para a tela
+           normal. A saída por aqui cai no mesmo caminho da saída por
+           Esc dentro de fsOnChange (o estado empilhado é retirado do
+           histórico). Esc e Voltar continuam saindo como na V58. */
+        var fsToggleBtn = document.getElementById("fsToggle");
+        if (fsToggleBtn){
+          fsToggleBtn.addEventListener("click", function(){
+            if (isFullscreen()) fsExitFullscreen();
+            else tryEnterFullscreen();
+          });
+        }
 
         var scoreEl = document.querySelector(".score");
 
