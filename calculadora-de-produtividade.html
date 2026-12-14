@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v135-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v136-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1272,9 +1272,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v135-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v135-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v135-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v136-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v136-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v136-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1913,8 +1913,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v135-ask-overlay" hidden>
-          <div class="v135-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v136-ask-overlay" hidden>
+          <div class="v136-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1932,7 +1932,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v135-ask-btns">
+            <div class="v136-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2212,7 +2212,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V135</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V136</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2478,7 +2478,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V135</b></div>
+            <div class="chip"><span>Versão</span><b>V136</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2643,7 +2643,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V135 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v135.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V136 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v136.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2717,10 +2717,13 @@
       </div>
     </div>
 
-    <!-- (Frente D, item 9) Diálogo do calendário do básico: duas caixas —
+    <!-- (Frente D, item 9) Diálogo do calendário do básico: três caixas —
          "Editar dia" abre o dia no passo a passo; "Ver relatório" mostra
-         a prévia do relatório daquele dia. Fecha ao escolher ou ao tocar
-         fora (mesmo padrão do modal de confirmação). -->
+         a prévia do relatório daquele dia; "Enviar imagem por WhatsApp"
+         envia a imagem do relatório daquele dia.
+         (V136) Item 1: a terceira caixa envia a imagem PNG, não o PDF.
+         Fecha ao escolher ou ao tocar fora (mesmo padrão do modal de
+         confirmação). -->
     <div class="basic-cal-choice" id="basicCalChoice" hidden role="dialog" aria-modal="true" aria-labelledby="basicCalChoiceTitle">
       <div class="basic-cal-choice-box">
         <h3 id="basicCalChoiceTitle">Dia <span id="basicCalChoiceDate"></span></h3>
@@ -2728,6 +2731,7 @@
         <div class="basic-cal-choice-actions">
           <button type="button" class="basic-btn basic-btn-primary" id="basicCalChoiceEdit">✏️ Editar dia</button>
           <button type="button" class="basic-btn basic-btn-primary" id="basicCalChoiceReport">🧾 Ver relatório</button>
+          <button type="button" class="basic-btn basic-btn-primary" id="basicCalChoiceImage">📲 Enviar imagem por WhatsApp</button>
           <button type="button" class="basic-btn" id="basicCalChoiceCancel">Cancelar</button>
         </div>
       </div>
@@ -2867,8 +2871,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V135";
-        var APP_VERSION_FILE = "v135";
+        var APP_VERSION = "V136";
+        var APP_VERSION_FILE = "v136";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2996,16 +3000,23 @@
         /* ---------- (V64) Confirmação antes de restaurar, apagar, zerar
            ou limpar: modal próprio com Cancelar / Confirmar. A ação
            destrutiva só roda no botão de confirmar. ---------- */
-        var confirmState = { cb: null };
-        function askConfirm(title, text, okLabel, cb){
+        var confirmState = { cb: null, cancelCb: null };
+        function askConfirm(title, text, okLabel, cb, cancelOpt){
           var m = $("confirmModal");
           if (!m){ if (cb) cb(); return; }
           $("confirmTitle").textContent = title;
           $("confirmText").textContent = text;
           $("confirmOk").textContent = okLabel || "Confirmar";
+          /* (V136) Item 3: pergunta com duas respostas — o Cancelar pode
+             ter outro rotulo e outra acao (so a pergunta do backup usa:
+             "Nao, so finalizar" finaliza sem baixar o backup). Tocar fora
+             do dialogo ou apertar Esc continua so fechando, sem acao. */
+          var cancelBtn = $("confirmCancel");
+          if (cancelBtn) cancelBtn.textContent = (cancelOpt && cancelOpt.label) || "Cancelar";
           confirmState.cb = cb || null;
+          confirmState.cancelCb = (cancelOpt && cancelOpt.cb) || null;
           m.hidden = false;
-          var cancelBtn = $("confirmCancel"); if (cancelBtn) cancelBtn.focus();
+          if (cancelBtn) cancelBtn.focus();
         }
         /* (V129-3) Remover um item de lista com Desfazer (Fase 3): o mesmo
            padrao nas Tabelas (equipe, autorizador, servico) e no Historico
@@ -3042,13 +3053,18 @@
         function closeConfirm(){
           var m = $("confirmModal"); if (m) m.hidden = true;
           confirmState.cb = null;
+          confirmState.cancelCb = null;
         }
         var confirmOkBtn = $("confirmOk");
         if (confirmOkBtn) confirmOkBtn.addEventListener("click", function(){
           var cb = confirmState.cb; closeConfirm(); if (cb) cb();
         });
         var confirmCancelBtn = $("confirmCancel");
-        if (confirmCancelBtn) confirmCancelBtn.addEventListener("click", closeConfirm);
+        /* (V136) Item 3: so o botao Cancelar roda a acao de cancelar
+           (quando a pergunta tem uma); tocar fora ou Esc so fecha. */
+        if (confirmCancelBtn) confirmCancelBtn.addEventListener("click", function(){
+          var ccb = confirmState.cancelCb; closeConfirm(); if (ccb) ccb();
+        });
         var confirmModalEl = $("confirmModal");
         if (confirmModalEl) confirmModalEl.addEventListener("click", function(e){
           if (e.target === confirmModalEl) closeConfirm();
@@ -4166,10 +4182,25 @@
               s.qty = Math.max(0, s.qty - 1);
               afterQtyChange(s, o.keepGroups); /* (V131) Item 6: o - da secao "Lancados hoje" do avancado nao abre/fecha grupos */
               if (prev > 0 && s.qty === 0) basicShowUndo(s, basicUndoRunBase);
-            } else { s.qty = Math.max(0, s.qty - 1); afterQtyChange(s, o.keepGroups); /* (V131) Item 6 */ }
+            } else {
+              /* (V136) Item 4: no avancado, zerar um servico lancado com
+                 o - tambem mostra o Desfazer — a barrinha geral de 8 s
+                 (showUndo), que vale nos dois modos. Toques de - seguidos
+                 no mesmo servico formam uma so remocao (base = quantidade
+                 do primeiro toque); tocar em Desfazer devolve a
+                 quantidade de antes de zerar. */
+              var prevA = s.qty;
+              if (advUndoRunSvc !== s){ advUndoRunSvc = s; advUndoRunBase = prevA; }
+              s.qty = Math.max(0, s.qty - 1);
+              afterQtyChange(s, o.keepGroups); /* (V131) Item 6 */
+              if (prevA > 0 && s.qty === 0) advShowUndoForZero(s, advUndoRunBase);
+            }
           });
           plus.addEventListener("click", function(){
-            if (o.undoRun) basicUndoRunSvc = null;
+            /* (V136) Item 4: o + encerra a sequencia de - do avancado,
+               como no basico — um novo - depois do + comeca outra
+               remocao, com a quantidade atual como base. */
+            if (o.undoRun) basicUndoRunSvc = null; else advUndoRunSvc = null;
             s.qty = s.qty + 1; afterQtyChange(s, o.keepGroups); /* (V131) Item 6: o + da secao "Lancados hoje" do avancado nao abre/fecha grupos */
           });
           /* (V135) Item 1: a Calculadora do avancado usa o mesmo teclado
@@ -6143,9 +6174,59 @@
             var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger-solid"; rmDay.textContent="🗑 Remover dia";
             rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
             rmDay.addEventListener("click", function(){
+              /* (V136) Item 2: o dia removido era o dia da tela? Guarda o
+                 que a tela tinha, para o Desfazer trazer de volta. */
+              var removedScreen = null;
+              var removedClearedExtras = "";
+              var removedHandled = false;
               removeListItem({ list: history, index: realIdx, key: function(x){ return (x.date || "") + "|" + teamKey(x.team); },
                 title: "Remover dia do histórico?", text: (dt || "Este dia") + " · " + (d.team || "") + " · " + fmt(d.totalUps) + " UPS. Dá para desfazer no aviso que aparece depois.", okLabel: "Remover dia",
-                afterChange: function(){ syncSeed(); renderHistory(); },
+                afterChange: function(){
+                  syncSeed(); renderHistory();
+                  /* (V136) Item 2: a remocao so tira o registro do
+                     historico — mas a tela continua com os lancamentos
+                     daquele dia, e o autosave recriaria o dia na
+                     primeira mudanca (ex.: ao escolher a equipe no
+                     basico, que agenda o autosave). Por isso, se o dia
+                     removido era o dia da tela, a tela e zerada junto
+                     (quantidades e manobra, como no "Zerar tudo";
+                     horarios e turnos ficam). O guarda do autosave
+                     (total 0 nao grava) faz o resto: nada recria o dia.
+                     O Desfazer traz a tela de volta junto com o dia. */
+                  if (!removedHandled){
+                    removedHandled = true;
+                    if (dateInput.value === (d.date || "") && teamKey(teamSel.value) === teamKey(d.team) && calc().totalQty > 0){
+                      removedScreen = { qtys: services.map(function(s){ return s.qty; }), maneuvers: maneuvers.slice(),
+                        extraShifts: JSON.parse(JSON.stringify(validExtraShifts(extraShifts))),
+                        wasEditing: !!editingDay, wasBasicEdit: !!(typeof basicEdit !== "undefined" && basicEdit) };
+                      removedClearedExtras = JSON.stringify(validExtraShifts(extraShifts));
+                      invalidateShiftSnaps();
+                      services.forEach(function(s){ s.qty = 0; });
+                      maneuvers = [0,0,0,0,0];
+                      refreshManobraUi(); renderAll();
+                      if (editingDay) hideEditBanner();
+                      if (typeof basicEdit !== "undefined" && basicEdit){ basicEdit = null; if (typeof basicSyncEditBanner === "function") basicSyncEditBanner(); }
+                    }
+                  } else if (removedScreen){
+                    /* (V136) Item 2: Desfazer — o dia voltou ao historico;
+                       traz a tela de volta, salvo se ja lancaram coisa
+                       nova depois de remover (o mesmo guarda do Desfazer
+                       do "Zerar tudo": nao destroi os lancamentos novos). */
+                    var changed = services.some(function(s){ return s.qty > 0; }) || maneuvers.some(function(m){ return m > 0; }) ||
+                      JSON.stringify(validExtraShifts(extraShifts)) !== removedClearedExtras;
+                    if (changed){ toast("Você já lançou coisa nova depois de remover — o Desfazer trouxe o dia de volta ao histórico, mas não apagou os lançamentos novos."); }
+                    else {
+                      services.forEach(function(s, i){ s.qty = removedScreen.qtys[i] || 0; });
+                      maneuvers = removedScreen.maneuvers.slice();
+                      extraShifts = JSON.parse(JSON.stringify(removedScreen.extraShifts));
+                      refreshManobraUi(); renderExtraShifts(); renderAll();
+                      if (removedScreen.wasEditing){ editingDay = { date: d.date, team: teamKey(d.team) }; showEditBanner(); }
+                      if (removedScreen.wasBasicEdit){ basicEdit = { date: d.date, team: teamKey(d.team) }; if (typeof basicSyncEditBanner === "function") basicSyncEditBanner(); }
+                      scheduleSyncSeed(); scheduleAutoSaveDay();
+                    }
+                    removedScreen = null;
+                  }
+                },
                 removedMsg: "Dia removido do histórico.", alreadyMsg: "Esse dia já está no histórico.",
                 backMsg: "Dia de volta no histórico." });
             });
@@ -7022,6 +7103,27 @@
           var dImg = dayData();
           if (!saveDayForReport(dImg, "a imagem")) return;
           drawDayImage(receiptData());
+        }
+        /* (V136) Item 1: a imagem de um dia JA salvo (ex.: "Meus dias"
+           do basico) — monta o comprovante a partir do registro guardado
+           (receiptFromSavedDay, o mesmo da previa do PDF), sem mexer no
+           dia que esta na tela, e abre a mesma previa da imagem do dia
+           atual; depois dispara o WhatsApp dela sozinha, igual ao botao
+           da tela "Turno finalizado" do basico (o intervalo espera a
+           previa aparecer, porque o canvas gera a imagem de forma
+           assincrona). */
+        function shareSavedDayImage(d){
+          if (!d) return;
+          drawDayImage(receiptFromSavedDay(d));
+          var tries = 0;
+          var timer = setInterval(function(){
+            tries++;
+            var m = $("filePreviewModal");
+            if (m && !m.hidden){
+              clearInterval(timer);
+              var w = $("fpWhats"); if (w) w.click();
+            } else if (tries >= 50){ clearInterval(timer); }
+          }, 100);
         }
         function drawDayImage(r){
           var W = 480, PAD = 22, CW = W - 2 * PAD, SCALE = 2;
@@ -10350,7 +10452,7 @@
         var basicEdit = null; /* {date, team} enquanto edita um dia salvo */
         var basicCalMonth = todayStr().slice(0, 7);
         var basicCalPickDate = null; /* data com 2+ equipes, escolhendo qual editar */
-        var basicCalPickMode = "edit"; /* "edit" | "report": o que a escolha de equipe faz */
+        var basicCalPickMode = "edit"; /* "edit" | "report" | "image": o que a escolha de equipe faz (V136) Item 1: "image" envia a imagem do dia por WhatsApp */
         var basicCalChoiceDate = null; /* data esperando a escolha no diálogo */
         function basicDaysOn(dateStr){
           return history.filter(function(d){ return (d.date || "") === dateStr; });
@@ -10364,16 +10466,22 @@
           pick.innerHTML = "";
           var dtTxt = brDate(basicCalPickDate);
           var t = document.createElement("p"); t.className = "bcal-pick-title";
-          t.textContent = dtTxt + (basicCalPickMode === "report" ? " — escolha a equipe para ver o relatório:" : " — escolha a equipe:");
+          /* (V136) Item 1: com 2+ equipes o "Enviar imagem por WhatsApp"
+             tambem pede a equipe primeiro, como o "Ver relatório". */
+          t.textContent = dtTxt + (basicCalPickMode === "report" ? " — escolha a equipe para ver o relatório:" : basicCalPickMode === "image" ? " — escolha a equipe para enviar a imagem:" : " — escolha a equipe:");
           pick.appendChild(t);
           recs.forEach(function(d){
             var b = document.createElement("button"); b.type = "button"; b.className = "basic-btn";
             b.textContent = (d.team || "") + " · " + fmt(d.totalUps || 0) + " UPS";
-            b.setAttribute("aria-label", (basicCalPickMode === "report" ? "Ver o relatório do dia " : "Editar o dia ") + dtTxt + " da equipe " + (d.team || ""));
+            b.setAttribute("aria-label", (basicCalPickMode === "report" ? "Ver o relatório do dia " : basicCalPickMode === "image" ? "Enviar a imagem do dia " : "Editar o dia ") + dtTxt + " da equipe " + (d.team || ""));
             (function(rec){ b.addEventListener("click", function(){
               if (basicCalPickMode === "report"){
                 basicCalPickDate = null; basicCalPickMode = "edit"; basicRenderCal();
                 openSavedDayPreview(rec); return;
+              }
+              if (basicCalPickMode === "image"){
+                basicCalPickDate = null; basicCalPickMode = "edit"; basicRenderCal();
+                shareSavedDayImage(rec); return;
               }
               basicStartEdit(rec.date, teamKey(rec.team));
             }); })(d);
@@ -10391,12 +10499,14 @@
           basicCalChoiceOpen(dateStr);
         }
         /* (Frente D, item 9) Diálogo do calendário: tocar num dia com
-           lançamento mostra duas caixas — "Editar dia" (o fluxo atual de
-           edição) e "Ver relatório" (a mesma prévia do relatório do dia
+           lançamento mostra três caixas — "Editar dia" (o fluxo atual de
+           edição), "Ver relatório" (a mesma prévia do relatório do dia
            do Histórico, via openSavedDayPreview, sem mexer no dia da
-           tela). Com 2+ equipes, cada caixa pede a equipe primeiro,
-           reaproveitando a lista #bcalPick (basicCalPickMode diz o que
-           a escolha faz). O diálogo fecha ao escolher ou ao tocar fora. */
+           tela) e "Enviar imagem por WhatsApp" (a imagem PNG do dia,
+           via shareSavedDayImage — (V136) Item 1). Com 2+ equipes, cada
+           caixa pede a equipe primeiro, reaproveitando a lista #bcalPick
+           (basicCalPickMode diz o que a escolha faz). O diálogo fecha ao
+           escolher ou ao tocar fora. */
         function basicCalChoiceOpen(dateStr){
           var recs = basicDaysOn(dateStr);
           if (!recs.length) return;
@@ -10421,13 +10531,16 @@
           if (!dateStr) return;
           var recs = basicDaysOn(dateStr);
           if (!recs.length) return;
-          if (recs.length === 1){ if (mode === "edit") basicStartEdit(dateStr, teamKey(recs[0].team)); else openSavedDayPreview(recs[0]); return; }
+          /* (V136) Item 1: "image" envia a imagem do dia por WhatsApp
+             (shareSavedDayImage), sem passar pelo PDF. */
+          if (recs.length === 1){ if (mode === "edit") basicStartEdit(dateStr, teamKey(recs[0].team)); else if (mode === "image") shareSavedDayImage(recs[0]); else openSavedDayPreview(recs[0]); return; }
           basicCalPickMode = mode;
           basicCalPickDate = dateStr;
           basicRenderCal();
         }
         function basicCalChoiceEdit(){ basicCalChoiceGo("edit"); }
         function basicCalChoiceReport(){ basicCalChoiceGo("report"); }
+        function basicCalChoiceImage(){ basicCalChoiceGo("image"); }
         function basicStartEdit(dateStr, teamK){
           var d = null;
           basicDaysOn(dateStr).forEach(function(rec){ if (teamKey(rec.team) === teamK) d = rec; });
@@ -10485,6 +10598,8 @@
         if (bcalChoiceEditBtn) bcalChoiceEditBtn.addEventListener("click", basicCalChoiceEdit);
         var bcalChoiceReportBtn = $("basicCalChoiceReport");
         if (bcalChoiceReportBtn) bcalChoiceReportBtn.addEventListener("click", basicCalChoiceReport);
+        var bcalChoiceImageBtn = $("basicCalChoiceImage");
+        if (bcalChoiceImageBtn) bcalChoiceImageBtn.addEventListener("click", basicCalChoiceImage);
         var bcalChoiceCancelBtn = $("basicCalChoiceCancel");
         if (bcalChoiceCancelBtn) bcalChoiceCancelBtn.addEventListener("click", basicCalChoiceClose);
         var basicEditBackBtn = $("basicEditBackToday");
@@ -11260,9 +11375,12 @@
           if (!s) return;
           s.qty = v;
           afterQtyChange(s);
-          /* (V131) Item 5: o Desfazer do basico so no basico — no avancado,
-             zerar pelo teclado e como zerar pelo stepper: sem barrinha. */
+          /* (V131) Item 5: o Desfazer do basico so no basico.
+             (V136) Item 4: no avancado, zerar pelo teclado mostra o
+             Desfazer geral de 8 s (a mesma barrinha de apagar dia /
+             servico / equipe), que devolve a quantidade de antes. */
           if (mode === "basic" && prev > 0 && v === 0) basicShowUndo(s, prev);
+          else if (mode === "adv" && prev > 0 && v === 0) advShowUndoForZero(s, prev);
         }
         function basicKeypadDigit(d){
           if (!basicKeypadOpen || !basicKeypadSvc) return;
@@ -11308,6 +11426,21 @@
         var basicUndoQty = 0;
         var basicUndoRunSvc = null;
         var basicUndoRunBase = 0;
+        var advUndoRunSvc = null;
+        var advUndoRunBase = 0;
+        /* (V136) Item 4: no avancado, zerar um servico lancado (pelo - ou
+           pelo teclado grande) mostra o Desfazer geral de 8 s — a mesma
+           barrinha de apagar dia, servico, equipe ou autorizador. Tocar
+           em Desfazer devolve a quantidade de antes de zerar. A barrinha
+           do basico (#basicUndoBar) nao serve aqui: ela vive dentro da
+           #basicView, que some no avancado. */
+        function advShowUndoForZero(s, prevQty){
+          if (!s || !(prevQty > 0)) return;
+          var svc = s, base = prevQty;
+          showUndo("Serviço removido: " + svc.name + ".", function(){
+            svc.qty = base; afterQtyChange(svc);
+          });
+        }
         function basicShowUndo(s, prevQty){
           basicUndoSvc = s; basicUndoQty = prevQty;
           var bar = $("basicUndoBar"), txt = $("basicUndoText");
@@ -11594,23 +11727,36 @@
           var dateStr = dateInput.value || todayStr();
           var team = teamSel.value || "";
           var total = fmt(calc().totalUps) + " UPS";
-          var b = $("saveDayBackup");
+          /* (V136) Item 3: o backup ao finalizar virou opcional — o
+             programa pergunta antes ("Quer fazer backup?"). Nos dois
+             casos o dia e salvo e fechado; so o download do backup
+             vira opcional. O "Salvar dia e backup" do avancado nao
+             muda: la o backup e a propria acao. */
+          askConfirm("Quer fazer backup?", "O turno vai ser salvo e fechado. Quer baixar o backup do dia junto?",
+            "Sim, fazer backup", function(){ basicFinishSave(dateStr, team, total, true); },
+            { label: "Não, só finalizar", cb: function(){ basicFinishSave(dateStr, team, total, false); } });
+        }
+        function basicFinishSave(dateStr, team, total, withBackup){
+          var b = $(withBackup ? "saveDayBackup" : "saveDay");
           if (!b){ toast("Não foi possível finalizar agora."); return; }
-          /* "Salvar dia e backup" do avançado: salva o dia, fecha o dia
-             (só o de hoje) e baixa o backup — o arquivo já inclui o dia
-             que acabou de ser salvo. */
+          /* Com backup: "Salvar dia e backup" do avancado — salva o dia,
+             fecha o dia (so o de hoje) e baixa o backup. Sem backup: o
+             "Salvar dia" do avancado — salva e fecha do mesmo jeito, sem
+             baixar nada. */
           b.click();
           if (!basicFinishSavedOk(dateStr, team)) return;
           basicResumed = false;
           var now = new Date();
-          basicDoneInfo = { team: team, total: total,
+          basicDoneInfo = { team: team, total: total, backup: withBackup,
             time: String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") };
           basicShowDone();
         }
         function basicShowDone(){ basicViewName = "done"; basicRender(); window.scrollTo(0, 0); }
         function renderBasicDone(){
-          var info = basicDoneInfo || { team: teamSel.value || "—", total: fmt(calc().totalUps) + " UPS", time: "" };
-          var t = $("basicDoneTime"); if (t) t.textContent = info.time ? ("Backup feito às " + info.time) : "Backup feito";
+          var info = basicDoneInfo || { team: teamSel.value || "—", total: fmt(calc().totalUps) + " UPS", time: "", backup: true };
+          /* (V136) Item 3: sem backup, a linha mostra "Não feito" — o
+             turno foi finalizado do mesmo jeito, so nao baixou o backup. */
+          var t = $("basicDoneTime"); if (t) t.textContent = info.backup === false ? "Não feito" : (info.time ? ("Backup feito às " + info.time) : "Backup feito");
           var tm = $("basicDoneTeam"); if (tm) tm.textContent = info.team || "—";
           var tt = $("basicDoneTotal"); if (tt) tt.textContent = info.total || "0,00 UPS";
         }
