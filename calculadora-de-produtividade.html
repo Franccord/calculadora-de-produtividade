@@ -454,13 +454,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v27.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v27.csv</code> — ou copiar o resumo. Versão atual: <strong>V27</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v28.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v28.csv</code> — ou copiar o resumo. Versão atual: <strong>V28</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V27)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V28)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V27)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V28)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -552,13 +552,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v27.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v27.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v27.csv</code>), sempre com a versão V27 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v28.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v28.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v28.csv</code>), sempre com a versão V28 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V27)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V27)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V28)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V28)</button>
           </div>
         </div>
       </section>
@@ -567,10 +567,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v27.html</code> — o nome do arquivo já traz a versão <strong>V27</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v27.csv</code> e <code class="file">historico-produtividade-v27.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v27.html (V27)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v28.html</code> — o nome do arquivo já traz a versão <strong>V28</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v28.csv</code> e <code class="file">historico-produtividade-v28.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v28.html (V28)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V27</b></div>
+            <div class="chip"><span>Versão</span><b>V28</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -592,7 +592,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v27.html (V27)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v28.html (V28)</button>
           </div>
         </div>
 
@@ -610,7 +610,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V27 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v27.html).</footer>
+      <footer>Calculadora de Produtividade · Versão V28 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v28.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -764,8 +764,8 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V27";
-        var APP_VERSION_FILE = "v27";
+        var APP_VERSION = "V28";
+        var APP_VERSION_FILE = "v28";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1571,7 +1571,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V27)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V28)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -1634,6 +1634,8 @@
             "", csvRow(["Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)"])];
           d.items.forEach(function(it){ lines.push(csvRow([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1)])); });
           if (d.manMin>0) lines.push(csvRow(["PLANOS DE MANOBRA", (d.manCount || 1), fmt((d.manMin/10)/Math.max(1,(d.manCount||1)),4), fmt(d.manMin/10), fmt(d.manMin,1)]));
+          lines.push("");
+          lines.push(csvRow(["Programa gerado por IA com supervisão de Francélio Furtado."]));
           return "\ufeff" + lines.join("\r\n");
         }
         function downloadTextFile(text, filename){
@@ -1676,6 +1678,8 @@
               lines.push(csvRow(head.concat(["", "", "", fmt(d.totalUps), fmt(d.totalMin,1), fmt(d.totalUps)])));
             }
           });
+          lines.push("");
+          lines.push(csvRow(["Programa gerado por IA com supervisão de Francélio Furtado."]));
           downloadTextFile("\ufeff" + lines.join("\r\n"), historyCsvName());
           toast("CSV de todo o histórico gerado: " + historyCsvName() + " · " + history.length + (history.length===1 ? " dia" : " dias") + ".");
         });
@@ -1701,6 +1705,8 @@
             lines.push("");
             lines.push("Nenhum serviço lançado neste dia.");
           }
+          lines.push("");
+          lines.push("Programa gerado por IA com supervisão de Francélio Furtado.");
           var txt = lines.join("\n");
           function done(){ toast("Resumo copiado."); }
           if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
