@@ -685,13 +685,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v44.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v44.csv</code> — ou copiar o resumo. Versão atual: <strong>V44</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v45.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v45.csv</code> — ou copiar o resumo. Versão atual: <strong>V45</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V44)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V45)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V44)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V45)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -730,7 +730,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">📄 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v44.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v45.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
         </div>
 
         <div class="card">
@@ -800,13 +800,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v44.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v44.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v44.csv</code>), sempre com a versão V44 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v45.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v45.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v45.csv</code>), sempre com a versão V45 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V44)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V44)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V45)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V45)</button>
           </div>
         </div>
 
@@ -826,18 +826,18 @@
           <p class="sub">Totais do mês escolhido somados por equipe, com o ranking de quem mais produziu: UPS, dias trabalhados, serviços e média por dia. Baixe em CSV para abrir na planilha ou em PDF para guardar e compartilhar.</p>
           <div class="search-row">
             <input type="month" id="monthPick" aria-label="Mês do relatório mensal por equipe" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V44)</button>
-            <button class="btn primary" id="monthPdf" type="button">📄 Gerar PDF do mês (V44)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V45)</button>
+            <button class="btn primary" id="monthPdf" type="button">📄 Gerar PDF do mês (V45)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
 
         <div class="card">
           <h2>Backup e restauração do banco</h2>
-          <p class="sub">Exporte todos os dados num arquivo só — equipes e líderes, Tabela UPS, autorizadores, metas de UPS e todo o histórico de dias salvos — e importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo.</p>
+          <p class="sub">Exporte todos os dados num arquivo só — equipes e líderes, Tabela UPS, autorizadores, metas de UPS e todo o histórico de dias salvos — e importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">⬇ Exportar backup completo (V44)</button>
+            <button class="btn primary" id="exportBackup" type="button">⬇ Exportar backup completo (V45)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -848,10 +848,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v44.html</code> — o nome do arquivo já traz a versão <strong>V44</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v44.csv</code> e <code class="file">historico-produtividade-v44.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v44.html (V44)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v45.html</code> — o nome do arquivo já traz a versão <strong>V45</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v45.csv</code> e <code class="file">historico-produtividade-v45.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v45.html (V45)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V44</b></div>
+            <div class="chip"><span>Versão</span><b>V45</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -873,7 +873,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v44.html (V44)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v45.html (V45)</button>
           </div>
         </div>
 
@@ -891,7 +891,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V44 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v44.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V45 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v45.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -908,7 +908,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V44)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V45)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1094,8 +1094,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V44";
-        var APP_VERSION_FILE = "v44";
+        var APP_VERSION = "V45";
+        var APP_VERSION_FILE = "v45";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2013,7 +2013,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V44)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V45)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
@@ -2922,7 +2922,7 @@
           toast("PDF do relatório mensal gerado: " + monthlyPdfName(key) + ".");
         });
 
-        /* ---------- Backup e restauração do banco (V44) ---------- */
+        /* ---------- Backup e restauração do banco (V44, corrigido na V45) ---------- */
         function downloadBlobFile(content, filename, type){
           var blob = content instanceof Blob ? content : new Blob([content], { type: type || "application/octet-stream" });
           var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -2930,6 +2930,37 @@
           setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
         }
         function backupFileName(){ return "backup-calculadora-" + todayStr() + "-" + APP_VERSION_FILE + ".json"; }
+        function weekdayOf(dateStr){
+          if (!dateStr) return "";
+          var d = new Date(dateStr + "T12:00:00");
+          if (isNaN(d.getTime())) return "";
+          var w = d.toLocaleDateString("pt-BR", { weekday:"long" });
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        }
+        /* Converte um dia salvo desta versão para o formato de dia da
+           versão principal do Muse (campos "days"), para o mesmo arquivo
+           de backup servir nas duas versões. */
+        function dayToMainFormat(d){
+          var manMin = Number(d.manMin) || 0;
+          return { date: d.date,
+                   teamPrefix: d.team || "",
+                   leader: (d.leader && d.leader !== "—") ? d.leader : null,
+                   authorizer: (d.auth && d.auth !== "—") ? d.auth : null,
+                   entryTime: d.inTime || null, exitTime: d.outTime || null,
+                   breakStart: d.breakIn || null, breakEnd: d.breakOut || null,
+                   lastShiftEnd: d.lastEnd || null,
+                   tacMinutes: Math.round(Number(d.tacMin) || 0),
+                   restMinutes: Math.round(Number(d.breakMin) || 0),
+                   totalUps: Number(d.totalUps) || 0,
+                   totalMinutes: Math.round(Number(d.totalMin) || 0),
+                   totalServices: Math.round(Number(d.totalQty) || 0),
+                   lines: (Array.isArray(d.items) ? d.items : []).map(function(it){
+                     var unit = isFinite(it.upsUnit) ? Number(it.upsUnit) : (it.qty ? (Number(it.ups) || 0) / it.qty : 0);
+                     return { name: it.name, qty: Math.round(Number(it.qty) || 0), upsUnit: unit,
+                              ups: Number(it.ups) || 0, minutes: Math.round((Number(it.qty) || 0) * unit * 10) };
+                   }),
+                   maneuvers: manMin > 0 ? [manMin] : [] };
+        }
         function buildBackupText(){
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history,
@@ -2938,7 +2969,18 @@
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        theme: document.documentElement.getAttribute("data-theme") === "original" ? "original" : "azul",
                        goalSettings: goalSettings };
-          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(), data: data }, null, 2);
+          /* Espelho no formato da versão principal do Muse (campos no
+             nível de cima do arquivo): o mesmo backup exportado aqui
+             também é aceito na restauração de lá, e o de lá é aceito aqui. */
+          var mirror = { services: services.map(function(s, i){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, origin:"planilha", sortOrder:i }; }),
+                         teams: teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; }),
+                         authorizers: authorizers.slice(),
+                         days: history.map(dayToMainFormat),
+                         defaultGoal: goalSettings.general,
+                         teamGoals: goalSettings.byTeam };
+          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(), data: data,
+                                  services: mirror.services, teams: mirror.teams, authorizers: mirror.authorizers,
+                                  days: mirror.days, defaultGoal: mirror.defaultGoal, teamGoals: mirror.teamGoals }, null, 2);
         }
         var exportBackupBtn = $("exportBackup");
         if (exportBackupBtn) exportBackupBtn.addEventListener("click", function(){
@@ -2948,6 +2990,50 @@
           if (st) st.textContent = "Backup exportado: " + backupFileName() + " — equipes, Tabela UPS, autorizadores, metas e " + history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + " no histórico. Guarde o arquivo fora do navegador.";
           toast("Backup completo exportado: " + backupFileName() + ".");
         });
+        /* Normaliza um dia do histórico desta versão: garante todos os
+           campos que as telas usam (itens, totais, dia da semana), para um
+           backup antigo ou vindo de fora nunca quebrar a restauração. */
+        function normalizeDay(d){
+          if (!d || typeof d !== "object") return null;
+          var num = function(v){ var n = Number(v); return isFinite(n) ? n : 0; };
+          var items = (Array.isArray(d.items) ? d.items : []).filter(function(it){ return it && it.name; }).map(function(it){
+            return { name: String(it.name), qty: num(it.qty),
+                     upsUnit: isFinite(it.upsUnit) ? Number(it.upsUnit) : (num(it.qty) ? num(it.ups) / num(it.qty) : 0),
+                     ups: num(it.ups) };
+          });
+          return { date: String(d.date || ""), weekday: d.weekday || weekdayOf(d.date),
+                   team: String(d.team || ""), leader: d.leader || "—", auth: d.auth || "—",
+                   inTime: d.inTime || "", outTime: d.outTime || "",
+                   breakIn: d.breakIn || "", breakOut: d.breakOut || "", lastEnd: d.lastEnd || "",
+                   tacMin: num(d.tacMin), breakMin: num(d.breakMin),
+                   goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
+                   totalUps: num(d.totalUps), totalMin: num(d.totalMin),
+                   manMin: num(d.manMin), manCount: num(d.manCount), manUps: num(d.manUps),
+                   totalQty: num(d.totalQty), items: items };
+        }
+        /* Converte um dia do formato da versão principal do Muse
+           (campos "days": teamPrefix, authorizer, lines, maneuvers) para
+           o formato de histórico desta versão. */
+        function convertMainDay(d, defaultGoal){
+          if (!d || typeof d !== "object") return null;
+          var num = function(v){ var n = Number(v); return isFinite(n) ? n : 0; };
+          var manArr = Array.isArray(d.maneuvers) ? d.maneuvers.map(num) : [];
+          var manMin = manArr.reduce(function(a, v){ return a + v; }, 0);
+          var items = (Array.isArray(d.lines) ? d.lines : []).filter(function(it){ return it && it.name; }).map(function(it){
+            return { name: String(it.name), qty: num(it.qty),
+                     upsUnit: isFinite(it.upsUnit) ? Number(it.upsUnit) : (num(it.qty) ? num(it.ups) / num(it.qty) : 0),
+                     ups: num(it.ups) };
+          });
+          return { date: String(d.date || ""), weekday: weekdayOf(d.date),
+                   team: String(d.teamPrefix || ""), leader: d.leader || "—", auth: d.authorizer || "—",
+                   inTime: d.entryTime || "", outTime: d.exitTime || "",
+                   breakIn: d.breakStart || "", breakOut: d.breakEnd || "", lastEnd: d.lastShiftEnd || "",
+                   tacMin: num(d.tacMinutes), breakMin: num(d.restMinutes),
+                   goal: (isFinite(defaultGoal) && defaultGoal > 0) ? Number(defaultGoal) : META_UPS,
+                   totalUps: num(d.totalUps), totalMin: num(d.totalMinutes),
+                   manMin: manMin, manCount: manArr.filter(function(v){ return v > 0; }).length, manUps: manMin / 10,
+                   totalQty: num(d.totalServices), items: items };
+        }
         var importBackupBtn = $("importBackupBtn"), backupFileInput = $("backupFile");
         if (importBackupBtn && backupFileInput) importBackupBtn.addEventListener("click", function(){ backupFileInput.click(); });
         if (backupFileInput) backupFileInput.addEventListener("change", function(){
@@ -2958,49 +3044,96 @@
           reader.onload = function(){
             var parsed = null;
             try { parsed = JSON.parse(String(reader.result || "")); } catch(e){ parsed = null; }
-            var data = parsed && parsed.data ? parsed.data : parsed;
-            if (!data || !Array.isArray(data.teams) || !Array.isArray(data.authorizers) || !Array.isArray(data.history)){
+            if (!parsed || typeof parsed !== "object"){
+              toast("Arquivo de backup inválido: não consegui ler o conteúdo dele.");
+              return;
+            }
+            /* Aceita os dois formatos de backup da calculadora: o desta
+               versão (dados em "data", histórico em "history", metas em
+               "goalSettings") e o da versão principal do Muse (campos
+               no nível de cima, histórico em "days", metas em
+               "defaultGoal"/"teamGoals"). Antes esta importação só
+               aceitava o formato próprio: o backup gerado na outra
+               versão era recusado e nenhuma informação voltava. */
+            var src = (parsed.data && typeof parsed.data === "object") ? parsed.data : parsed;
+            var rawTeams = Array.isArray(src.teams) ? src.teams : null;
+            var rawAuth = Array.isArray(src.authorizers) ? src.authorizers : null;
+            var rawHistory = Array.isArray(src.history) ? src.history : null;
+            var rawDays = (!rawHistory && Array.isArray(src.days)) ? src.days : null;
+            if (!rawTeams || !rawAuth || (!rawHistory && !rawDays)){
               toast("Arquivo de backup inválido: não encontrei equipes, autorizadores e histórico nele.");
               return;
             }
-            if (Array.isArray(data.services)){
-              var upsMap = {};
-              data.services.forEach(function(s){ if (s && s.name && isFinite(s.ups)) upsMap[s.name] = Number(s.ups); });
-              services.forEach(function(s){ if (s.name in upsMap && upsMap[s.name] >= 0) s.ups = upsMap[s.name]; s.qty = 0; });
+            try {
+              /* Primeiro monta e valida tudo; só depois troca o banco,
+                 para um arquivo estranho não apagar nem misturar os dados. */
+              var newTeams = rawTeams.map(function(t){ return { prefix: String((t && t.prefix) || ""), leader: (t && t.leader) || null }; }).filter(function(t){ return t.prefix; });
+              var newAuth = rawAuth.map(function(a){ return String(a || ""); }).filter(Boolean);
+              var newGoals = { general: META_UPS, byTeam: {} };
+              if (src.goalSettings && typeof src.goalSettings === "object"){
+                if (isFinite(src.goalSettings.general) && src.goalSettings.general > 0) newGoals.general = Number(src.goalSettings.general);
+                if (src.goalSettings.byTeam) Object.keys(src.goalSettings.byTeam).forEach(function(k){
+                  var v = Number(src.goalSettings.byTeam[k]);
+                  if (isFinite(v) && v > 0) newGoals.byTeam[k] = v;
+                });
+              } else {
+                if (isFinite(src.defaultGoal) && src.defaultGoal > 0) newGoals.general = Number(src.defaultGoal);
+                if (src.teamGoals && typeof src.teamGoals === "object") Object.keys(src.teamGoals).forEach(function(k){
+                  var v = Number(src.teamGoals[k]);
+                  if (isFinite(v) && v > 0) newGoals.byTeam[k] = v;
+                });
+              }
+              var newHistory;
+              if (rawHistory){
+                newHistory = rawHistory.map(normalizeDay).filter(function(d){ return d && d.date; });
+              } else {
+                /* Na versão principal os dias vêm do mais novo para o
+                   mais antigo; aqui o histórico fica do mais antigo
+                   para o mais novo. */
+                newHistory = rawDays.map(function(d){ return convertMainDay(d, newGoals.general); }).filter(function(d){ return d && d.date; }).reverse();
+              }
+              var upsMap = null;
+              if (Array.isArray(src.services)){
+                upsMap = {};
+                src.services.forEach(function(s){ if (s && s.name && isFinite(s.ups)) upsMap[s.name] = Number(s.ups); });
+              }
+              /* Tudo conferido: aplica a restauração de uma vez. */
+              if (upsMap) services.forEach(function(s){ if (s.name in upsMap && upsMap[s.name] >= 0) s.ups = upsMap[s.name]; s.qty = 0; });
+              teams = newTeams;
+              authorizers = newAuth;
+              history = newHistory;
+              goalSettings.general = newGoals.general;
+              goalSettings.byTeam = newGoals.byTeam;
+              maneuvers = [0,0,0,0,0];
+              if (src.lastTimes){
+                if (src.lastTimes.inTime) $("fIn").value = src.lastTimes.inTime;
+                if (src.lastTimes.outTime) $("fOut").value = src.lastTimes.outTime;
+                if (src.lastTimes.breakIn) $("fBreakIn").value = src.lastTimes.breakIn;
+                if (src.lastTimes.breakOut) $("fBreakOut").value = src.lastTimes.breakOut;
+                $("fLastEnd").value = src.lastTimes.lastEnd || "";
+              }
+              if (src.fab && typeof src.fab.x === "number" && typeof src.fab.y === "number"){
+                fabState.x = src.fab.x; fabState.y = src.fab.y;
+                if (typeof fabPlace === "function") fabPlace(fabState.x, fabState.y, false);
+                if (src.fab.op === 1 || src.fab.op === 2){ fabState.op = src.fab.op; if (typeof fabApplyOpacity === "function") fabApplyOpacity(); }
+              }
+              /* Limpa as buscas das abas para as listas restauradas
+                 aparecerem inteiras, sem filtro escondendo itens. */
+              var tsEl = $("teamSearch"); if (tsEl) tsEl.value = "";
+              var asEl = $("authSearchTab"); if (asEl) asEl.value = "";
+              var usEl = $("upsSearch"); if (usEl) usEl.value = "";
+              refreshManobraUi();
+              renderTeamSelect(src.lastTeam || "");
+              renderAuthSelect(src.lastAuth || "");
+              if (src.theme) applyTheme(src.theme, false);
+              syncSeed();
+              renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+              var st = $("backupStatus");
+              if (st) st.textContent = "Backup restaurado de " + file.name + ": " + teams.length + " equipes, " + authorizers.length + " autorizadores e " + history.length + (history.length === 1 ? " dia" : " dias") + " no histórico.";
+              toast("Backup restaurado: equipes, UPS, autorizadores, metas e histórico voltaram do arquivo.");
+            } catch(e){
+              toast("Não foi possível restaurar este backup: o arquivo está diferente do esperado. Nada foi alterado.");
             }
-            teams = data.teams.map(function(t){ return { prefix: String(t.prefix || ""), leader: t.leader || null }; }).filter(function(t){ return t.prefix; });
-            authorizers = data.authorizers.map(function(a){ return String(a || ""); }).filter(Boolean);
-            history = data.history;
-            maneuvers = [0,0,0,0,0];
-            if (data.goalSettings){
-              goalSettings.general = (isFinite(data.goalSettings.general) && data.goalSettings.general > 0) ? Number(data.goalSettings.general) : META_UPS;
-              goalSettings.byTeam = {};
-              if (data.goalSettings.byTeam) Object.keys(data.goalSettings.byTeam).forEach(function(k){
-                var v = Number(data.goalSettings.byTeam[k]);
-                if (isFinite(v) && v > 0) goalSettings.byTeam[k] = v;
-              });
-            }
-            if (data.lastTimes){
-              if (data.lastTimes.inTime) $("fIn").value = data.lastTimes.inTime;
-              if (data.lastTimes.outTime) $("fOut").value = data.lastTimes.outTime;
-              if (data.lastTimes.breakIn) $("fBreakIn").value = data.lastTimes.breakIn;
-              if (data.lastTimes.breakOut) $("fBreakOut").value = data.lastTimes.breakOut;
-              $("fLastEnd").value = data.lastTimes.lastEnd || "";
-            }
-            if (data.fab && typeof data.fab.x === "number" && typeof data.fab.y === "number"){
-              fabState.x = data.fab.x; fabState.y = data.fab.y;
-              if (typeof fabPlace === "function") fabPlace(fabState.x, fabState.y, false);
-              if (data.fab.op === 1 || data.fab.op === 2){ fabState.op = data.fab.op; if (typeof fabApplyOpacity === "function") fabApplyOpacity(); }
-            }
-            refreshManobraUi();
-            renderTeamSelect(data.lastTeam || "");
-            renderAuthSelect(data.lastAuth || "");
-            if (data.theme) applyTheme(data.theme, false);
-            syncSeed();
-            renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
-            var st = $("backupStatus");
-            if (st) st.textContent = "Backup restaurado de " + file.name + ": " + teams.length + " equipes, " + authorizers.length + " autorizadores e " + history.length + (history.length === 1 ? " dia" : " dias") + " no histórico.";
-            toast("Backup restaurado: equipes, UPS, autorizadores, metas e histórico voltaram do arquivo.");
           };
           reader.onerror = function(){ toast("Não foi possível ler o arquivo de backup."); };
           reader.readAsText(file);
