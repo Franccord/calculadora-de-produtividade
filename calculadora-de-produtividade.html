@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V7 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da versão V8 (o arquivo original da época não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -213,7 +213,7 @@
       <section class="view active" id="view-calc">
         <div class="card">
           <h2>Turno e TAC</h2>
-          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. Abre com o exemplo da planilha de junho: 16/06/2026, equipe PA-BRB-E200T e autorizador Felipe Novaes, com as quantidades zeradas.</p>
+          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. A calculadora abre em branco, como a folha de dezembro: data atual, equipe e autorizador sem seleção e fim do último turno vazio.</p>
           <div class="grid2">
             <label class="field"><span>Data do turno</span><input type="date" id="fDate" /></label>
             <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
@@ -338,7 +338,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações e o histórico ficam guardados no arquivo baixado em “Salvar tudo no arquivo”: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V7</b></div>
+            <div class="chip"><span>Versão</span><b>V8</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -366,7 +366,7 @@
 
         <div class="card">
           <h2>Padrão de fábrica</h2>
-          <p class="sub">A tabela original da planilha CALCULADORA — JUNHO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta Tabela UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico de dias salvos. Toque duas vezes para confirmar.</p>
+          <p class="sub">A tabela original da planilha CALCULADORA — DEZEMBRO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta Tabela UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico de dias salvos. Toque duas vezes para confirmar.</p>
           <div class="derived">
             <div class="chip"><span>Serviços</span><b>50 · UPS originais</b></div>
             <div class="chip"><span>Equipes</span><b>65 prefixos</b></div>
@@ -378,12 +378,12 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V7 · Reconstruída a partir da planilha CALCULADORA — JUNHO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V8 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
 
-    <!-- Catálogo extraído da planilha do usuário (CALCULADORA — JUNHO 2026).
+    <!-- Catálogo extraído da planilha do usuário (CALCULADORA — DEZEMBRO 2026).
          O bloco factoryData é a cópia imutável do padrão de fábrica e nunca
          é alterado. O bloco seedData guarda o estado embutido no arquivo
          (Tabela UPS, equipes, autorizadores e histórico de dias salvos), para
@@ -515,7 +515,7 @@
         /* Sem banco de dados no navegador nesta versão: o estado vive embutido
            no arquivo (seedData) e é guardado ao baixar a cópia atualizada
            em \u201CSalvar tudo no arquivo\u201D, que já abre com tudo salvo. */
-        var APP_VERSION = "V7";
+        var APP_VERSION = "V8";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -583,8 +583,8 @@
           authSel.value = authorizers.indexOf(current) >= 0 ? current : "";
         }
 
-        renderTeamSelect("PA-BRB-E200T");
-        renderAuthSelect("Felipe Novaes");
+        renderTeamSelect("");
+        renderAuthSelect("");
         teamSel.addEventListener("change", function(){ syncLeader(); if (booted) syncSeed(); });
         authSel.addEventListener("change", function(){ if (booted) syncSeed(); });
 
@@ -713,8 +713,9 @@
         /* ---------- data e dia da semana ---------- */
         var dateInput = $("fDate");
         function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-        /* Abre com o exemplo da planilha de junho: 16/06/2026. */
-        dateInput.value = "2026-06-16";
+        /* Abre em branco, como a folha de dezembro: data atual, equipe e
+           autorizador sem seleção, fim do último turno vazio. */
+        dateInput.value = todayStr();
         function syncWeekday(){
           if (!dateInput.value){ $("fWeekday").value=""; return; }
           var d = new Date(dateInput.value+"T12:00:00");
