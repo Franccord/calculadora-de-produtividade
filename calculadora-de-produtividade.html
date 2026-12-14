@@ -139,8 +139,8 @@
       .ups-row:not(.expanded) .cat-row, .edit-banner[hidden], .pdf-modal[hidden],
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
-      .basic-launched-tag[hidden], .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v129-ask-overlay[hidden]{ display:none; }
+      .basic-keypad[hidden], .basic-undo-bar[hidden],
+      .basic-resume[hidden], .basic-continue[hidden], .v130-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -549,8 +549,7 @@
       body.field-mode .card .sub, body.field-mode .svc-meta, body.field-mode .svc-total{ color:#e8e8e8; }
       body.field-mode .svc{ border-bottom:2px solid #555; padding:18px 2px; }
       body.field-mode .svc-name{ font-size:1.28rem; font-weight:800; }
-      body.field-mode .svc-meta, .month-rank-head b, .basic-svc-list .svc.basic-big .svc-meta,
-      body.basic-mode.basic-big-font .svc-meta{ font-size:1rem; } .month-rank-head{ margin-bottom:4px; }
+      body.field-mode .svc-meta, .month-rank-head b, .basic-svc-list .svc.basic-big .svc-meta{ font-size:1rem; } .month-rank-head{ margin-bottom:4px; } /* (V130) Item 7: o seletor body.basic-mode.basic-big-font .svc-meta saiu — com a raiz maior ele daria +42%, desigual com o resto; o .9rem de base ja cresce +28% sozinho. */
       body.field-mode .stepper{ gap:12px; }
       body.field-mode .stepper button{ width:84px; height:84px; min-width:84px; font-size:2.4rem; border-radius:16px;
         background:#fff; color:#000; border:3px solid #fff; }
@@ -915,7 +914,18 @@
       /* (V124) No básico o botão flutuante e a barra fixa do dia somem:
          o básico tem o próprio botão "Fechar o dia" (outra frente). */
       #basicView{ padding-top:6px; }
-      .basic-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      /* (V130) Item 7, conserto do menu "Aa" cortado com a letra maior:
+         o .basic-top e o contexto de posicionamento do menu
+         (position:relative). Com a letra ligada o topo quebra em 2
+         linhas e o botao Aa vai para a esquerda da 2a linha; ancorado
+         no wrap dele, o menu de 240px alinhado a direita transbordava
+         para a esquerda (left -120 a 390px). Ancorado no .basic-top,
+         a direita do menu e a direita da barra — dentro da tela com
+         a letra ligada e com a letra normal (na letra normal a borda
+         direita das acoes coincide com a da barra, entao o menu abre
+         no mesmo lugar de antes). O top:100% do menu passa a medir
+         da altura da barra inteira: abaixo do cabecalho nos 2 estados. */
+      .basic-top{ position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; }
       .basic-title{ font-size:2rem; font-weight:800; color:var(--ink); margin:0; }
       .basic-top-actions{ display:flex; align-items:center; gap:10px; }
       .basic-cal-btn{ width:48px; height:48px; min-width:48px; min-height:48px; border-radius:50%; border:2px solid var(--line); background:var(--surface); font-size:1.35rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
@@ -993,8 +1003,35 @@
       .basic-search-sticky{ position:sticky; top:var(--basic-search-top, 0px); z-index:6; background:var(--surface); padding-bottom:8px; }
       .basic-svc-list{ max-height:340px; overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--line); border-radius:12px; padding:2px 12px; margin-top:10px; }
       .basic-launched-list{ max-height:280px; overflow-y:auto; overscroll-behavior:contain; }
+      /* (V130) Item 5: quando o conteudo CABE na caixa (sem rolagem
+         propria), a caixa deixa de ser um scroller — o gesto desliza a
+         pagina. Sem isto, o overscroll-behavior:contain engolia o gesto
+         na caixa vazia (ou curta) e a tela ficava parada. A classe
+         "fits" e ligada por syncBasicListsScroll() a cada render e no
+         resize; com conteudo alem do max-height a caixa continua rolando
+         sozinha, como antes. */
+      .basic-svc-list.fits, .basic-launched-list.fits{ overflow-y:visible; max-height:none; overscroll-behavior:auto; }
+      /* (V130) Item 5, parte B: pista visual de que a caixa rola — barra
+         de rolar fina, nas cores do tema (claro/escuro). A caixa que cabe
+         (classe "fits") nao tem barra nenhuma: sem area de rolagem ativa,
+         ela nao parece uma caixa que rola. Avaliado e DEIXADO DE FORA:
+         (1) encadear o gesto para a pagina quando a caixa chega no fim —
+         exigiria tirar o overscroll-behavior:contain (proibido: volta o
+         defeito da (V126), a pagina pulando junto) ou interceptar o toque
+         em JS (arriscado: quebra a rolagem com impulso do aparelho e
+         briga com o reveal do teclado); (2) scroll-behavior:smooth nas
+         listas — o basicKeypadRevealRow poe scrollTop direto e rele o
+         valor em 2 passadas, e a rolagem animada quebraria o reveal; o
+         deslizar com o dedo ja tem impulso nativo no aparelho;
+         (3) fade no rodape da caixa rolavel — cobriria a ultima linha.
+         O conserto da (V126) continua valendo: com conteudo alem do
+         max-height a lista rola sozinha, sem empurrar a pagina. */
+      .basic-svc-list, .basic-launched-list{ scrollbar-width:thin; scrollbar-color:var(--sky-border) transparent; }
+      .basic-svc-list::-webkit-scrollbar, .basic-launched-list::-webkit-scrollbar{ width:6px; }
+      .basic-svc-list::-webkit-scrollbar-thumb, .basic-launched-list::-webkit-scrollbar-thumb{ background:var(--sky-border); border-radius:999px; }
       /* ---------- (Frente C, itens 7/8/13/14) Teclado numerico, busca
-         grande, etiqueta "ja lancado" e barrinha Desfazer — so o basico.
+         grande e barrinha Desfazer — so o basico. (V130) Item 3:
+         a etiqueta "ja lancado" saiu.
          Nada aqui toca o avancado: as regras vivem sob .basic-* e
          body.basic-keypad-open. ---------- */
       .basic-svc-list .stepper button, .basic-launched-list .stepper button{ width:64px; height:64px; min-width:64px; }
@@ -1003,7 +1040,6 @@
       .basic-svc-list .svc.basic-big .svc-name{ font-size:1.18rem; }
       .basic-svc-list .svc.basic-big .stepper button.plus{ width:72px; height:72px; min-width:72px; font-size:2rem; background:#16a34a; border-color:#16a34a; }
       .basic-svc-list .svc.basic-big .stepper input{ height:72px; }
-      .basic-launched-tag{ display:inline-block; margin-top:4px; background:#dcfce7; color:#14532d; border:1px solid #16a34a; border-radius:999px; padding:2px 10px; font-size:.85rem; font-weight:800; }
       .basic-empty{ padding:14px 4px; text-align:center; }
       body.basic-keypad-lock{ overflow:hidden; }
       body.basic-keypad-open .basic-svc-list, body.basic-keypad-open .basic-launched-list{ padding-bottom:380px; }
@@ -1016,7 +1052,7 @@
       .basic-keypad-grid button{ min-height:56px; font-size:1.5rem; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--surface2, var(--surface)); color:var(--ink); cursor:pointer; }
       #basicKeypadBack, #basicKeypadClear, #basicNewShiftForm .basic-btn-primary{ font-size:1.15rem; }
       .basic-keypad-done{ width:100%; min-height:56px; margin-top:8px; border-radius:12px; border:2px solid #16a34a; background:#16a34a; color:#fff; font:inherit; font-size:1.15rem; font-weight:800; cursor:pointer; }
-      .basic-undo-bar{ position:fixed; left:12px; right:12px; bottom:16px; z-index:70; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1f2937; color:#fff; border-radius:12px; padding:12px 14px; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.3); }
+      .basic-undo-bar{ position:fixed; left:12px; right:12px; bottom:96px; /* (V130) Item 4: barrinha mais acima — nao cobre o rodape nem o "Finalizar turno" */ z-index:70; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1f2937; color:#fff; border-radius:12px; padding:12px 14px; font-weight:700; box-shadow:0 4px 18px rgba(0,0,0,.3); }
       .basic-undo-bar button{ border:none; background:none; color:#4ade80; font:inherit; font-weight:800; font-size:1rem; cursor:pointer; padding:8px 6px; min-height:44px; }
       body.basic-keypad-open .basic-undo-bar{ bottom:392px; }
             .basic-step-actions, .basic-fim-btns{ display:flex; gap:10px; }
@@ -1050,19 +1086,58 @@
       .basic-drop .combo-item{ justify-content:flex-start; }
       .basic-resume{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#dcfce7; color:#14532d; border:2px solid #16a34a; border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:1rem; }
       .basic-resume-btn{ margin-left:auto; border:2px solid #16a34a; background:#fff; color:#14532d; border-radius:999px; padding:8px 14px; font:inherit; font-weight:800; cursor:pointer; min-height:44px; }
-      .basic-font-btn{ border:2px solid var(--sky-strong); background:var(--surface); color:var(--sky-dark); border-radius:999px; padding:10px 12px; font:inherit; font-weight:800; font-size:.95rem; cursor:pointer; min-height:48px; white-space:nowrap; }
-      .basic-font-btn.on{ background:var(--sky-strong); color:#fff; }
-      /* (V124) Letra maior no básico: o botão A+ do topo liga a classe
-         no body e estes acertos crescem os textos do básico. */
-      body.basic-mode.basic-big-font .basic-title{ font-size:2.3rem; }
-      body.basic-mode.basic-big-font .basic-step-label{ font-size:1.2rem; }
-      body.basic-mode.basic-big-font .basic-btn{ font-size:1.28rem; min-height:64px; }
-      body.basic-mode.basic-big-font .basic-search{ font-size:1.2rem; min-height:58px; }
-      body.basic-mode.basic-big-font .basic-h{ font-size:1.38rem; }
-      body.basic-mode.basic-big-font .svc-name{ font-size:1.12rem; }
-      body.basic-mode.basic-big-font .basic-score-row b{ font-size:1.8rem; }
-      body.basic-mode.basic-big-font .basic-sum-row b{ font-size:1.3rem; }
-      body.basic-mode.basic-big-font .basic-resume{ font-size:1.12rem; }
+      /* (V130) Item 6 (Opcao B): menu "Aa" no topo do basico — o botao A+
+         sozinho saiu do topo e a letra maior passou a viver aqui dentro,
+         junto com o tema. O botao "Aa" e redondo, no mesmo estilo dos
+         outros do topo (contorno azul, 48px); o menu abre abaixo dele e
+         fecha ao escolher uma opcao, ao tocar fora ou com Esc. */
+      /* (V130) Item 7, conserto do menu "Aa" cortado: o wrap NAO pode
+         ser position:relative — ele era o contexto do menu e causava
+         o corte a esquerda com a letra maior (ver o comentario no
+         .basic-top acima). O menu agora ancora no .basic-top. Nao
+         repor position:relative aqui. */
+      .basic-aa-btn{ width:48px; height:48px; min-width:48px; min-height:48px; border-radius:50%; border:2px solid var(--sky-strong); background:var(--surface); color:var(--sky-dark); font:inherit; font-weight:800; font-size:1.05rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+      .basic-aa-menu{ position:absolute; top:calc(100% + 8px); right:0; min-width:240px; background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; box-shadow:var(--shadow); z-index:60; padding:6px; box-sizing:border-box; }
+      .basic-aa-menu[hidden]{ display:none; }
+      .basic-aa-item{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:52px; padding:10px 12px; background:none; border:none; border-radius:8px; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; text-align:left; }
+      .basic-aa-item:active{ background:var(--surface2); }
+      .basic-aa-item + .basic-aa-item{ border-top:1px solid var(--line); }
+      .basic-aa-item-state{ color:var(--sky-dark); font-weight:800; display:flex; align-items:center; justify-content:center; min-width:24px; }
+      .basic-aa-item-state svg{ width:22px; height:22px; display:block; }
+      /* (V130) Item 7: letra maior aumenta mais — cresce pela BASE, nao
+         por seletor. A classe no <html> sobe a raiz para 20,48px (+28%)
+         e o body do basico para 20,48px: todo rem e todo texto herdado
+         do basico cresce junto, ~28% (titulo 32 -> 40,96px; nome do
+         servico 15,36 -> 19,66px; total do placar 24,8 -> 31,74px).
+         As 9 regras por seletor da (V124) sairam daqui: com a raiz
+         maior elas dariam +42% a +47% em alguns textos e quase nada
+         nos outros — o aumento era desigual e nao cobria as linhas
+         do placar, o topo nem o calendario. O avancado nao muda: a
+         classe no <html> so existe enquanto o modo e basico
+         (applyBasicFont + applyMode). */
+      html.basic-big-font{ font-size:20.48px; }
+      body.basic-mode.basic-big-font{ font-size:20.48px; }
+      /* (V130) Item 7: os unicos textos do basico com tamanho fixo em px
+         (o resto e rem ou herda do body): a faixa "Falta fechar o dia"
+         (15px) cresce para 19,2px (+28%). O .night-note (13px) e so
+         do avancado e nao muda. */
+      body.basic-mode.basic-big-font .close-reminder{ font-size:19.2px; }
+      /* (V130) Item 7, layout: com a letra maior o layout do basico
+         continua inteiro — nada de rolagem para o lado nem texto
+         cortado. Os botoes e as caixas crescem de altura junto com a
+         letra (min-height, nao altura fixa), e as linhas que podem nao
+         caber passam a quebrar em vez de estourar: o topo (titulo +
+         3 botoes) desce os botoes para a linha de baixo quando nao
+         cabem; placar, resumo, linhas de turno e a barrinha Desfazer
+         quebram o conteudo; os botoes lado a lado do fim do dia
+         empilham se preciso; o menu "Aa" nunca passa da largura da
+         tela. Nada aqui toca o avancado. */
+      body.basic-mode.basic-big-font .basic-top{ flex-wrap:wrap; row-gap:8px; }
+      body.basic-mode.basic-big-font .basic-score-row, body.basic-mode.basic-big-font .basic-sum-row,
+      body.basic-mode.basic-big-font .shift-row{ flex-wrap:wrap; }
+      body.basic-mode.basic-big-font .basic-step-actions, body.basic-mode.basic-big-font .basic-fim-btns{ flex-wrap:wrap; }
+      body.basic-mode.basic-big-font .basic-undo-bar{ flex-wrap:wrap; }
+      body.basic-mode.basic-big-font .basic-aa-menu{ max-width:calc(100vw - 24px); }
             /* ---------- (V124) Modo básico: calendário + edição de dia (Frente D) ----------
          Só o básico: a faixa âmbar de edição e o calendário "Meus dias"
          (#basicCal). Nada aqui toca o avançado:
@@ -1106,9 +1181,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v129-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v129-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v129-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v130-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v130-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v130-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1147,7 +1222,6 @@
         body.basic-mode .basic-mode-btn{ border-color:#4ade80; color:#4ade80; }
         body.basic-mode .basic-cal-btn{ background:#26262c; border-color:#3a3a42; }
         body.basic-mode .mode-toggle-adv{ border-color:#3f3f46; color:#4ade80; }
-        body.basic-mode .basic-launched-tag{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
         body.basic-mode .basic-keypad-done{ background:#22c55e; border-color:#22c55e; color:#052e12; }
         body.basic-mode .basic-svc-list .svc.basic-big .stepper button.plus{ background:#22c55e; border-color:#22c55e; color:#052e12; }
         body.basic-mode .basic-resume{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
@@ -1158,6 +1232,80 @@
         body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
         body.basic-mode .basic-continue{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
       }
+      /* ---------- (V130) Item 6 (Opcao B): tema do basico — Claro / Escuro / Automatico ----------
+         O tema vive na linha "Tema" do menu "Aa". O estado fica em
+         html[data-basic-theme] e numa chave propria no aparelho (como a
+         do A+), fora do seed e do backup: e preferencia de exibicao do
+         aparelho, nao dado do dia. Automatico (de fabrica) segue o
+         telefone; Claro forca claro; Escuro forca escuro. */
+      html[data-basic-theme="claro"] body.basic-mode{
+        color-scheme:light;
+        --bg:#eef6fb; --surface:#ffffff; --surface2:#f0f9ff; --ink:#0c2233; --muted:#3a576b;
+        --line:#bae6fd; --accent:#0284c7; --teal-soft:#e0f2fe;
+        --sky:#38bdf8; --sky-strong:#0284c7; --sky-dark:#0369a1; --sky-soft:#e0f2fe; --sky-border:#7dd3fc;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc; --warn:#b45309;
+        --shadow:0 1px 2px rgba(2,132,199,.08),0 6px 18px rgba(2,132,199,.08);
+      }
+      html[data-basic-theme="claro"][data-theme="original"] body.basic-mode{
+        color-scheme:light;
+        --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14231d; --muted:#5c6a63;
+        --line:#d8ded8; --accent:#e4570b; --teal-soft:#fdeee2;
+        --sky:#e4570b; --sky-strong:#e4570b; --sky-dark:#b23e04; --sky-soft:#fdeee2; --sky-border:#eebd97;
+        --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0;
+        --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
+      }
+      html[data-basic-theme="escuro"] body.basic-mode{
+        color-scheme:dark;
+        --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+        --line:#3a3a42; --accent:#22c55e; --teal-soft:#0c2f47;
+        --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
+        --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+      }
+      html[data-basic-theme="escuro"][data-theme="original"] body.basic-mode{
+        color-scheme:dark;
+        --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+        --line:#3a3a42; --accent:#22c55e; --teal-soft:#3a2412;
+        --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
+        --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
+        --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+      }
+      /* Escuro forcado: regras de componente com cor fixa do bloco escuro. */
+      html[data-basic-theme="escuro"] body.basic-mode input:focus, html[data-basic-theme="escuro"] body.basic-mode select:focus{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body.basic-mode .search-field{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body.basic-mode .combo-list{ background:var(--surface); }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-missing{ color:#fca5a5; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-tac-warn{ background:#3f2d06; border-color:#92400e; color:#fcd34d; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-btn-primary{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-btn-close{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-mode-btn{ border-color:#4ade80; color:#4ade80; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-keypad-done{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-svc-list .svc.basic-big .stepper button.plus{ background:#22c55e; border-color:#22c55e; color:#052e12; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-resume{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-resume-btn{ background:#26262c; color:#bbf7d0; border-color:#22c55e; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-score-row .basic-remain{ color:#fbbf24; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
+      html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
+      html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-continue{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
+      /* Claro forcado: as mesmas, com os valores claros de fabrica. */
+      html[data-basic-theme="claro"] body.basic-mode input:focus, html[data-basic-theme="claro"] body.basic-mode select:focus{ background:#fff; }
+      html[data-basic-theme="claro"] body.basic-mode .search-field{ background:#fff; }
+      html[data-basic-theme="claro"] body.basic-mode .combo-list{ background:#fff; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-missing{ color:#b91c1c; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-tac-warn{ background:#fef3c7; border:2px solid #f59e0b; color:#92400e; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-btn-primary{ background:#2563eb; border-color:#2563eb; color:#ffffff; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-btn-close{ background:#16a34a; border-color:#16a34a; color:#ffffff; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-mode-btn{ border-color:var(--sky-strong); color:var(--sky-dark); }
+      html[data-basic-theme="claro"] body.basic-mode .basic-keypad-done{ border:2px solid #16a34a; background:#16a34a; color:#fff; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-svc-list .svc.basic-big .stepper button.plus{ background:#16a34a; border-color:#16a34a; color:#fff; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-resume{ background:#dcfce7; color:#14532d; border:2px solid #16a34a; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-resume-btn{ border:2px solid #16a34a; background:#fff; color:#14532d; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-score-row .basic-remain{ color:#b45309; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-sum-row b.meta-done{ color:#16a34a; }
+      html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-warn{ color:var(--warn); }
+      html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-ok{ color:#16a34a; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-continue{ background:#dcfce7; border:2px solid #16a34a; color:#14532d; }
       /* ---------- (V125-16) Modo basico em todas as telas ----------
          Hoje o basico foi feito e testado so para o celular (390px, uma
          coluna). Em telas maiores ele aproveita a largura, espelhando
@@ -1300,7 +1448,16 @@
           <h1 class="basic-title">Modo básico</h1>
           <div class="basic-top-actions">
             <button type="button" class="basic-cal-btn" id="basicCalBtn" aria-label="Ver meus dias (calendário)">📅</button>
-            <button type="button" class="basic-font-btn" id="basicFontBtn" aria-label="Letra maior" aria-pressed="false" title="Letra maior no modo básico">A+</button>
+            <!-- (V130) Item 6 (Opcao B): o topo do basico agora tem so 3 botoes:
+                 calendario, "Aa" (menu com letra maior e tema) e "Avancado".
+                 O botao A+ sozinho saiu do topo. -->
+            <div class="basic-aa-wrap" id="basicAaWrap">
+              <button type="button" class="basic-aa-btn" id="basicAaBtn" aria-label="Opções de exibição: letra maior e tema" aria-haspopup="true" aria-expanded="false" title="Letra maior e tema">Aa</button>
+              <div class="basic-aa-menu" id="basicAaMenu" hidden>
+                <button type="button" class="basic-aa-item" id="basicAaFontBtn" aria-pressed="false"><span>A+ Letra maior</span><span class="basic-aa-item-state" id="basicAaFontState" aria-hidden="true"></span></button>
+                <button type="button" class="basic-aa-item" id="basicAaThemeBtn"><span id="basicAaThemeLabel">Tema: Automático</span><span class="basic-aa-item-state" id="basicAaThemeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="btClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="btClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#btClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#btClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg></span></button>
+              </div>
+            </div>
             <button type="button" class="basic-mode-btn" id="modeToggle">⇄ Avançado</button>
           </div>
         </div>
@@ -1484,8 +1641,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v129-ask-overlay" hidden>
-          <div class="v129-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v130-ask-overlay" hidden>
+          <div class="v130-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1503,7 +1660,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v129-ask-btns">
+            <div class="v130-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -1759,7 +1916,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V129</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V130</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2025,7 +2182,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V129</b></div>
+            <div class="chip"><span>Versão</span><b>V130</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2190,7 +2347,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V129 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v129.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V130 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v130.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2414,8 +2571,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V129";
-        var APP_VERSION_FILE = "v129";
+        var APP_VERSION = "V130";
+        var APP_VERSION_FILE = "v130";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2703,6 +2860,14 @@
                arredondado a 4 casas; sem ele, o dia mostra so horarios
                e total, como antes. */
             if (typeof x.snapUps === "number" && isFinite(x.snapUps) && x.snapUps >= 0) o.snapUps = round4(x.snapUps);
+            /* (V130) Item 2: o congelado novo (snapSvc) — so o UPS dos
+               SERVICOS (sem a manobra) no momento em que o extra foi
+               criado. E ele que permite mostrar o UPS por turno mesmo
+               depois de editar a manobra: a manobra sai como linha
+               propria e nao invalida mais a divisao por turno. O snapUps
+               continua sendo escrito junto (compatibilidade: dias
+               V127/V128 so tem ele). */
+            if (typeof x.snapSvc === "number" && isFinite(x.snapSvc) && x.snapSvc >= 0) o.snapSvc = round4(x.snapSvc);
             return o;
           });
         }
@@ -3569,8 +3734,9 @@
         /* (V127) Item 2: invalidar os congelados (snapUps) ao mudar
            a quantidade de um dia SALVO em edicao — o UPS por turno
            deixa de ser confiavel quando as quantidades mudam (o
-           congelado era o total ANTES da mudanca). Apaga o snapUps dos
-           extras da tela; sem ele, placar e relatorio voltam a mostrar
+           congelado era o total ANTES da mudanca). Apaga o snapUps e o
+           snapSvc (V130) dos extras da tela; sem eles, placar e
+           relatorio voltam a mostrar
            so os horarios e o total, como nos dias antigos. So vale em
            edicao (avancado: editingDay; basico: basicIsEditing()) — no
            fluxo normal (dia em andamento) NAO invalida: e assim que o
@@ -3583,8 +3749,26 @@
           }
           if (!editing) return false;
           var had = false;
-          extraShifts.forEach(function(x){ if (x && x.snapUps != null){ delete x.snapUps; had = true; } });
+          extraShifts.forEach(function(x){ if (x && (x.snapUps != null || x.snapSvc != null)){ delete x.snapUps; delete x.snapSvc; had = true; } });
           return had;
+        }
+        /* (V130) Item 2: na manobra, so invalida quando nem todos os
+           extras da tela tem o congelado novo (snapSvc) — ou seja, dia
+           antigo (V127/V128, so com snapUps): a edicao de manobra
+           continua invalidando como na V128, para nao mostrar valores
+           por turno defasados. Com snapSvc em TODOS os extras, a
+           manobra nao invalida nada: os valores por turno saem do
+           snapSvc (so servicos) e a manobra e linha propria. Dia misto
+           (algum extra sem snapSvc) invalida tambem — o shiftUpsList
+           cai no caminho antigo com snapUps nesse caso, e ele ficaria
+           defasado se a manobra mudasse. Sem extras, nao ha nada para
+           invalidar (o invalidateShiftSnaps devolve false). */
+        function invalidateShiftSnapsOnManobra(){
+          var xs = validExtraShifts(extraShifts);
+          var allNew = xs.length > 0;
+          xs.forEach(function(x){ if (typeof x.snapSvc !== "number" || !isFinite(x.snapSvc) || x.snapSvc < 0) allNew = false; });
+          if (allNew) return false;
+          return invalidateShiftSnaps();
         }
         function afterQtyChange(s){
           invalidateShiftSnaps(); /* (V127) Item 2: mudar a quantidade em edicao invalida os congelados */
@@ -3613,16 +3797,17 @@
            basicBuildSvcRow (basico) e a linha embutida de renderLaunchedToday
            tinham o mesmo esqueleto — nome/meta, stepper -/+ e total. As
            diferencas sao DE PROPOSITO e ficam ligadas por opcao: estrela de
-           favorito e Enter do modo campo so no avancado; etiqueta "ja
-           lancado" e teclado so no basico; Desfazer do basico so no - do
-           basico. Nada muda no comportamento de cada uso. */
+           favorito e Enter do modo campo so no avancado; teclado so no
+           basico; Desfazer do basico so no - do basico. (V130) Item 3: a
+           etiqueta "ja lancado" saiu. Nada muda no comportamento de
+           cada uso. */
         function buildSvcRowUnified(s, o){
           o = o || {};
           var row = document.createElement("div");
           row.className = "svc" + (s.qty > 0 ? " has" : " zero") + (o.big ? " basic-big" : "");
           row.dataset.name = s.name;
           var left = document.createElement("div");
-          left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>' + (o.tag ? '<div class="basic-launched-tag" hidden></div>' : "");
+          left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>'; /* (V130) Item 3: etiqueta "já lançado ×N" removida a pedido — a quantidade continua no stepper e em "Lançados hoje". */
           if (o.basicName) basicSetSvcName(left.querySelector(".svc-name"), s.name, o.query || "");
           else left.querySelector(".svc-name").textContent = s.name;
           /* (V99) Estrela de favorito: toca para favoritar ou tirar dos favoritos. */
@@ -3636,7 +3821,6 @@
           }
           left.querySelector(".svc-meta b").textContent = fmt(s.ups);
           left.querySelector(".svc-meta span").textContent = fmt(s.ups * MIN_POR_UPS, 1);
-          var tag = o.tag ? left.querySelector(".basic-launched-tag") : null;
           var total = document.createElement("div");
           total.className = "svc-total";
           var stepper = document.createElement("div");
@@ -3655,7 +3839,6 @@
             if (s.qty > 0) total.innerHTML = "= <b>" + fmt(s.qty * s.ups) + " UPS</b> · " + fmtMin(s.qty * s.ups * MIN_POR_UPS);
             else if (o.inSearch) total.innerHTML = "Qtd. atual: <b>0</b> · " + fmt(s.ups) + " UPS cada";
             else total.innerHTML = "";
-            if (tag){ tag.hidden = !(s.qty > 0); if (s.qty > 0) tag.textContent = "já lançado ×" + s.qty; }
           }
           if (o.register === "adv") (svcRowUpdaters[s.name] = svcRowUpdaters[s.name] || []).push(refreshRow);
           else if (o.register === "basic"){
@@ -4012,9 +4195,49 @@
         syncFavFilterUi();
         $("clearQty").addEventListener("click", function(){
           if (!(calc().totalQty > 0)){ toast("Nada para zerar: nenhuma quantidade lançada."); return; }
-          askConfirm("Zerar quantidades?", "Todas as quantidades lançadas e os minutos dos 5 planos de manobra serão zerados. A Tabela UPS não muda.", "Zerar tudo", function(){
+          askConfirm("Zerar quantidades?", "Todas as quantidades lançadas e os minutos dos 5 planos de manobra serão zerados. A Tabela UPS não muda. Se já houver um dia salvo para esta data e equipe, ele também será esvaziado (fica com 0 UPS) — dá para desfazer em até 8 segundos.", "Zerar tudo", function(){
+            /* (V130) Item 1: "Zerar tudo" apaga o dia salvo de verdade.
+               Guarda o dia salvo (se houver) e a tela como estavam, para
+               o Desfazer; zera a tela; e SO se ja existir um dia salvo
+               para esta data+equipe grava o dia zerado (0 UPS, sem
+               servicos) direto no historico — dia novo sem lancamento
+               continua sem criar registro vazio (os guardas do autosave
+               e do "Salvar dia" continuam valendo fora daqui). Os
+               horarios/turnos do dia sao mantidos; so quantidades e
+               manobra zeram. O autosave pendente (900 ms) nao regrava
+               nada depois: o guarda dele continua bloqueando total 0. */
+            var dBefore = dayData();
+            var savedBefore = null;
+            for (var hi = 0; hi < history.length; hi++){
+              if ((history[hi].date || "") === (dBefore.date || "") && teamKey(history[hi].team) === teamKey(dBefore.team)){ savedBefore = JSON.parse(JSON.stringify(history[hi])); break; }
+            }
+            var screenBefore = { qtys: services.map(function(s){ return s.qty; }), maneuvers: maneuvers.slice(), extraShifts: JSON.parse(JSON.stringify(validExtraShifts(extraShifts))) };
             invalidateShiftSnaps(); /* (V127) Item 2: zerar tudo em edicao invalida os congelados */
-            services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0]; refreshManobraUi(); manobraUi.forEach(function(ui){ ui.inp.value=""; ui.val.textContent=""; }); renderAll(); toast("Quantidades e planos de manobra zerados.");
+            services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0]; refreshManobraUi(); manobraUi.forEach(function(ui){ ui.inp.value=""; ui.val.textContent=""; }); renderAll();
+            var zeroedExtras = JSON.stringify(validExtraShifts(extraShifts));
+            if (savedBefore){
+              saveDayToHistory(dayData());
+              syncSeed(); renderHistory();
+              toast("Quantidades e planos de manobra zerados. O dia salvo também foi esvaziado (0 UPS).");
+            } else {
+              toast("Quantidades e planos de manobra zerados.");
+            }
+            showUndo("Dia zerado" + (savedBefore ? " — o dia salvo foi esvaziado." : ".") + " Toque em Desfazer para voltar.", function(){
+              /* (V130) Item 1: o Desfazer do zerar so restaura quando
+                 nada mudou desde o zerar — se ja lancaram coisa nova
+                 (quantidade, manobra ou turno extra), nao destroi os
+                 lancamentos novos: avisa e nao restaura nada. */
+              var changed = services.some(function(s){ return s.qty > 0; }) || maneuvers.some(function(m){ return m > 0; }) ||
+                JSON.stringify(validExtraShifts(extraShifts)) !== zeroedExtras;
+              if (changed){ toast("Você já lançou coisa nova depois de zerar — o Desfazer não pode trazer o dia antigo de volta sem apagar os lançamentos novos."); return; }
+              services.forEach(function(s, i){ s.qty = screenBefore.qtys[i] || 0; });
+              maneuvers = screenBefore.maneuvers.slice();
+              extraShifts = JSON.parse(JSON.stringify(screenBefore.extraShifts));
+              refreshManobraUi(); renderExtraShifts(); renderAll();
+              if (savedBefore){ saveDayToHistory(JSON.parse(JSON.stringify(savedBefore))); syncSeed(); renderHistory(); }
+              scheduleSyncSeed(); scheduleAutoSaveDay();
+              toast("Dia restaurado.");
+            });
           });
         });
 
@@ -4038,7 +4261,7 @@
           var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Minutos do plano (ex.: 45)";
           inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — tempo em minutos");
           inp.enterKeyHint = "done";
-          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; invalidateShiftSnaps(); /* (V128) Mudar os minutos de manobra em edicao invalida os congelados — o hook de manobra nao passa pelo afterQtyChange (limitacao conhecida da V127) */ refreshManobraUi(); renderTotals(); scheduleAutoSaveDay(); });
+          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; invalidateShiftSnapsOnManobra(); /* (V130) Item 2: a manobra so invalida os congelados num dia antigo (sem snapSvc); com snapSvc a divisao por turno continua valendo */ refreshManobraUi(); renderTotals(); scheduleAutoSaveDay(); });
           inp.addEventListener("change", function(){ refreshManobraUi(); });
           /* (V53 — listener de Enter, confirmado nesta revisão) Enter
              conclui o lançamento do plano de manobra: confirma os
@@ -4053,7 +4276,7 @@
             if (isEnter && !e.isComposing && e.keyCode !== 229){
               e.preventDefault();
               var v = parseFloat(inp.value); maneuvers[i] = isNaN(v) || v < 0 ? 0 : v;
-              invalidateShiftSnaps(); /* (V128) Enter confirma os minutos em edicao: invalida os congelados, como o input */
+              invalidateShiftSnapsOnManobra(); /* (V130) Item 2: Enter confirma os minutos — mesma regra do input: so invalida num dia antigo (sem snapSvc) */
               inp.blur();
               refreshManobraUi();
               renderTotals();
@@ -4380,8 +4603,10 @@
         var addExtraBtn = $("addExtraShift");
         if (addExtraBtn) addExtraBtn.addEventListener("click", function(){
           /* (V127) Item 2: o extra nasce com o congelado — o total
-             de UPS da tela neste momento (antes de lancar no extra). */
-          extraShifts.push({ inTime:"", outTime:"", breakIn:"", breakOut:"", snapUps: round4(calc().totalUps) });
+             de UPS da tela neste momento (antes de lancar no extra).
+             (V130) Item 2: nasce tambem com o snapSvc — so os
+             servicos, sem a manobra. */
+          extraShifts.push({ inTime:"", outTime:"", breakIn:"", breakOut:"", snapUps: round4(calc().totalUps), snapSvc: round4(calc().svcUps) });
           renderExtraShifts();
           var box = $("extraShiftsList");
           var first = box ? box.querySelector(".extra-shift-row:last-child input") : null;
@@ -6042,11 +6267,14 @@
           }
           return { empty: !rows.length, rows: rows };
         }
+        /* (V130) Item 2: a secao expoe tambem o UPS de manobra do dia
+           (manUps), para a linha propria "Planos de manobra" nas 5
+           superficies. So aparece com mais de um turno e manUps > 0. */
         function dayShiftsSection(d, totalUps){
           var shifts = dayShifts(d || {});
           if (shifts.length < 2) return null;
           var upsList = shiftUpsList(d || {}, totalUps);
-          return { kind:"turnos", title:"Turnos do dia", totalUps: totalUps,
+          return { kind:"turnos", title:"Turnos do dia", totalUps: totalUps, manUps: ((d || {}).manUps || 0),
             shifts: shifts.map(function(s, i){
               return { label: s.label, hours: shiftHoursText(s), ups: upsList[i], extra: !!s.extra };
             }) };
@@ -6477,6 +6705,8 @@
               if (s.ups != null) T(" — " + fmt(s.ups) + " UPS", PAD + imgTextW(s.label, 13, true) + 8 + imgTextW(s.hours, 13, false) + 8, y, 13, true, "#16222b", "left");
               y += 19;
             });
+            /* (V130) Item 2: linha propria da manobra na imagem. */
+            if (sec.manUps > 0) infoRow("Planos de manobra", fmt(sec.manUps) + " UPS");
             infoRow("Total do dia", fmt(sec.totalUps) + " UPS");
           })();
           rule(true);
@@ -6741,6 +6971,8 @@
               if (s.ups != null) text("— " + fmt(s.ups) + " UPS", M + CW, y, 9.5, "bold", "right", 22, 34, 43);
               y -= 14;
             });
+            /* (V130) Item 2: linha propria da manobra no PDF baixado. */
+            if (sec.manUps > 0) infoRowPdf("Planos de manobra", fmt(sec.manUps) + " UPS");
             infoRowPdf("Total do dia", fmt(sec.totalUps) + " UPS");
           })();
           hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
@@ -9589,6 +9821,11 @@
           appMode = mode;
           document.documentElement.setAttribute("data-mode", mode);
           document.body.classList.toggle("basic-mode", mode === "basico");
+          /* (V130) Item 7: ao trocar de modo, ressincroniza a letra
+             maior — a classe no <html> (que sobe a raiz) so pode
+             existir no basico; sem isto, o avancado cresceria junto
+             com a letra ligada no basico. */
+          if (typeof applyBasicFont === "function") applyBasicFont();
           var t = $("modeToggle"); if (t) t.textContent = mode === "basico" ? "⇄ Avançado" : "⇄ Básico";
           var sel = $("modeSelect"); if (sel) sel.value = mode;
           /* No básico mostra o passo atual (o boot começa no 1; as
@@ -9809,15 +10046,87 @@
           var big = false;
           try { big = window.localStorage && window.localStorage.getItem(BASIC_FONT_KEY) === "big"; } catch(e){}
           document.body.classList.toggle("basic-big-font", big);
-          var b = $("basicFontBtn");
-          if (b){ b.setAttribute("aria-pressed", big ? "true" : "false"); b.classList.toggle("on", big); }
+          /* (V130) Item 7: a classe no <html> sobe a raiz para 20,48px
+             (+28%) — e ela que faz os textos em rem crescerem. So vale
+             no basico: sem body.basic-mode a classe sai (o avancado
+             nao muda). O applyMode() chama applyBasicFont() a cada
+             troca de modo, para ressincronizar. */
+          document.documentElement.classList.toggle("basic-big-font", big && document.body.classList.contains("basic-mode"));
+          /* (V130) Item 6 (Opcao B): o estado da letra maior agora aparece
+             na linha "A+ Letra maior" do menu "Aa" (✓ quando ligada). */
+          var b = $("basicAaFontBtn");
+          if (b){ b.setAttribute("aria-pressed", big ? "true" : "false"); }
+          var st = $("basicAaFontState");
+          if (st) st.textContent = big ? "✓" : "";
           return big;
         }
-        var basicFontBtnEl = $("basicFontBtn");
-        if (basicFontBtnEl) basicFontBtnEl.addEventListener("click", function(){
+        /* ----- (V130) Item 6 (Opcao B): menu "Aa" + tema do basico ----- */
+        /* O menu abre no "Aa" e fecha ao escolher uma opcao, ao tocar fora
+           dele ou com Esc. "A+ Letra maior" liga/desliga a letra maior
+           (mesma classe basic-big-font e mesma chave do A+ antigo). "Tema"
+           mostra o estado atual e cada toque gira o ciclo Automatico ->
+           Claro -> Escuro -> Automatico; a escolha fica numa chave propria
+           no aparelho (fora do seed e do backup). O avancado nao muda. */
+        var BASIC_THEME_KEY = "calculadoraProdutividade:basicTheme";
+        var BASIC_THEME_NEXT = { auto: "claro", claro: "escuro", escuro: "auto" };
+        var BASIC_THEME_LABEL = { auto: "Automático", claro: "Claro", escuro: "Escuro" };
+        var BASIC_THEME_ICONS = {
+          auto: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="btClipL"><rect x="0" y="0" width="12" height="24"/></clipPath><clipPath id="btClipR"><rect x="12" y="0" width="12" height="24"/></clipPath></defs><g clip-path="url(#btClipL)"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><g clip-path="url(#btClipR)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></svg>',
+          claro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+          escuro: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        };
+        function basicThemeGet(){
+          var v = "auto";
+          try { v = window.localStorage && window.localStorage.getItem(BASIC_THEME_KEY); } catch(e){}
+          return (v === "claro" || v === "escuro" || v === "auto") ? v : "auto";
+        }
+        function applyBasicTheme(){
+          var st = basicThemeGet();
+          document.documentElement.setAttribute("data-basic-theme", st);
+          var lb = $("basicAaThemeLabel");
+          if (lb) lb.textContent = "Tema: " + BASIC_THEME_LABEL[st];
+          var ic = $("basicAaThemeIcon");
+          if (ic) ic.innerHTML = BASIC_THEME_ICONS[st];
+          return st;
+        }
+        function basicAaMenuClose(){
+          var m = $("basicAaMenu");
+          if (m) m.hidden = true;
+          var b = $("basicAaBtn");
+          if (b) b.setAttribute("aria-expanded", "false");
+        }
+        function basicAaMenuToggle(){
+          var m = $("basicAaMenu");
+          if (!m) return;
+          m.hidden = !m.hidden;
+          var b = $("basicAaBtn");
+          if (b) b.setAttribute("aria-expanded", m.hidden ? "false" : "true");
+        }
+        var basicAaBtnEl = $("basicAaBtn");
+        if (basicAaBtnEl) basicAaBtnEl.addEventListener("click", function(){ basicAaMenuToggle(); });
+        var basicAaFontBtnEl = $("basicAaFontBtn");
+        if (basicAaFontBtnEl) basicAaFontBtnEl.addEventListener("click", function(){
           var big = !document.body.classList.contains("basic-big-font");
           try { window.localStorage.setItem(BASIC_FONT_KEY, big ? "big" : "normal"); } catch(e){}
           applyBasicFont();
+          basicAaMenuClose();
+        });
+        var basicAaThemeBtnEl = $("basicAaThemeBtn");
+        if (basicAaThemeBtnEl) basicAaThemeBtnEl.addEventListener("click", function(){
+          var next = BASIC_THEME_NEXT[basicThemeGet()];
+          try { window.localStorage.setItem(BASIC_THEME_KEY, next); } catch(e){}
+          applyBasicTheme();
+          basicAaMenuClose();
+        });
+        document.addEventListener("click", function(ev){
+          var m = $("basicAaMenu");
+          if (!m || m.hidden) return;
+          var wrap = $("basicAaWrap");
+          if (wrap && wrap.contains(ev.target)) return;
+          basicAaMenuClose();
+        });
+        document.addEventListener("keydown", function(ev){
+          if (ev && ev.key === "Escape") basicAaMenuClose();
         });
 
         /* ----- Passo 2: placar (total/meta/tempo, item 6 da V123) ----- */
@@ -9901,38 +10210,55 @@
           if (s.breakIn && s.breakOut) t += " · intervalo " + s.breakIn + "–" + s.breakOut;
           return t;
         }
-        /* (V127) Item 2: UPS de cada turno, a partir dos congelados
-           (snapUps) guardados nos extras. Devolve um array alinhado
-           com dayShifts(d) — o UPS de cada turno — ou null em todos
-           quando nao da para saber (dia de 1 turno, dia antigo sem
-           congelado, congelados incompletos ou defasados). Regras:
-           turno 1 = congelado do 1o extra; extra k = congelado[k] -
-           congelado[k-1]; ultimo extra = total - ultimo congelado; a
-           soma e sempre o total do dia. Poeira de float: negativo menor
-           que -0,005 em qualquer turno invalida tudo (volta a mostrar
-           so o total); negativo entre -0,005 e 0 vira 0. */
+        /* (V130) Item 2: UPS de cada turno. Dois caminhos:
+           - NOVO (extras com snapSvc): o congelado guarda so o UPS dos
+             SERVICOS; o total de servicos e totalUps - manUps. Turno 1
+             = snapSvc do 1o extra; extra k = snapSvc[k] - snapSvc[k-1];
+             ultimo extra = totalServicos - ultimo snapSvc. A manobra sai
+             como linha propria (dayShiftsSection.manUps) e editar a
+             manobra nao invalida mais a divisao.
+           - ANTIGO (V127/V128, extras so com snapUps): o congelado era o
+             TOTAL (servicos + manobra) — nunca reinterpretado como so
+             servicos; mesmo calculo de antes, com o total cheio. Se ALGUM
+             extra nao tem snapSvc, cai aqui (dias antigos intactos).
+           Poeira de float (nos dois caminhos): negativo menor que -0,005
+           em qualquer turno invalida tudo (volta a mostrar so horarios e
+           total); negativo entre -0,005 e 0 vira 0. */
         function shiftUpsList(d, totalUps){
           var shifts = dayShifts(d || {});
           var out = shifts.map(function(){ return null; });
           if (shifts.length < 2) return out;
           var xs = validExtraShifts((d || {}).extraShifts || []);
           if (xs.length !== shifts.length - 1) return out;
+          function splitFrom(snaps, total){
+            var vals = [snaps[0]];
+            for (var k = 1; k < snaps.length; k++) vals.push(snaps[k] - snaps[k - 1]);
+            vals.push((+total || 0) - snaps[snaps.length - 1]);
+            for (var j = 0; j < vals.length; j++){
+              if (vals[j] < -0.005) return null;
+              if (vals[j] < 0) vals[j] = 0;
+              vals[j] = Math.round(vals[j] * 10000) / 10000;
+            }
+            return vals;
+          }
+          var E = xs.length, i, v;
+          var hasSvc = true, snapsSvc = [];
+          for (i = 0; i < E; i++){
+            v = xs[i].snapSvc;
+            if (typeof v !== "number" || !isFinite(v) || v < 0){ hasSvc = false; break; }
+            snapsSvc.push(v);
+          }
+          if (hasSvc){
+            var valsSvc = splitFrom(snapsSvc, (+totalUps || 0) - ((d || {}).manUps || 0));
+            return valsSvc || out;
+          }
           var snaps = [];
-          for (var i = 0; i < xs.length; i++){
-            var v = xs[i].snapUps;
+          for (i = 0; i < E; i++){
+            v = xs[i].snapUps;
             if (typeof v !== "number" || !isFinite(v) || v < 0) return out;
             snaps.push(v);
           }
-          var E = xs.length;
-          var vals = [snaps[0]];
-          for (var k = 1; k < E; k++) vals.push(snaps[k] - snaps[k - 1]);
-          vals.push((+totalUps || 0) - snaps[E - 1]);
-          for (var j = 0; j < vals.length; j++){
-            if (vals[j] < -0.005) return out;
-            if (vals[j] < 0) vals[j] = 0;
-            vals[j] = Math.round(vals[j] * 10000) / 10000;
-          }
-          return vals;
+          return splitFrom(snaps, totalUps) || out;
         }
         function makeReceipt(d, c, launched){
           var now = new Date();
@@ -9969,6 +10295,17 @@
             }
             listEl.appendChild(row);
           });
+          /* (V130) Item 2: linha propria da manobra — o valor dela e
+             exato, entao aparece sempre que houver minutos de manobra
+             (mesmo sem valores por turno); turnos + manobra = total. */
+          if (sec.manUps > 0){
+            var mRow = document.createElement("div"); mRow.className = "shift-row";
+            var mLab = document.createElement("span"); mLab.className = "shift-hours"; mLab.textContent = "Planos de manobra";
+            var mUps = document.createElement("b"); mUps.className = "shift-ups";
+            mUps.textContent = (upsSep || " · ") + fmt(sec.manUps) + " UPS";
+            mRow.appendChild(mLab); mRow.appendChild(mUps);
+            listEl.appendChild(mRow);
+          }
           return true;
         }
         function shiftsSectionHTML(d, c){
@@ -9985,6 +10322,10 @@
             if (s.ups != null) out += '<b class="shift-ups"> — ' + fmt(s.ups) + ' UPS</b>';
             out += '</div>';
           });
+          /* (V130) Item 2: linha propria da manobra na previa — mesmo
+             conteudo do placar; aparece com manUps > 0 mesmo sem valores
+             por turno. */
+          if (sec.manUps > 0) out += '<div class="shift-row"><span class="shift-hours">Planos de manobra</span><b class="shift-ups"> — ' + fmt(sec.manUps) + ' UPS</b></div>';
           out += '<div class="rc-row"><span>Total do dia</span><b>' + fmt(sec.totalUps) + ' UPS</b></div>';
           return out;
         }
@@ -10029,20 +10370,43 @@
 
         /* ----- Passo 2: linha de serviço com −/+ (lista e Lançados hoje) -----
            (Frente C, itens 7/8/13) A linha é a mesma nos dois lugares: o
-           número abre o teclado numérico próprio; a etiqueta "já lançado
-           ×N" mostra a quantidade de hoje; na busca, a linha cresce e a
-           palavra buscada sai em negrito. */
+           número abre o teclado numérico próprio; na busca, a linha
+           cresce e a palavra buscada sai em negrito. (V130) Item 3: a
+           etiqueta "já lançado ×N" saiu. */
         function basicBuildSvcRow(s, registerUpdater, opts){
           opts = opts || {};
-          return buildSvcRowUnified(s, { big: opts.big, query: opts.query, basicName: true, tag: true, readOnly: true, keypad: true, undoRun: true, register: "basic", registerUpdater: registerUpdater });
+          return buildSvcRowUnified(s, { big: opts.big, query: opts.query, basicName: true, readOnly: true, keypad: true, undoRun: true, register: "basic", registerUpdater: registerUpdater });
         }
         /* Lista plana dos 50 serviços, filtrada pela busca; rola com
            barra de rolar (max-height + overflow-y no CSS).
            (Frente C, item 8) Com busca, cada resultado é uma linha grande
            (nome grande, UPS embaixo, + verde) com a palavra buscada em
-           negrito e a etiqueta "já lançado ×N" quando já lançado hoje;
+           negrito; (V130) Item 3: sem a etiqueta "já lançado ×N".
            sem resultado, "Nenhum serviço encontrado" com botão para
            limpar a busca. O contador continua no #basicSvcCount. */
+        /* (V130) Item 5: liga/desliga a rolagem propria das duas listas
+           do Passo 2 conforme o conteudo cabe ou nao. Cabe (vazia ou
+           curta): classe "fits" — a caixa nao e scroller e o gesto rola
+           a pagina. Nao cabe: sem a classe — a caixa rola sozinha com
+           overscroll-behavior:contain, como antes. */
+        function syncBasicListScroll(el){
+          if (!el) return;
+          /* Conserto V130 do "fits" grudenta: medir COM a classe
+             aplicada nao funciona — com overflow-y:visible e sem
+             max-height o clientHeight cresce ate a altura total do
+             conteudo, entao a condicao fica sempre verdadeira e a
+             classe nunca mais sai. Tira a classe antes de medir (a
+             caixa volta a ter max-height e overflow auto) e so
+             reaplica se o conteudo couber. */
+          el.classList.remove("fits");
+          var fits = false;
+          try { fits = el.scrollHeight <= el.clientHeight + 1; } catch(e){ fits = false; }
+          el.classList.toggle("fits", fits);
+        }
+        function syncBasicListsScroll(){
+          syncBasicListScroll($("basicSvcList"));
+          syncBasicListScroll($("basicLaunchedList"));
+        }
         function renderBasicSvcList(){
           var box = $("basicSvcList"); if (!box) return;
           var q = ($("basicSvcSearch").value || "").trim().toLowerCase();
@@ -10072,6 +10436,7 @@
           var cnt = $("basicSvcCount");
           if (cnt) cnt.textContent = q ? (shown + (shown === 1 ? " serviço encontrado" : " serviços encontrados") + " para o termo buscado")
                                         : (services.length + " serviços — toque em + para lançar");
+          syncBasicListScroll(box); /* (V130) Item 5 */
         }
         /* "Lançados hoje" NO TOPO do Passo 2 (decisão dele): sempre
            visível, antes da busca, com −/+ em cada serviço lançado.
@@ -10083,9 +10448,11 @@
           var launched = services.filter(function(s){ return s.qty > 0; });
           if (!launched.length){
             emptyPara(box, "Nenhum serviço lançado ainda. Busque abaixo e toque em + para lançar.");
+            syncBasicListScroll(box); /* (V130) Item 5: vazia — o gesto rola a pagina */
             return;
           }
           launched.forEach(function(s){ box.appendChild(basicBuildSvcRow(s, false)); });
+          syncBasicListScroll(box); /* (V130) Item 5 */
         }
 
         /* ----- Passo 2: cartão Fim de turno ----- */
@@ -10244,7 +10611,7 @@
         }
         /* (V126) Item C: com o teclado aberto, rola a lista o suficiente
            para a linha ativa ficar acima do teclado fixo (antes ela podia
-           ficar escondida atrás dele, com a etiqueta "já lançado" coberta).
+           ficar escondida atrás dele).
            Rola primeiro o contêiner da lista; se a lista acabar (poucos
            lançamentos — com 1 item ela só rola 274px e a linha precisava
            de 309px), rola o resto na página (a trava basic-keypad-lock
@@ -10343,7 +10710,8 @@
            próxima remoção usa a quantidade atual como base. A remoção
            em si já salvou pelo autosave; o Desfazer restaura e salva
            de novo. A barrinha some sozinha e nunca cobre o botão de
-           fechar o dia de forma permanente. */
+           fechar o dia de forma permanente. (V130) Item 4: a barrinha
+           subiu para 96px do rodapé (antes: 16px). */
         var basicUndoTimer = null;
         var basicUndoSvc = null;
         var basicUndoQty = 0;
@@ -10455,6 +10823,7 @@
           if (basicKeypadOpen) basicConfirmKeypad();
         });
         window.addEventListener("resize", basicSyncSearchTop);
+        window.addEventListener("resize", syncBasicListsScroll); /* (V130) Item 5: girar/redimensionar pode fazer a lista caber ou nao */
 
         /* ----- fiação: Fim de turno ----- */
         ["basicXsIn", "basicXsOut", "basicXsBreakIn", "basicXsBreakOut"].forEach(function(id){
@@ -10480,10 +10849,11 @@
           var inn = ($("basicXsIn").value || "").trim(), out = ($("basicXsOut").value || "").trim();
           if (!inn || !out){ toast("Preencha a entrada e a saída do novo turno."); return; }
           /* (V127) Item 2: o extra nasce com o congelado — o total
-             de UPS da tela neste momento. */
+             de UPS da tela neste momento. (V130) Item 2: e o snapSvc
+             (so servicos). */
           extraShifts.push({ date: dateInput.value, inTime: inn, outTime: out,
                              breakIn: ($("basicXsBreakIn").value || "").trim(), breakOut: ($("basicXsBreakOut").value || "").trim(),
-                             snapUps: round4(calc().totalUps) });
+                             snapUps: round4(calc().totalUps), snapSvc: round4(calc().svcUps) });
           renderExtraShifts();
           renderTotals();
           scheduleSyncSeed();
@@ -11840,6 +12210,7 @@
            no Passo 2 com a faixa verde "Continuando de onde você
            parou ✓". Dia fechado ou sem dia hoje: fica no Passo 1. */
         applyBasicFont();
+        applyBasicTheme(); /* (V130) Item 6 (Opcao B): tema do basico (Automatico de fabrica) */
         /* (V127) Item 3: com o dia aberto e o turno já acabado, NÃO pula
            ao Passo 2 — fica no Passo 1 para mostrar o cartão "Novo turno"
            (junto com o "Continuar de onde parei"). */
