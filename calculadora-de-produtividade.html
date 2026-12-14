@@ -141,7 +141,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v163-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v164-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -822,9 +822,32 @@
       .card.collapsible.open > h2::after{ content:" \25BE"; }
 
       /* ---------- Histórico ---------- */
-      .day{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface2); }
+      .day{ border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; background:var(--surface2); }
       .day-head b{ font-size:1.05rem; }
       .day-ups{ font-size:1.3rem; font-weight:800; color:var(--sky-strong); }
+      /* (V164) Historico compacto em sanfona: cabecalho clicavel com
+         data e total na mesma linha; dia fechado mostra so equipe,
+         dia da semana, autorizador, turno, UPS, check e setinha. */
+      .hist-day-head{ display:block; width:100%; box-sizing:border-box; margin:0; padding:0;
+        border:0; background:transparent; color:inherit; font:inherit; text-align:left;
+        cursor:pointer; -webkit-tap-highlight-color:transparent; }
+      .hist-day-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+      .hist-day-date{ font-size:1.05rem; font-weight:800; min-width:0; overflow-wrap:anywhere; }
+      .hist-day-total{ flex:0 0 auto; font-size:1.22rem; font-weight:800; color:var(--sky-strong); white-space:nowrap; }
+      .hist-day-check{ color:var(--sky-strong); }
+      .hist-day-arrow{ display:inline-block; margin-left:4px; font-size:.95rem; color:var(--muted); }
+      .hist-day-sub, .hist-day-meta{ display:block; margin-top:2px; font-size:.92rem; line-height:1.35; color:var(--muted); overflow-wrap:anywhere; }
+      .hist-day-meta b{ color:var(--ink); }
+      .day:not(.open) .hist-open-only{ display:none; }
+      .hist-day-body[hidden]{ display:none; }
+      #histList .day-actions-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+      #histList .day-actions-row .btn{ min-width:0; min-height:52px; padding:8px 6px; font-size:.94rem; line-height:1.15; overflow-wrap:anywhere; }
+      .hist-day-second-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+      .hist-day-second-row .btn{ min-width:0; min-height:48px; margin-top:0; padding:8px 6px; font-size:.94rem; line-height:1.15; overflow-wrap:anywhere; }
+      .hist-remove-btn{ background:transparent; border-color:#b91c1c; color:#b91c1c; }
+      html[data-basic-theme="escuro"] .hist-remove-btn{ border-color:#f87171; color:#f87171; }
+      @media (prefers-color-scheme: dark){ .hist-remove-btn{ border-color:#f87171; color:#f87171; } }
+      html[data-basic-theme="claro"] .hist-remove-btn{ border-color:#b91c1c; color:#b91c1c; }
       .day ul{ margin:8px 0 0; padding-left:18px; font-size:.88rem; color:var(--muted); }
       .save-status{ font-size:.92rem; font-weight:600; padding:11px 14px; border-radius:10px; background:var(--teal-soft); margin:0 0 14px; }
       .save-status.pending{ background:#fdf0dd; color:#7c3f06; border:1px solid var(--warn); }
@@ -1574,9 +1597,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v163-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v163-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v163-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v164-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v164-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v164-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2818,8 +2841,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v163-ask-overlay" hidden>
-          <div class="v163-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v164-ask-overlay" hidden>
+          <div class="v164-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2837,7 +2860,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v163-ask-btns">
+            <div class="v164-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -3156,7 +3179,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V163</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V164</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3441,7 +3464,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V163</b></div>
+            <div class="chip"><span>Versão</span><b>V164</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3612,11 +3635,11 @@
         <div class="card">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Também em Ajustes, “Mostrar TAC líquido e tempo produzido no relatório do dia” controla essas duas linhas no relatório (tela, PDF, imagem e texto copiado); vem desmarcada de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Backup e arquivo” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Backup e arquivo” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "Enviar imagem por WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Eletricistas do dia: no Passo 1 do básico (entre Equipe e Turno) e na aba Turno do avançado dá para adicionar quem trabalhou com você; com 2 ou mais nomes, eles saem no relatório do dia ("Eletricistas: Nome1 / Nome2"). É opcional deixar sem nenhum, mas com 1 nome só o programa não continua nem finaliza — adicione pelo menos 2 ou remova o nome.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Também em Ajustes, “Mostrar TAC líquido e tempo produzido no relatório do dia” controla essas duas linhas no relatório (tela, PDF, imagem e texto copiado); vem desmarcada de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Backup e arquivo” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Backup e arquivo” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.<br>• Arredondar o total de UPS: em Ajustes, marque "Arredondar o total de UPS do dia" para os totais aparecerem sem casas decimais (9,81 vira 10 UPS); os valores por serviço e os dados salvos continuam exatos.<br>• Enviar a imagem do relatório: no Histórico do avançado, toque em "WhatsApp" no cartão do dia — a foto do comprovante daquele dia vai direto para o WhatsApp, sem mexer no dia da tela.<br>• Eletricistas do dia: no Passo 1 do básico (entre Equipe e Turno) e na aba Turno do avançado dá para adicionar quem trabalhou com você; com 2 ou mais nomes, eles saem no relatório do dia ("Eletricistas: Nome1 / Nome2"). É opcional deixar sem nenhum, mas com 1 nome só o programa não continua nem finaliza — adicione pelo menos 2 ou remova o nome.<br>• Lembrete de backup: se passar 7 dias sem backup, aparece uma faixa no topo com o botão “Fazer backup agora” — dá pra fechar naquele dia, mas ela volta no dia seguinte até o backup ser feito.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V163 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v163.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V164 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v164.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3854,8 +3877,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V163";
-        var APP_VERSION_FILE = "v163";
+        var APP_VERSION = "V164";
+        var APP_VERSION_FILE = "v164";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7502,6 +7525,18 @@
             if (body) body.hidden = true;
             card.classList.remove("open");
             var head = card.querySelector(":scope > h2.card-toggle");
+          /* (V164) O reset fecha tambem os dias do Historico; ao
+             entrar na aba, ensureView abre o mais recente. */
+          histOpenKey = "";
+          document.querySelectorAll("#histList .day.open").forEach(function(card){
+            card.classList.remove("open");
+            var body = card.querySelector(".hist-day-body");
+            if (body) body.hidden = true;
+            var head = card.querySelector(".hist-day-head");
+            if (head) head.setAttribute("aria-expanded", "false");
+            var arrow = card.querySelector(".hist-day-arrow");
+            if (arrow) arrow.textContent = "▸";
+          });
             if (head) head.setAttribute("aria-expanded", "false");
           });
           expandedUps = {};
@@ -7538,7 +7573,13 @@
              aparecer no histórico, no gráfico e no mensal sem recarregar
              a página — era isso que deixava o gráfico com o estado vazio
              antigo ao voltar para Relatórios. */
-          else if (name === "hist"){ viewRendered.hist = true; renderHistory(); }
+          else if (name === "hist"){
+            viewRendered.hist = true;
+            /* (V164) Entrou no Historico: o dia mais recente abre e
+               os outros ficam fechados em linhas pequenas. */
+            histOpenKey = null; histDirty = true;
+            renderHistory();
+          }
           else if (name === "relatorios"){
             viewRendered.relatorios = true;
             /* (V163) Entrou na aba: TODOS os itens fechados, um
@@ -8032,7 +8073,7 @@
         function clearHistSearch(focus){
           var inp = $("histSearch");
           if (inp) inp.value = "";
-          if (histSearchQuery){ histSearchQuery = ""; renderHistory(); }
+          if (histSearchQuery){ histSearchQuery = ""; histOpenKey = null; renderHistory(); }
           else updateHistSearchUi(history.length);
           if (focus && inp) inp.focus();
         }
@@ -8051,12 +8092,17 @@
           });
           if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
         }
+        /* (V164) Sanfona do Historico: null = abre o primeiro dia
+           da lista (mais recente ou primeiro da busca); "" = todos
+           fechados; chave = aquele dia aberto. */
+        var histOpenKey = null;
+        function histDayKey(d){ return (d.date || "") + "|" + teamKey(d.team); }
         var histDirty = true, histLastKey = "", histLimit = 30;
         function histFingerprint(){
           var histJson = "";
           try { histJson = JSON.stringify(history); }
           catch(e){ histJson = String(history.length); }
-          return [histSearchQuery, histLimit, calMonth, todayStr(),
+          return [histSearchQuery, histLimit, String(histOpenKey), calMonth, todayStr(),
             goalSettings.general, JSON.stringify(goalSettings.byTeam || {}),
             goalSettings.roundUps ? 1 : 0, histJson].join("|");
         }
@@ -8127,52 +8173,115 @@
             return; /* (V158) Item 8: grafico/mensal so em Relatorios */
           }
           var histShown = filtering ? histEntries : histEntries.slice(0, histLimit); /* (V158) Item 8 */
+          /* (V164) Um dia aberto por vez: sem escolha guardada (ou
+             com o dia aberto fora da lista), abre o primeiro. */
+          var histShownKeys = histShown.map(function(entry){ return histDayKey(entry.d); });
+          if (histOpenKey === null || (histOpenKey && histShownKeys.indexOf(histOpenKey) === -1))
+            histOpenKey = histShownKeys.length ? histShownKeys[0] : "";
           histShown.forEach(function(entry){
             var d = entry.d;
             var realIdx = entry.realIdx;
-            var el = document.createElement("div"); el.className="day";
-            var head = document.createElement("div"); head.className="day-head";
-            var left = document.createElement("div");
+            var dayKey = histDayKey(d);
+            var isOpen = dayKey === histOpenKey;
+            var el = document.createElement("div"); el.className = "day" + (isOpen ? " open" : "");
+            el.setAttribute("data-hist-key", dayKey);
             var dt = d.date ? brDate(d.date) : "—";
-            var dayTitle = document.createElement("b");
-            histHighlight(dayTitle, dt + " · " + d.team);
-            left.appendChild(dayTitle);
-            left.appendChild(document.createElement("br"));
-            var daySub = document.createElement("small");
-            daySub.textContent = d.weekday + " · Autorizador: " + d.auth + " · " + d.inTime + "–" + d.outTime + " · TAC " + fmtMin(d.tacMin);
-            left.appendChild(daySub);
-            var dayElectricians = cleanElectricians(d.electricians);
-            if (dayElectricians.length){
-              var elecLine = document.createElement("div");
-              elecLine.className = "hist-electricians";
-              histHighlight(elecLine, "Eletricistas: " + dayElectricians.join(" / "));
-              left.appendChild(elecLine);
-            }
-            var dayNums = document.createElement("div");
-            dayNums.style.cssText = "font-weight:700;margin-top:2px";
             var dGoal = dayGoalOf(d); /* (V158) Item 4 */
-            dayNums.textContent = fmtTot(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(dayMetaInfo(d).pct,1) + "% da meta de " + fmtGoal(dGoal) + " UPS" + " · " + (d.totalQty || 0) + " serviços";
-            left.appendChild(dayNums);
+            var metaInfo = dayMetaInfo(d);
+            /* (V164) Cabecalho clicavel: data e total na mesma linha,
+               sem repetir o total embaixo. Fechado, mostra so
+               equipe, dia da semana, autorizador, turno, UPS,
+               check de meta batida e a setinha. */
+            var head = document.createElement("button");
+            head.type = "button"; head.className = "hist-day-head";
+            head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            head.setAttribute("aria-controls", "histDayBody-" + realIdx);
+            head.setAttribute("aria-label", (isOpen ? "Fechar" : "Abrir") + " o dia " + dt + " da equipe " + (d.team || ""));
+            var topRow = document.createElement("span"); topRow.className = "hist-day-top";
+            var dayTitle = document.createElement("b"); dayTitle.className = "hist-day-date";
+            histHighlight(dayTitle, dt);
+            topRow.appendChild(dayTitle);
+            var totalSpan = document.createElement("span"); totalSpan.className = "hist-day-total mono";
+            totalSpan.textContent = fmtTot(d.totalUps) + " UPS";
+            if (metaInfo.done){
+              var checkSpan = document.createElement("span");
+              checkSpan.className = "hist-day-check"; checkSpan.textContent = " ✓";
+              checkSpan.setAttribute("aria-label", "meta batida");
+              totalSpan.appendChild(checkSpan);
+            }
+            var arrowSpan = document.createElement("span");
+            arrowSpan.className = "hist-day-arrow"; arrowSpan.textContent = isOpen ? "▾" : "▸";
+            arrowSpan.setAttribute("aria-hidden", "true");
+            totalSpan.appendChild(arrowSpan);
+            topRow.appendChild(totalSpan);
+            head.appendChild(topRow);
+            var daySub = document.createElement("span"); daySub.className = "hist-day-sub";
+            histHighlight(daySub, d.team + " · " + d.weekday + " · " + d.auth + " · " + d.inTime + "–" + d.outTime);
+            var tacSpan = document.createElement("span");
+            tacSpan.className = "hist-open-only";
+            tacSpan.textContent = " · TAC " + fmtMin(d.tacMin);
+            daySub.appendChild(tacSpan);
+            head.appendChild(daySub);
+            var dayElectricians = cleanElectricians(d.electricians);
+            var dayMeta = document.createElement("span");
+            dayMeta.className = "hist-day-meta hist-open-only";
+            var metaParts = [];
+            if (dayElectricians.length && !histSearchQuery) metaParts.push(dayElectricians.join(" / "));
+            var metaText = metaParts.length ? metaParts.join(" · ") + " · " : "";
+            dayMeta.appendChild(document.createTextNode(metaText));
+            var pctBold = document.createElement("b");
+            pctBold.textContent = fmt(metaInfo.pct,1) + "% da meta de " + fmtGoal(dGoal);
+            dayMeta.appendChild(pctBold);
+            dayMeta.appendChild(document.createTextNode(" · " + fmtMin(d.totalMin) + " · " + (d.totalQty || 0) + " serviços"));
+            if (dayElectricians.length && histSearchQuery){
+              /* Destaque da busca tambem nos eletricistas do dia aberto. */
+              var elecMark = document.createElement("span");
+              elecMark.className = "hist-electricians";
+              histHighlight(elecMark, "Eletricistas: " + dayElectricians.join(" / "));
+              dayMeta.insertBefore(document.createTextNode(" · "), dayMeta.firstChild);
+              dayMeta.insertBefore(elecMark, dayMeta.firstChild);
+            }
+            head.appendChild(dayMeta);
             if (tacViolationsFromDay(d).some(function(v){ return v.status === "bad"; })){
-              var tacBadge = document.createElement("div"); tacBadge.className = "hist-tac-badge";
+              var tacBadge = document.createElement("span"); tacBadge.className = "hist-tac-badge hist-open-only";
               tacBadge.textContent = "⚠ Violação de TAC";
-              left.appendChild(tacBadge);
+              head.appendChild(tacBadge);
             }
             if (validExtraShifts(d.extraShifts || []).length){
-              var contBadge = document.createElement("div"); contBadge.className = "hist-tac-cont";
+              var contBadge = document.createElement("span"); contBadge.className = "hist-tac-cont hist-open-only";
               contBadge.textContent = "↪ TAC continuado em outro turno";
-              left.appendChild(contBadge);
+              head.appendChild(contBadge);
             }
-            var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmtTot(d.totalUps) + " UPS";
-            head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
+            var dayBody = document.createElement("div");
+            dayBody.className = "hist-day-body";
+            dayBody.id = "histDayBody-" + realIdx;
+            dayBody.hidden = !isOpen;
+            head.addEventListener("click", function(){
+              var nowOpen = el.classList.contains("open");
+              histOpenKey = nowOpen ? "" : dayKey;
+              document.querySelectorAll("#histList .day").forEach(function(card){
+                var openThis = !nowOpen && card === el;
+                card.classList.toggle("open", openThis);
+                var b = card.querySelector(".hist-day-body");
+                if (b) b.hidden = !openThis;
+                var h = card.querySelector(".hist-day-head");
+                if (h){
+                  h.setAttribute("aria-expanded", openThis ? "true" : "false");
+                  h.setAttribute("aria-label", h.getAttribute("aria-label").replace(/^(Abrir|Fechar)/, openThis ? "Fechar" : "Abrir"));
+                }
+                var a = card.querySelector(".hist-day-arrow");
+                if (a) a.textContent = openThis ? "▾" : "▸";
+              });
+              histLastKey = histFingerprint();
+            });
             /* (V69) Histórico só com os dias salvos: cada dia traz os três
                botões numa linha só — Ver relatório, Baixar CSV e Remover
                dia — sem "Mais ações ⋯" e sem nada fora do lugar. Ver
                relatório reabre a prévia do comprovante do dia salvo, com
                Salvar PDF e WhatsApp; Remover pede confirmação antes. */
             var dayBtns = document.createElement("div"); dayBtns.className="day-actions-row";
-            var viewRep = document.createElement("button"); viewRep.type="button"; viewRep.className="btn primary"; viewRep.textContent="📄 Ver relatório";
+            var viewRep = document.createElement("button"); viewRep.type="button"; viewRep.className="btn primary"; viewRep.textContent="📄 Relatório";
             viewRep.setAttribute("aria-label", "Ver relatório do dia " + (d.date || "") + " da equipe " + (d.team || ""));
             viewRep.addEventListener("click", function(){ openSavedDayPreview(d); });
             dayBtns.appendChild(viewRep);
@@ -8182,7 +8291,7 @@
                dia do cartão, sem mexer no dia da tela). (V139) Item 2:
                o disparo usa o mesmo gesto da finalização, sem
                intervalo. */
-            var imgDay = document.createElement("button"); imgDay.type="button"; imgDay.className="btn teal"; imgDay.textContent="📲 Enviar imagem por WhatsApp";
+            var imgDay = document.createElement("button"); imgDay.type="button"; imgDay.className="btn teal"; imgDay.textContent="📲 WhatsApp";
             imgDay.setAttribute("aria-label", "Enviar a imagem do relatório do dia " + (d.date || "") + " da equipe " + (d.team || "") + " por WhatsApp");
             imgDay.addEventListener("click", function(){ shareSavedDayImage(d); });
             dayBtns.appendChild(imgDay);
@@ -8202,7 +8311,9 @@
               } else loadDayForEdit(d, dt);
             });
             dayBtns.appendChild(editDay);
-            var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger-solid"; rmDay.textContent="🗑 Remover dia";
+            dayBody.appendChild(dayBtns);
+            var secondRow = document.createElement("div"); secondRow.className = "hist-day-second-row";
+            var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn hist-remove-btn"; rmDay.textContent="🗑 Remover";
             rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
             rmDay.addEventListener("click", function(){
               /* (V136) Item 2: o dia removido era o dia da tela? Guarda o
@@ -8265,8 +8376,7 @@
                 removedMsg: "Dia removido do histórico.", alreadyMsg: "Esse dia já está no histórico.",
                 backMsg: "Dia de volta no histórico." });
             });
-            dayBtns.appendChild(rmDay);
-            el.appendChild(dayBtns);
+            rmDay.style.gridColumn = "2";
             if (d.items.length || d.manMin>0){
               /* (Itens 1 e 2) "Ver servicos": a lista de servicos do dia
                  nasce escondida e so abre ao tocar no botao — so leitura,
@@ -8284,9 +8394,15 @@
                 svcBtn.setAttribute("aria-expanded", open ? "true" : "false");
                 svcBtn.textContent = open ? "Ocultar serviços ▴" : "Ver serviços ▾";
               });
-              el.appendChild(svcBtn);
-              el.appendChild(ul);
+              secondRow.appendChild(svcBtn);
+              secondRow.appendChild(rmDay);
+              dayBody.appendChild(secondRow);
+              dayBody.appendChild(ul);
+            } else {
+              secondRow.appendChild(rmDay);
+              dayBody.appendChild(secondRow);
             }
+            el.appendChild(dayBody);
             box.appendChild(el);
           });
           /* (V158) Item 8: os dias mais antigos entram de 30 em 30,
@@ -8449,9 +8565,15 @@
             if ((history[hi].date || "") === ds)
               posInHist = Math.max(posInHist, history.length - 1 - hi);
           }
-          if (posInHist >= histLimit){
-            histLimit = posInHist + 1; histDirty = true; renderHistory();
+          if (posInHist >= histLimit) histLimit = posInHist + 1;
+          /* (V164) Tocar num dia do calendario abre o cartao dele
+             (o primeiro daquele dia na lista) e fecha os outros. */
+          var calDay = null;
+          for (var ci = history.length - 1; ci >= 0; ci--){
+            if ((history[ci].date || "") === ds){ calDay = history[ci]; break; }
           }
+          if (calDay) histOpenKey = histDayKey(calDay);
+          histDirty = true; renderHistory();
           renderCalendar();
           var dtTxt = brDate(ds);
           var cards = document.querySelectorAll("#histList .day");
@@ -8546,6 +8668,7 @@
         var histSearchTimer = null;
         if (histSearchInp) histSearchInp.addEventListener("input", function(){
           histSearchQuery = histSearchInp.value || "";
+          histOpenKey = null; /* (V164) busca abre o primeiro dia achado */
           /* (V158) Item 8: espera curta — digitar nao redesenha a
              lista a cada tecla. */
           clearTimeout(histSearchTimer);
