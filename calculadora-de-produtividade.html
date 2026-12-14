@@ -1183,6 +1183,8 @@
       .shift-chip-main{ background:#dbeafe; color:#1e40af; }
       .shift-chip-extra{ background:#fef3c7; color:#92400e; }
       .shift-hours{ font-weight:700; }
+      /* (V127) Item 2: o UPS do turno fica em negrito, numa peça só. */
+      .shift-ups{ white-space:nowrap; }
       .basic-shifts{ margin-top:8px; }
       .score-shifts{ margin:10px 0 2px; }
       .rep-shifts-list{ margin-top:6px; }
@@ -1278,10 +1280,10 @@
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
       .basic-continue[hidden]{ display:none; }
       .basic-continue .basic-btn{ margin-top:10px; }
-      .v126-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v126-ask-overlay[hidden]{ display:none; }
-      .v126-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v126-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v127-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v127-ask-overlay[hidden]{ display:none; }
+      .v127-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v127-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         body.basic-mode .basic-continue{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
       }
@@ -1614,8 +1616,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v126-ask-overlay" hidden>
-          <div class="v126-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v127-ask-overlay" hidden>
+          <div class="v127-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p" id="basicAskText">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1633,7 +1635,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v126-ask-btns">
+            <div class="v127-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -1739,9 +1741,9 @@
         <div class="card">
           <h2>Turno e TAC</h2>
           <!-- (V62) “Repetir o dia anterior” no início de Turno e TAC -->
-          <div class="actions" style="margin:0 0 14px">
-            <button class="btn" id="repeatDay" type="button">Repetir o dia anterior</button>
-          </div>
+          <!-- (V127) Item 4: o botão saiu do avançado (já tinha saído
+               do básico na (V126), item A). O comentário da (V62) fica
+               como registro histórico do botão. -->
           <div id="editDayBanner" class="edit-banner" hidden>
             <span>✏️ Editando o dia <b id="editDayLabel"></b> — ajuste os serviços e salve; o dia salvo será atualizado, sem duplicar.</span>
             <button class="btn" id="editDayBackToday" type="button">Voltar para hoje</button>
@@ -1839,7 +1841,7 @@
               <div id="occCollabList"></div>
             </div>
           </div>
-          <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo.</p><details class="more-info"><summary>Ver detalhes</summary><p>Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades — depois ajuste os serviços na aba Calculadora.</p></details>
+          <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo.</p><details class="more-info"><summary>Ver detalhes</summary><p>Se o turno de hoje for parecido com o anterior, equipe, autorizador e horários já vêm do último dia salvo — depois ajuste os serviços na aba Calculadora.</p></details>
         </div>
       </section>
 
@@ -1889,7 +1891,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V126</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V127</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2164,7 +2166,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V126</b></div>
+            <div class="chip"><span>Versão</span><b>V127</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2325,11 +2327,11 @@
         <div class="card" id="helpCard">
           <h2>Ajuda rápida</h2>
           <p class="sub">O essencial, num só lugar.</p>
-          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Favoritos: toque na estrela ★ de um serviço na Calculadora para favoritar; com “Favoritos” ligado, só os favoritos aparecem, na ordem que você escolher. Para mudar a ordem, segure no ⋮⋮ do favorito e arraste.<br>• Editar um dia salvo: aba Histórico, “Editar dia” — o dia volta para a tela e, ao salvar, é atualizado sem duplicar; “Voltar para hoje” devolve o dia de hoje.<br>• Salvar dia e backup: aba Calculadora, “Fechar o dia” — salva o dia e já baixa o backup num toque só.<br>• Lembrete para fechar o dia: escolha o horário em Ajustes (Meta de UPS), ou marque "Usar o fim do turno como lembrete" para o aviso sair no horário de saída do turno. Depois desse horário, se o dia tem lançamento e não foi fechado com Salvar dia, aparece o aviso no topo; gerar o PDF do dia também mostra o aviso, e o botão dele leva direto ao Salvar dia e backup.<br>• Tipos de Violação de TAC: na aba Turno, o programa avisa se o intervalo for menor que 1h, o descanso menor que 11h ou o TAC líquido passar de 10h (8h + 2h de extra) — e mostra o horário de voltar (fim do último turno + 11h) e o período da hora extra (início e fim). O fim do último turno é preenchido sozinho: quando você termina o turno e o dia salva, no dia seguinte o campo já abre com o fim do turno anterior — dá para corrigir na mão se precisar. Em Ajustes, marque “Mostrar violações de TAC no relatório do dia” para elas aparecerem também no relatório (tela e PDF); vem desmarcado de fábrica. Na aba Turno, em “Ocorrência de violação de TAC”, dá para preencher o número da ocorrência, o motivo (lista do formulário), a justificativa e os nomes dos colaboradores (dá para colocar mais de um) — tudo sai no PDF junto com as violações. No relatório, o triângulo e a palavra Violação ficam em amarelo e negrito, e só o valor fica em destaque, em vermelho como o aviso de ocorrência (o intervalo, o descanso ou a hora extra); o resto da linha fica na cor normal.<br>• Aviso de ocorrência vazia: se o dia tem violação de TAC e a ocorrência está vazia, o cartão “Fechar o dia” avisa para preencher antes de fechar o dia — o botão leva direto à ocorrência na aba Turno.<br>• Violações no Histórico e no mês: os dias com violação ganham um selo “⚠ Violação de TAC” no Histórico, e o relatório mensal mostra quantos dias tiveram violação e de qual tipo.<br>• Arquivar meses antigos: aba Relatórios, “Arquivo e restauração” — tira os meses antigos do programa e baixa um arquivo com eles; dá para trazer de volta com “Importar e somar”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria, ou restaurou o formato de fábrica sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V126 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v126.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V127 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v127.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2597,8 +2599,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V126";
-        var APP_VERSION_FILE = "v126";
+        var APP_VERSION = "V127";
+        var APP_VERSION_FILE = "v127";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2826,6 +2828,9 @@
            inicio, para o TAC liquido, os intervalos e os descansos
            somarem todos os turnos do dia. */
         var extraShifts = [];
+        /* (V127) Item 2: arredonda o congelado (snapUps) para 4
+           casas — mesmo padrao do r4 de daySignature. */
+        function snapRound(v){ return Math.round((+v || 0) * 10000) / 10000; }
         function validExtraShifts(list){
           return (list || []).filter(function(x){ return x && x.inTime && x.outTime; }).map(function(x){
             /* (V122) Data propria do extra (o dia em que o turno
@@ -2836,6 +2841,12 @@
                (daySignature) identica a da V121 para os dias antigos. */
             var o = { inTime:x.inTime, outTime:x.outTime, breakIn:x.breakIn || "", breakOut:x.breakOut || "" };
             if (/^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) o.date = x.date;
+            /* (V127) Item 2: o congelado (snapUps) — o total de UPS da
+               tela no momento em que o extra foi criado — viaja junto
+               com o extra. So vale numero finito maior ou igual a zero,
+               arredondado a 4 casas; sem ele, o dia mostra so horarios
+               e total, como antes. */
+            if (typeof x.snapUps === "number" && isFinite(x.snapUps) && x.snapUps >= 0) o.snapUps = snapRound(x.snapUps);
             return o;
           });
         }
@@ -2877,8 +2888,9 @@
            a data da tela; sem data (rascunho antigo), so carrega se o
            ultimo dia salvo for o dia da tela; senao, vale o extra do
            ultimo dia salvo quando ele for o dia da tela — e nada quando
-           nao for. "Editar dia" e "Repetir o dia anterior" nao usam
-           isto: carregam os extras do MESMO dia, com a data. */
+           nao for. "Editar dia" nao usa isto: carrega os extras do
+           MESMO dia, com a data. (V127) Item 4: o botao de repetir
+           saiu do avancado. */
         function bootExtrasFrom(ltObj, lastDayObj, screenDate){
           var d = (ltObj && /^\d{4}-\d{2}-\d{2}$/.test(ltObj.date || "")) ? ltObj.date : "";
           if (ltObj && d === screenDate) return ltObj.extraShifts || [];
@@ -3749,7 +3761,28 @@
             }
           });
         }
+        /* (V127) Item 2: invalidar os congelados (snapUps) ao mudar
+           a quantidade de um dia SALVO em edicao — o UPS por turno
+           deixa de ser confiavel quando as quantidades mudam (o
+           congelado era o total ANTES da mudanca). Apaga o snapUps dos
+           extras da tela; sem ele, placar e relatorio voltam a mostrar
+           so os horarios e o total, como nos dias antigos. So vale em
+           edicao (avancado: editingDay; basico: basicIsEditing()) — no
+           fluxo normal (dia em andamento) NAO invalida: e assim que o
+           turno extra acumula UPS. Devolve true quando apagou algum. */
+        function invalidateShiftSnaps(){
+          var editing = false;
+          try { editing = !!editingDay; } catch(e){}
+          if (!editing){
+            try { editing = (typeof basicIsEditing === "function" && basicIsEditing()); } catch(e){}
+          }
+          if (!editing) return false;
+          var had = false;
+          extraShifts.forEach(function(x){ if (x && x.snapUps != null){ delete x.snapUps; had = true; } });
+          return had;
+        }
         function afterQtyChange(s){
+          invalidateShiftSnaps(); /* (V127) Item 2: mudar a quantidade em edicao invalida os congelados */
           /* (V52-5) Lançar um serviço marca o grupo dele como o último
              usado: ele abre sozinho na hora. (V120) Na próxima abertura
              da aba, os grupos começam fechados de novo. */
@@ -4166,6 +4199,7 @@
         $("clearQty").addEventListener("click", function(){
           if (!(calc().totalQty > 0)){ toast("Nada para zerar: nenhuma quantidade lançada."); return; }
           askConfirm("Zerar quantidades?", "Todas as quantidades lançadas e os minutos dos 5 planos de manobra serão zerados. A Tabela UPS não muda.", "Zerar tudo", function(){
+            invalidateShiftSnaps(); /* (V127) Item 2: zerar tudo em edicao invalida os congelados */
             services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0]; refreshManobraUi(); manobraUi.forEach(function(ui){ ui.inp.value=""; ui.val.textContent=""; }); renderAll(); toast("Quantidades e planos de manobra zerados.");
           });
         });
@@ -4530,7 +4564,9 @@
         }
         var addExtraBtn = $("addExtraShift");
         if (addExtraBtn) addExtraBtn.addEventListener("click", function(){
-          extraShifts.push({ inTime:"", outTime:"", breakIn:"", breakOut:"" });
+          /* (V127) Item 2: o extra nasce com o congelado — o total
+             de UPS da tela neste momento (antes de lancar no extra). */
+          extraShifts.push({ inTime:"", outTime:"", breakIn:"", breakOut:"", snapUps: snapRound(calc().totalUps) });
           renderExtraShifts();
           var box = $("extraShiftsList");
           var first = box ? box.querySelector(".extra-shift-row:last-child input") : null;
@@ -4693,10 +4729,10 @@
              avançado e na seção "Turnos do dia" do relatório (tela); só
              com mais de um turno. */
           var ss = $("scoreShifts");
-          if (ss) ss.hidden = !renderShiftsInto(ss, dayData());
+          if (ss) ss.hidden = !renderShiftsInto(ss, dayData(), c.totalUps, " · ");
           var rsb = $("repShiftsBox");
           if (rsb){
-            var showShifts = renderShiftsInto($("repShiftsList"), dayData());
+            var showShifts = renderShiftsInto($("repShiftsList"), dayData(), c.totalUps, " — ");
             rsb.hidden = !showShifts;
             /* O título "Turnos do dia" só existe no DOM quando a seção
                aparece: com um só turno, o relatório fica byte-idêntico
@@ -5650,11 +5686,11 @@
           renderChart(); renderMonthlyReport();
         }
         /* (V93) Carregar um dia salvo na tela: quantidades, manobras,
-           equipe, autorizador e horários — o mesmo que “Repetir o dia
-           anterior” fazia, agora reutilizado por ele, pela edição de
-           um dia salvo e pelo “Voltar para hoje”. Serviços do dia que
+           equipe, autorizador e horários — reutilizado pela edição de
+           um dia salvo e pelo "Voltar para hoje". (V127) Item 4: o
+           botão de repetir saiu; a função continua. Serviços do dia que
            não existem mais na Tabela UPS são contados e não entram. */
-        function loadDayToScreen(d, dateStr, useDayEndAsLastEnd){
+        function loadDayToScreen(d, dateStr){
           var unmatched = 0;
           services.forEach(function(s){ s.qty = 0; });
           (d.items || []).forEach(function(it){
@@ -5677,20 +5713,10 @@
           $("fOut").value = d.outTime || "";
           $("fBreakIn").value = d.breakIn || "";
           $("fBreakOut").value = d.breakOut || "";
-          if (useDayEndAsLastEnd){
-            /* (V119) Repetir: o "fim do ultimo turno" e o fim do dia
-               repetido (maior fim entre os turnos dele, com overnight),
-               nao o lastEnd guardado nele (fim do turno anterior). */
-            var repEnds = [];
-            var repMainEnd = shiftEndIso(d.date, d.inTime, d.outTime);
-            if (repMainEnd) repEnds.push(repMainEnd);
-            validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = extraEndForLast(x, d.date); if (e) repEnds.push(e); });
-            var repEnd = "";
-            repEnds.forEach(function(e){ if (!repEnd || e > repEnd) repEnd = e; });
-            $("fLastEnd").value = repEnd || d.lastEnd || lastShiftEndBefore(dateStr) || "";
-          } else {
-            $("fLastEnd").value = d.lastEnd || lastShiftEndBefore(dateStr) || "";
-          }
+          /* (V127) Item 4: o "fim do ultimo turno" é o lastEnd guardado
+             no dia (ou o do dia salvo mais recente). O ramo do "Repetir"
+             saiu com o botão — era o único que passava o 3o argumento. */
+          $("fLastEnd").value = d.lastEnd || lastShiftEndBefore(dateStr) || "";
           $("occNumber").value = d.occNumber || "";
           $("occMotive").value = d.occMotive || "";
           $("occJustification").value = d.occJustification || "";
@@ -5855,18 +5881,6 @@
           catch (e){ try { calJumpInp.click(); } catch (e2){} }
         });
         if (calJumpInp) calJumpInp.addEventListener("change", function(){ if (calJumpInp.value) calGoToDate(calJumpInp.value); });
-        $("repeatDay").addEventListener("click", function(){
-          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
-          /* (V119) O dia repetido e o mais recente POR DATA, nao o
-             ultimo da lista (o historico nem sempre vem ordenado). */
-          var d = history[0];
-          history.forEach(function(x){ if ((x.date || "") > (d.date || "")) d = x; });
-          var unmatched = loadDayToScreen(d, todayStr(), true);
-          /* (V119) O toast anuncia a UPS carregada (sem os servicos
-             extintos) e avisa dos descartados, como o Editar ja faz. */
-          var loadedUps = calc().totalUps;
-          toast("Dia anterior repetido (" + fmt(loadedUps) + " UPS). Ajuste os serviços na aba Calculadora e salve o dia de hoje." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
-        });
         /* ---------- (V107) Lembrete para fechar o dia ----------
            O dia só conta como fechado quando a pessoa toca em Salvar dia
            ou Salvar dia e backup. O salvamento automático e o PDF não
@@ -6602,12 +6616,18 @@
           (function dayShiftsImg(){
             var shifts = dayShifts(d);
             if (shifts.length < 2) return;
+            var upsList = shiftUpsList(d, c.totalUps);
             rule(true);
             section("Turnos do dia");
-            shifts.forEach(function(s){
+            shifts.forEach(function(s, i){
               var col = s.extra ? "#92400e" : "#1e40af";
+              var hours = shiftHoursText(s);
               T(s.label, PAD, y, 13, true, col, "left");
-              T(shiftHoursText(s), PAD + imgTextW(s.label, 13, true) + 8, y, 13, false, "#16222b", "left");
+              T(hours, PAD + imgTextW(s.label, 13, true) + 8, y, 13, false, "#16222b", "left");
+              /* (V127) Item 2: o UPS do turno depois dos horarios, em
+                 negrito, com a posicao medida como o resto da linha. */
+              var ups = upsList[i];
+              if (ups != null) T(" — " + fmt(ups) + " UPS", PAD + imgTextW(s.label, 13, true) + 8 + imgTextW(hours, 13, false) + 8, y, 13, true, "#16222b", "left");
               y += 19;
             });
             infoRow("Total do dia", fmt(c.totalUps) + " UPS");
@@ -6846,6 +6866,30 @@
           text("Total do dia", M + 10, y - 8, 10, "bold", "left", 8, 47, 73);
           text(fmt(c.totalUps) + " UPS - " + fmtMin(c.totalMin), M + CW - 10, y - 8, 10, "bold", "right", 8, 47, 73);
           y -= 34;
+          /* (V127) Item 1: a secao "Turnos do dia" faltava no PDF
+             baixado — a (V126) so a pos no relatorio na tela, na previa
+             e na imagem. Mesmo conteudo da previa (shiftsSectionHTML):
+             cada turno com horarios e cores + "Total do dia". So com
+             2+ turnos: com 1 turno, nada e desenhado e o PDF fica
+             byte-identico ao da (V126). O "—" vira "-" no pdfNormalize
+             e o "º" sai em octal (pdfLit), como o resto do PDF. */
+          (function dayShiftsPdf(){
+            var shifts = dayShifts(d);
+            if (shifts.length < 2) return;
+            var upsList = shiftUpsList(d, c.totalUps);
+            hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
+            sectionTitle("Turnos do dia");
+            shifts.forEach(function(s, i){
+              ensure(14);
+              var col = s.extra ? [146, 64, 14] : [30, 64, 175];
+              text(s.label, M, y, 9.5, "bold", "left", col[0], col[1], col[2]);
+              text(shiftHoursText(s), M + textW(s.label, 9.5, "bold") + 8, y, 9.5, "regular", "left", 22, 34, 43);
+              var ups = upsList[i];
+              if (ups != null) text("— " + fmt(ups) + " UPS", M + CW, y, 9.5, "bold", "right", 22, 34, 43);
+              y -= 14;
+            });
+            infoRowPdf("Total do dia", fmt(c.totalUps) + " UPS");
+          })();
           hline(M, M + CW, y, 1.2, 185, 198, 205, true); y -= 8;
           sectionTitle("Meta UPS " + fmtGoal(c.metaUps));
           infoRowPdf("Realizado", fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS");
@@ -10219,31 +10263,81 @@
           if (s.breakIn && s.breakOut) t += " · intervalo " + s.breakIn + "–" + s.breakOut;
           return t;
         }
-        function renderShiftsInto(listEl, d){
+        /* (V127) Item 2: UPS de cada turno, a partir dos congelados
+           (snapUps) guardados nos extras. Devolve um array alinhado
+           com dayShifts(d) — o UPS de cada turno — ou null em todos
+           quando nao da para saber (dia de 1 turno, dia antigo sem
+           congelado, congelados incompletos ou defasados). Regras:
+           turno 1 = congelado do 1o extra; extra k = congelado[k] -
+           congelado[k-1]; ultimo extra = total - ultimo congelado; a
+           soma e sempre o total do dia. Poeira de float: negativo menor
+           que -0,005 em qualquer turno invalida tudo (volta a mostrar
+           so o total); negativo entre -0,005 e 0 vira 0. */
+        function shiftUpsList(d, totalUps){
+          var shifts = dayShifts(d || {});
+          var out = shifts.map(function(){ return null; });
+          if (shifts.length < 2) return out;
+          var xs = validExtraShifts((d || {}).extraShifts || []);
+          if (xs.length !== shifts.length - 1) return out;
+          var snaps = [];
+          for (var i = 0; i < xs.length; i++){
+            var v = xs[i].snapUps;
+            if (typeof v !== "number" || !isFinite(v) || v < 0) return out;
+            snaps.push(v);
+          }
+          var E = xs.length;
+          var vals = [snaps[0]];
+          for (var k = 1; k < E; k++) vals.push(snaps[k] - snaps[k - 1]);
+          vals.push((+totalUps || 0) - snaps[E - 1]);
+          for (var j = 0; j < vals.length; j++){
+            if (vals[j] < -0.005) return out;
+            if (vals[j] < 0) vals[j] = 0;
+            vals[j] = Math.round(vals[j] * 10000) / 10000;
+          }
+          return vals;
+        }
+        function renderShiftsInto(listEl, d, totalUps, upsSep){
           /* Preenche a lista de turnos; devolve true quando há mais de um
-             turno (a seção deve aparecer). Com um só turno, nada muda. */
+             turno (a seção deve aparecer). Com um só turno, nada muda.
+             (V127) Item 2: com congelados, cada linha ganha o UPS do
+             turno depois dos horários (" · 3,11 UPS" no placar,
+             " — 3,11 UPS" no relatório); sem eles, só horários e total,
+             como antes. */
           if (!listEl) return false;
           var shifts = dayShifts(d || {});
           listEl.innerHTML = "";
           if (shifts.length < 2) return false;
-          shifts.forEach(function(s){
+          var upsList = shiftUpsList(d || {}, totalUps);
+          shifts.forEach(function(s, i){
             var row = document.createElement("div"); row.className = "shift-row";
             var chip = document.createElement("span"); chip.className = "shift-chip " + (s.extra ? "shift-chip-extra" : "shift-chip-main"); chip.textContent = s.label;
             var hrs = document.createElement("span"); hrs.className = "shift-hours"; hrs.textContent = shiftHoursText(s);
             row.appendChild(chip); row.appendChild(hrs);
+            var ups = upsList[i];
+            if (ups != null){
+              var ub = document.createElement("b"); ub.className = "shift-ups";
+              ub.textContent = (upsSep || " · ") + fmt(ups) + " UPS";
+              row.appendChild(ub);
+            }
             listEl.appendChild(row);
           });
           return true;
         }
         function shiftsSectionHTML(d, c){
           /* Seção "Turnos do dia" para o comprovante (PDF): mesmo conteúdo
-             do placar, em HTML. "" com um só turno (o PDF não muda). */
+             do placar, em HTML. "" com um só turno (o PDF não muda).
+             (V127) Item 2: com congelados, cada turno ganha o UPS
+             (" — 3,11 UPS"); sem eles, só horários e total. */
           var shifts = dayShifts(d || {});
           if (shifts.length < 2) return "";
+          var upsList = shiftUpsList(d || {}, c.totalUps);
           var out = '<hr class="rc-dash" /><p class="rc-section">Turnos do dia</p>';
-          shifts.forEach(function(s){
+          shifts.forEach(function(s, i){
             var cls = s.extra ? "shift-chip-extra" : "shift-chip-main";
-            out += '<div class="shift-row"><span class="shift-chip ' + cls + '">' + escHtml(s.label) + '</span><span class="shift-hours">' + escHtml(shiftHoursText(s)) + '</span></div>';
+            out += '<div class="shift-row"><span class="shift-chip ' + cls + '">' + escHtml(s.label) + '</span><span class="shift-hours">' + escHtml(shiftHoursText(s)) + '</span>';
+            var ups = upsList[i];
+            if (ups != null) out += '<b class="shift-ups"> — ' + fmt(ups) + ' UPS</b>';
+            out += '</div>';
           });
           out += '<div class="rc-row"><span>Total do dia</span><b>' + fmt(c.totalUps) + ' UPS</b></div>';
           return out;
@@ -10284,7 +10378,7 @@
              (1º turno azul, turno extra âmbar); só aparece com mais de
              um turno; o total continua o "Hoje" de sempre. */
           var bs = $("basicShifts");
-          if (bs) bs.hidden = !renderShiftsInto(bs, dayData());
+          if (bs) bs.hidden = !renderShiftsInto(bs, dayData(), c.totalUps, " · ");
         }
 
         /* ----- Passo 2: linha de serviço com −/+ (lista e Lançados hoje) -----
@@ -10515,6 +10609,7 @@
           if (basicKeypadInput) basicKeypadInput.value = basicKeypadBuffer === "" ? "0" : basicKeypadBuffer;
         }
         function basicQtyLiveUpdate(){
+          invalidateShiftSnaps(); /* (V127) Item 2: digitar no teclado em edicao invalida os congelados (a quantidade ja muda ao digitar, antes do "Pronto") */
           /* Só o total/placar muda enquanto digita: atualiza a linha
              ativa no lugar e o placar; agenda o autosave (900 ms) e o
              sync — sem afterQtyChange, que reconstruiria as listas. */
@@ -10769,8 +10864,11 @@
         if (basicNewShiftSaveBtn) basicNewShiftSaveBtn.addEventListener("click", function(){
           var inn = ($("basicXsIn").value || "").trim(), out = ($("basicXsOut").value || "").trim();
           if (!inn || !out){ toast("Preencha a entrada e a saída do novo turno."); return; }
+          /* (V127) Item 2: o extra nasce com o congelado — o total
+             de UPS da tela neste momento. */
           extraShifts.push({ date: dateInput.value, inTime: inn, outTime: out,
-                             breakIn: ($("basicXsBreakIn").value || "").trim(), breakOut: ($("basicXsBreakOut").value || "").trim() });
+                             breakIn: ($("basicXsBreakIn").value || "").trim(), breakOut: ($("basicXsBreakOut").value || "").trim(),
+                             snapUps: snapRound(calc().totalUps) });
           renderExtraShifts();
           renderTotals();
           scheduleSyncSeed();
@@ -10843,12 +10941,18 @@
           return null;
         }
         function basicStep1UpdateContinueCard(){
-          /* (V126) Item F: os dois cartões nunca aparecem juntos — com dia
-             aberto, só "Continuar de onde parei"; com dia finalizado, só
-             "Novo turno"; sem dia hoje, nenhum dos dois. */
+          /* (V126) Item F: com dia aberto, só "Continuar de onde parei";
+             com dia finalizado, só "Novo turno"; sem dia hoje, nenhum dos
+             dois. (V127) Item 3: com dia ABERTO e o turno já acabado
+             (basicShiftEnded — a mesma condição do cartão "Fim de turno"),
+             os DOIS cartões aparecem: "Continuar" segue lançando no turno
+             atual e "Novo turno" abre outro turno no mesmo dia. A regra
+             da (V126) ("nunca juntos") valia para estados mutuamente
+             exclusivos (finalizado x aberto); aqui as duas ações valem
+             para o mesmo dia. */
           var open = basicTodayOpenDay();
           var card = $("basicContinueCard"); if (card) card.hidden = !open;
-          var nc = $("basicNewShiftCard"); if (nc) nc.hidden = !(!open && basicTodayClosedDay());
+          var nc = $("basicNewShiftCard"); if (nc) nc.hidden = !((!open && basicTodayClosedDay()) || (open && basicShiftEnded()));
         }
         var basicContinueBtnEl = $("basicContinueBtn");
         if (basicContinueBtnEl) basicContinueBtnEl.addEventListener("click", function(){
@@ -10858,8 +10962,9 @@
           basicGoStep(2);
         });
         /* (V126) Item F: cartão "Novo turno" — mesmo fluxo do item B
-           (basicAddAnotherShift): traz o dia finalizado de volta, limpa
-           o fechado e abre o formulário de novo turno. */
+           (basicAddAnotherShift): com o dia finalizado, traz o dia de
+           volta e limpa o fechado; (V127) Item 3: com o dia aberto já
+           na tela, só abre o formulário de novo turno. */
         var basicNewShiftBtnEl = $("basicNewShiftBtn");
         if (basicNewShiftBtnEl) basicNewShiftBtnEl.addEventListener("click", basicAddAnotherShift);
 
@@ -10972,16 +11077,28 @@
           var dateStr = (dateInput && dateInput.value) || todayStr();
           var team = (teamSel && teamSel.value) || "";
           if (!dateStr || !team){ toast("Escolha a equipe antes de adicionar outro turno."); return; }
-          var d = null;
-          for (var i = history.length - 1; i >= 0; i--){
-            if ((history[i].date || "") === dateStr && teamKey(history[i].team) === teamKey(team)){ d = history[i]; break; }
-          }
-          if (!d){ toast("Não há dia salvo para hoje e essa equipe."); return; }
-          loadDayToScreen(d, dateStr, false);
-          if (typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
-          if (closedDay === dateStr + "|" + teamKey(team)){
-            closedDay = ""; syncSeed();
-            if (typeof checkCloseReminder === "function") checkCloseReminder();
+          /* (V127) Item 3: com o dia ABERTO já na tela (dia de hoje, turno
+             acabado — o cartão "Novo turno" do Passo 1), o dia já está na
+             tela: só abrir o formulário, sem recarregar do histórico e
+             sem tocar no closedDay. Recarregar (loadDayToScreen) por cima
+             da tela apagaria lançamentos ainda não salvos pelo autosave;
+             e o dia não foi finalizado, então não há closedDay para
+             limpar. O dia está na tela quando o dia aberto de hoje é da
+             equipe da tela (o boot o trouxe — item 13 da V123). */
+          var openDay = (typeof basicTodayOpenDay === "function") ? basicTodayOpenDay() : null;
+          var onScreen = !!openDay && teamKey(openDay.team) === teamKey(team) && dateStr === todayStr();
+          if (!onScreen){
+            var d = null;
+            for (var i = history.length - 1; i >= 0; i--){
+              if ((history[i].date || "") === dateStr && teamKey(history[i].team) === teamKey(team)){ d = history[i]; break; }
+            }
+            if (!d){ toast("Não há dia salvo para hoje e essa equipe."); return; }
+            loadDayToScreen(d, dateStr, false);
+            if (typeof basicStep1SyncFromAdv === "function") basicStep1SyncFromAdv();
+            if (closedDay === dateStr + "|" + teamKey(team)){
+              closedDay = ""; syncSeed();
+              if (typeof checkCloseReminder === "function") checkCloseReminder();
+            }
           }
           basicForceFimCard = true;
           basicGoStep(2);
@@ -10989,7 +11106,7 @@
           var f = $("basicNewShiftForm"); if (f) f.hidden = false;
           basicPrefillNewShift(); /* (V126) Item F: Entrada já vem com o fim do turno anterior */
           var first = $("basicXsIn"); if (first) first.focus();
-          toast("Dia de hoje de volta — preencha o novo turno.");
+          toast(onScreen ? "Preencha o novo turno — os serviços de hoje continuam." : "Dia de hoje de volta — preencha o novo turno.");
         }
         var basicDoneAddShiftBtn = $("basicDoneAddShift");
         if (basicDoneAddShiftBtn) basicDoneAddShiftBtn.addEventListener("click", basicAddAnotherShift);
@@ -11202,9 +11319,10 @@
            copia de volta) — nada se duplica nem se apaga. Máscaras pt-BR,
            busca de equipe e cálculo de TAC são os do avançado
            (installPtBrField, teamMatches, calc, tacViolationsFor).
-           (V126) Item A: o botão "Repetir o dia anterior" saiu do básico;
-           no avançado (aba Turno) ele continua e usa o mesmo
-           loadDayToScreen do botão de lá. */
+           (V126) Item A: o botão de repetir saiu do básico;
+           (V127) Item 4: saiu também do avançado (aba Turno) — o
+           loadDayToScreen continua, usado por "Editar dia" e
+           "Voltar para hoje". */
         var bTeamPick = $("bTeamPick"), bTeamList = $("bTeamList"), bTeamClear = $("bTeamPickClear"), bTeamHint = $("bTeamHint");
         var bDate = $("bDate"), bIn = $("bIn"), bOut = $("bOut"), bBreakIn = $("bBreakIn"), bBreakOut = $("bBreakOut");
         var bContinue = $("bContinue"), bMissingMsg = $("bMissingMsg"), bTacWarn = $("bTacWarn");
@@ -12152,7 +12270,10 @@
            no Passo 2 com a faixa verde "Continuando de onde você
            parou ✓". Dia fechado ou sem dia hoje: fica no Passo 1. */
         applyBasicFont();
-        if (appMode === "basico" && !isDayClosed() && dateInput.value === todayStr() && calc().totalQty > 0){
+        /* (V127) Item 3: com o dia aberto e o turno já acabado, NÃO pula
+           ao Passo 2 — fica no Passo 1 para mostrar o cartão "Novo turno"
+           (junto com o "Continuar de onde parei"). */
+        if (appMode === "basico" && !isDayClosed() && dateInput.value === todayStr() && calc().totalQty > 0 && !basicShiftEnded()){
           basicResumed = true;
           basicGoStep(2);
         }
