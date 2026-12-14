@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v152-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v153-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1524,9 +1524,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v152-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v152-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v152-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v153-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v153-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v153-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -2115,6 +2115,17 @@
       #view-turno .leader-add-row input, #view-turno .leader-add-row .combo{ flex:1 1 0; min-width:0; }
       #view-turno .leader-add-row input{ min-height:42px; padding:8px 10px; font-size:15px; }
       #view-turno .leader-add-row .btn{ flex:0 1 auto; min-height:42px; padding:8px 10px; font-size:13.5px; line-height:1.15; }
+      /* (V153) Lider e autorizador na mesma grade, na proporcao da
+         foto dele (campo largo ~66%, botao estreito ~31%,
+         campo:botao ~2,14:1): a caixa do autorizador fica do
+         mesmo tamanho da caixa do lider, e os dois botoes dizem
+         "Adicionar". Antes o botao tinha a largura do texto e o
+         campo do autorizador ficava estreito. */
+      #view-turno .leader-add-row{ display:grid;
+        grid-template-columns:minmax(0,2.14fr) minmax(0,1fr); }
+      #view-turno .leader-add-row > input,
+      #view-turno .leader-add-row .search-field{ height:46px; }
+      #view-turno .leader-add-row .btn{ width:100%; }
       #view-turno .times-title{ margin:10px 0 6px; font-size:12px; }
       #view-turno .time-grid{ gap:8px; }
       #view-turno .time-card{ border-top-width:4px; padding:8px; }
@@ -2197,7 +2208,8 @@
           grid-template-columns:minmax(0,1fr) auto; }
         body:not(.field-mode) #basicSvcList .stepper, body:not(.field-mode) #basicLaunchedList .stepper,
         body:not(.field-mode) #svcList .stepper, body:not(.field-mode) #launchedList .stepper{ justify-content:flex-end; }
-        #view-turno .leader-add-row{ flex-wrap:wrap; }
+        #view-turno .leader-add-row{ flex-wrap:wrap;
+          grid-template-columns:minmax(0,1fr); }
         #view-turno .leader-add-row .btn{ flex:1 1 100%; }
       }
       body.basic-mode.basic-big-font .basic-top{ flex-wrap:nowrap; row-gap:0; }
@@ -2663,8 +2675,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v152-ask-overlay" hidden>
-          <div class="v152-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v153-ask-overlay" hidden>
+          <div class="v153-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2682,7 +2694,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v152-ask-btns">
+            <div class="v153-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2846,7 +2858,7 @@
             <label class="field" style="margin-top:8px"><span>Líder da equipe</span></label>
             <div class="leader-add-row">
               <input type="text" id="fLeader" placeholder="Selecione a equipe primeiro" autocomplete="off" aria-label="Líder da equipe — digite o nome para adicionar ou trocar o líder" />
-              <button type="button" class="btn teal" id="saveLeader">Adicionar líder</button>
+              <button type="button" class="btn teal" id="saveLeader">Adicionar</button>
             </div>
           </div>
 
@@ -2857,7 +2869,7 @@
               <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Álvaro Junior" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
               <div class="combo-list" id="authComboList" role="listbox" aria-label="Autorizadores TAC" hidden></div>
               </div>
-              <button type="button" class="btn teal" id="saveAuth" disabled>Adicionar autorizador</button>
+              <button type="button" class="btn teal" id="saveAuth" disabled>Adicionar</button>
             </div>
             <input type="hidden" id="fAuth" />
           </div>
@@ -2983,7 +2995,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V152</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V153</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -3261,7 +3273,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V152</b></div>
+            <div class="chip"><span>Versão</span><b>V153</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3441,7 +3453,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V152 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v152.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V153 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v153.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3679,8 +3691,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V152";
-        var APP_VERSION_FILE = "v152";
+        var APP_VERSION = "V153";
+        var APP_VERSION_FILE = "v153";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4717,7 +4729,10 @@
           btn.disabled = !v;
           btn.textContent = (v && existsFn(v)) ? selectLabel : addLabel;
         }
-        function updateSaveAuthBtn(){ updateAddOrSelectBtn($("saveAuth"), authPick, function(v){ return authorizers.some(function(x){ return authNorm(x) === authNorm(v); }); }, "Selecionar autorizador", "Adicionar autorizador"); }
+        /* (V153) O botao do autorizador diz sempre "Adicionar",
+           igual ao do lider; a funcao nao muda (nome existente
+           seleciona, nome novo entra na lista). */
+        function updateSaveAuthBtn(){ updateAddOrSelectBtn($("saveAuth"), authPick, function(v){ return authorizers.some(function(x){ return authNorm(x) === authNorm(v); }); }, "Adicionar", "Adicionar"); }
         function saveAuthFromBox(){
           var v = authPick ? authPick.value.trim() : "";
           if (!v){ toast("Digite o nome do autorizador para adicionar."); if (authPick) authPick.focus(); return; }
@@ -4744,7 +4759,9 @@
           fl.placeholder = !t ? "Selecione a equipe primeiro" : (t.leader ? "" : "Digite o nome do líder…");
           fl.disabled = !t;
           var btn = $("saveLeader");
-          if (btn){ btn.textContent = t && t.leader ? "Salvar líder" : "Adicionar líder"; btn.disabled = !t; }
+          /* (V153) O botao do lider diz sempre "Adicionar", igual
+             ao do autorizador; a funcao nao muda. */
+          if (btn){ btn.textContent = "Adicionar"; btn.disabled = !t; }
           renderReport();
         }
         /* Adicionar / trocar o líder direto na caixa da equipe, sem precisar
