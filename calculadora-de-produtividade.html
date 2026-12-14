@@ -983,7 +983,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V83</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v83.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v83.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V84</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v84.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v84.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1041,7 +1041,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v83.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v84.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1118,7 +1118,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v83.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v83.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v83.csv</code>), sempre com a versão V83 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v84.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v84.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v84.csv</code>), sempre com a versão V84 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1191,16 +1191,36 @@
           <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           <input type="file" id="backupFileSum" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar e somar" />
         </div>
+        <div class="card" id="tablesCard">
+          <h2>Tabelas para preencher (UPS, equipes e autorizadores)</h2>
+          <p class="sub">Exporte as três tabelas em CSV, preencha no Excel ou no Planilhas Google e importe de volta: só entra o que for novo e válido — duplicado e inválido é ignorado, nada é apagado.</p><details class="more-info qmark"><summary aria-label="Detalhes das tabelas">?</summary><p>Os arquivos usam ponto e vírgula (;) como separador e vírgula decimal (5,0), do jeito que o Excel em português já abre certo — se for salvar no Excel, escolha “CSV UTF-8”. <strong>Tabela UPS:</strong> uma linha por serviço; a UPS nova só vale se o nome do serviço for igual a um que já existe e o número for válido — se o serviço aparecer duas vezes no arquivo, vale a primeira. <strong>Equipes:</strong> uma linha por equipe; o prefixo novo entra com o líder do arquivo e o prefixo que já existe é ignorado por inteiro. <strong>Autorizadores:</strong> um nome por linha; o nome que já existe é ignorado. Antes de aplicar, a calculadora mostra a prévia com o que vai entrar e o que foi ignorado — nada muda até você tocar em “Aplicar importação”.</p></details>
+          <p class="save-status" id="tablesStatus">Nenhuma tabela exportada ou importada nesta sessão ainda.</p>
+          <div class="actions">
+            <button class="btn" id="exportUpsTable" type="button">📊 Tabela UPS (CSV)</button>
+            <button class="btn" id="exportTeamsTable" type="button">📊 Equipes (CSV)</button>
+            <button class="btn" id="exportAuthTable" type="button">📊 Autorizadores (CSV)</button>
+            <button class="btn teal" id="importTablesBtn" type="button">⬆ Importar tabelas</button>
+          </div>
+          <div id="tablesPreview" hidden>
+            <div class="sub" id="tablesPreviewText"></div>
+            <div class="actions">
+              <button class="btn primary" id="tablesApplyBtn" type="button">✓ Aplicar importação</button>
+              <button class="btn" id="tablesCancelBtn" type="button">Cancelar</button>
+            </div>
+          </div>
+          <p class="sub" style="margin:8px 0 0">Cada exportação abre a prévia do arquivo, como os outros CSVs: lá dá para salvar o CSV ou enviar por WhatsApp. Na importação dá para escolher um, dois ou os três arquivos de uma vez.</p>
+          <input type="file" id="tablesFile" accept=".csv,text/csv" multiple hidden aria-label="Escolher arquivos CSV das tabelas para importar" />
+        </div>
       </section>
 
       <!-- ============ INSTALAR ============ -->
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v83.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v83.csv</code> e <code class="file">historico-produtividade-v83.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v83.html (V83)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v84.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v84.csv</code> e <code class="file">historico-produtividade-v84.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v84.html (V84)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V83</b></div>
+            <div class="chip"><span>Versão</span><b>V84</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1222,7 +1242,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v83.html (V83)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v84.html (V84)</button>
           </div>
         </div>
 
@@ -1317,7 +1337,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V83 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v83.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V84 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v84.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1563,8 +1583,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V83";
-        var APP_VERSION_FILE = "v83";
+        var APP_VERSION = "V84";
+        var APP_VERSION_FILE = "v84";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -5581,6 +5601,231 @@
           reader.readAsText(file);
         });
 
+        /* ---------- Tabelas para preencher: exportar e importar CSV (V84) ----------
+           Exporta a Tabela UPS, as equipes e os autorizadores em 3 CSVs
+           (ponto e vírgula, vírgula decimal, como o Excel em português
+           abre) para preencher fora do aparelho; na volta, só entra o
+           que for novo e válido — duplicado e inválido é ignorado e nada
+           é apagado. A prévia mostra o que vai entrar e o que foi
+           ignorado; nada muda até "Aplicar importação". */
+        function buildUpsTableCsv(){
+          var lines = [csvRow(["Serviço","UPS"])];
+          services.forEach(function(s){ lines.push(csvRow([s.name, fmt(s.ups)])); });
+          return "\ufeff" + lines.join("\r\n");
+        }
+        function buildTeamsTableCsv(){
+          var lines = [csvRow(["Equipe","Líder"])];
+          teams.forEach(function(t){ lines.push(csvRow([t.prefix, t.leader || ""])); });
+          return "\ufeff" + lines.join("\r\n");
+        }
+        function buildAuthTableCsv(){
+          var lines = [csvRow(["Autorizador"])];
+          authorizers.forEach(function(a){ lines.push(csvRow([a])); });
+          return "\ufeff" + lines.join("\r\n");
+        }
+        /* Leitor de CSV com ponto e vírgula: campo entre aspas pode
+           trazer ";" e quebra de linha dentro; aspas duplicadas ("")
+           valem uma aspa. Devolve as linhas (arrays de texto). */
+        function parseTableCsv(text){
+          var s = String(text || "").replace(/^\ufeff/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+          var rows = [], row = [], field = "", inQ = false;
+          for (var i = 0; i < s.length; i++){
+            var ch = s[i];
+            if (inQ){
+              if (ch === '"'){ if (s[i+1] === '"'){ field += '"'; i++; } else inQ = false; }
+              else field += ch;
+            } else if (ch === '"'){ inQ = true; }
+            else if (ch === ';'){ row.push(field); field = ""; }
+            else if (ch === '\n'){ row.push(field); field = ""; rows.push(row); row = []; }
+            else field += ch;
+          }
+          if (field !== "" || row.length){ row.push(field); rows.push(row); }
+          return rows.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ""; }); });
+        }
+        function tablesNorm(s){ return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function tablesKind(rows){
+          if (!rows || !rows.length) return null;
+          var h = rows[0].map(tablesNorm);
+          if (h[0] === "servico" && (h[1] || "") === "ups") return "ups";
+          if (h[0] === "equipe") return "teams";
+          if (h[0] === "autorizador") return "auth";
+          return null;
+        }
+        function parseUpsValue(s){
+          var v = String(s == null ? "" : s).trim().replace(/\s/g, "").replace(",", ".");
+          if (!v) return null;
+          var n = Number(v);
+          return (isFinite(n) && n >= 0) ? n : null;
+        }
+        var tablesPending = null;
+        /* Monta a prévia sem tocar em nada: para cada tabela, o que entra
+           e o que é ignorado (duplicado, inválido ou sem mudança). */
+        function computeTablesImport(parsed){
+          var pv = { ups:{ update:[], dup:[], same:[], invalid:[] },
+                     teams:{ add:[], dup:[], invalid:[] },
+                     auth:{ add:[], dup:[], invalid:[] }, unknown: parsed.unknown || [] };
+          var svcByName = {};
+          services.forEach(function(s){ svcByName[s.name] = s; });
+          var hasOwn = function(o, k){ return Object.prototype.hasOwnProperty.call(o, k); };
+          var seenUps = {};
+          (parsed.ups || []).forEach(function(r){
+            var name = String(r[0] == null ? "" : r[0]).trim();
+            var v = parseUpsValue(r[1]);
+            if (!name || !hasOwn(svcByName, name) || v == null){ pv.ups.invalid.push(name || "(linha sem serviço)"); return; }
+            if (hasOwn(seenUps, name)){ pv.ups.dup.push(name); return; }
+            seenUps[name] = true;
+            if (svcByName[name].ups === v){ pv.ups.same.push(name); }
+            else pv.ups.update.push({ name:name, from:svcByName[name].ups, to:v });
+          });
+          var knownTeams = {};
+          teams.forEach(function(t){ knownTeams[teamKey(t.prefix)] = true; });
+          var seenTeams = {};
+          (parsed.teams || []).forEach(function(r){
+            var raw = String(r[0] == null ? "" : r[0]).trim();
+            var leader = String(r[1] == null ? "" : r[1]).trim();
+            if (!raw){ pv.teams.invalid.push("(linha sem equipe)"); return; }
+            var prefix = teamKey(raw);
+            if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(prefix)){ pv.teams.invalid.push(raw); return; }
+            if (hasOwn(knownTeams, prefix) || hasOwn(seenTeams, prefix)){ pv.teams.dup.push(prefix); return; }
+            seenTeams[prefix] = true;
+            pv.teams.add.push({ prefix:prefix, leader: leader || null });
+          });
+          var knownAuth = {};
+          authorizers.forEach(function(a){ knownAuth[tablesNorm(a)] = true; });
+          var seenAuth = {};
+          (parsed.auth || []).forEach(function(r){
+            var name = String(r[0] == null ? "" : r[0]).trim();
+            if (!name){ pv.auth.invalid.push("(linha sem nome)"); return; }
+            var k = tablesNorm(name);
+            if (hasOwn(knownAuth, k) || hasOwn(seenAuth, k)){ pv.auth.dup.push(name); return; }
+            seenAuth[k] = true;
+            pv.auth.add.push(name);
+          });
+          return pv;
+        }
+        function tablesIgnoredExamples(list){
+          if (!list.length) return "";
+          var show = list.slice(0, 3).map(function(x){ return escHtml(x); });
+          var extra = list.length > 3 ? " e mais " + (list.length - 3) : "";
+          return "<br>Ignoradas: " + show.join(", ") + extra + ".";
+        }
+        function showTablesPreview(parsed){
+          var pv = computeTablesImport(parsed);
+          tablesPending = pv;
+          var anyTable = parsed.ups || parsed.teams || parsed.auth;
+          var totalIn = pv.ups.update.length + pv.teams.add.length + pv.auth.add.length;
+          var totalIgn = pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length + pv.teams.dup.length + pv.teams.invalid.length + pv.auth.dup.length + pv.auth.invalid.length;
+          if (!anyTable){
+            tablesPending = null;
+            toast("Não reconheci nenhum arquivo: escolha os CSVs exportados (Tabela UPS, Equipes ou Autorizadores).");
+            return;
+          }
+          if (!totalIn && !totalIgn){
+            tablesPending = null;
+            toast("Os arquivos não trouxeram nenhuma linha para importar.");
+            return;
+          }
+          var h = "";
+          if (parsed.ups){
+            h += "<strong>Tabela UPS:</strong> " + pv.ups.update.length + (pv.ups.update.length === 1 ? " UPS para atualizar" : " UPS para atualizar") + " · " + (pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) + " linhas ignoradas (" + pv.ups.dup.length + " duplicadas, " + pv.ups.invalid.length + " inválidas, " + pv.ups.same.length + " sem mudança).";
+            h += tablesIgnoredExamples(pv.ups.dup.concat(pv.ups.invalid));
+          }
+          if (parsed.teams){
+            if (h) h += "<br>";
+            h += "<strong>Equipes:</strong> " + pv.teams.add.length + (pv.teams.add.length === 1 ? " equipe nova para entrar" : " equipes novas para entrar") + " · " + (pv.teams.dup.length + pv.teams.invalid.length) + " linhas ignoradas (" + pv.teams.dup.length + " duplicadas, " + pv.teams.invalid.length + " inválidas).";
+            h += tablesIgnoredExamples(pv.teams.dup.concat(pv.teams.invalid));
+          }
+          if (parsed.auth){
+            if (h) h += "<br>";
+            h += "<strong>Autorizadores:</strong> " + pv.auth.add.length + (pv.auth.add.length === 1 ? " autorizador novo para entrar" : " autorizadores novos para entrar") + " · " + (pv.auth.dup.length + pv.auth.invalid.length) + " linhas ignoradas (" + pv.auth.dup.length + " duplicados, " + pv.auth.invalid.length + " inválidos).";
+            h += tablesIgnoredExamples(pv.auth.dup.concat(pv.auth.invalid));
+          }
+          if (pv.unknown.length){
+            if (h) h += "<br>";
+            h += "<strong>Arquivos não reconhecidos:</strong> " + pv.unknown.map(function(x){ return escHtml(x); }).join(", ") + " — ignorados.";
+          }
+          h += "<br>Nada mudou ainda: confira e toque em “Aplicar importação”.";
+          var box = $("tablesPreviewText");
+          if (box) box.innerHTML = h;
+          var pvBox = $("tablesPreview");
+          if (pvBox) pvBox.hidden = false;
+          var st = $("tablesStatus");
+          if (st) st.textContent = "Prévia pronta: confira acima e toque em “Aplicar importação” ou “Cancelar”.";
+        }
+        function applyTablesImport(){
+          var pv = tablesPending;
+          if (!pv) return;
+          var svcByName = {};
+          services.forEach(function(s){ svcByName[s.name] = s; });
+          pv.ups.update.forEach(function(u){ if (svcByName[u.name]) svcByName[u.name].ups = u.to; });
+          pv.teams.add.forEach(function(t){ teams.push({ prefix:t.prefix, leader:t.leader }); });
+          pv.auth.add.forEach(function(a){ authorizers.push(a); });
+          tablesPending = null;
+          var pvBox = $("tablesPreview");
+          if (pvBox) pvBox.hidden = true;
+          var tsEl = $("teamSearch"); if (tsEl) tsEl.value = "";
+          var asEl = $("authSearchTab"); if (asEl) asEl.value = "";
+          var usEl = $("upsSearch"); if (usEl) usEl.value = "";
+          syncSeed();
+          renderTeamSelect(teamSel.value);
+          renderAuthSelect(authSel.value);
+          renderAuthList(); renderTeamList(); renderUps(); renderAll();
+          var summary = pv.ups.update.length + (pv.ups.update.length === 1 ? " UPS atualizada" : " UPS atualizadas") + ", " +
+            pv.teams.add.length + (pv.teams.add.length === 1 ? " equipe nova" : " equipes novas") + " e " +
+            pv.auth.add.length + (pv.auth.add.length === 1 ? " autorizador novo" : " autorizadores novos") + ".";
+          var ign = pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length + pv.teams.dup.length + pv.teams.invalid.length + pv.auth.dup.length + pv.auth.invalid.length;
+          if (ign) summary += " " + ign + (ign === 1 ? " linha ignorada" : " linhas ignoradas") + " (duplicadas ou inválidas).";
+          var st = $("tablesStatus");
+          if (st) st.textContent = "Importação aplicada: " + summary;
+          toast("Tabelas importadas: " + summary);
+        }
+        var exportUpsTableBtn = $("exportUpsTable");
+        if (exportUpsTableBtn) exportUpsTableBtn.addEventListener("click", function(){
+          offerCsv(buildUpsTableCsv(), "tabela-ups-" + APP_VERSION_FILE + ".csv", "Tabela UPS da Calculadora de Produtividade (" + APP_VERSION + "): tabela-ups-" + APP_VERSION_FILE + ".csv. Preencha as UPS e importe de volta na aba Relatórios.");
+        });
+        var exportTeamsTableBtn = $("exportTeamsTable");
+        if (exportTeamsTableBtn) exportTeamsTableBtn.addEventListener("click", function(){
+          offerCsv(buildTeamsTableCsv(), "equipes-" + APP_VERSION_FILE + ".csv", "Equipes da Calculadora de Produtividade (" + APP_VERSION + "): equipes-" + APP_VERSION_FILE + ".csv. Preencha os líderes e importe de volta na aba Relatórios.");
+        });
+        var exportAuthTableBtn = $("exportAuthTable");
+        if (exportAuthTableBtn) exportAuthTableBtn.addEventListener("click", function(){
+          offerCsv(buildAuthTableCsv(), "autorizadores-" + APP_VERSION_FILE + ".csv", "Autorizadores da Calculadora de Produtividade (" + APP_VERSION + "): autorizadores-" + APP_VERSION_FILE + ".csv. Acrescente nomes e importe de volta na aba Relatórios.");
+        });
+        var importTablesBtn = $("importTablesBtn"), tablesFileInput = $("tablesFile");
+        if (importTablesBtn && tablesFileInput) importTablesBtn.addEventListener("click", function(){
+          askConfirm("Importar tabelas?", "Os arquivos CSV escolhidos serão lidos para atualizar a Tabela UPS, as equipes e os autorizadores. Antes de aplicar, a calculadora mostra a prévia com o que vai entrar e o que foi ignorado — duplicados e inválidos são ignorados e nada do que já está aqui é apagado.", "Escolher arquivos", function(){ tablesFileInput.click(); });
+        });
+        if (tablesFileInput) tablesFileInput.addEventListener("change", function(){
+          var files = Array.prototype.slice.call(tablesFileInput.files || []);
+          tablesFileInput.value = "";
+          if (!files.length) return;
+          var pending = { ups:null, teams:null, auth:null, unknown:[] };
+          var read = 0;
+          files.forEach(function(file){
+            var reader = new FileReader();
+            reader.onload = function(){
+              var rows = parseTableCsv(String(reader.result || ""));
+              var kind = tablesKind(rows);
+              if (!kind){ pending.unknown.push(file.name); }
+              else if (pending[kind]){ pending.unknown.push(file.name + " (tabela repetida — valeu o primeiro arquivo)"); }
+              else pending[kind] = rows.slice(1);
+              if (++read === files.length) showTablesPreview(pending);
+            };
+            reader.onerror = function(){ pending.unknown.push(file.name + " (não consegui ler)"); if (++read === files.length) showTablesPreview(pending); };
+            reader.readAsText(file);
+          });
+        });
+        var tablesApplyBtn = $("tablesApplyBtn");
+        if (tablesApplyBtn) tablesApplyBtn.addEventListener("click", applyTablesImport);
+        var tablesCancelBtn = $("tablesCancelBtn");
+        if (tablesCancelBtn) tablesCancelBtn.addEventListener("click", function(){
+          tablesPending = null;
+          var pvBox = $("tablesPreview");
+          if (pvBox) pvBox.hidden = true;
+          var st = $("tablesStatus");
+          if (st) st.textContent = "Importação cancelada: nada foi alterado.";
+        });
+
         /* ---------- Compartilhar o PDF no WhatsApp (V44) ---------- */
         /* Usa o compartilhamento do próprio aparelho (Web Share com arquivo):
            no Android, o WhatsApp aparece na lista e já recebe o PDF anexado.
@@ -6152,6 +6397,7 @@
           moveEl($("chartCard"), $("relChartSlot"));
           moveEl($("monthReportCard"), $("relMonthSlot"));
           moveEl($("backupCard"), $("relBackupSlot"));
+          moveEl($("tablesCard"), $("relBackupSlot"));
           moveEl($("factoryCard"), $("relFactorySlot"));
           moveEl(document.querySelector(".goal-edit"), $("relGoalSlot"));
           moveEl(document.querySelector(".theme-bar"), $("relThemeSlot"));
@@ -6191,6 +6437,7 @@
           }
           if (!q){ fail(); return; }
           var targets = [
+            { k:["tabelas","tabela ups","preencher"], view:"relatorios", el:function(){ return $("tablesCard"); } },
             { k:["backup","importar","restaurar","somar","exportar"], view:"relatorios", el:function(){ return $("backupCard"); } },
             { k:["compartilhar","salvar tudo","arquivo unico"], view:"relatorios", el:function(){ return $("relFilesCard"); } },
             { k:["csv"], view:"relatorios", el:function(){ return $("relFilesCard"); } },
