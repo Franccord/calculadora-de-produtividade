@@ -96,6 +96,23 @@
       .meta-ups-bar > div{ height:100%; width:0%; background:var(--sky-strong); border-radius:99px; transition:width .35s ease; }
       .meta-ups-bar.meta-done > div{ background:#16a34a; }
       .meta-ups-detail{ margin:7px 0 0; font-size:.88rem; font-weight:700; color:var(--sky-dark); }
+      /* Relatório do dia na aba Tabela UPS */
+      .report-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+      .report-field{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:0; }
+      .report-field.wide{ grid-column:1 / -1; }
+      .report-field span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+      .report-field b{ font-size:1.02rem; font-weight:800; overflow-wrap:anywhere; }
+      .report-field b.missing{ color:var(--muted); font-weight:600; }
+      .report-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 4px; display:flex; align-items:center; gap:8px; }
+      .report-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
+      .rpt-row{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
+      .rpt-row:last-child{ border-bottom:none; }
+      .rpt-name{ font-weight:600; font-size:.93rem; }
+      .rpt-detail{ color:var(--muted); font-size:.82rem; margin-top:1px; }
+      .rpt-ups{ font-weight:800; white-space:nowrap; font-size:.95rem; }
+      .rpt-ups small{ display:block; text-align:right; color:var(--muted); font-weight:600; font-size:.78rem; }
+      @media (max-width:620px){ .report-grid{ grid-template-columns:1fr 1fr; } }
+
       /* ---------- Navegação ---------- */
       nav.tabs{ position:relative; z-index:5; display:flex; flex-wrap:wrap; gap:6px; margin:14px -14px 0; padding:10px 14px;
         background:var(--bg); }
@@ -387,7 +404,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V18</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V19</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -410,6 +427,29 @@
 
       <!-- ============ TABELA UPS ============ -->
       <section class="view" id="view-ups">
+        <div class="card" aria-live="polite">
+          <h2>Relatório do dia</h2>
+          <p class="sub">A equipe selecionada, o líder, o autorizador do TAC e o resumo de todos os serviços lançados — atualizado na hora, a cada lançamento na aba Calculadora.</p>
+          <div class="report-grid">
+            <div class="report-field wide"><span>Equipe selecionada</span><b id="repTeam" class="missing">— nenhuma equipe selecionada —</b></div>
+            <div class="report-field"><span>Líder da equipe</span><b id="repLeader" class="missing">—</b></div>
+            <div class="report-field"><span>Autorizador TAC</span><b id="repAuth" class="missing">— nenhum autorizador selecionado —</b></div>
+            <div class="report-field"><span>Data do turno</span><b id="repDate">—</b></div>
+            <div class="report-field"><span>Turno · TAC líquido</span><b id="repShift">—</b></div>
+          </div>
+          <div class="report-title">Serviços executados</div>
+          <div id="repList"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p></div>
+          <div class="derived">
+            <div class="chip"><span>Total do dia</span><b class="mono" id="repTotalUps">0,00 UPS</b></div>
+            <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
+            <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
+            <div class="chip"><span>Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
+          </div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
+          </div>
+        </div>
+
         <div class="card">
           <h2>Tabela UPS editável</h2>
           <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. As alterações salvam automaticamente neste navegador assim que você muda um valor.</p>
@@ -480,7 +520,7 @@
           <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados para baixar são: <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V18</b></div>
+            <div class="chip"><span>Versão</span><b>V19</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -520,7 +560,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V18 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V19 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -666,7 +706,7 @@
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
         var META_UPS = 42;
-        var APP_VERSION = "V18";
+        var APP_VERSION = "V19";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -821,6 +861,7 @@
           if (authPick) authPick.value = authSel.value;
           if (authDrop) authDrop.hidden = true;
           updateAuthHint();
+          renderReport();
           if (booted) syncSeed();
         }
         var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
@@ -879,6 +920,7 @@
           var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
           $("fLeader").value = t && t.leader ? t.leader : "";
           $("fLeader").placeholder = !t ? "Selecione a equipe" : (t.leader ? "" : "Sem líder cadastrado");
+          renderReport();
         }
         renderTeamSelect(rememberedTeam);
         if (teamPick){
@@ -1098,6 +1140,81 @@
           var upsPct = $("upsMetaPct"); if (upsPct) upsPct.textContent = fmt(metaPct,1) + "% realizado";
           var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + META_UPS + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
           renderRanking(c);
+          renderReport(c);
+        }
+        /* ---------- relatório do dia na aba Tabela UPS ---------- */
+        /* Mostra a equipe selecionada, o líder dela, o autorizador do TAC
+           e o resumo de todos os serviços lançados, como relatório.
+           Atualiza junto com renderTotals (quantidades, manobras e
+           horários) e também quando equipe/autorizador mudam. */
+        function renderReport(pre){
+          var repTeam = $("repTeam"); if (!repTeam) return;
+          var teamName = teamSel.value || "";
+          repTeam.textContent = teamName || "— nenhuma equipe selecionada —";
+          repTeam.classList.toggle("missing", !teamName);
+          var leaderEl = $("fLeader");
+          var leader = leaderEl ? (leaderEl.value || "").trim() : "";
+          var repLeader = $("repLeader");
+          repLeader.textContent = leader || (teamName ? "Sem líder cadastrado" : "— selecione a equipe —");
+          repLeader.classList.toggle("missing", !leader);
+          var authName = authSel.value || "";
+          var repAuth = $("repAuth");
+          repAuth.textContent = authName || "— nenhum autorizador selecionado —";
+          repAuth.classList.toggle("missing", !authName);
+          /* No início da abertura, equipe/autorizador são restaurados antes
+             de a data existir: nesse caso só os nomes acima são atualizados
+             e o restante entra no primeiro renderTotals, ao fim da abertura. */
+          if (typeof dateInput === "undefined" || !dateInput) return;
+          var c = pre || calc();
+          var dtTxt = "—";
+          if (dateInput.value){
+            dtTxt = new Date(dateInput.value+"T12:00:00").toLocaleDateString("pt-BR");
+            var wd = $("fWeekday").value; if (wd) dtTxt += " · " + wd;
+          }
+          $("repDate").textContent = dtTxt;
+          var inV = $("fIn").value || "—", outV = $("fOut").value || "—";
+          $("repShift").textContent = inV + "–" + outV + " · TAC " + fmtMin(c.tac);
+          $("repTotalUps").textContent = fmt(c.totalUps) + " UPS";
+          $("repTotalMin").textContent = fmtMin(c.totalMin);
+          $("repQty").textContent = c.totalQty;
+          $("repMeta").textContent = fmt(c.metaPct,1) + "% realizado" + (c.totalUps >= META_UPS ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          var box = $("repList");
+          var launched = services.filter(function(s){ return s.qty>0; })
+            .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups }; })
+            .sort(function(a,b){ return b.total-a.total; });
+          if (!launched.length && !(c.manUps>0)){
+            box.innerHTML = '<p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p>';
+            return;
+          }
+          box.innerHTML = "";
+          launched.forEach(function(it){
+            var row = document.createElement("div"); row.className = "rpt-row";
+            var left = document.createElement("div");
+            var nm = document.createElement("div"); nm.className = "rpt-name"; nm.textContent = it.name;
+            var dt = document.createElement("div"); dt.className = "rpt-detail";
+            dt.textContent = it.qty + " × " + fmt(it.unit) + " UPS cada · " + fmtMin(it.total*10);
+            left.appendChild(nm); left.appendChild(dt);
+            var val = document.createElement("div"); val.className = "rpt-ups mono";
+            val.textContent = fmt(it.total) + " UPS";
+            var sm = document.createElement("small"); sm.textContent = fmtMin(it.total*10);
+            val.appendChild(sm);
+            row.appendChild(left); row.appendChild(val);
+            box.appendChild(row);
+          });
+          if (c.manUps>0){
+            var mrow = document.createElement("div"); mrow.className = "rpt-row";
+            var mleft = document.createElement("div");
+            var mnm = document.createElement("div"); mnm.className = "rpt-name"; mnm.textContent = "Planos de manobra";
+            var mdt = document.createElement("div"); mdt.className = "rpt-detail";
+            mdt.textContent = c.manCount + (c.manCount===1 ? " plano" : " planos") + " · " + fmtMin(c.manMin) + " ÷ 10";
+            mleft.appendChild(mnm); mleft.appendChild(mdt);
+            var mval = document.createElement("div"); mval.className = "rpt-ups mono";
+            mval.textContent = fmt(c.manUps) + " UPS";
+            var msm = document.createElement("small"); msm.textContent = fmtMin(c.manMin);
+            mval.appendChild(msm);
+            mrow.appendChild(mleft); mrow.appendChild(mval);
+            box.appendChild(mrow);
+          }
         }
         function renderRanking(){
           var c = calc();
@@ -1403,6 +1520,11 @@
             ta.remove();
           }
         });
+
+        /* O botão "Copiar relatório" da aba Tabela UPS copia o mesmo
+           relatório completo (equipe, líder, autorizador e serviços). */
+        var copyReportBtn = $("copyReportUps");
+        if (copyReportBtn) copyReportBtn.addEventListener("click", function(){ $("copySummary").click(); });
 
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
         function downloadAppFile(msg){
