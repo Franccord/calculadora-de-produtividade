@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#082f49" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="data:," />
+    <title>Calculadora de Produtividade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        color-scheme: light dark;
+        --bg:#eef6fb; --surface:#ffffff; --surface2:#f0f9ff; --ink:#0c2233; --muted:#4b6a7d;
+        --line:#bae6fd; --accent:#0284c7; --accent-ink:#ffffff; --teal:#0284c7; --teal-soft:#e0f2fe;
+        --sky:#38bdf8; --sky-strong:#0284c7; --sky-dark:#0369a1; --sky-soft:#e0f2fe; --sky-border:#7dd3fc;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc; --warn:#b45309;
+        --radius:14px; --shadow:0 1px 2px rgba(2,132,199,.08),0 6px 18px rgba(2,132,199,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
+          --line:#1e4a66; --accent:#0ea5e9; --teal:#0ea5e9; --teal-soft:#0c2f47;
+          --sky:#38bdf8; --sky-strong:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:#0c2f47; --sky-border:#0369a1;
+          --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      /* ---------- Tema alternativo: cores da versão anterior (verde-escuro e laranja) ---------- */
+      :root[data-theme="original"]{
+        --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14231d; --muted:#5c6a63;
+        --line:#d8ded8; --accent:#e4570b; --accent-ink:#ffffff; --teal:#e4570b; --teal-soft:#fdeee2;
+        --sky:#e4570b; --sky-strong:#e4570b; --sky-dark:#b23e04; --sky-soft:#fdeee2; --sky-border:#eebd97;
+        --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0;
+        --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
+      }
+      @media (prefers-color-scheme: dark){
+        :root[data-theme="original"]{
+          --bg:#0d1511; --surface:#182420; --surface2:#1f2f28; --ink:#e9f0ea; --muted:#9db3a8;
+          --line:#2c3d35; --accent:#f0732a; --teal:#f0732a; --teal-soft:#3a2412;
+          --sky:#f0732a; --sky-strong:#e4570b; --sky-dark:#f5a06b; --sky-soft:#2e2013; --sky-border:#8a4515;
+          --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      :root[data-theme="original"] .tab[aria-selected="true"]{ box-shadow:0 4px 14px rgba(228,87,11,.35); }
+      :root[data-theme="original"] .btn.primary{ box-shadow:0 4px 14px rgba(228,87,11,.35); }
+      :root[data-theme="original"] .btn.teal{ color:#ffffff; }
+
+      /* ---------- Escolha da cor do layout ---------- */
+      .theme-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px; background:var(--surface); border:2px solid var(--sky-border); border-radius:12px; padding:10px 12px; box-shadow:var(--shadow); }
+      .theme-bar-label{ font-weight:800; font-size:.92rem; color:var(--ink); }
+      .theme-opts{ display:flex; gap:8px; flex-wrap:wrap; flex:1; }
+      .theme-opt{ display:flex; align-items:center; gap:8px; font:inherit; font-weight:700; font-size:.88rem; color:var(--ink); background:var(--surface2); border:2px solid var(--line); border-radius:99px; padding:8px 14px; cursor:pointer; min-height:44px; }
+      .theme-opt[aria-pressed="true"]{ border-color:var(--sky-strong); background:var(--sky-soft); color:var(--sky-dark); box-shadow:0 0 0 1px var(--sky-strong); }
+      .swatch{ width:20px; height:20px; min-width:20px; border-radius:50%; border:2px solid rgba(0,0,0,.18); }
+      .swatch-azul{ background:linear-gradient(135deg,#38bdf8 50%,#082f49 50%); }
+      .swatch-original{ background:linear-gradient(135deg,#e4570b 50%,#14231d 50%); }
+      html{ -webkit-text-size-adjust:100%; }
+      body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; font-size:16px; line-height:1.45; }
+      .wrap{ max-width:980px; margin:0 auto; padding:14px 14px 90px; }
+      h1,h2,h3{ line-height:1.15; margin:0; }
+      .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Placar ---------- */
+      .score{ position:relative; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
+      .score-top{ display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between; }
+      .score-label{ font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--score-muted); }
+      .score-big{ font-size:clamp(3rem,11vw,4.6rem); font-weight:800; line-height:1; margin-top:4px; }
+      .score-big small{ font-size:1.1rem; font-weight:700; color:var(--score-muted); }
+      .score-side{ display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; min-width:250px; flex:1; max-width:420px; }
+      .score-side .k{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--score-muted); }
+      .score-side .v{ font-size:1.25rem; font-weight:700; }
+      /* Faixa do placar com equipe, líder e autorizador — como no print do usuário */
+      .score-who{ display:flex; flex-wrap:wrap; gap:8px 26px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,.22); }
+      .score-who-item{ min-width:0; }
+      .score-who-item span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--score-muted); }
+      .score-who-item b{ display:block; font-size:1.12rem; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+      .score-who-item b.missing{ color:var(--score-muted); font-weight:600; }
+      /* Resumo dos serviços executados dentro do placar — como no print do usuário */
+      .score-exec{ margin-top:14px; border-top:1px solid rgba(255,255,255,.22); padding-top:12px; }
+      .score-exec-title{ font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--score-muted); text-align:center; margin-bottom:4px; }
+      .score-exec-empty{ margin:6px 0 2px; text-align:center; font-size:.88rem; color:var(--score-muted); }
+      .score-exec-row{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+      .score-exec-row:last-of-type{ border-bottom:none; }
+      .score-exec-name{ font-weight:600; font-size:.9rem; min-width:0; }
+      .score-exec-name small{ display:block; color:var(--score-muted); font-size:.78rem; font-weight:600; }
+      .score-exec-ups{ font-weight:800; white-space:nowrap; font-size:.92rem; }
+      .score-exec-total{ display:flex; justify-content:space-between; gap:12px; margin-top:8px; padding-top:9px; border-top:2px solid rgba(255,255,255,.35); font-weight:800; font-size:.95rem; }
+      .score-exec-total span:last-child{ white-space:nowrap; }
+      .bar{ margin-top:16px; height:14px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; border:1px solid var(--sky); }
+      .bar > div{ height:100%; width:0%; border-radius:99px; background:var(--sky); transition:width .35s ease; }
+      .bar-row{ display:flex; justify-content:space-between; gap:10px; margin-top:7px; font-size:.83rem; color:var(--score-muted); flex-wrap:wrap; }
+      .bar-row strong{ color:var(--score-ink); white-space:nowrap; }
+      .bar.meta-done > div{ background:#4ade80; }
+      /* Meta de 42 UPS na tela da Tabela UPS */
+      .meta-ups-box{ background:var(--sky-soft); border:2px solid var(--sky-border); border-radius:12px; padding:14px; margin-bottom:14px; }
+      .meta-ups-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; }
+      .meta-ups-head span{ font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); }
+      .meta-ups-head strong{ font-size:1.15rem; font-weight:800; color:var(--ink); white-space:nowrap; }
+      .meta-ups-bar{ margin-top:10px; height:14px; border-radius:99px; background:var(--surface); border:1px solid var(--sky-border); overflow:hidden; }
+      .meta-ups-bar > div{ height:100%; width:0%; background:var(--sky-strong); border-radius:99px; transition:width .35s ease; }
+      .meta-ups-bar.meta-done > div{ background:#16a34a; }
+      .meta-ups-detail{ margin:7px 0 0; font-size:.88rem; font-weight:700; color:var(--sky-dark); }
+      /* Relatório do dia na aba Tabela UPS */
+      .report-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+      .report-field{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-width:0; }
+      .report-field.wide{ grid-column:1 / -1; }
+      .report-field span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+      .report-field b{ font-size:1.02rem; font-weight:800; overflow-wrap:anywhere; }
+      .report-field b.missing{ color:var(--muted); font-weight:600; }
+      .report-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 4px; display:flex; align-items:center; gap:8px; }
+      .report-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
+      .rpt-row{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
+      .rpt-row:last-child{ border-bottom:none; }
+      .rpt-name{ font-weight:600; font-size:.93rem; }
+      .rpt-detail{ color:var(--muted); font-size:.82rem; margin-top:1px; }
+      .rpt-ups{ font-weight:800; white-space:nowrap; font-size:.95rem; }
+      .rpt-ups small{ display:block; text-align:right; color:var(--muted); font-weight:600; font-size:.78rem; }
+      @media (max-width:620px){ .report-grid{ grid-template-columns:1fr 1fr; } }
+
+      /* ---------- Navegação ---------- */
+      nav.tabs{ position:relative; z-index:5; display:flex; flex-wrap:wrap; gap:6px; margin:14px -14px 0; padding:10px 14px;
+        background:var(--bg); }
+      .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
+        border-radius:12px; padding:9px 8px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.2; text-align:center; cursor:pointer; min-height:48px; }
+      .tab[aria-selected="true"]{ background:var(--sky-strong); color:#fff; border-color:var(--sky-strong); box-shadow:0 4px 14px rgba(56,189,248,.45); }
+
+      section.view{ display:none; margin-top:14px; }
+      section.view.active{ display:block; }
+      .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:14px; }
+      .card h2{ font-size:1.12rem; font-weight:800; margin-bottom:4px; }
+      .card .sub{ color:var(--muted); font-size:.9rem; margin:0 0 14px; }
+
+      .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+      label.field{ display:block; }
+      label.field span{ display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+      input, select{ width:100%; font:inherit; color:var(--ink); background:var(--surface2); border:2px solid var(--sky-border);
+        border-radius:10px; padding:9px 11px; min-height:44px; }
+      input:focus, select:focus{ outline:3px solid var(--sky); outline-offset:1px; border-color:var(--sky-strong); background:#fff; }
+      @media (prefers-color-scheme: dark){ input:focus, select:focus{ background:var(--surface); } }
+      /* Busca equipe / autorizador na Calculadora */
+      .picker-block{ background:var(--sky-soft); border:2px solid var(--sky-border); border-radius:14px; padding:12px; margin-bottom:12px; }
+      .picker-block > span{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:8px; }
+      .search-field{ display:flex; align-items:center; gap:8px; background:#fff; border:2px solid var(--sky); border-radius:12px; padding:0 10px; margin-bottom:8px; }
+      @media (prefers-color-scheme: dark){ .search-field{ background:var(--surface); } }
+      .search-field .lens{ font-size:1.15rem; line-height:1; flex:0 0 auto; }
+      .search-field input{ border:none !important; background:transparent !important; outline:none !important; min-height:48px; padding:10px 2px; font-weight:600; }
+      .search-field input:focus{ outline:none !important; }
+      .picker-block select{ background:#fff; font-weight:700; min-height:50px; font-size:1rem; }
+      @media (prefers-color-scheme: dark){ .picker-block select{ background:var(--surface); } }
+      .picker-hint{ margin:6px 2px 0; font-size:.82rem; color:var(--sky-dark); font-weight:700; min-height:1.1em; }
+      /* Caixa única de equipe / autorizador: pesquisar e escolher na mesma caixa, como nos serviços */
+      .combo{ position:relative; }
+      .combo-field{ margin-bottom:0; }
+      .combo-field input{ flex:1 1 auto; min-width:0; }
+      .combo-clear{ flex:0 0 auto; width:40px; height:40px; min-height:40px; border:none; background:var(--sky-soft); color:var(--sky-dark); border-radius:50%; font-size:1.25rem; font-weight:800; line-height:1; cursor:pointer; }
+      .combo-list{ margin-top:8px; background:#fff; border:2px solid var(--sky); border-radius:12px; overflow:hidden auto; max-height:264px; box-shadow:var(--shadow); }
+      @media (prefers-color-scheme: dark){ .combo-list{ background:var(--surface); } }
+      .combo-item{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; background:transparent; border:none; border-bottom:1px solid var(--line); padding:13px 12px; font:inherit; color:var(--ink); cursor:pointer; min-height:50px; }
+      .combo-item:last-child{ border-bottom:none; }
+      .combo-item strong{ font-weight:800; font-size:.98rem; }
+      .combo-item span{ color:var(--muted); font-size:.84rem; font-weight:700; text-align:right; }
+      .combo-item.selected{ background:var(--sky-soft); }
+      .combo-item:active{ background:var(--sky-soft); }
+      .combo-empty{ margin:0; padding:13px 12px; color:var(--muted); font-size:.9rem; }
+      /* Horários lado a lado — bem visível */
+      .times-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 8px; display:flex; align-items:center; gap:8px; }
+      .times-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
+      .time-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .time-card{ background:var(--sky-soft); border:2px solid var(--sky-border); border-top:6px solid var(--sky-strong); border-radius:14px; padding:10px 10px 12px; }
+      .time-card.break{ border-top-color:var(--sky); background:#f0f9ff; }
+      @media (prefers-color-scheme: dark){ .time-card.break{ background:var(--sky-soft); } }
+      .time-card span{ display:block; font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:6px; line-height:1.25; }
+      .time-card span b{ display:block; font-size:.92rem; color:var(--ink); letter-spacing:0; text-transform:none; }
+      .time-card input{ background:#fff; font-size:1.25rem; font-weight:800; text-align:center; min-height:56px; border-color:var(--sky); color:var(--sky-dark); }
+      @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
+      .time-full{ margin-top:10px; }
+      .derived{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .chip{ background:var(--teal-soft); color:var(--ink); border-radius:10px; padding:9px 13px; font-size:.9rem; }
+      .chip b{ font-size:1.02rem; }
+      .chip span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+
+      /* ---------- Serviços ---------- */
+      .search-row{ display:flex; gap:10px; flex-wrap:wrap; }
+      .search-row input{ flex:1 1 220px; }
+      .btn{ font:inherit; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--sky-soft);
+        color:var(--sky-dark); padding:10px 16px; cursor:pointer; min-height:48px; }
+      .btn.primary{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; box-shadow:0 4px 14px rgba(56,189,248,.4); }
+      .btn.teal{ background:var(--sky); border-color:var(--sky); color:#082f49; }
+      .btn:active{ transform:scale(.98); }
+      .svc{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:13px 2px; border-bottom:1px solid var(--line); align-items:center; }
+      .svc:last-child{ border-bottom:none; }
+      .svc-name{ font-weight:600; font-size:.96rem; }
+      .svc-meta{ color:var(--muted); font-size:.82rem; }
+      .svc-meta b{ color:var(--accent); }
+      .stepper{ display:flex; align-items:center; gap:8px; grid-row:span 2; }
+      .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--sky-border); background:var(--sky-soft);
+        color:var(--sky-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
+      .stepper button.plus{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; }
+      .stepper input{ width:64px; height:58px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
+      .svc-total{ font-size:.85rem; color:var(--muted); }
+      .svc-total b{ color:var(--ink); font-size:.95rem; }
+      .svc.zero{ opacity:.62; }
+      .svc.has{ background:linear-gradient(to right, var(--teal-soft), transparent 75%); border-radius:8px; padding-left:8px; padding-right:8px; }
+      .freq-badge{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--sky-strong); color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; }
+      .month-box{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface); }
+      .month-box h3{ font-size:1rem; margin-bottom:8px; text-transform:capitalize; }
+      .month-nums{ display:flex; flex-wrap:wrap; gap:10px; }
+      .month-nums .chip{ flex:1 1 120px; }
+
+      .rank-row{ display:grid; grid-template-columns:minmax(110px,1fr) 2fr auto; gap:10px; align-items:center; padding:7px 0; font-size:.88rem; }
+      .rank-bar{ height:12px; background:var(--sky-soft); border:1px solid var(--sky-border); border-radius:99px; overflow:hidden; }
+      .rank-bar > div{ height:100%; background:var(--sky); border-radius:99px; }
+      .empty{ color:var(--muted); font-size:.92rem; padding:10px 0 2px; }
+
+      .manobra{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+      .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+      .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg);
+        padding:12px 18px; border-radius:12px; font-weight:700; font-size:.92rem; opacity:0; pointer-events:none; transition:.25s; z-index:50;
+        max-width:92vw; text-align:center; }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      /* ---------- Botão flutuante de UPS (estilo AssistiveTouch do iPhone) ---------- */
+      /* Sempre visível, começa no topo direito e pode ser arrastado para
+         qualquer área da tela: fica exatamente onde a pessoa soltar.
+         A transparência muda em ciclo a cada toque (ver o script). */
+      .ups-fab{ position:fixed; top:calc(12px + env(safe-area-inset-top)); right:12px; z-index:60;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        width:86px; height:86px; min-width:86px; min-height:86px; padding:8px 6px; border-radius:50%;
+        border:2px solid var(--sky); background:var(--score-bg); color:var(--score-ink);
+        font:inherit; cursor:grab; box-shadow:0 10px 26px rgba(2,32,54,.42);
+        touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+        transition:opacity .25s ease; }
+      .ups-fab:active{ cursor:grabbing; }
+      .ups-fab.dragging{ box-shadow:0 16px 34px rgba(2,32,54,.5); }
+      .ups-fab-label{ font-size:.6rem; font-weight:800; letter-spacing:.16em; color:var(--score-muted); line-height:1.1; }
+      .ups-fab-value{ font-size:1.28rem; font-weight:800; line-height:1.1; font-family:"IBM Plex Mono", ui-monospace, monospace; }
+      .ups-fab-meta{ font-size:.6rem; font-weight:700; color:var(--score-muted); line-height:1.15; text-align:center; }
+      .ups-fab.meta-done{ border-color:#4ade80; }
+      .ups-fab.meta-done .ups-fab-meta{ color:#4ade80; }
+
+      /* ---------- Tabela UPS ---------- */
+      .ups-row{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:center; }
+      .ups-row:last-child{ border-bottom:none; }
+      .ups-edit{ display:flex; align-items:center; gap:8px; }
+      .ups-edit input{ width:104px; text-align:right; font-weight:700; }
+      .ups-ref{ color:var(--warn); font-size:.8rem; font-weight:600; }
+      .changed-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-left:6px; vertical-align:middle; }
+
+      /* ---------- Autorizadores e equipes ---------- */
+      .auth-row{ display:grid; grid-template-columns:1fr auto; gap:8px 12px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center; }
+      .auth-row:last-child{ border-bottom:none; }
+      .auth-row input{ font-weight:600; }
+      .team-row{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); align-items:end; }
+      .team-row:last-child{ border-bottom:none; }
+      .team-row label span{ display:block; font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+      .team-row input{ font-weight:600; }
+      .btn.danger{ color:var(--warn); }
+      .add-row{ margin-top:14px; }
+      .add-grid{ display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px; }
+      .add-grid label span{ display:block; font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+
+      /* ---------- Histórico ---------- */
+      .day{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface2); }
+      .day-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline; }
+      .day-head b{ font-size:1.05rem; }
+      .day-ups{ font-size:1.3rem; font-weight:800; color:var(--sky-strong); }
+      .day small{ color:var(--muted); }
+      .day ul{ margin:8px 0 0; padding-left:18px; font-size:.88rem; color:var(--muted); }
+      .save-status{ font-size:.92rem; font-weight:600; padding:11px 14px; border-radius:10px; background:var(--teal-soft); margin:0 0 14px; }
+      .save-status.pending{ background:#fdf0dd; color:#7c3f06; border:1px solid var(--warn); }
+      @media (prefers-color-scheme: dark){ .save-status.pending{ background:#3a2a12; color:#f5c98a; } }
+      .csv-panel{ margin-top:14px; border:1px dashed var(--line); border-radius:12px; padding:14px; background:var(--surface2); }
+      .csv-panel p{ margin:0 0 10px; font-size:.9rem; color:var(--muted); }
+      .csv-panel textarea{ width:100%; min-height:150px; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.76rem; line-height:1.5; }
+
+      /* ---------- Instalar ---------- */
+      .steps{ counter-reset:passo; list-style:none; margin:0; padding:0; }
+      .steps li{ counter-increment:passo; display:flex; gap:13px; padding:11px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+      .steps li:last-child{ border-bottom:none; }
+      .steps li::before{ content:counter(passo); flex:0 0 34px; height:34px; border-radius:50%; background:var(--sky-strong); color:#fff;
+        font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .steps p{ margin:2px 0 0; }
+      .steps small{ color:var(--muted); }
+      .big-download{ width:100%; font-size:1.05rem; padding:14px; border-radius:12px; }
+      code.file{ font-family:"IBM Plex Mono", monospace; background:var(--surface2); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:.88em; }
+      footer{ color:var(--muted); font-size:.82rem; text-align:center; margin-top:22px; }
+      @media (max-width:620px){
+        .score-top{ flex-direction:column; align-items:stretch; }
+        .score-side{ grid-template-columns:1fr 1fr; min-width:0; width:100%; max-width:none; }
+        .score-big{ font-size:3rem; }
+        .tab{ flex:1 1 30%; font-size:.82rem; padding:9px 4px; }
+        .team-row{ grid-template-columns:1fr; }
+        .team-row .btn{ width:100%; }
+        .add-grid{ grid-template-columns:1fr; }
+        .add-grid .btn{ width:100%; }
+        .rank-row{ grid-template-columns:1fr auto; }
+        .rank-bar{ grid-column:1 / -1; order:3; }
+      }
+      @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+    </style>
+    <script>
+      /* Aplica a cor do layout escolhida antes da primeira pintura da página,
+         para não piscar a cor errada ao abrir. A escolha fica guardada no
+         mesmo banco de dados local da calculadora. */
+      try {
+        var rawThemePref = window.localStorage ? window.localStorage.getItem("calculadoraProdutividade:v1") : null;
+        if (rawThemePref && JSON.parse(rawThemePref).theme === "original") document.documentElement.setAttribute("data-theme", "original");
+      } catch(e){}
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Placar do dia -->
+      <div class="score" aria-live="polite">
+        <div class="score-who">
+          <div class="score-who-item"><span>Equipe</span><b id="scoreTeam" class="missing">—</b></div>
+          <div class="score-who-item"><span>Líder</span><b id="scoreLeader" class="missing">—</b></div>
+          <div class="score-who-item"><span>Autorizador TAC</span><b id="scoreAuth" class="missing">—</b></div>
+        </div>
+        <div class="score-top">
+          <div>
+            <div class="score-label">Resultado do dia · UPS</div>
+            <div class="score-big"><span id="totalUps">0,00</span> <small>UPS</small></div>
+          </div>
+          <div class="score-side">
+            <div><div class="k">Tempo produzido</div><div class="v mono" id="totalMin">0 min</div></div>
+            <div><div class="k">TAC líquido</div><div class="v mono" id="tacMin">0 min</div></div>
+            <div><div class="k">% da meta · 42 UPS</div><div class="v mono" id="metaPctTop">0,0%</div></div>
+            <div><div class="k">Serviços lançados</div><div class="v mono" id="totalQty">0</div></div>
+          </div>
+        </div>
+        <div class="bar" id="metaBarWrap" role="progressbar" aria-label="Progresso da meta de 42 UPS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="metaBar"></div></div>
+        <div class="bar-row"><span>Meta UPS 42 · <span id="metaDetail">0,00 de 42 UPS</span></span><strong id="metaPct">0,0% da meta</strong></div>
+        <div class="score-exec">
+          <div class="score-exec-title">Serviços executados</div>
+          <div id="scoreExecList"><p class="score-exec-empty">Nenhum serviço lançado ainda.</p></div>
+          <div class="score-exec-total" id="scoreExecTotal" hidden><span>Total do dia</span><span id="scoreExecTotalVal">0,00 UPS · 0,0% da meta</span></div>
+        </div>
+        <span id="manobraUps" hidden></span>
+      </div>
+
+      <div class="theme-bar" role="group" aria-label="Cor do layout">
+        <span class="theme-bar-label">Cor do layout</span>
+        <div class="theme-opts">
+          <button type="button" class="theme-opt" id="themeAzul" aria-pressed="true"><span class="swatch swatch-azul" aria-hidden="true"></span>Azul celeste · atual</button>
+          <button type="button" class="theme-opt" id="themeOriginal" aria-pressed="false"><span class="swatch swatch-original" aria-hidden="true"></span>Verde e laranja · anterior</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
+        <button class="tab" role="tab" aria-selected="true" data-view="calc">Calculadora</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="ups">Tabela UPS</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="autorizador">Autorizador TAC</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="equipes">Equipes</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="hist">Histórico</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="install">Instalar no Android</button>
+      </nav>
+
+      <!-- ============ CALCULADORA ============ -->
+      <section class="view active" id="view-calc">
+        <div class="card">
+          <h2>Turno e TAC</h2>
+          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso.</p>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <label class="field"><span>Data do turno</span><input type="date" id="fDate" /></label>
+            <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="picker-block">
+            <span>👥 Equipe</span>
+            <div class="combo" id="teamCombo">
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamPick" placeholder="Escolher ou pesquisar equipe… ex.: PA-PAP, Ancelmo" aria-label="Escolher ou pesquisar equipe" autocomplete="off" /><button type="button" class="combo-clear" id="teamPickClear" aria-label="Limpar equipe" hidden>×</button></div>
+              <div class="combo-list" id="teamComboList" role="listbox" aria-label="Equipes" hidden></div>
+            </div>
+            <p class="picker-hint" id="teamPickHint"></p>
+            <input type="hidden" id="fTeam" />
+            <label class="field" style="margin-top:8px"><span>Líder da equipe</span><input type="text" id="fLeader" readonly placeholder="—" /></label>
+          </div>
+
+          <div class="picker-block">
+            <span>Autorizador TAC</span>
+            <div class="combo" id="authCombo">
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Álvaro Junior" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
+              <div class="combo-list" id="authComboList" role="listbox" aria-label="Autorizadores TAC" hidden></div>
+            </div>
+            <p class="picker-hint" id="authPickHint"></p>
+            <input type="hidden" id="fAuth" />
+          </div>
+
+          <div class="times-title">Horários — turno e intervalo</div>
+          <div class="time-grid">
+            <div class="time-card"><label><span>Início do turno <b>Entrada</b></span><input type="time" id="fIn" value="08:00" aria-label="Início do turno - entrada" /></label></div>
+            <div class="time-card"><label><span>Fim do turno <b>Saída</b></span><input type="time" id="fOut" value="18:00" aria-label="Fim do turno - saída" /></label></div>
+            <div class="time-card break"><label><span>Início do intervalo <b>Começa</b></span><input type="time" id="fBreakIn" value="12:00" aria-label="Início do intervalo" /></label></div>
+            <div class="time-card break"><label><span>Fim do intervalo <b>Termina</b></span><input type="time" id="fBreakOut" value="14:00" aria-label="Fim do intervalo" /></label></div>
+          </div>
+          <div class="time-full">
+            <label class="field"><span>Fim do último turno</span><input type="datetime-local" id="fLastEnd" /></label>
+          </div>
+          <div class="derived">
+            <div class="chip"><span>Intervalo</span><b class="mono" id="dBreak">2h00</b></div>
+            <div class="chip"><span>TAC líquido</span><b class="mono" id="dTac">8h00</b></div>
+            <div class="chip"><span>Descanso desde o último turno</span><b class="mono" id="dRest">—</b></div>
+          </div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" id="repeatDay" type="button">Repetir o dia anterior</button>
+          </div>
+          <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo. Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades — depois ajuste só o que mudou.</p>
+        </div>
+
+        <div class="card">
+          <h2>Serviços do dia</h2>
+          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Os serviços que você mais usa, pelo histórico de dias salvos, ficam fixos no topo da lista com a marca “Frequente”.</p>
+          <div class="search-row">
+            <input type="search" id="svcSearch" placeholder="🔎 Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
+            <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
+          </div>
+          <div id="svcList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Top 3 do dia</h2>
+          <p class="sub">Só os 3 serviços que mais pesaram no dia, incluindo os planos de manobra — o resto é detalhe.</p>
+          <div id="ranking"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima e o ranking aparece aqui.</p></div>
+        </div>
+
+        <div class="card">
+          <h2>Planos de manobra</h2>
+          <p class="sub">Informe os minutos de cada plano (1 a 5). A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
+          <div class="manobra" id="manobraInputs"></div>
+          <div class="derived">
+            <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Fechar o dia</h2>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v24.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v24.csv</code> — ou copiar o resumo. Versão atual: <strong>V24</strong>.</p>
+          <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
+          <div class="actions">
+            <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V24)</button>
+            <button class="btn" id="copySummary" type="button">Copiar resumo</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V24)</button>
+            <button class="btn" id="resetDay" type="button">Limpar o dia</button>
+          </div>
+          <div class="csv-panel" id="csvPanel" hidden>
+            <p><strong>CSV do dia pronto.</strong> Se o download não começar sozinho neste aparelho, baixe pelo botão abaixo ou copie o conteúdo e cole numa planilha (ou salve como arquivo .csv).</p>
+            <textarea id="csvText" readonly aria-label="Conteúdo do CSV do dia"></textarea>
+            <div class="actions">
+              <button class="btn teal" id="csvDownloadAgain" type="button">Baixar o arquivo .csv</button>
+              <button class="btn" id="csvCopy" type="button">Copiar CSV</button>
+              <button class="btn" id="csvClose" type="button">Fechar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TABELA UPS ============ -->
+      <section class="view" id="view-ups">
+        <div class="card" aria-live="polite">
+          <h2>Relatório do dia</h2>
+          <p class="sub">A equipe selecionada, o líder, o autorizador do TAC e o resumo de todos os serviços lançados — atualizado na hora, a cada lançamento na aba Calculadora.</p>
+          <div class="report-grid">
+            <div class="report-field wide"><span>Equipe selecionada</span><b id="repTeam" class="missing">— nenhuma equipe selecionada —</b></div>
+            <div class="report-field"><span>Líder da equipe</span><b id="repLeader" class="missing">—</b></div>
+            <div class="report-field"><span>Autorizador TAC</span><b id="repAuth" class="missing">— nenhum autorizador selecionado —</b></div>
+            <div class="report-field"><span>Data do turno</span><b id="repDate">—</b></div>
+            <div class="report-field"><span>Turno · TAC líquido</span><b id="repShift">—</b></div>
+          </div>
+          <div class="report-title">Serviços executados</div>
+          <div id="repList"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p></div>
+          <div class="derived">
+            <div class="chip"><span>Total do dia</span><b class="mono" id="repTotalUps">0,00 UPS</b></div>
+            <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
+            <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
+            <div class="chip"><span>Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
+          </div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Tabela UPS editável</h2>
+          <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. As alterações salvam automaticamente neste navegador assim que você muda um valor.</p>
+          <div class="meta-ups-box" aria-live="polite">
+            <div class="meta-ups-head"><span>Meta do dia · 42 UPS</span><strong id="upsMetaPct">0,0% realizado</strong></div>
+            <div class="meta-ups-bar" id="upsMetaBarWrap"><div id="upsMetaBar"></div></div>
+            <p class="meta-ups-detail" id="upsMetaDetail">0,00 de 42 UPS pelos serviços executados · faltam 42,00 UPS</p>
+          </div>
+          <div class="search-row">
+            <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
+            <button class="btn" id="resetUps" type="button">Restaurar valores da planilha</button>
+          </div>
+          <div id="upsList"></div>
+        </div>
+      </section>
+
+      <!-- ============ AUTORIZADOR TAC ============ -->
+      <section class="view" id="view-autorizador">
+        <div class="card">
+          <h2>Autorizador TAC</h2>
+          <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, use Remover para excluir ou adicione um novo abaixo. A lista é a mesma do campo “Autorizador TAC” na Calculadora, atualiza na hora e salva automaticamente neste navegador.</p>
+          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="🔎 Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
+          <div id="authList"></div>
+          <div class="search-row add-row">
+            <input type="text" id="newAuthName" placeholder="Nome do novo autorizador…" aria-label="Nome do novo autorizador" />
+            <button class="btn teal" id="addAuth" type="button">Adicionar autorizador</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EQUIPES ============ -->
+      <section class="view" id="view-equipes">
+        <div class="card">
+          <h2>Equipes</h2>
+          <p class="sub">Prefixo e líder de cada equipe da planilha. Edite direto nos campos, remova o que não usa mais ou adicione uma equipe nova — a lista da Calculadora atualiza na hora e as edições salvam automaticamente neste navegador.</p>
+          <div class="search-row">
+            <input type="search" id="teamSearch" placeholder="🔎 Buscar equipe ou líder… (ex.: PA-PAP, Ancelmo)" aria-label="Buscar equipe" />
+          </div>
+          <p class="empty" id="teamCount" style="padding-bottom:0"></p>
+          <div id="teamList"></div>
+          <div class="add-grid">
+            <label><span>Novo prefixo</span><input type="text" id="newTeamPrefix" placeholder="Ex.: PA-XXX-E200M" aria-label="Prefixo da nova equipe" /></label>
+            <label><span>Líder (opcional)</span><input type="text" id="newTeamLeader" placeholder="Nome do líder" aria-label="Líder da nova equipe" /></label>
+            <button class="btn teal" id="addTeam" type="button">Adicionar equipe</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HISTÓRICO ============ -->
+      <section class="view" id="view-hist">
+        <div class="card">
+          <h2>Histórico de dias salvos</h2>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v24.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v24.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v24.csv</code>), sempre com a versão V24 no nome.</p>
+          <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
+          <div id="monthSummary"></div>
+          <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
+          <div class="actions">
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V24)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V24)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INSTALAR ============ -->
+      <section class="view" id="view-install">
+        <div class="card">
+          <h2>Arquivo para baixar e usar no Android</h2>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v24.html</code> — o nome do arquivo já traz a versão <strong>V24</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v24.csv</code> e <code class="file">historico-produtividade-v24.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade-v24.html (V24)</button>
+          <div class="derived">
+            <div class="chip"><span>Versão</span><b>V24</b></div>
+            <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
+            <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
+            <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Instalar como aplicativo (tela inicial)</h2>
+          <p class="sub">Com a página aberta no Chrome do celular — esta aqui, ou o arquivo baixado — dá para fixar a calculadora na tela inicial, igual a um aplicativo:</p>
+          <ol class="steps">
+            <li><p><strong>Abra no Chrome do Android.</strong><br /><small>Se baixou o arquivo, toque nele na pasta Downloads e escolha abrir com o Chrome.</small></p></li>
+            <li><p><strong>Toque no menu ⋮</strong> no canto superior direito do Chrome.</p></li>
+            <li><p><strong>Toque em “Instalar app”</strong> (em alguns aparelhos aparece como “Adicionar à tela inicial”).</p></li>
+            <li><p><strong>Confirme em “Instalar”.</strong><br /><small>O ícone da Calculadora de Produtividade aparece na tela inicial e ela abre em tela cheia, direto no navegador, pelo endereço seguro (HTTPS) desta página.</small></p></li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Abrir pelo navegador (HTTPS)</h2>
+          <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
+          <div class="actions">
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v24.html (V24)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Formato original de fábrica</h2>
+          <p class="sub">A tabela original da planilha CALCULADORA — DEZEMBRO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta tudo a esse formato — Tabela UPS, equipes e autorizadores — e apaga o histórico de dias salvos e os lançamentos do dia atual.</p>
+          <div class="derived">
+            <div class="chip"><span>Serviços</span><b>50 · UPS originais</b></div>
+            <div class="chip"><span>Equipes</span><b>65 prefixos</b></div>
+            <div class="chip"><span>Autorizadores</span><b>11 nomes</b></div>
+          </div>
+          <div class="actions">
+            <button class="btn danger" id="factoryReset" type="button">Restaurar formato de fábrica</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>Calculadora de Produtividade · Versão V24 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v24.html).</footer>
+    </div>
+
+    <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
+         cada toque volta ao início e alterna a transparência em ciclo -->
+    <button type="button" class="ups-fab" id="upsFab" aria-label="UPS do dia. Arraste para mover para qualquer área da tela; toque para voltar ao início e alternar a transparência.">
+      <span class="ups-fab-label">UPS DO DIA</span>
+      <span class="ups-fab-value" id="upsFabValue">0,00</span>
+      <span class="ups-fab-meta" id="upsFabMeta">0,0% da meta</span>
+    </button>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- Catálogo extraído da planilha do usuário (CALCULADORA_-_DEZEMBRO_2026.xlsx),
+         que passou a ser a base atual do sistema, substituindo a de junho de 2026.
+         O bloco factoryData é a cópia imutável do formato original de fábrica e
+         nunca é alterado. O bloco seedData guarda o estado embutido no arquivo
+         (Tabela UPS, equipes, autorizadores e histórico de dias salvos). O estado
+         de verdade vive no localStorage do navegador: é gravado automaticamente
+         a cada edição e recarregado ao abrir a página, e o seedData é atualizado
+         junto para que o arquivo baixado na aba "Instalar no Android" funcione
+         como cópia de segurança, já abrindo com tudo salvo. -->
+    <script type="application/json" id="factoryData">
+{"services":[
+{"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
+{"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},
+{"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},
+{"name":"ASSISTENCIA NR BT","ups":8.460714285714285,"tabelaUps":null},
+{"name":"ASSISTENCIA NR INDIVIDUAL","ups":3.8693877551020424,"tabelaUps":null},
+{"name":"ASSISTENCIA NR MT","ups":9.985416666666664,"tabelaUps":null},
+{"name":"CHAVE RELIGADORA  DESARMADA","ups":2.2,"tabelaUps":null},
+{"name":"COLETA DE DADOS GERAIS","ups":2.2,"tabelaUps":null},
+{"name":"CORTE IMPRODUTIVO","ups":0.9247542735042741,"tabelaUps":null},
+{"name":"CORTE NO DISJUNTOR","ups":1.2763690476190444,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO MEDIDOR","ups":1.55483333333333,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO POSTE","ups":2.1548644067796596,"tabelaUps":1.862},
+{"name":"DEBITO PAGO","ups":2.062125,"tabelaUps":1.862},
+{"name":"DESLIGAMENTO DE UC","ups":3.038132716049376,"tabelaUps":2.9368333333333334},
+{"name":"DESLOCAMENTO DE RAMAL","ups":4.108,"tabelaUps":4.036},
+{"name":"EMERGENCIA COLETIVA AL","ups":16.827272727272735,"tabelaUps":null},
+{"name":"EMERGENCIA COLETIVA BT","ups":8.454712041884802,"tabelaUps":8.3},
+{"name":"EMERGENCIA COLETIVA MT","ups":9.987337057728105,"tabelaUps":9.8},
+{"name":"EMERGENCIA IMPRODUTIVA","ups":2.0392465004374505,"tabelaUps":1.900138888888889},
+{"name":"EMERGENCIA INDIVIDUAL","ups":3.856103896103839,"tabelaUps":3.7},
+{"name":"INSPECAO DE ALIMENTADOR","ups":4.128428571428571,"tabelaUps":null},
+{"name":"INSPECAO DE UC","ups":4.003136071887006,"tabelaUps":null},
+{"name":"LN COM MONTAGEM DO PADRAO","ups":6.137244444444446,"tabelaUps":6.037111111111111},
+{"name":"LN SEM MONTAGEM DO PADRAO","ups":4.319463888888893,"tabelaUps":4.236138888888889},
+{"name":"MISCELANEA TECNICA","ups":2.2,"tabelaUps":2.2},
+{"name":"MT IMPRODUTIVA","ups":0.5,"tabelaUps":0.5},
+{"name":"MUDANCA DE MEDIDOR","ups":4.98643333333333,"tabelaUps":4.936833333333333},
+{"name":"NIVEL DE TENSAO","ups":3.8574660633484066,"tabelaUps":3.7},
+{"name":"PENDÊNCIA DE CONEXÃO","ups":2.2,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA BT","ups":4.0897,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA MT","ups":4.0658813559322065,"tabelaUps":null},
+{"name":"PODA DE ARVORE","ups":2.2,"tabelaUps":2.2},
+{"name":"PODA DIA \"D\"","ups":2.2,"tabelaUps":null},
+{"name":"POSTE ADERNADO/MAU ESTADO","ups":4.037,"tabelaUps":null},
+{"name":"RAMAL RETIRADO","ups":2.9491328006088224,"tabelaUps":null},
+{"name":"RELIGACAO COM REPOSICAO DE RAMAL","ups":4.09811111111111,"tabelaUps":3.673111111111111},
+{"name":"RELIGACAO IMPRODUTIVA","ups":1.6804546783625742,"tabelaUps":1.572138888888889},
+{"name":"RELIGACAO NO MEDIDOR","ups":2.1677682841068955,"tabelaUps":1.9735277777777778},
+{"name":"RELIGACAO NO POSTE","ups":2.8938793103448286,"tabelaUps":null},
+{"name":"VERIFICACAO DE EQUIPAMENTO","ups":2.2,"tabelaUps":null},
+{"name":"VISTORIA DE LIGACAO NOVA","ups":3.583425,"tabelaUps":3.536},
+{"name":"EMERGENCIA COLETIVA AL / MISCELANEA DE MANOBRA","ups":16.7,"tabelaUps":16.7},
+{"name":"INSPEÇÃO","ups":4.04,"tabelaUps":4.04},
+{"name":"INSTALACAO DE ANALISADOR DE QUALIDADE","ups":3.300277777777778,"tabelaUps":3.300277777777778},
+{"name":"INSTALAÇÃO DE PARA RAIO","ups":3.7,"tabelaUps":3.7},
+{"name":"LIGACAO PROVISORIA","ups":4.536,"tabelaUps":4.536},
+{"name":"RETIRADA DE ANALISADOR DE QUALIDADE","ups":3.100138888888889,"tabelaUps":3.100138888888889},
+{"name":"SUBSTITUICAO DE RAMAL","ups":1.7,"tabelaUps":1.7},
+{"name":"TROCA DE PADRAO COM AUMENTO DE CARGA","ups":5.536,"tabelaUps":5.536},
+{"name":"TROCA DE PADRAO SEM AUMENTO DE CARGA","ups":4.937388888888888,"tabelaUps":4.937388888888888}
+],
+"teams":[
+{"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},
+{"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}
+],
+"authorizers":["Álvaro Junior","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
+    </script>
+
+    <script type="application/json" id="seedData">
+{"services":[
+{"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
+{"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},
+{"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},
+{"name":"ASSISTENCIA NR BT","ups":8.460714285714285,"tabelaUps":null},
+{"name":"ASSISTENCIA NR INDIVIDUAL","ups":3.8693877551020424,"tabelaUps":null},
+{"name":"ASSISTENCIA NR MT","ups":9.985416666666664,"tabelaUps":null},
+{"name":"CHAVE RELIGADORA  DESARMADA","ups":2.2,"tabelaUps":null},
+{"name":"COLETA DE DADOS GERAIS","ups":2.2,"tabelaUps":null},
+{"name":"CORTE IMPRODUTIVO","ups":0.9247542735042741,"tabelaUps":null},
+{"name":"CORTE NO DISJUNTOR","ups":1.2763690476190444,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO MEDIDOR","ups":1.55483333333333,"tabelaUps":1.0628333333333333},
+{"name":"CORTE NO POSTE","ups":2.1548644067796596,"tabelaUps":1.862},
+{"name":"DEBITO PAGO","ups":2.062125,"tabelaUps":1.862},
+{"name":"DESLIGAMENTO DE UC","ups":3.038132716049376,"tabelaUps":2.9368333333333334},
+{"name":"DESLOCAMENTO DE RAMAL","ups":4.108,"tabelaUps":4.036},
+{"name":"EMERGENCIA COLETIVA AL","ups":16.827272727272735,"tabelaUps":null},
+{"name":"EMERGENCIA COLETIVA BT","ups":8.454712041884802,"tabelaUps":8.3},
+{"name":"EMERGENCIA COLETIVA MT","ups":9.987337057728105,"tabelaUps":9.8},
+{"name":"EMERGENCIA IMPRODUTIVA","ups":2.0392465004374505,"tabelaUps":1.900138888888889},
+{"name":"EMERGENCIA INDIVIDUAL","ups":3.856103896103839,"tabelaUps":3.7},
+{"name":"INSPECAO DE ALIMENTADOR","ups":4.128428571428571,"tabelaUps":null},
+{"name":"INSPECAO DE UC","ups":4.003136071887006,"tabelaUps":null},
+{"name":"LN COM MONTAGEM DO PADRAO","ups":6.137244444444446,"tabelaUps":6.037111111111111},
+{"name":"LN SEM MONTAGEM DO PADRAO","ups":4.319463888888893,"tabelaUps":4.236138888888889},
+{"name":"MISCELANEA TECNICA","ups":2.2,"tabelaUps":2.2},
+{"name":"MT IMPRODUTIVA","ups":0.5,"tabelaUps":0.5},
+{"name":"MUDANCA DE MEDIDOR","ups":4.98643333333333,"tabelaUps":4.936833333333333},
+{"name":"NIVEL DE TENSAO","ups":3.8574660633484066,"tabelaUps":3.7},
+{"name":"PENDÊNCIA DE CONEXÃO","ups":2.2,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA BT","ups":4.0897,"tabelaUps":null},
+{"name":"PENDENCIA DE PODA MT","ups":4.0658813559322065,"tabelaUps":null},
+{"name":"PODA DE ARVORE","ups":2.2,"tabelaUps":2.2},
+{"name":"PODA DIA \"D\"","ups":2.2,"tabelaUps":null},
+{"name":"POSTE ADERNADO/MAU ESTADO","ups":4.037,"tabelaUps":null},
+{"name":"RAMAL RETIRADO","ups":2.9491328006088224,"tabelaUps":null},
+{"name":"RELIGACAO COM REPOSICAO DE RAMAL","ups":4.09811111111111,"tabelaUps":3.673111111111111},
+{"name":"RELIGACAO IMPRODUTIVA","ups":1.6804546783625742,"tabelaUps":1.572138888888889},
+{"name":"RELIGACAO NO MEDIDOR","ups":2.1677682841068955,"tabelaUps":1.9735277777777778},
+{"name":"RELIGACAO NO POSTE","ups":2.8938793103448286,"tabelaUps":null},
+{"name":"VERIFICACAO DE EQUIPAMENTO","ups":2.2,"tabelaUps":null},
+{"name":"VISTORIA DE LIGACAO NOVA","ups":3.583425,"tabelaUps":3.536},
+{"name":"EMERGENCIA COLETIVA AL / MISCELANEA DE MANOBRA","ups":16.7,"tabelaUps":16.7},
+{"name":"INSPEÇÃO","ups":4.04,"tabelaUps":4.04},
+{"name":"INSTALACAO DE ANALISADOR DE QUALIDADE","ups":3.300277777777778,"tabelaUps":3.300277777777778},
+{"name":"INSTALAÇÃO DE PARA RAIO","ups":3.7,"tabelaUps":3.7},
+{"name":"LIGACAO PROVISORIA","ups":4.536,"tabelaUps":4.536},
+{"name":"RETIRADA DE ANALISADOR DE QUALIDADE","ups":3.100138888888889,"tabelaUps":3.100138888888889},
+{"name":"SUBSTITUICAO DE RAMAL","ups":1.7,"tabelaUps":1.7},
+{"name":"TROCA DE PADRAO COM AUMENTO DE CARGA","ups":5.536,"tabelaUps":5.536},
+{"name":"TROCA DE PADRAO SEM AUMENTO DE CARGA","ups":4.937388888888888,"tabelaUps":4.937388888888888}
+],
+"teams":[
+{"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},
+{"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}
+],
+"authorizers":["Álvaro Junior","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
+    </script>
+
+    <script>
+      (function(){
+        "use strict";
+        var seed = JSON.parse(document.getElementById("seedData").textContent);
+        var factory = JSON.parse(document.getElementById("factoryData").textContent);
+        /* Banco de dados no navegador: ao abrir, o estado guardado no
+           localStorage deste aparelho/navegador vale mais que o estado embutido
+           no arquivo — é ele que faz as edições e os dias salvos continuarem
+           aqui ao fechar e reabrir a calculadora. O arquivo baixado continua
+           existindo como cópia de segurança desse mesmo estado. */
+        var LS_KEY = "calculadoraProdutividade:v1";
+        var META_UPS = 42;
+        var APP_VERSION = "V24";
+        var APP_VERSION_FILE = "v24";
+        function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
+        function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
+        function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
+        var stored = null;
+        try {
+          var rawStored = window.localStorage ? window.localStorage.getItem(LS_KEY) : null;
+          if (rawStored) stored = JSON.parse(rawStored);
+        } catch(e){ stored = null; }
+        function storedArray(key){
+          return (stored && Array.isArray(stored[key])) ? stored[key] : null;
+        }
+        var storedUps = {};
+        (storedArray("services") || []).forEach(function(s){ if (s && s.name) storedUps[s.name] = s.ups; });
+        var factoryUps = {};
+        factory.services.forEach(function(s){ factoryUps[s.name] = s.ups; });
+        var services = seed.services.map(function(s){
+          var ups = (s.name in storedUps && isFinite(storedUps[s.name]) && storedUps[s.name] >= 0) ? storedUps[s.name] : s.ups;
+          return { name:s.name, ups:ups, tabelaUps:s.tabelaUps,
+                   originalUps: (s.name in factoryUps) ? factoryUps[s.name] : s.ups, qty:0 };
+        });
+        var maneuvers = [0,0,0,0,0];
+        var history = (stored && Array.isArray(stored.history)) ? stored.history : (Array.isArray(seed.history) ? seed.history : []);
+        var booted = false;
+        var dbDirty = false;
+
+        var $ = function(id){ return document.getElementById(id); };
+        function fmt(n, d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:(d==null?2:d), maximumFractionDigits:(d==null?2:d)}); }
+        function fmtMin(min){
+          min = Math.round(min);
+          if (min < 60) return min + " min";
+          var h = Math.floor(min/60), m = min%60;
+          return h + "h" + String(m).padStart(2,"0");
+        }
+        function toast(msg){
+          var t = $("toast"); t.textContent = msg; t.classList.add("show");
+          clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+        }
+        function timeToMin(v){ if(!v) return null; var p=v.split(":"); return (+p[0])*60 + (+p[1]); }
+
+        /* ---------- selects ---------- */
+        var teams = (storedArray("teams") || seed.teams).map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
+        var teamSel = $("fTeam");
+        var authSel = $("fAuth");
+        var authorizers = (storedArray("authorizers") || seed.authorizers).slice();
+        /* Migração de fábrica: "Ancelmo bosco" saiu da lista de autorizadores
+           e "Álvaro Junior" entrou como autorizador nativo. Quem já tinha a
+           lista antiga guardada neste navegador recebe a troca ao abrir, sem
+           perder equipes, UPS nem histórico. */
+        authorizers = authorizers.map(function(a){ return (a || "").trim().toLowerCase() === "ancelmo bosco" ? "Álvaro Junior" : a; })
+          .filter(function(a, i, arr){ return arr.map(function(x){ return (x || "").toLowerCase(); }).indexOf((a || "").toLowerCase()) === i; });
+        if (authorizers.indexOf("Álvaro Junior") === -1) authorizers.unshift("Álvaro Junior");
+        if (stored && (stored.lastAuth || "").trim().toLowerCase() === "ancelmo bosco") stored.lastAuth = "Álvaro Junior";
+        /* Uma caixa para equipe e uma caixa para autorizador: cada caixa
+           pesquisa e escolhe ao mesmo tempo, igual à busca dos serviços —
+           tocar na caixa abre a lista completa para escolher; digitar
+           filtra a lista na hora e tocar num resultado escolhe. Não há
+           caixa de pesquisa separada nem segunda lista de seleção. */
+        var teamPick = $("teamPick"), authPick = $("authPick");
+        var teamDrop = $("teamComboList"), authDrop = $("authComboList");
+        var teamHint = $("teamPickHint"), authHint = $("authPickHint");
+        var teamClear = $("teamPickClear"), authClear = $("authPickClear");
+        function teamMatches(q){
+          q = (q || "").trim().toLowerCase();
+          if (!q) return teams.slice();
+          return teams.filter(function(t){ return t.prefix.toLowerCase().indexOf(q)>-1 || (t.leader||"").toLowerCase().indexOf(q)>-1; });
+        }
+        function authMatches(q){
+          q = (q || "").trim().toLowerCase();
+          if (!q) return authorizers.slice();
+          return authorizers.filter(function(a){ return a.toLowerCase().indexOf(q)>-1; });
+        }
+        function updateTeamHint(){
+          if (!teamHint) return;
+          if (teamSel.value){
+            var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
+            teamHint.textContent = "Equipe selecionada: " + teamSel.value + (t && t.leader ? " — líder " + t.leader : "") + ". Toque na caixa para trocar.";
+          } else {
+            teamHint.textContent = teams.length ? (teams.length + " equipes — toque na caixa para escolher ou digite para pesquisar") : "Nenhuma equipe cadastrada";
+          }
+          if (teamClear) teamClear.hidden = !(teamPick && teamPick.value);
+        }
+        function updateAuthHint(){
+          if (!authHint) return;
+          authHint.textContent = authSel.value
+            ? ("Autorizador selecionado: " + authSel.value + ". Toque na caixa para trocar.")
+            : (authorizers.length ? (authorizers.length + " autorizadores — toque na caixa para escolher ou digite para pesquisar") : "Nenhum autorizador cadastrado");
+          if (authClear) authClear.hidden = !(authPick && authPick.value);
+        }
+        function renderTeamDropdown(){
+          if (!teamDrop || !teamPick) return;
+          var raw = teamPick.value.trim();
+          var q = (teamSel.value && raw===teamSel.value) ? "" : raw.toLowerCase();
+          var list = teamMatches(q);
+          teamDrop.innerHTML = "";
+          if (!list.length){
+            var p=document.createElement("p"); p.className="combo-empty"; p.textContent="Nenhuma equipe encontrada para essa busca.";
+            teamDrop.appendChild(p);
+          } else {
+            list.forEach(function(t){
+              var b=document.createElement("button"); b.type="button"; b.className="combo-item" + (t.prefix===teamSel.value ? " selected" : "");
+              b.setAttribute("role","option"); b.setAttribute("aria-selected", t.prefix===teamSel.value ? "true" : "false");
+              var strong=document.createElement("strong"); strong.textContent=t.prefix;
+              var span=document.createElement("span"); span.textContent=t.leader || "";
+              b.appendChild(strong); b.appendChild(span);
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(t.prefix); teamDrop.hidden=true; teamPick.blur(); });
+              teamDrop.appendChild(b);
+            });
+          }
+          if (teamHint){
+            if (!q) teamHint.textContent = teams.length + " equipes — toque numa equipe para escolher";
+            else if (!list.length) teamHint.textContent = "Nenhuma equipe encontrada para essa busca";
+            else teamHint.textContent = list.length===1 ? "1 equipe encontrada — toque nela para escolher" : list.length + " de " + teams.length + " equipes encontradas — toque numa para escolher";
+          }
+        }
+        function renderAuthDropdown(){
+          if (!authDrop || !authPick) return;
+          var raw = authPick.value.trim();
+          var q = (authSel.value && raw===authSel.value) ? "" : raw.toLowerCase();
+          var list = authMatches(q);
+          authDrop.innerHTML = "";
+          if (!list.length){
+            var p=document.createElement("p"); p.className="combo-empty"; p.textContent="Nenhum autorizador encontrado para essa busca.";
+            authDrop.appendChild(p);
+          } else {
+            list.forEach(function(a){
+              var b=document.createElement("button"); b.type="button"; b.className="combo-item" + (a===authSel.value ? " selected" : "");
+              b.setAttribute("role","option"); b.setAttribute("aria-selected", a===authSel.value ? "true" : "false");
+              var strong=document.createElement("strong"); strong.textContent=a;
+              b.appendChild(strong);
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); renderAuthSelect(a); authDrop.hidden=true; authPick.blur(); });
+              authDrop.appendChild(b);
+            });
+          }
+          if (authHint){
+            if (!q) authHint.textContent = authorizers.length + " autorizadores — toque num nome para escolher";
+            else if (!list.length) authHint.textContent = "Nenhum autorizador encontrado para essa busca";
+            else authHint.textContent = list.length===1 ? "1 autorizador encontrado — toque nele para escolher" : list.length + " de " + authorizers.length + " autorizadores encontrados — toque num para escolher";
+          }
+        }
+        function renderTeamSelect(keep){
+          var current = keep != null ? keep : teamSel.value;
+          teamSel.value = teams.some(function(t){ return t.prefix===current; }) ? current : "";
+          if (teamPick) teamPick.value = teamSel.value;
+          if (teamDrop) teamDrop.hidden = true;
+          updateTeamHint();
+          syncLeader();
+          if (booted) syncSeed();
+        }
+        function renderAuthSelect(keep){
+          var current = keep != null ? keep : authSel.value;
+          authSel.value = authorizers.indexOf(current)>=0 ? current : "";
+          if (authPick) authPick.value = authSel.value;
+          if (authDrop) authDrop.hidden = true;
+          updateAuthHint();
+          renderReport();
+          if (booted) syncSeed();
+        }
+        var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
+        var rememberedTeam = (stored && stored.lastTeam) || (history.length ? (history[history.length-1].team || "") : "");
+        renderAuthSelect(rememberedAuth);
+
+        /* ---------- autorizadores do TAC (editável) ---------- */
+        var authList = $("authList");
+        function renderAuthList(){
+          authList.innerHTML = "";
+          if (!authorizers.length){
+            var p=document.createElement("p"); p.className="empty";
+            p.textContent="Nenhum autorizador cadastrado. Adicione um nome no campo abaixo para voltar a usar a lista.";
+            authList.appendChild(p); return;
+          }
+          var aqEl=$("authSearchTab"); var aq=aqEl?aqEl.value.trim().toLowerCase():""; var shownAuth=0;
+          authorizers.forEach(function(a, i){
+            if(aq && a.toLowerCase().indexOf(aq)===-1) return; shownAuth++;
+            var row=document.createElement("div"); row.className="auth-row";
+            var inp=document.createElement("input"); inp.type="text"; inp.value=a;
+            inp.setAttribute("aria-label","Nome do autorizador " + (i+1));
+            inp.addEventListener("change", function(){
+              var v = inp.value.trim();
+              if (!v){ inp.value = a; return; }
+              var dup = authorizers.some(function(x, j){ return j!==i && x.toLowerCase()===v.toLowerCase(); });
+              if (dup){ inp.value = a; toast("Já existe um autorizador com esse nome."); return; }
+              var wasSelected = authSel.value === a;
+              authorizers[i] = v; syncSeed(); renderAuthSelect(wasSelected ? v : authSel.value); renderAuthList();
+              toast("Autorizador atualizado para " + v + ".");
+            });
+            var rm=document.createElement("button"); rm.type="button"; rm.className="btn danger"; rm.textContent="Remover";
+            rm.setAttribute("aria-label","Remover " + a);
+            rm.addEventListener("click", function(){
+              var wasSelected = authSel.value === a;
+              var current = authSel.value;
+              authorizers.splice(i,1); syncSeed();
+              renderAuthSelect(wasSelected ? "" : current); renderAuthList();
+              toast("Autorizador removido: " + a + ".");
+            });
+            row.appendChild(inp); row.appendChild(rm);
+            authList.appendChild(row);
+          });
+          if(aq && !shownAuth){ var ep=document.createElement("p"); ep.className="empty"; ep.textContent="Nenhum autorizador encontrado para essa busca."; authList.appendChild(ep); }
+        }
+        var authSearchTabEl=$("authSearchTab"); if(authSearchTabEl) authSearchTabEl.addEventListener("input", renderAuthList);
+        $("addAuth").addEventListener("click", function(){
+          var inp = $("newAuthName"); var v = inp.value.trim();
+          if (!v){ toast("Digite o nome do autorizador para adicionar."); inp.focus(); return; }
+          if (authorizers.some(function(x){ return x.toLowerCase()===v.toLowerCase(); })){ toast("Esse autorizador já está na lista."); return; }
+          authorizers.push(v); inp.value=""; syncSeed();
+          renderAuthSelect(v); renderAuthList();
+          toast("Autorizador adicionado: " + v + ".");
+        });
+        $("newAuthName").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addAuth").click(); } });
+        function syncLeader(){
+          var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
+          $("fLeader").value = t && t.leader ? t.leader : "";
+          $("fLeader").placeholder = !t ? "Selecione a equipe" : (t.leader ? "" : "Sem líder cadastrado");
+          renderReport();
+        }
+        renderTeamSelect(rememberedTeam);
+        if (teamPick){
+          teamPick.addEventListener("focus", function(){ renderTeamDropdown(); teamDrop.hidden=false; });
+          teamPick.addEventListener("click", function(){ renderTeamDropdown(); teamDrop.hidden=false; });
+          teamPick.addEventListener("input", function(){
+            if (teamSel.value && teamPick.value.trim()!==teamSel.value){ teamSel.value=""; syncLeader(); }
+            if (teamClear) teamClear.hidden = !teamPick.value;
+            renderTeamDropdown(); teamDrop.hidden=false;
+          });
+          teamPick.addEventListener("keydown", function(e){
+            if (e.key==="Enter"){ e.preventDefault(); var raw=teamPick.value.trim(); var q=(teamSel.value && raw===teamSel.value)?"":raw.toLowerCase(); var list=teamMatches(q); if (list.length===1){ renderTeamSelect(list[0].prefix); teamPick.blur(); } }
+            else if (e.key==="Escape"){ teamDrop.hidden=true; teamPick.blur(); }
+          });
+          teamPick.addEventListener("blur", function(){ setTimeout(function(){ if (teamDrop) teamDrop.hidden=true; updateTeamHint(); if (booted) syncSeed(); }, 180); });
+        }
+        if (teamClear){
+          teamClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(""); teamPick.focus(); renderTeamDropdown(); teamDrop.hidden=false; });
+        }
+        if (authPick){
+          authPick.addEventListener("focus", function(){ renderAuthDropdown(); authDrop.hidden=false; });
+          authPick.addEventListener("click", function(){ renderAuthDropdown(); authDrop.hidden=false; });
+          authPick.addEventListener("input", function(){
+            if (authSel.value && authPick.value.trim()!==authSel.value){ authSel.value=""; }
+            if (authClear) authClear.hidden = !authPick.value;
+            renderAuthDropdown(); authDrop.hidden=false;
+          });
+          authPick.addEventListener("keydown", function(e){
+            if (e.key==="Enter"){ e.preventDefault(); var raw=authPick.value.trim(); var q=(authSel.value && raw===authSel.value)?"":raw.toLowerCase(); var list=authMatches(q); if (list.length===1){ renderAuthSelect(list[0]); authPick.blur(); } }
+            else if (e.key==="Escape"){ authDrop.hidden=true; authPick.blur(); }
+          });
+          authPick.addEventListener("blur", function(){ setTimeout(function(){ if (authDrop) authDrop.hidden=true; updateAuthHint(); if (booted) syncSeed(); }, 180); });
+        }
+        if (authClear){
+          authClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderAuthSelect(""); authPick.focus(); renderAuthDropdown(); authDrop.hidden=false; });
+        }
+
+        /* ---------- equipes (editável) ---------- */
+        var teamList = $("teamList");
+        function renderTeamList(){
+          var q = $("teamSearch").value.trim().toLowerCase();
+          teamList.innerHTML = "";
+          $("teamCount").textContent = teams.length + (teams.length===1 ? " equipe cadastrada" : " equipes cadastradas") + " · toque nos campos para editar";
+          var shown = 0;
+          teams.forEach(function(t, i){
+            if (q && t.prefix.toLowerCase().indexOf(q)===-1 && (t.leader||"").toLowerCase().indexOf(q)===-1) return;
+            shown++;
+            var row=document.createElement("div"); row.className="team-row";
+            var labP=document.createElement("label"); labP.innerHTML="<span>Prefixo</span>";
+            var inpP=document.createElement("input"); inpP.type="text"; inpP.value=t.prefix;
+            inpP.setAttribute("aria-label","Prefixo da equipe " + (i+1));
+            inpP.addEventListener("change", function(){
+              var v = inpP.value.trim().toUpperCase();
+              if (!v){ inpP.value = t.prefix; return; }
+              var dup = teams.some(function(x, j){ return j!==i && x.prefix.toLowerCase()===v.toLowerCase(); });
+              if (dup){ inpP.value = t.prefix; toast("Já existe uma equipe com esse prefixo."); return; }
+              var wasSelected = teamSel.value === t.prefix;
+              t.prefix = v; syncSeed(); renderTeamSelect(wasSelected ? v : teamSel.value); renderTeamList();
+              toast("Equipe atualizada para " + v + ".");
+            });
+            labP.appendChild(inpP);
+            var labL=document.createElement("label"); labL.innerHTML="<span>Líder</span>";
+            var inpL=document.createElement("input"); inpL.type="text"; inpL.value=t.leader || ""; inpL.placeholder="Sem líder";
+            inpL.setAttribute("aria-label","Líder da equipe " + t.prefix);
+            inpL.addEventListener("change", function(){
+              var v = inpL.value.trim();
+              t.leader = v || null; syncSeed(); syncLeader(); renderTeamList();
+              toast(v ? ("Líder de " + t.prefix + " agora é " + v + ".") : ("Líder de " + t.prefix + " removido."));
+            });
+            labL.appendChild(inpL);
+            var rm=document.createElement("button"); rm.type="button"; rm.className="btn danger"; rm.textContent="Remover";
+            rm.setAttribute("aria-label","Remover equipe " + t.prefix);
+            rm.addEventListener("click", function(){
+              var wasSelected = teamSel.value === t.prefix;
+              var current = teamSel.value;
+              teams.splice(i,1); syncSeed();
+              renderTeamSelect(wasSelected ? "" : current); renderTeamList();
+              toast("Equipe removida: " + t.prefix + ".");
+            });
+            row.appendChild(labP); row.appendChild(labL); row.appendChild(rm);
+            teamList.appendChild(row);
+          });
+          if (!shown){
+            var p=document.createElement("p"); p.className="empty";
+            p.textContent = teams.length ? "Nenhuma equipe encontrada para essa busca." : "Nenhuma equipe cadastrada. Adicione uma equipe nos campos abaixo.";
+            teamList.appendChild(p);
+          }
+        }
+        $("teamSearch").addEventListener("input", renderTeamList);
+        $("addTeam").addEventListener("click", function(){
+          var pInp = $("newTeamPrefix"), lInp = $("newTeamLeader");
+          var v = pInp.value.trim().toUpperCase();
+          if (!v){ toast("Digite o prefixo da nova equipe."); pInp.focus(); return; }
+          if (teams.some(function(x){ return x.prefix.toLowerCase()===v.toLowerCase(); })){ toast("Essa equipe já está na lista."); return; }
+          teams.push({ prefix:v, leader: lInp.value.trim() || null });
+          pInp.value=""; lInp.value=""; syncSeed();
+          renderTeamSelect(v); renderTeamList();
+          toast("Equipe adicionada: " + v + ".");
+        });
+        [$("newTeamPrefix"), $("newTeamLeader")].forEach(function(el){
+          el.addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addTeam").click(); } });
+        });
+
+        /* ---------- data / dia da semana ---------- */
+        var dateInput = $("fDate");
+        function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+        dateInput.value = todayStr();
+        function syncWeekday(){
+          if(!dateInput.value){ $("fWeekday").value=""; return; }
+          var d = new Date(dateInput.value+"T12:00:00");
+          var w = d.toLocaleDateString("pt-BR",{weekday:"long"});
+          $("fWeekday").value = w.charAt(0).toUpperCase()+w.slice(1);
+        }
+        dateInput.addEventListener("change", syncWeekday); syncWeekday();
+        /* Na planilha de dezembro o "fim do último turno" vem em branco:
+           o campo abre vazio e o descanso mostra "—" até ser preenchido. */
+
+        /* ---------- serviços ---------- */
+        var svcList = $("svcList");
+        function renderServices(){
+          var q = $("svcSearch").value.trim().toLowerCase();
+          svcList.innerHTML = "";
+          var shown = 0;
+          var freq = {};
+          history.forEach(function(d){ (d.items || []).forEach(function(it){ freq[it.name] = (freq[it.name] || 0) + (it.qty || 0); }); });
+          var ordered = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
+            .sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); });
+          var topNames = ordered.filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
+          ordered.forEach(function(o){
+            var s = o.s;
+            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            shown++;
+            var row = document.createElement("div");
+            row.className = "svc" + (s.qty>0 ? " has" : " zero");
+            var left = document.createElement("div");
+            left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
+            left.querySelector(".svc-name").textContent = s.name;
+            if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; left.querySelector(".svc-name").appendChild(badge); }
+            left.querySelector("b").textContent = fmt(s.ups);
+            left.querySelector("span").textContent = fmt(s.ups*10,1);
+            var total = document.createElement("div");
+            total.className = "svc-total";
+            total.innerHTML = s.qty>0 ? ("= <b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10)) : "";
+            var stepper = document.createElement("div");
+            stepper.className = "stepper";
+            var minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Diminuir " + s.name);
+            var input = document.createElement("input"); input.type="number"; input.min="0"; input.inputMode="numeric"; input.value=s.qty; input.setAttribute("aria-label","Quantidade de " + s.name);
+            var plus = document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.className="plus"; plus.setAttribute("aria-label","Aumentar " + s.name);
+            minus.addEventListener("click", function(){ s.qty = Math.max(0, s.qty-1); renderAll(); });
+            plus.addEventListener("click", function(){ s.qty = s.qty+1; renderAll(); });
+            input.addEventListener("change", function(){ var v=parseInt(input.value,10); s.qty = isNaN(v)||v<0 ? 0 : v; renderAll(); });
+            stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
+            row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
+            svcList.appendChild(row);
+          });
+          if (!shown){ var p=document.createElement("p"); p.className="empty"; p.textContent="Nenhum serviço encontrado para essa busca."; svcList.appendChild(p); }
+        }
+        $("svcSearch").addEventListener("input", renderServices);
+        $("clearQty").addEventListener("click", function(){ services.forEach(function(s){ s.qty=0; }); renderAll(); toast("Quantidades zeradas."); });
+
+        /* ---------- manobras ---------- */
+        var manWrap = $("manobraInputs");
+        maneuvers.forEach(function(_, i){
+          var lab = document.createElement("label"); lab.className="field";
+          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " (min)</span>";
+          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="0";
+          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; renderTotals(); });
+          lab.appendChild(inp); manWrap.appendChild(lab);
+        });
+
+        /* ---------- cálculos (fórmulas da planilha) ---------- */
+        function calc(){
+          var svcUps = 0, qty = 0;
+          services.forEach(function(s){ svcUps += s.qty*s.ups; qty += s.qty; });
+          var manMin = maneuvers.reduce(function(a,b){ return a+b; }, 0);
+          var manCount = maneuvers.filter(function(m){ return m>0; }).length;
+          var manUps = manMin/10;
+          var totalUps = svcUps + manUps;
+          var totalQty = qty + manCount;
+          var inM = timeToMin($("fIn").value), outM = timeToMin($("fOut").value);
+          var bIn = timeToMin($("fBreakIn").value), bOut = timeToMin($("fBreakOut").value);
+          var breakMin = (bIn!=null && bOut!=null) ? Math.max(0, bOut-bIn) : 0;
+          var tac = (inM!=null && outM!=null) ? Math.max(0, outM-inM-breakMin) : 0;
+          var restMin = null;
+          if ($("fLastEnd").value && dateInput.value && $("fIn").value){
+            var start = new Date(dateInput.value+"T"+$("fIn").value+":00");
+            var last = new Date($("fLastEnd").value);
+            var diff = Math.round((start-last)/60000);
+            if (!isNaN(diff) && diff>=0) restMin = diff;
+          }
+          return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
+                   totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
+                   metaUps: META_UPS, metaPct: totalUps/META_UPS*100, metaRemaining: META_UPS-totalUps };
+        }
+        function renderTotals(){
+          var c = calc();
+          $("totalUps").textContent = fmt(c.totalUps);
+          $("totalMin").textContent = fmtMin(c.totalMin);
+          $("tacMin").textContent = c.tac ? fmtMin(c.tac) : "0 min";
+          $("totalQty").textContent = c.totalQty;
+          $("manobraUps").textContent = fmt(c.manUps) + " UPS";
+          $("dBreak").textContent = fmtMin(c.breakMin);
+          $("dTac").textContent = fmtMin(c.tac);
+          $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
+          $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
+          var metaPct = c.metaPct;
+          var metaDone = c.totalUps >= META_UPS;
+          var metaDetailTxt = fmt(c.totalUps) + " de " + META_UPS + " UPS" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          $("metaBar").style.width = Math.min(100, metaPct) + "%";
+          var metaWrap = $("metaBarWrap");
+          if (metaWrap){ metaWrap.setAttribute("aria-valuenow", String(Math.round(Math.min(100, metaPct)))); metaWrap.classList.toggle("meta-done", metaDone); }
+          $("metaPct").textContent = fmt(metaPct,1) + "% da meta";
+          $("metaDetail").textContent = metaDetailTxt;
+          var topPct = $("metaPctTop"); if (topPct) topPct.textContent = fmt(metaPct,1) + "%";
+          var upsBar = $("upsMetaBar"); if (upsBar) upsBar.style.width = Math.min(100, metaPct) + "%";
+          var upsWrap = $("upsMetaBarWrap"); if (upsWrap) upsWrap.classList.toggle("meta-done", metaDone);
+          var upsPct = $("upsMetaPct"); if (upsPct) upsPct.textContent = fmt(metaPct,1) + "% realizado";
+          var upsDetail = $("upsMetaDetail"); if (upsDetail) upsDetail.textContent = fmt(c.totalUps) + " de " + META_UPS + " UPS pelos serviços executados" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          /* Botão flutuante de UPS: mesmo total do placar, sempre visível. */
+          var fabVal = $("upsFabValue"); if (fabVal) fabVal.textContent = fmt(c.totalUps);
+          var fabMeta = $("upsFabMeta"); if (fabMeta) fabMeta.textContent = fmt(metaPct,1) + "% da meta";
+          var fabEl = $("upsFab"); if (fabEl) fabEl.classList.toggle("meta-done", metaDone);
+          renderRanking(c);
+          renderReport(c);
+        }
+        /* ---------- relatório do dia na aba Tabela UPS ---------- */
+        /* Mostra a equipe selecionada, o líder dela, o autorizador do TAC
+           e o resumo de todos os serviços lançados, como relatório.
+           Atualiza junto com renderTotals (quantidades, manobras e
+           horários) e também quando equipe/autorizador mudam. */
+        function renderReport(pre){
+          var repTeam = $("repTeam"); if (!repTeam) return;
+          var teamName = teamSel.value || "";
+          repTeam.textContent = teamName || "— nenhuma equipe selecionada —";
+          repTeam.classList.toggle("missing", !teamName);
+          var leaderEl = $("fLeader");
+          var leader = leaderEl ? (leaderEl.value || "").trim() : "";
+          var repLeader = $("repLeader");
+          repLeader.textContent = leader || (teamName ? "Sem líder cadastrado" : "— selecione a equipe —");
+          repLeader.classList.toggle("missing", !leader);
+          var authName = authSel.value || "";
+          var repAuth = $("repAuth");
+          repAuth.textContent = authName || "— nenhum autorizador selecionado —";
+          repAuth.classList.toggle("missing", !authName);
+          /* Os mesmos três nomes no topo do placar, como no print do usuário:
+             EQUIPE e LÍDER ao lado de RESULTADO DO DIA, mais o autorizador. */
+          var scTeam = $("scoreTeam");
+          if (scTeam){
+            scTeam.textContent = teamName || "—";
+            scTeam.classList.toggle("missing", !teamName);
+            var scLeader = $("scoreLeader");
+            scLeader.textContent = leader || "—";
+            scLeader.classList.toggle("missing", !leader);
+            var scAuth = $("scoreAuth");
+            scAuth.textContent = authName || "—";
+            scAuth.classList.toggle("missing", !authName);
+          }
+          /* No início da abertura, equipe/autorizador são restaurados antes
+             de a data existir: nesse caso só os nomes acima são atualizados
+             e o restante entra no primeiro renderTotals, ao fim da abertura. */
+          if (typeof dateInput === "undefined" || !dateInput) return;
+          var c = pre || calc();
+          var dtTxt = "—";
+          if (dateInput.value){
+            dtTxt = new Date(dateInput.value+"T12:00:00").toLocaleDateString("pt-BR");
+            var wd = $("fWeekday").value; if (wd) dtTxt += " · " + wd;
+          }
+          $("repDate").textContent = dtTxt;
+          var inV = $("fIn").value || "—", outV = $("fOut").value || "—";
+          $("repShift").textContent = inV + "–" + outV + " · TAC " + fmtMin(c.tac);
+          $("repTotalUps").textContent = fmt(c.totalUps) + " UPS";
+          $("repTotalMin").textContent = fmtMin(c.totalMin);
+          $("repQty").textContent = c.totalQty;
+          $("repMeta").textContent = fmt(c.metaPct,1) + "% realizado" + (c.totalUps >= META_UPS ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS");
+          var box = $("repList");
+          var launched = services.filter(function(s){ return s.qty>0; })
+            .map(function(s){ return { name:s.name, qty:s.qty, unit:s.ups, total:s.qty*s.ups }; })
+            .sort(function(a,b){ return b.total-a.total; });
+          /* Resumo dos serviços executados dentro do próprio placar,
+             sob o título SERVIÇOS EXECUTADOS — como no print do usuário. */
+          var execBox = $("scoreExecList");
+          if (execBox){
+            var execTotalRow = $("scoreExecTotal");
+            if (!launched.length && !(c.manUps>0)){
+              execBox.innerHTML = '<p class="score-exec-empty">Nenhum serviço lançado ainda.</p>';
+              if (execTotalRow) execTotalRow.hidden = true;
+            } else {
+              execBox.innerHTML = "";
+              launched.forEach(function(it){
+                var erow = document.createElement("div"); erow.className = "score-exec-row";
+                var enm = document.createElement("div"); enm.className = "score-exec-name";
+                enm.textContent = it.name;
+                var esm = document.createElement("small");
+                esm.textContent = it.qty + " × " + fmt(it.unit) + " UPS · " + fmtMin(it.total*10);
+                enm.appendChild(esm);
+                var eup = document.createElement("div"); eup.className = "score-exec-ups mono";
+                eup.textContent = fmt(it.total) + " UPS";
+                erow.appendChild(enm); erow.appendChild(eup);
+                execBox.appendChild(erow);
+              });
+              if (c.manUps>0){
+                var emrow = document.createElement("div"); emrow.className = "score-exec-row";
+                var emnm = document.createElement("div"); emnm.className = "score-exec-name";
+                emnm.textContent = "Planos de manobra";
+                var emsm = document.createElement("small");
+                emsm.textContent = c.manCount + (c.manCount===1 ? " plano" : " planos") + " · " + fmtMin(c.manMin);
+                emnm.appendChild(emsm);
+                var emup = document.createElement("div"); emup.className = "score-exec-ups mono";
+                emup.textContent = fmt(c.manUps) + " UPS";
+                emrow.appendChild(emnm); emrow.appendChild(emup);
+                execBox.appendChild(emrow);
+              }
+              if (execTotalRow){
+                execTotalRow.hidden = false;
+                $("scoreExecTotalVal").textContent = fmt(c.totalUps) + " UPS · " + fmt(c.metaPct,1) + "% da meta";
+              }
+            }
+          }
+          if (!launched.length && !(c.manUps>0)){
+            box.innerHTML = '<p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p>';
+            return;
+          }
+          box.innerHTML = "";
+          launched.forEach(function(it){
+            var row = document.createElement("div"); row.className = "rpt-row";
+            var left = document.createElement("div");
+            var nm = document.createElement("div"); nm.className = "rpt-name"; nm.textContent = it.name;
+            var dt = document.createElement("div"); dt.className = "rpt-detail";
+            dt.textContent = it.qty + " × " + fmt(it.unit) + " UPS cada · " + fmtMin(it.total*10);
+            left.appendChild(nm); left.appendChild(dt);
+            var val = document.createElement("div"); val.className = "rpt-ups mono";
+            val.textContent = fmt(it.total) + " UPS";
+            var sm = document.createElement("small"); sm.textContent = fmtMin(it.total*10);
+            val.appendChild(sm);
+            row.appendChild(left); row.appendChild(val);
+            box.appendChild(row);
+          });
+          if (c.manUps>0){
+            var mrow = document.createElement("div"); mrow.className = "rpt-row";
+            var mleft = document.createElement("div");
+            var mnm = document.createElement("div"); mnm.className = "rpt-name"; mnm.textContent = "Planos de manobra";
+            var mdt = document.createElement("div"); mdt.className = "rpt-detail";
+            mdt.textContent = c.manCount + (c.manCount===1 ? " plano" : " planos") + " · " + fmtMin(c.manMin) + " ÷ 10";
+            mleft.appendChild(mnm); mleft.appendChild(mdt);
+            var mval = document.createElement("div"); mval.className = "rpt-ups mono";
+            mval.textContent = fmt(c.manUps) + " UPS";
+            var msm = document.createElement("small"); msm.textContent = fmtMin(c.manMin);
+            mval.appendChild(msm);
+            mrow.appendChild(mleft); mrow.appendChild(mval);
+            box.appendChild(mrow);
+          }
+        }
+        function renderRanking(){
+          var c = calc();
+          var ranked = services.filter(function(s){ return s.qty>0; })
+            .map(function(s){ return { name:s.name, ups:s.qty*s.ups, qty:s.qty, label:s.name + " ×" + s.qty }; });
+          if (c.manUps>0){
+            ranked.push({ name:"Planos de manobra", ups:c.manUps, qty:c.manCount,
+              label:"Planos de manobra ×" + c.manCount + " (" + fmtMin(c.manMin) + ")" });
+          }
+          ranked = ranked.sort(function(a,b){ return b.ups-a.ups; }).slice(0,3);
+          var box = $("ranking");
+          if (!ranked.length){ box.innerHTML = '<p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima ou informe um plano de manobra e o ranking aparece aqui.</p>'; return; }
+          var max = ranked[0].ups;
+          box.innerHTML = "";
+          ranked.forEach(function(r){
+            var row = document.createElement("div"); row.className="rank-row";
+            var nm = document.createElement("div"); nm.textContent = r.label || (r.name + " ×" + r.qty);
+            var bar = document.createElement("div"); bar.className="rank-bar";
+            var fill = document.createElement("div"); fill.style.width = (r.ups/max*100)+"%"; bar.appendChild(fill);
+            var val = document.createElement("div"); val.className="mono"; val.style.fontWeight="700"; val.textContent = fmt(r.ups)+" UPS";
+            row.appendChild(nm); row.appendChild(bar); row.appendChild(val);
+            box.appendChild(row);
+          });
+        }
+        ["fIn","fOut","fBreakIn","fBreakOut","fLastEnd"].forEach(function(id){ $(id).addEventListener("input", renderTotals); });
+        dateInput.addEventListener("input", renderTotals);
+        function renderAll(){ renderServices(); renderTotals(); }
+
+        /* ---------- tabela UPS editável ---------- */
+        var upsList = $("upsList");
+        /* Posição e transparência do botão flutuante de UPS: ficam guardadas
+           junto do restante do estado, para o botão voltar exatamente onde a
+           pessoa deixou (e com a mesma transparência) ao reabrir. */
+        var fabState = (function(){
+          var src = (stored && stored.fab) || (seed && seed.fab) || null;
+          var st = { x:null, y:null, op:0 };
+          if (src){
+            if (typeof src.x === "number" && typeof src.y === "number"){ st.x = src.x; st.y = src.y; }
+            if (src.op === 1 || src.op === 2) st.op = src.op;
+          }
+          return st;
+        })();
+        function syncSeed(){
+          var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
+                       teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
+                       fab: { x: fabState.x, y: fabState.y, op: fabState.op },
+                       theme: document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul" };
+          $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
+          /* Gravação automática de verdade: toda edição (UPS, equipes,
+             autorizadores e histórico) vai para o localStorage na hora, e é
+             de lá que a página recarrega tudo ao abrir de novo. */
+          try { if (window.localStorage) window.localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+          catch(e){ /* armazenamento indisponível neste navegador: o arquivo baixado segue como guarda */ }
+          if (booted) dbDirty = true;
+          renderDbStatus();
+        }
+        function renderDbStatus(){
+          var n = history.length;
+          var st = $("dbStatus");
+          if (st){
+            st.textContent = "Banco de dados: " + n + (n===1 ? " dia salvo" : " dias salvos") + ", guardado automaticamente neste navegador — pode fechar e reabrir que continua aqui." +
+              (dbDirty ? " Para uma cópia fora do navegador, baixe o arquivo atualizado em “Salvar tudo no arquivo”." : "");
+            st.classList.toggle("pending", dbDirty);
+          }
+          var hs = $("histSummary");
+          if (hs){
+            if (!n){ hs.textContent = "Nenhum dia salvo ainda. Feche um dia na aba Calculadora para começar o banco de dados."; }
+            else {
+              var tot = history.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+              hs.textContent = "Total guardado: " + n + (n===1 ? " dia" : " dias") + " · " + fmt(tot) + " UPS somadas no histórico.";
+            }
+          }
+        }
+        function renderUps(){
+          var q = $("upsSearch").value.trim().toLowerCase();
+          upsList.innerHTML = "";
+          services.forEach(function(s, i){
+            if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            var row = document.createElement("div"); row.className="ups-row";
+            var left = document.createElement("div");
+            var name = document.createElement("div"); name.className="svc-name"; name.textContent = s.name;
+            if (Math.abs(s.ups - s.originalUps) > 1e-12){ var dot=document.createElement("span"); dot.className="changed-dot"; dot.title="Valor alterado"; name.appendChild(dot); }
+            var meta = document.createElement("div"); meta.className="svc-meta";
+            meta.textContent = "Tempo por serviço: " + fmt(s.ups*10,1) + " min";
+            if (s.tabelaUps!=null && Math.abs(s.tabelaUps - s.originalUps) > 1e-9){
+              var ref = document.createElement("div"); ref.className="ups-ref";
+              ref.textContent = "TABELA UPS da planilha: " + fmt(s.tabelaUps) + " UPS";
+              left.appendChild(name); left.appendChild(meta); left.appendChild(ref);
+            } else { left.appendChild(name); left.appendChild(meta); }
+            var edit = document.createElement("div"); edit.className="ups-edit";
+            var inp = document.createElement("input"); inp.type="number"; inp.step="0.01"; inp.min="0"; inp.inputMode="decimal";
+            inp.value = Math.round(s.ups*10000)/10000; inp.setAttribute("aria-label","UPS de " + s.name);
+            inp.addEventListener("change", function(){
+              var v = parseFloat(String(inp.value).replace(",","."));
+              if (isNaN(v) || v<0){ inp.value = Math.round(s.ups*10000)/10000; return; }
+              s.ups = v; syncSeed(); renderAll(); renderUps(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
+            });
+            var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
+            edit.appendChild(inp); edit.appendChild(unit);
+            row.appendChild(left); row.appendChild(edit);
+            upsList.appendChild(row);
+          });
+        }
+        $("upsSearch").addEventListener("input", renderUps);
+        $("resetUps").addEventListener("click", function(){
+          services.forEach(function(s){ s.ups = s.originalUps; }); syncSeed(); renderAll(); renderUps();
+          toast("Tabela UPS restaurada com os valores da planilha.");
+        });
+
+        /* ---------- abas ---------- */
+        var tabs = document.querySelectorAll(".tab");
+        tabs.forEach(function(tab){
+          tab.addEventListener("click", function(){
+            /* Troca de aba sem rolar a página: guarda a posição atual da tela
+               e restaura depois da troca, para a tela ficar no mesmo lugar. */
+            var keepY = window.scrollY || window.pageYOffset || 0;
+            tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+            tab.setAttribute("aria-selected","true");
+            document.querySelectorAll("section.view").forEach(function(v){ v.classList.remove("active"); });
+            $("view-"+tab.getAttribute("data-view")).classList.add("active");
+            window.scrollTo(0, keepY);
+          });
+        });
+
+        /* ---------- fechar o dia ---------- */
+        function dayData(){
+          var c = calc();
+          return { date: dateInput.value, weekday: $("fWeekday").value, team: teamSel.value,
+                   leader: $("fLeader").value || "—", auth: authSel.value || "—",
+                   inTime: $("fIn").value, outTime: $("fOut").value, tacMin: c.tac, breakMin: c.breakMin,
+                   totalUps: c.totalUps, totalMin: c.totalMin, manMin: c.manMin, manCount: c.manCount, manUps: c.manUps, totalQty: c.totalQty,
+                   items: services.filter(function(s){ return s.qty>0; }).map(function(s){
+                     return { name:s.name, qty:s.qty, upsUnit:s.ups, ups:s.qty*s.ups };
+                   }) };
+        }
+        function renderHistory(){
+          renderDbStatus();
+          var box = $("histList");
+          var mBox = $("monthSummary");
+          if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda.</p>'; if (mBox) mBox.innerHTML = ""; return; }
+          box.innerHTML = "";
+          if (mBox){
+            mBox.innerHTML = "";
+            var months = {};
+            history.forEach(function(d){ var k = (d.date || "").slice(0,7); if (k) months[k] = months[k] || []; if (k) months[k].push(d); });
+            Object.keys(months).sort().reverse().forEach(function(k){
+              var days = months[k];
+              var tot = days.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
+              var totMin = days.reduce(function(a, d){ return a + (d.totalMin || 0); }, 0);
+              var label = new Date(k + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
+              var mb = document.createElement("div"); mb.className = "month-box";
+              var h = document.createElement("h3"); h.textContent = "Total de " + label; mb.appendChild(h);
+              var nums = document.createElement("div"); nums.className = "month-nums";
+              [["Total do mês", fmt(tot) + " UPS"], ["Dias salvos", String(days.length)], ["Média por dia", fmt(tot / days.length) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
+                var chip = document.createElement("div"); chip.className = "chip";
+                var sp = document.createElement("span"); sp.textContent = pair[0];
+                var b = document.createElement("b"); b.className = "mono"; b.textContent = pair[1];
+                chip.appendChild(sp); chip.appendChild(b); nums.appendChild(chip);
+              });
+              mb.appendChild(nums); mBox.appendChild(mb);
+            });
+          }
+          history.slice().reverse().forEach(function(d, ri){
+            var realIdx = history.length - 1 - ri;
+            var el = document.createElement("div"); el.className="day";
+            var head = document.createElement("div"); head.className="day-head";
+            var left = document.createElement("div");
+            var dt = d.date ? new Date(d.date+"T12:00:00").toLocaleDateString("pt-BR") : "—";
+            left.innerHTML = "<b></b><br /><small></small>";
+            left.querySelector("b").textContent = dt + " · " + d.team;
+            left.querySelector("small").textContent = d.weekday + " · Autorizador: " + d.auth + " · " + d.inTime + "–" + d.outTime + " · TAC " + fmtMin(d.tacMin);
+            var dayNums = document.createElement("div");
+            dayNums.style.cssText = "font-weight:700;margin-top:2px";
+            dayNums.textContent = fmt(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(d.totalUps/META_UPS*100,1) + "% da meta de 42 UPS" + " · " + (d.totalQty || 0) + " serviços";
+            left.appendChild(dayNums);
+            var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmt(d.totalUps) + " UPS";
+            head.appendChild(left); head.appendChild(ups);
+            el.appendChild(head);
+            var dayActions = document.createElement("div"); dayActions.className="actions";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V24)";
+            csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
+            csvDay.addEventListener("click", function(){
+              downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
+              toast("CSV do dia " + dt + " gerado: " + dayCsvName(d.date) + ".");
+            });
+            dayActions.appendChild(csvDay);
+            var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger"; rmDay.textContent="Remover do histórico";
+            rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
+            rmDay.addEventListener("click", function(){
+              history.splice(realIdx,1); syncSeed(); renderHistory();
+              toast("Dia removido do histórico.");
+            });
+            dayActions.appendChild(rmDay);
+            el.appendChild(dayActions);
+            if (d.items.length || d.manMin>0){
+              var ul = document.createElement("ul");
+              d.items.forEach(function(it){ var li=document.createElement("li"); li.textContent = it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"; ul.appendChild(li); });
+              if (d.manMin>0){ var li=document.createElement("li"); li.textContent = "Planos de manobra" + (d.manCount ? " ×" + d.manCount : "") + ": " + fmtMin(d.manMin) + " = " + fmt(d.manMin/10) + " UPS"; ul.appendChild(li); }
+              el.appendChild(ul);
+            }
+            box.appendChild(el);
+          });
+        }
+        $("repeatDay").addEventListener("click", function(){
+          if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
+          var d = history[history.length-1];
+          services.forEach(function(s){ s.qty = 0; });
+          (d.items || []).forEach(function(it){
+            var found = services.filter(function(s){ return s.name === it.name; })[0];
+            if (found) found.qty = it.qty;
+          });
+          maneuvers = [0,0,0,0,0];
+          if (d.manMin > 0) maneuvers[0] = d.manMin;
+          manWrap.querySelectorAll("input").forEach(function(inp, i){ inp.value = maneuvers[i] > 0 ? maneuvers[i] : ""; });
+          if (d.team) renderTeamSelect(d.team);
+          if (d.auth) renderAuthSelect(d.auth);
+          if (d.inTime) $("fIn").value = d.inTime;
+          if (d.outTime) $("fOut").value = d.outTime;
+          dateInput.value = todayStr(); syncWeekday();
+          syncSeed(); renderAll();
+          toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste o que mudou e salve o dia de hoje.");
+        });
+        $("saveDay").addEventListener("click", function(){
+          var d = dayData();
+          if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
+          history.push(d); syncSeed(); renderHistory();
+          toast("Dia salvo no histórico: " + fmt(d.totalUps) + " UPS. Guardado automaticamente neste navegador — pode fechar e reabrir.");
+        });
+        $("resetDay").addEventListener("click", function(){
+          services.forEach(function(s){ s.qty=0; }); maneuvers = [0,0,0,0,0];
+          manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
+          renderAll(); toast("Dia limpo. A Tabela UPS foi mantida.");
+        });
+        /* ---------- CSV: do dia, de um dia do histórico e do histórico todo ---------- */
+        function csvCell(v){ v = String(v==null ? "" : v); return /[";\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+        function csvRow(cells){ return cells.map(csvCell).join(";"); }
+        function buildDayCsv(d){
+          var lines = [csvRow(["Data","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Total UPS","Tempo total (min)"]),
+            csvRow([d.date, d.team, d.leader, d.auth, d.inTime, d.outTime, String(d.tacMin).replace(".",","), fmt(d.totalUps), fmt(d.totalMin,1)]),
+            "", csvRow(["Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)"])];
+          d.items.forEach(function(it){ lines.push(csvRow([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1)])); });
+          if (d.manMin>0) lines.push(csvRow(["PLANOS DE MANOBRA", (d.manCount || 1), fmt((d.manMin/10)/Math.max(1,(d.manCount||1)),4), fmt(d.manMin/10), fmt(d.manMin,1)]));
+          return "\ufeff" + lines.join("\r\n");
+        }
+        function downloadTextFile(text, filename){
+          var blob = new Blob([text], { type:"text/csv;charset=utf-8" });
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+          a.download = filename; document.body.appendChild(a); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+        }
+        var lastCsv = { text:"", filename:"" };
+        function offerCsv(text, filename){
+          lastCsv = { text:text, filename:filename };
+          downloadTextFile(text, filename);
+          $("csvText").value = text.replace(/^\ufeff/, "");
+          $("csvPanel").hidden = false;
+        }
+        $("exportCsv").addEventListener("click", function(){
+          var d = dayData();
+          offerCsv(buildDayCsv(d), dayCsvName(d.date));
+          toast("CSV do dia gerado: " + dayCsvName(d.date) + ". Se o download não começar sozinho, use o painel logo abaixo dos botões.");
+        });
+        $("csvDownloadAgain").addEventListener("click", function(){
+          if (lastCsv.text) downloadTextFile(lastCsv.text, lastCsv.filename);
+        });
+        $("csvCopy").addEventListener("click", function(){
+          var txt = $("csvText").value;
+          function done(){ toast("CSV copiado. Cole numa planilha ou salve como arquivo .csv."); }
+          function fallbackCopy(){ $("csvText").select(); try { document.execCommand("copy"); done(); } catch(e){ toast("Selecione o texto do painel e copie manualmente."); } }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(); }); } else fallbackCopy();
+        });
+        $("csvClose").addEventListener("click", function(){ $("csvPanel").hidden = true; });
+        $("exportAllCsv").addEventListener("click", function(){
+          if (!history.length){ toast("Nenhum dia salvo ainda para exportar."); return; }
+          var lines = [csvRow(["Data","Dia da semana","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)","Total UPS do dia"])];
+          history.forEach(function(d){
+            var head = [d.date, d.weekday, d.team, d.leader, d.auth, d.inTime, d.outTime, String(d.tacMin).replace(".",",")];
+            if (d.items.length || d.manMin>0){
+              d.items.forEach(function(it){ lines.push(csvRow(head.concat([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1), fmt(d.totalUps)]))); });
+              if (d.manMin>0) lines.push(csvRow(head.concat(["PLANOS DE MANOBRA", (d.manCount || 1), fmt((d.manMin/10)/Math.max(1,(d.manCount||1)),4), fmt(d.manMin/10), fmt(d.manMin,1), fmt(d.totalUps)])));
+            } else {
+              lines.push(csvRow(head.concat(["", "", "", fmt(d.totalUps), fmt(d.totalMin,1), fmt(d.totalUps)])));
+            }
+          });
+          downloadTextFile("\ufeff" + lines.join("\r\n"), historyCsvName());
+          toast("CSV de todo o histórico gerado: " + historyCsvName() + " · " + history.length + (history.length===1 ? " dia" : " dias") + ".");
+        });
+        $("copySummary").addEventListener("click", function(){
+          var d = dayData();
+          var dt = d.date ? new Date(d.date+"T12:00:00").toLocaleDateString("pt-BR") : "—";
+          var lines = [];
+          lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
+          lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
+          lines.push("Autorizador TAC: " + d.auth);
+          lines.push("Turno: " + d.inTime + "–" + d.outTime + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
+          lines.push("");
+          lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
+          lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
+          lines.push("Meta UPS 42: " + fmt(d.totalUps) + " de 42 UPS · " + fmt(d.totalUps/META_UPS*100,1) + "% realizado" +
+            (d.totalUps >= META_UPS ? " · Meta atingida" : " · Faltam " + fmt(META_UPS - d.totalUps) + " UPS"));
+          if (d.items.length || d.manMin>0){
+            lines.push("");
+            lines.push("Serviços:");
+            d.items.forEach(function(it){ lines.push("• " + it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"); });
+            if (d.manMin>0) lines.push("• Planos de manobra" + (d.manCount ? " ×" + d.manCount : "") + ": " + fmtMin(d.manMin) + " = " + fmt(d.manMin/10) + " UPS");
+          } else {
+            lines.push("");
+            lines.push("Nenhum serviço lançado neste dia.");
+          }
+          var txt = lines.join("\n");
+          function done(){ toast("Resumo copiado."); }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
+          function fallback(){
+            var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch(e){ toast("Não foi possível copiar neste navegador."); }
+            ta.remove();
+          }
+        });
+
+        /* O botão "Copiar relatório" da aba Tabela UPS copia o mesmo
+           relatório completo (equipe, líder, autorizador e serviços). */
+        var copyReportBtn = $("copyReportUps");
+        if (copyReportBtn) copyReportBtn.addEventListener("click", function(){ $("copySummary").click(); });
+
+        /* ---------- baixar o aplicativo (arquivo único) ---------- */
+        function downloadAppFile(msg){
+          syncSeed();
+          var panel = $("csvPanel"); var wasHidden = panel.hidden; panel.hidden = true;
+          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          panel.hidden = wasHidden;
+          var blob = new Blob([html], { type:"text/html;charset=utf-8" });
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+          a.download = appFileName(); document.body.appendChild(a); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+          dbDirty = false; renderDbStatus();
+          toast(msg || ("Arquivo " + appFileName() + " (" + APP_VERSION + ") baixado. Abra com o Chrome na pasta Downloads."));
+        }
+        $("downloadApp").addEventListener("click", downloadAppFile);
+        $("downloadApp2").addEventListener("click", downloadAppFile);
+        $("saveAllFile").addEventListener("click", downloadAppFile);
+        $("saveHistFile").addEventListener("click", downloadAppFile);
+
+        /* ---------- restaurar formato de fábrica ---------- */
+        var factoryBtn = $("factoryReset");
+        var factoryArmed = false, factoryTimer = null;
+        factoryBtn.addEventListener("click", function(){
+          if (!factoryArmed){
+            factoryArmed = true;
+            factoryBtn.textContent = "Toque de novo para confirmar a restauração";
+            factoryTimer = setTimeout(function(){ factoryArmed = false; factoryBtn.textContent = "Restaurar formato de fábrica"; }, 6000);
+            toast("A restauração desfaz todas as edições e apaga o histórico. Toque de novo no botão para confirmar.");
+            return;
+          }
+          clearTimeout(factoryTimer); factoryArmed = false;
+          factoryBtn.textContent = "Restaurar formato de fábrica";
+          services.forEach(function(s){ s.ups = s.originalUps; s.qty = 0; });
+          teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
+          authorizers = factory.authorizers.slice();
+          history = [];
+          maneuvers = [0,0,0,0,0];
+          manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
+          $("fLastEnd").value = "";
+          syncSeed();
+          renderTeamSelect("");
+          renderAuthSelect("");
+          renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+          toast("Formato de fábrica restaurado: UPS, equipes e autorizadores originais da planilha.");
+        });
+
+        /* ---------- Cor do layout: duas opções ---------- */
+        /* "azul" é a cor desta versão (azul celeste); "original" é a cor da
+           versão anterior (verde-escuro e laranja). A escolha salva junto
+           com o restante do banco de dados local e volta ao reabrir. */
+        var themeAzulBtn = $("themeAzul"), themeOriginalBtn = $("themeOriginal");
+        function applyTheme(name, save){
+          var original = name === "original";
+          if (original) document.documentElement.setAttribute("data-theme", "original");
+          else document.documentElement.removeAttribute("data-theme");
+          if (themeAzulBtn) themeAzulBtn.setAttribute("aria-pressed", original ? "false" : "true");
+          if (themeOriginalBtn) themeOriginalBtn.setAttribute("aria-pressed", original ? "true" : "false");
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute("content", original ? "#14231d" : "#082f49");
+          if (save) syncSeed();
+        }
+        var savedTheme = (stored && stored.theme) || seed.theme ||
+          (document.documentElement.getAttribute("data-theme")==="original" ? "original" : "azul");
+        applyTheme(savedTheme === "original" ? "original" : "azul", false);
+        if (themeAzulBtn) themeAzulBtn.addEventListener("click", function(){
+          if (document.documentElement.getAttribute("data-theme") !== "original") return;
+          applyTheme("azul", true); toast("Cor do layout: azul celeste (atual).");
+        });
+        if (themeOriginalBtn) themeOriginalBtn.addEventListener("click", function(){
+          if (document.documentElement.getAttribute("data-theme") === "original") return;
+          applyTheme("original", true); toast("Cor do layout: verde e laranja (anterior).");
+        });
+
+        var scoreEl = document.querySelector(".score");
+
+        /* ---------- Botão flutuante de UPS (arrastável, estilo AssistiveTouch) ---------- */
+        /* Fica sempre visível sobre qualquer aba, começa no topo direito e a
+           pessoa arrasta para qualquer área da tela: ao soltar, ele fica
+           exatamente onde foi solto, sem grudar nas bordas, e a posição fica
+           guardada para voltar igual ao reabrir a calculadora.
+           Um toque sem arrastar volta ao início da página (placar do dia) e
+           avança o ciclo de transparência do botão:
+           1º toque → 50% transparente (opacidade 0,5) · 2º toque → menos
+           transparente, 25% transparente (opacidade 0,75) · 3º toque →
+           transparência normal (opacidade 1,0), e o ciclo recomeça. */
+        var upsFab = $("upsFab");
+        if (upsFab){
+          var FAB_OPACITY = [1, 0.5, 0.75];
+          var fabDrag = null;
+          function fabApplyOpacity(){ upsFab.style.opacity = String(FAB_OPACITY[fabState.op] || 1); }
+          function fabClamp(x, y){
+            var w = upsFab.offsetWidth, h = upsFab.offsetHeight, m = 8;
+            return { x: Math.max(m, Math.min(x, window.innerWidth - w - m)),
+                     y: Math.max(m, Math.min(y, window.innerHeight - h - m)) };
+          }
+          function fabPlace(x, y, save){
+            var p = fabClamp(x, y);
+            upsFab.style.left = p.x + "px"; upsFab.style.top = p.y + "px"; upsFab.style.right = "auto";
+            fabState.x = p.x; fabState.y = p.y;
+            if (save) syncSeed();
+          }
+          /* Restaura a posição e a transparência guardadas da última vez. */
+          if (typeof fabState.x === "number" && typeof fabState.y === "number") fabPlace(fabState.x, fabState.y, false);
+          fabApplyOpacity();
+          upsFab.addEventListener("pointerdown", function(e){
+            var r = upsFab.getBoundingClientRect();
+            fabDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+            try { upsFab.setPointerCapture(e.pointerId); } catch(err){}
+          });
+          upsFab.addEventListener("pointermove", function(e){
+            if (!fabDrag) return;
+            if (Math.abs(e.clientX - fabDrag.sx) > 6 || Math.abs(e.clientY - fabDrag.sy) > 6){
+              fabDrag.moved = true; upsFab.classList.add("dragging");
+            }
+            if (fabDrag.moved) fabPlace(e.clientX - fabDrag.dx, e.clientY - fabDrag.dy, false);
+          });
+          function fabEnd(){
+            if (!fabDrag) return;
+            var wasDrag = fabDrag.moved; fabDrag = null;
+            upsFab.classList.remove("dragging");
+            if (wasDrag){
+              /* Fica exatamente onde a pessoa soltou, em qualquer área da tela. */
+              var r = upsFab.getBoundingClientRect();
+              fabPlace(r.left, r.top, true);
+            } else {
+              /* Toque: volta ao início e avança o ciclo de transparência. */
+              fabState.op = (fabState.op + 1) % FAB_OPACITY.length;
+              fabApplyOpacity();
+              syncSeed();
+              if (scoreEl) scoreEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              else window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }
+          upsFab.addEventListener("pointerup", fabEnd);
+          upsFab.addEventListener("pointercancel", fabEnd);
+          upsFab.addEventListener("click", function(e){ e.preventDefault(); });
+          window.addEventListener("resize", function(){
+            var r = upsFab.getBoundingClientRect();
+            if (r.width) fabPlace(r.left, r.top, false);
+          });
+        }
+
+        /* Manifesto gerado na hora, para o Chrome oferecer a instalação na tela inicial. */
+        try {
+          var manifest = { name:"Calculadora de Produtividade", short_name:"Produtividade",
+            start_url:".", display:"standalone", background_color:"#082f49", theme_color:"#082f49",
+            icons:[{ src:"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#082f49"/><text x="50" y="66" font-size="46" text-anchor="middle" fill="#38bdf8" font-family="Arial" font-weight="bold">UPS</text></svg>'), sizes:"any", type:"image/svg+xml" }] };
+          var mlink = document.createElement("link"); mlink.rel="manifest";
+          mlink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type:"application/json" }));
+          document.head.appendChild(mlink);
+        } catch(e){ /* instalação manual pela tela inicial continua disponível */ }
+
+        renderAll(); renderUps(); renderHistory(); renderAuthList(); renderTeamList();
+        booted = true; renderDbStatus();
+      })();
+    </script>
+  </body>
+</html>
