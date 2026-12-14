@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da versão V11 (o arquivo original da época não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da V12 (o arquivo original não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#14231d" />
+    <meta name="theme-color" content="#082f49" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -17,20 +17,21 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       * { box-sizing: border-box; }
+      /* Cor única do layout: Azul celeste nas barras e nos botões. */
       :root{
         color-scheme: light dark;
-        --bg:#eef1ee; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14231d; --muted:#5c6a63;
-        --line:#d8ded8; --accent:#e4570b; --accent-dark:#b23e04; --accent-soft:#fdeee2; --accent-border:#eebd97;
-        --teal:#e4570b; --teal-soft:#e6f2ee;
-        --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0; --warn:#b45309;
-        --radius:14px; --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
+        --bg:#eef6fb; --surface:#ffffff; --surface2:#f0f9ff; --ink:#0c2233; --muted:#4b6a7d;
+        --line:#bae6fd; --accent:#0284c7; --accent-ink:#ffffff; --teal:#0284c7; --teal-soft:#e0f2fe;
+        --sky:#38bdf8; --sky-strong:#0284c7; --sky-dark:#0369a1; --sky-soft:#e0f2fe; --sky-border:#7dd3fc;
+        --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc; --warn:#b45309;
+        --radius:14px; --shadow:0 1px 2px rgba(2,132,199,.08),0 6px 18px rgba(2,132,199,.08);
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --bg:#0d1511; --surface:#182420; --surface2:#1f2f28; --ink:#e9f0ea; --muted:#9db3a8;
-          --line:#2c3d35; --accent:#f0732a; --accent-dark:#f5a06b; --accent-soft:#3a2412; --accent-border:#8a4515;
-          --teal-soft:#14302a;
-          --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
+          --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
+          --line:#1e4a66; --accent:#0ea5e9; --teal:#0ea5e9; --teal-soft:#0c2f47;
+          --sky:#38bdf8; --sky-strong:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:#0c2f47; --sky-border:#0369a1;
+          --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
           --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
         }
       }
@@ -41,8 +42,8 @@
       h1,h2,h3{ line-height:1.15; margin:0; }
       .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
 
-      /* ---------- Placar do dia ---------- */
-      .score{ position:sticky; top:8px; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
+      /* ---------- Placar ---------- */
+      .score{ position:relative; z-index:30; background:var(--score-bg); color:var(--score-ink); border-radius:20px; padding:18px 20px; box-shadow:0 10px 30px rgba(20,35,29,.28); }
       .score-top{ display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between; }
       .score-label{ font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--score-muted); }
       .score-big{ font-size:clamp(3rem,11vw,4.6rem); font-weight:800; line-height:1; margin-top:4px; }
@@ -50,17 +51,16 @@
       .score-side{ display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; min-width:250px; flex:1; max-width:420px; }
       .score-side .k{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--score-muted); }
       .score-side .v{ font-size:1.25rem; font-weight:700; }
-      .bar{ margin-top:16px; height:14px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; border:1px solid var(--accent); }
-      .bar > div{ height:100%; width:0%; border-radius:99px; background:var(--accent); transition:width .35s ease; }
+      .bar{ margin-top:16px; height:14px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden; border:1px solid var(--sky); }
+      .bar > div{ height:100%; width:0%; border-radius:99px; background:var(--sky); transition:width .35s ease; }
       .bar-row{ display:flex; justify-content:space-between; gap:10px; margin-top:7px; font-size:.83rem; color:var(--score-muted); flex-wrap:wrap; }
       .bar-row strong{ color:var(--score-ink); white-space:nowrap; }
-      .tac-warn{ margin:12px 0 0; padding:10px 12px; border-radius:10px; background:rgba(228,87,11,.22); border:1px solid var(--accent); color:var(--score-ink); font-weight:700; font-size:.92rem; }
-
-      /* ---------- Navegacao ---------- */
-      nav.tabs{ display:flex; flex-wrap:wrap; gap:6px; margin:14px -14px 0; padding:10px 14px; background:var(--bg); }
-      .tab{ flex:1 1 0; border:2px solid var(--accent-border); background:var(--surface); color:var(--accent-dark);
+      /* ---------- Navegação ---------- */
+      nav.tabs{ position:relative; z-index:5; display:flex; flex-wrap:wrap; gap:6px; margin:14px -14px 0; padding:10px 14px;
+        background:var(--bg); }
+      .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
         border-radius:12px; padding:9px 8px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.2; text-align:center; cursor:pointer; min-height:48px; }
-      .tab[aria-selected="true"]{ background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 4px 14px rgba(228,87,11,.35); }
+      .tab[aria-selected="true"]{ background:var(--sky-strong); color:#fff; border-color:var(--sky-strong); box-shadow:0 4px 14px rgba(56,189,248,.45); }
 
       section.view{ display:none; margin-top:14px; }
       section.view.active{ display:block; }
@@ -69,49 +69,71 @@
       .card .sub{ color:var(--muted); font-size:.9rem; margin:0 0 14px; }
 
       .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
-      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
       label.field{ display:block; }
       label.field span{ display:block; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
-      input, select{ width:100%; font:inherit; color:var(--ink); background:var(--surface2); border:2px solid var(--accent-border);
+      input, select{ width:100%; font:inherit; color:var(--ink); background:var(--surface2); border:2px solid var(--sky-border);
         border-radius:10px; padding:9px 11px; min-height:44px; }
-      input:focus, select:focus{ outline:3px solid var(--accent); outline-offset:1px; border-color:var(--accent); background:#fff; }
+      input:focus, select:focus{ outline:3px solid var(--sky); outline-offset:1px; border-color:var(--sky-strong); background:#fff; }
       @media (prefers-color-scheme: dark){ input:focus, select:focus{ background:var(--surface); } }
+      /* Busca equipe / autorizador na Calculadora */
+      .picker-block{ background:var(--sky-soft); border:2px solid var(--sky-border); border-radius:14px; padding:12px; margin-bottom:12px; }
+      .picker-block > span{ display:block; font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:8px; }
+      .search-field{ display:flex; align-items:center; gap:8px; background:#fff; border:2px solid var(--sky); border-radius:12px; padding:0 10px; margin-bottom:8px; }
+      @media (prefers-color-scheme: dark){ .search-field{ background:var(--surface); } }
+      .search-field .lens{ font-size:1.15rem; line-height:1; flex:0 0 auto; }
+      .search-field input{ border:none !important; background:transparent !important; outline:none !important; min-height:48px; padding:10px 2px; font-weight:600; }
+      .search-field input:focus{ outline:none !important; }
+      .picker-block select{ background:#fff; font-weight:700; min-height:50px; font-size:1rem; }
+      @media (prefers-color-scheme: dark){ .picker-block select{ background:var(--surface); } }
+      .picker-hint{ margin:6px 2px 0; font-size:.82rem; color:var(--sky-dark); font-weight:700; min-height:1.1em; }
+      /* Horários lado a lado — bem visível */
+      .times-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 8px; display:flex; align-items:center; gap:8px; }
+      .times-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
+      .time-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .time-card{ background:var(--sky-soft); border:2px solid var(--sky-border); border-top:6px solid var(--sky-strong); border-radius:14px; padding:10px 10px 12px; }
+      .time-card.break{ border-top-color:var(--sky); background:#f0f9ff; }
+      @media (prefers-color-scheme: dark){ .time-card.break{ background:var(--sky-soft); } }
+      .time-card span{ display:block; font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:6px; line-height:1.25; }
+      .time-card span b{ display:block; font-size:.92rem; color:var(--ink); letter-spacing:0; text-transform:none; }
+      .time-card input{ background:#fff; font-size:1.25rem; font-weight:800; text-align:center; min-height:56px; border-color:var(--sky); color:var(--sky-dark); }
+      @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
+      .time-full{ margin-top:10px; }
       .derived{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
       .chip{ background:var(--teal-soft); color:var(--ink); border-radius:10px; padding:9px 13px; font-size:.9rem; }
       .chip b{ font-size:1.02rem; }
       .chip span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
 
-      /* ---------- Servicos ---------- */
+      /* ---------- Serviços ---------- */
       .search-row{ display:flex; gap:10px; flex-wrap:wrap; }
       .search-row input{ flex:1 1 220px; }
-      .btn{ font:inherit; font-weight:800; border-radius:12px; border:2px solid var(--accent-border); background:var(--accent-soft);
-        color:var(--accent-dark); padding:10px 16px; cursor:pointer; min-height:48px; }
-      .btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 4px 14px rgba(228,87,11,.35); }
-      .btn.teal{ background:var(--teal); border-color:var(--teal); color:#ffffff; }
+      .btn{ font:inherit; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--sky-soft);
+        color:var(--sky-dark); padding:10px 16px; cursor:pointer; min-height:48px; }
+      .btn.primary{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; box-shadow:0 4px 14px rgba(56,189,248,.4); }
+      .btn.teal{ background:var(--sky); border-color:var(--sky); color:#082f49; }
       .btn:active{ transform:scale(.98); }
       .svc{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:13px 2px; border-bottom:1px solid var(--line); align-items:center; }
       .svc:last-child{ border-bottom:none; }
       .svc-name{ font-weight:600; font-size:.96rem; }
-      .svc-sub{ color:var(--muted); font-size:.82rem; }
-      .svc-sub b{ color:var(--accent); }
+      .svc-meta{ color:var(--muted); font-size:.82rem; }
+      .svc-meta b{ color:var(--accent); }
       .stepper{ display:flex; align-items:center; gap:8px; grid-row:span 2; }
-      .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--accent-border); background:var(--accent-soft);
-        color:var(--accent-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
-      .stepper button.plus{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--sky-border); background:var(--sky-soft);
+        color:var(--sky-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
+      .stepper button.plus{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; }
       .stepper input{ width:64px; height:58px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
       .svc-total{ font-size:.85rem; color:var(--muted); }
       .svc-total b{ color:var(--ink); font-size:.95rem; }
       .svc.zero{ opacity:.62; }
       .svc.has{ background:linear-gradient(to right, var(--teal-soft), transparent 75%); border-radius:8px; padding-left:8px; padding-right:8px; }
-      .freq-badge{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--accent); color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; }
+      .freq-badge{ display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--sky-strong); color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:middle; }
       .month-box{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface); }
       .month-box h3{ font-size:1rem; margin-bottom:8px; text-transform:capitalize; }
       .month-nums{ display:flex; flex-wrap:wrap; gap:10px; }
       .month-nums .chip{ flex:1 1 120px; }
 
       .rank-row{ display:grid; grid-template-columns:minmax(110px,1fr) 2fr auto; gap:10px; align-items:center; padding:7px 0; font-size:.88rem; }
-      .rank-bar{ height:12px; background:var(--accent-soft); border:1px solid var(--accent-border); border-radius:99px; overflow:hidden; }
-      .rank-bar > div{ height:100%; background:var(--accent); border-radius:99px; }
+      .rank-bar{ height:12px; background:var(--sky-soft); border:1px solid var(--sky-border); border-radius:99px; overflow:hidden; }
+      .rank-bar > div{ height:100%; background:var(--sky); border-radius:99px; }
       .empty{ color:var(--muted); font-size:.92rem; padding:10px 0 2px; }
 
       .manobra{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
@@ -142,14 +164,16 @@
       .add-grid{ display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px; }
       .add-grid label span{ display:block; font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
 
-      /* ---------- Historico ---------- */
+      /* ---------- Histórico ---------- */
       .day{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:var(--surface2); }
       .day-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline; }
       .day-head b{ font-size:1.05rem; }
-      .day-ups{ font-size:1.3rem; font-weight:800; color:var(--accent); }
+      .day-ups{ font-size:1.3rem; font-weight:800; color:var(--sky-strong); }
       .day small{ color:var(--muted); }
       .day ul{ margin:8px 0 0; padding-left:18px; font-size:.88rem; color:var(--muted); }
       .save-status{ font-size:.92rem; font-weight:600; padding:11px 14px; border-radius:10px; background:var(--teal-soft); margin:0 0 14px; }
+      .save-status.pending{ background:#fdf0dd; color:#7c3f06; border:1px solid var(--warn); }
+      @media (prefers-color-scheme: dark){ .save-status.pending{ background:#3a2a12; color:#f5c98a; } }
       .csv-panel{ margin-top:14px; border:1px dashed var(--line); border-radius:12px; padding:14px; background:var(--surface2); }
       .csv-panel p{ margin:0 0 10px; font-size:.9rem; color:var(--muted); }
       .csv-panel textarea{ width:100%; min-height:150px; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.76rem; line-height:1.5; }
@@ -158,7 +182,7 @@
       .steps{ counter-reset:passo; list-style:none; margin:0; padding:0; }
       .steps li{ counter-increment:passo; display:flex; gap:13px; padding:11px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
       .steps li:last-child{ border-bottom:none; }
-      .steps li::before{ content:counter(passo); flex:0 0 34px; height:34px; border-radius:50%; background:var(--accent); color:#fff;
+      .steps li::before{ content:counter(passo); flex:0 0 34px; height:34px; border-radius:50%; background:var(--sky-strong); color:#fff;
         font-weight:800; display:flex; align-items:center; justify-content:center; }
       .steps p{ margin:2px 0 0; }
       .steps small{ color:var(--muted); }
@@ -196,8 +220,9 @@
             <div><div class="k">Serviços lançados</div><div class="v mono" id="totalQty">0</div></div>
           </div>
         </div>
-        <div class="bar" id="tacBarWrap" role="progressbar" aria-label="Aproveitamento do TAC" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tacBar"></div></div>
-        <div class="bar-row"><span id="tacDetail">0 min produzidos de 8h00 de TAC líquido</span><strong id="tacPct">0,0% do TAC</strong></div>
+        <div class="bar" id="tacBarWrap" role="progressbar" aria-label="Barra de aproveitamento do TAC" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tacBar"></div></div>
+        <div class="bar-row"><span>Aproveitamento do TAC · <span id="tacDetail">0 min de 0 min de TAC líquido</span></span><strong id="tacPct">0,0% do TAC</strong></div>
+        <span id="manobraUps" hidden></span>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Seções da calculadora">
@@ -213,18 +238,37 @@
       <section class="view active" id="view-calc">
         <div class="card">
           <h2>Turno e TAC</h2>
-          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso. Equipe e autorizador já vêm lembrados do último dia salvo.</p>
-          <div class="grid2">
+          <p class="sub">Os mesmos campos do cabeçalho da planilha: equipe, autorizador, horários e descanso.</p>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
             <label class="field"><span>Data do turno</span><input type="date" id="fDate" /></label>
             <label class="field"><span>Dia da semana</span><input type="text" id="fWeekday" readonly /></label>
-            <label class="field"><span>Equipe</span><select id="fTeam"></select></label>
-            <label class="field"><span>Líder da equipe</span><input type="text" id="fLeader" readonly placeholder="—" /></label>
-            <label class="field"><span>Autorizador TAC</span><select id="fAuth"></select></label>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="picker-block">
+            <span>👥 Equipe</span>
+            <div class="search-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamSearchPick" placeholder="Pesquisar equipe… ex.: PA-PAP, Ancelmo" aria-label="Pesquisar equipe" autocomplete="off" /></div>
+            <select id="fTeam" aria-label="Equipe"></select>
+            <p class="picker-hint" id="teamPickHint"></p>
+            <label class="field" style="margin-top:8px"><span>Líder da equipe</span><input type="text" id="fLeader" readonly placeholder="—" /></label>
+          </div>
+
+          <div class="picker-block">
+            <span>Autorizador TAC</span>
+            <div class="search-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authSearchPick" placeholder="Pesquisar autorizador… ex.: Felipe, Ancelmo bosco" aria-label="Pesquisar autorizador TAC" autocomplete="off" /></div>
+            <select id="fAuth" aria-label="Autorizador TAC"></select>
+            <p class="picker-hint" id="authPickHint"></p>
+          </div>
+
+          <div class="times-title">Horários — turno e intervalo</div>
+          <div class="time-grid">
+            <div class="time-card"><label><span>Início do turno <b>Entrada</b></span><input type="time" id="fIn" value="08:00" aria-label="Início do turno - entrada" /></label></div>
+            <div class="time-card"><label><span>Fim do turno <b>Saída</b></span><input type="time" id="fOut" value="18:00" aria-label="Fim do turno - saída" /></label></div>
+            <div class="time-card break"><label><span>Início do intervalo <b>Começa</b></span><input type="time" id="fBreakIn" value="12:00" aria-label="Início do intervalo" /></label></div>
+            <div class="time-card break"><label><span>Fim do intervalo <b>Termina</b></span><input type="time" id="fBreakOut" value="14:00" aria-label="Fim do intervalo" /></label></div>
+          </div>
+          <div class="time-full">
             <label class="field"><span>Fim do último turno</span><input type="datetime-local" id="fLastEnd" /></label>
-            <label class="field"><span>Início do turno</span><input type="time" id="fIn" value="08:00" /></label>
-            <label class="field"><span>Fim do turno</span><input type="time" id="fOut" value="18:00" /></label>
-            <label class="field"><span>Início do intervalo</span><input type="time" id="fBreakIn" value="12:00" /></label>
-            <label class="field"><span>Fim do intervalo</span><input type="time" id="fBreakOut" value="14:00" /></label>
           </div>
           <div class="derived">
             <div class="chip"><span>Intervalo</span><b class="mono" id="dBreak">2h00</b></div>
@@ -234,12 +278,12 @@
           <div class="actions" style="margin-top:14px">
             <button class="btn" id="repeatDay" type="button">Repetir o dia anterior</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades do último dia salvo — depois ajuste só o que mudou.</p>
+          <p class="sub" style="margin:10px 0 0">Equipe e autorizador já vêm lembrados do último dia salvo. Se o turno de hoje for parecido com o anterior, toque em “Repetir o dia anterior” para trazer equipe, autorizador, horários e quantidades — depois ajuste só o que mudou.</p>
         </div>
 
         <div class="card">
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Os serviços que você mais usa, pelo histórico de dias salvos, ficam fixos no topo da lista com o selo “Frequente”.</p>
+          <p class="sub">Toque em + e − ou digite a quantidade. Cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Os serviços que você mais usa, pelo histórico de dias salvos, ficam fixos no topo da lista com a marca “Frequente”.</p>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="🔎 Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -255,7 +299,7 @@
 
         <div class="card">
           <h2>Planos de manobra</h2>
-          <p class="sub">Informe os minutos de cada plano (1 a 5). A UPS de manobra é minutos ÷ 10, como na planilha, e cada plano com minutos conta como 1 serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados, no ranking, no histórico, no CSV e no resumo copiado.</p>
+          <p class="sub">Informe os minutos de cada plano (1 a 5). A UPS de manobra é minutos ÷ 10, como na planilha, e soma no resultado do dia como um serviço: entra nas UPS, no tempo produzido, na contagem de serviços lançados e no ranking.</p>
           <div class="manobra" id="manobraInputs"></div>
           <div class="derived">
             <div class="chip"><span>Total de manobra</span><b class="mono" id="dManobra">0 min · 0,00 UPS</b></div>
@@ -264,9 +308,8 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no histórico, guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui, sem forçar download de arquivo. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança (<code class="file">calculadora-de-produtividade.html</code>) com o histórico e as suas edições dentro. Também dá para baixar o CSV do dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou copiar o resumo.</p>
-          <p class="save-status" id="saveStatus">Salvo.</p>
-          <p class="save-status" id="dbStatus">Nenhum dia salvo ainda.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V12</strong>.</p>
+          <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
             <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia</button>
@@ -275,10 +318,10 @@
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
-            <p><strong>CSV do dia pronto.</strong> Se o download não começar sozinho neste aparelho, tente baixar de novo pelo botão abaixo ou copie o conteúdo e cole numa planilha (ou salve como arquivo .csv).</p>
+            <p><strong>CSV do dia pronto.</strong> Se o download não começar sozinho neste aparelho, baixe pelo botão abaixo ou copie o conteúdo e cole numa planilha (ou salve como arquivo .csv).</p>
             <textarea id="csvText" readonly aria-label="Conteúdo do CSV do dia"></textarea>
             <div class="actions">
-              <button class="btn teal" id="csvDownloadAgain" type="button">Tentar baixar de novo (.csv)</button>
+              <button class="btn teal" id="csvDownloadAgain" type="button">Baixar o arquivo .csv</button>
               <button class="btn" id="csvCopy" type="button">Copiar CSV</button>
               <button class="btn" id="csvClose" type="button">Fechar</button>
             </div>
@@ -290,7 +333,7 @@
       <section class="view" id="view-ups">
         <div class="card">
           <h2>Tabela UPS editável</h2>
-          <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou.</p>
+          <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. As alterações salvam automaticamente neste navegador assim que você muda um valor.</p>
           <div class="search-row">
             <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
             <button class="btn" id="resetUps" type="button">Restaurar valores da planilha</button>
@@ -303,7 +346,8 @@
       <section class="view" id="view-autorizador">
         <div class="card">
           <h2>Autorizador TAC</h2>
-          <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, use Remover para excluir ou adicione um novo abaixo. A lista é a mesma do campo “Autorizador TAC” na Calculadora e atualiza na hora.</p>
+          <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, use Remover para excluir ou adicione um novo abaixo. A lista é a mesma do campo “Autorizador TAC” na Calculadora, atualiza na hora e salva automaticamente neste navegador.</p>
+          <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="🔎 Pesquisar autorizador… (ex.: Ancelmo bosco, Felipe)" aria-label="Pesquisar autorizador" /></div>
           <div id="authList"></div>
           <div class="search-row add-row">
             <input type="text" id="newAuthName" placeholder="Nome do novo autorizador…" aria-label="Nome do novo autorizador" />
@@ -316,7 +360,7 @@
       <section class="view" id="view-equipes">
         <div class="card">
           <h2>Equipes</h2>
-          <p class="sub">Prefixo e líder de cada equipe da planilha. Edite direto nos campos, remova o que não usa mais ou adicione uma equipe nova — a lista da Calculadora atualiza na hora.</p>
+          <p class="sub">Prefixo e líder de cada equipe da planilha. Edite direto nos campos, remova o que não usa mais ou adicione uma equipe nova — a lista da Calculadora atualiza na hora e as edições salvam automaticamente neste navegador.</p>
           <div class="search-row">
             <input type="search" id="teamSearch" placeholder="🔎 Buscar equipe ou líder… (ex.: PA-PAP, Ancelmo)" aria-label="Buscar equipe" />
           </div>
@@ -334,7 +378,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Dias fechados guardados automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. O histórico também mostra o total de cada mês. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo, o CSV de um dia ou o CSV de todo o histórico.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade.csv</code>).</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
@@ -349,10 +393,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou.</p>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code> (versão <strong>V12</strong>). Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados são <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V11</b></div>
+            <div class="chip"><span>Versão</span><b>V12</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -379,29 +423,33 @@
         </div>
 
         <div class="card">
-          <h2>Padrão de fábrica</h2>
-          <p class="sub">A tabela original da planilha CALCULADORA — DEZEMBRO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta Tabela UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico de dias salvos. Toque duas vezes para confirmar.</p>
+          <h2>Formato original de fábrica</h2>
+          <p class="sub">A tabela original da planilha CALCULADORA — DEZEMBRO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. Se um dia você quiser desfazer todas as edições, a restauração abaixo volta tudo a esse formato — Tabela UPS, equipes e autorizadores — e apaga o histórico de dias salvos e os lançamentos do dia atual.</p>
           <div class="derived">
             <div class="chip"><span>Serviços</span><b>50 · UPS originais</b></div>
             <div class="chip"><span>Equipes</span><b>65 prefixos</b></div>
             <div class="chip"><span>Autorizadores</span><b>11 nomes</b></div>
           </div>
           <div class="actions">
-            <button class="btn danger" id="factoryReset" type="button">Restaurar padrão de fábrica</button>
+            <button class="btn danger" id="factoryReset" type="button">Restaurar formato de fábrica</button>
           </div>
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V11 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V12 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
 
-    <!-- Catálogo extraído da planilha do usuário (CALCULADORA — DEZEMBRO 2026).
-         O bloco factoryData é a cópia imutável do padrão de fábrica e nunca
-         é alterado. O bloco seedData guarda o estado embutido no arquivo
-         (Tabela UPS, equipes, autorizadores e histórico de dias salvos), para
-         que o arquivo baixado funcione como cópia de segurança. -->
+    <!-- Catálogo extraído da planilha do usuário (CALCULADORA_-_DEZEMBRO_2026.xlsx),
+         que passou a ser a base atual do sistema, substituindo a de junho de 2026.
+         O bloco factoryData é a cópia imutável do formato original de fábrica e
+         nunca é alterado. O bloco seedData guarda o estado embutido no arquivo
+         (Tabela UPS, equipes, autorizadores e histórico de dias salvos). O estado
+         de verdade vive no localStorage do navegador: é gravado automaticamente
+         a cada edição e recarregado ao abrir a página, e o seedData é atualizado
+         junto para que o arquivo baixado na aba "Instalar no Android" funcione
+         como cópia de segurança, já abrindo com tudo salvo. -->
     <script type="application/json" id="factoryData">
 {"services":[
 {"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
@@ -461,6 +509,7 @@
 ],
 "authorizers":["Ancelmo bosco","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}
     </script>
+
     <script type="application/json" id="seedData">
 {"services":[
 {"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
@@ -526,35 +575,38 @@
         "use strict";
         var seed = JSON.parse(document.getElementById("seedData").textContent);
         var factory = JSON.parse(document.getElementById("factoryData").textContent);
-        /* Banco de dados local: edições de UPS, equipes, autorizadores e o
-           histórico de dias salvos ficam no armazenamento do navegador
-           (localStorage) e voltam ao reabrir a página. O estado embutido
-           no arquivo (seedData) é a cópia de segurança baixada. */
-        var APP_VERSION = "V11";
+        /* Banco de dados no navegador: ao abrir, o estado guardado no
+           localStorage deste aparelho/navegador vale mais que o estado embutido
+           no arquivo — é ele que faz as edições e os dias salvos continuarem
+           aqui ao fechar e reabrir a calculadora. O arquivo baixado continua
+           existindo como cópia de segurança desse mesmo estado. */
+        var LS_KEY = "calculadoraProdutividade:v1";
+        var APP_VERSION = "V12";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
-        var LS_KEY = "calculadoraProdutividade:v1";
         var stored = null;
         try {
           var rawStored = window.localStorage ? window.localStorage.getItem(LS_KEY) : null;
           if (rawStored) stored = JSON.parse(rawStored);
         } catch(e){ stored = null; }
         function storedArray(key){
-          return (stored && Array.isArray(stored[key]) && stored[key].length) ? stored[key] : null;
+          return (stored && Array.isArray(stored[key])) ? stored[key] : null;
         }
         var storedUps = {};
-        if (stored && Array.isArray(stored.services)) stored.services.forEach(function(s){ storedUps[s.name] = s.ups; });
+        (storedArray("services") || []).forEach(function(s){ if (s && s.name) storedUps[s.name] = s.ups; });
         var factoryUps = {};
         factory.services.forEach(function(s){ factoryUps[s.name] = s.ups; });
         var services = seed.services.map(function(s){
           var ups = (s.name in storedUps && isFinite(storedUps[s.name]) && storedUps[s.name] >= 0) ? storedUps[s.name] : s.ups;
-          return { name:s.name, ups:ups, tabelaUps:(s.tabelaUps==null?null:s.tabelaUps),
+          return { name:s.name, ups:ups, tabelaUps:s.tabelaUps,
                    originalUps: (s.name in factoryUps) ? factoryUps[s.name] : s.ups, qty:0 };
         });
         var maneuvers = [0,0,0,0,0];
         var history = (stored && Array.isArray(stored.history)) ? stored.history : (Array.isArray(seed.history) ? seed.history : []);
         var booted = false;
+        var dbDirty = false;
+
         var $ = function(id){ return document.getElementById(id); };
         function fmt(n, d){ return n.toLocaleString("pt-BR",{minimumFractionDigits:(d==null?2:d), maximumFractionDigits:(d==null?2:d)}); }
         function fmtMin(min){
@@ -565,106 +617,149 @@
         }
         function toast(msg){
           var t = $("toast"); t.textContent = msg; t.classList.add("show");
-          clearTimeout(t._timer); t._timer = setTimeout(function(){ t.classList.remove("show"); }, 3600);
+          clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
         }
         function timeToMin(v){ if(!v) return null; var p=v.split(":"); return (+p[0])*60 + (+p[1]); }
 
-        /* ---------- equipes e autorizadores (listas simples) ---------- */
+        /* ---------- selects ---------- */
         var teams = (storedArray("teams") || seed.teams).map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
         var teamSel = $("fTeam");
         var authSel = $("fAuth");
         var authorizers = (storedArray("authorizers") || seed.authorizers).slice();
-        function syncLeader(){
-          var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
-          $("fLeader").value = t ? (t.leader || "") : "";
+        /* Pesquisa de equipe e de autorizador: digitar filtra a lista na
+           hora, mostra quantos resultados encontrou e, com um único
+           resultado, já seleciona sozinho. */
+        var teamSearchPick = $("teamSearchPick"), authSearchPick = $("authSearchPick");
+        var teamHint = $("teamPickHint"), authHint = $("authPickHint");
+        function teamMatches(q){
+          q = (q || "").trim().toLowerCase();
+          if (!q) return teams.slice();
+          return teams.filter(function(t){ return t.prefix.toLowerCase().indexOf(q)>-1 || (t.leader||"").toLowerCase().indexOf(q)>-1; });
+        }
+        function authMatches(q){
+          q = (q || "").trim().toLowerCase();
+          if (!q) return authorizers.slice();
+          return authorizers.filter(function(a){ return a.toLowerCase().indexOf(q)>-1; });
         }
         function renderTeamSelect(keep){
-          var current = keep != null ? keep : teamSel.value;
+          var prev = teamSel.value;
+          var q = teamSearchPick ? teamSearchPick.value.trim().toLowerCase() : "";
+          var list = teamMatches(q);
+          if (keep && !list.some(function(t){ return t.prefix===keep; }) && q){
+            teamSearchPick.value = ""; q = ""; list = teams.slice();
+          }
           teamSel.innerHTML = "";
-          var empty = document.createElement("option"); empty.value=""; empty.textContent="— selecionar equipe —";
-          teamSel.appendChild(empty);
-          teams.forEach(function(t){
-            var o = document.createElement("option"); o.value=t.prefix;
-            o.textContent = t.prefix + (t.leader ? " · " + t.leader : "");
-            teamSel.appendChild(o);
+          var ph=document.createElement("option"); ph.value=""; ph.textContent="Selecione a equipe";
+          teamSel.appendChild(ph);
+          list.forEach(function(t){
+            var op=document.createElement("option"); op.value=t.prefix;
+            op.textContent=t.prefix + (t.leader ? " — " + t.leader : "");
+            teamSel.appendChild(op);
           });
-          teamSel.value = teams.some(function(t){ return t.prefix===current; }) ? current : "";
+          var sel = "";
+          if (keep != null && list.some(function(t){ return t.prefix===keep; })) sel = keep;
+          else if (keep == null && q && list.length===1) sel = list[0].prefix;
+          else if (keep == null && list.some(function(t){ return t.prefix===prev; })) sel = prev;
+          teamSel.value = sel;
+          if (teamHint) teamHint.textContent = q
+            ? (list.length===1 ? "1 equipe encontrada — já selecionada" : list.length + " de " + teams.length + " equipes encontradas")
+            : (teams.length + " equipes — digite para pesquisar ou escolha na lista");
           syncLeader();
+          if (booted) syncSeed();
         }
         function renderAuthSelect(keep){
-          var current = keep != null ? keep : authSel.value;
+          var prev = authSel.value;
+          var q = authSearchPick ? authSearchPick.value.trim().toLowerCase() : "";
+          var list = authMatches(q);
+          if (keep && list.indexOf(keep)===-1 && q){
+            authSearchPick.value = ""; q = ""; list = authorizers.slice();
+          }
           authSel.innerHTML = "";
-          var empty = document.createElement("option"); empty.value=""; empty.textContent="— selecionar autorizador —";
-          authSel.appendChild(empty);
-          authorizers.forEach(function(a){
-            var o = document.createElement("option"); o.value=a; o.textContent=a;
-            authSel.appendChild(o);
+          var ph=document.createElement("option"); ph.value=""; ph.textContent="Selecione o autorizador";
+          authSel.appendChild(ph);
+          list.forEach(function(a){
+            var op=document.createElement("option"); op.value=a; op.textContent=a;
+            authSel.appendChild(op);
           });
-          authSel.value = authorizers.indexOf(current) >= 0 ? current : "";
+          var sel = "";
+          if (keep != null && list.indexOf(keep)>=0) sel = keep;
+          else if (keep == null && q && list.length===1) sel = list[0];
+          else if (keep == null && list.indexOf(prev)>=0) sel = prev;
+          authSel.value = sel;
+          if (authHint) authHint.textContent = q
+            ? (list.length===1 ? "1 autorizador encontrado — já selecionado" : list.length + " de " + authorizers.length + " autorizadores encontrados")
+            : (authorizers.length + " autorizadores — digite para pesquisar ou escolha na lista");
+          if (booted) syncSeed();
         }
-
-        /* Equipe e autorizador lembrados do último dia salvo. */
         var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
         var rememberedTeam = (stored && stored.lastTeam) || (history.length ? (history[history.length-1].team || "") : "");
-        renderTeamSelect(rememberedTeam);
         renderAuthSelect(rememberedAuth);
-        teamSel.addEventListener("change", function(){ syncLeader(); if (booted) syncSeed(); });
-        authSel.addEventListener("change", function(){ if (booted) syncSeed(); });
 
-        /* ---------- aba Autorizador TAC ---------- */
+        /* ---------- autorizadores do TAC (editável) ---------- */
         var authList = $("authList");
         function renderAuthList(){
           authList.innerHTML = "";
           if (!authorizers.length){
             var p=document.createElement("p"); p.className="empty";
-            p.textContent="Nenhum autorizador cadastrado. Adicione um abaixo.";
-            authList.appendChild(p);
+            p.textContent="Nenhum autorizador cadastrado. Adicione um nome no campo abaixo para voltar a usar a lista.";
+            authList.appendChild(p); return;
           }
+          var aqEl=$("authSearchTab"); var aq=aqEl?aqEl.value.trim().toLowerCase():""; var shownAuth=0;
           authorizers.forEach(function(a, i){
+            if(aq && a.toLowerCase().indexOf(aq)===-1) return; shownAuth++;
             var row=document.createElement("div"); row.className="auth-row";
             var inp=document.createElement("input"); inp.type="text"; inp.value=a;
-            inp.setAttribute("aria-label","Autorizador " + (i+1));
+            inp.setAttribute("aria-label","Nome do autorizador " + (i+1));
             inp.addEventListener("change", function(){
               var v = inp.value.trim();
-              if (!v){ inp.value=a; return; }
+              if (!v){ inp.value = a; return; }
               var dup = authorizers.some(function(x, j){ return j!==i && x.toLowerCase()===v.toLowerCase(); });
-              if (dup){ toast("Já existe um autorizador com esse nome."); inp.value=a; return; }
+              if (dup){ inp.value = a; toast("Já existe um autorizador com esse nome."); return; }
               var wasSelected = authSel.value === a;
-              authorizers[i] = v;
-              renderAuthSelect(wasSelected ? v : authSel.value);
-              syncSeed(); renderAuthList();
-              toast("Autorizador atualizado: " + v + ".");
+              authorizers[i] = v; syncSeed(); renderAuthSelect(wasSelected ? v : authSel.value); renderAuthList();
+              toast("Autorizador atualizado para " + v + ".");
             });
             var rm=document.createElement("button"); rm.type="button"; rm.className="btn danger"; rm.textContent="Remover";
+            rm.setAttribute("aria-label","Remover " + a);
             rm.addEventListener("click", function(){
-              if (!confirm("Remover o autorizador " + a + "?")) return;
               var wasSelected = authSel.value === a;
               var current = authSel.value;
-              authorizers.splice(i,1);
-              renderAuthSelect(wasSelected ? "" : current);
-              syncSeed(); renderAuthList();
+              authorizers.splice(i,1); syncSeed();
+              renderAuthSelect(wasSelected ? "" : current); renderAuthList();
               toast("Autorizador removido: " + a + ".");
             });
-            row.appendChild(inp); row.appendChild(rm); authList.appendChild(row);
+            row.appendChild(inp); row.appendChild(rm);
+            authList.appendChild(row);
           });
+          if(aq && !shownAuth){ var ep=document.createElement("p"); ep.className="empty"; ep.textContent="Nenhum autorizador encontrado para essa busca."; authList.appendChild(ep); }
         }
+        var authSearchTabEl=$("authSearchTab"); if(authSearchTabEl) authSearchTabEl.addEventListener("input", renderAuthList);
         $("addAuth").addEventListener("click", function(){
           var inp = $("newAuthName"); var v = inp.value.trim();
-          if (!v){ toast("Digite o nome do novo autorizador."); return; }
-          if (authorizers.some(function(x){ return x.toLowerCase()===v.toLowerCase(); })){
-            toast("Já existe um autorizador com esse nome."); return;
-          }
-          authorizers.push(v); inp.value="";
-          renderAuthSelect(authSel.value); syncSeed(); renderAuthList();
+          if (!v){ toast("Digite o nome do autorizador para adicionar."); inp.focus(); return; }
+          if (authorizers.some(function(x){ return x.toLowerCase()===v.toLowerCase(); })){ toast("Esse autorizador já está na lista."); return; }
+          authorizers.push(v); inp.value=""; syncSeed();
+          renderAuthSelect(v); renderAuthList();
           toast("Autorizador adicionado: " + v + ".");
         });
         $("newAuthName").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addAuth").click(); } });
+        function syncLeader(){
+          var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
+          $("fLeader").value = t && t.leader ? t.leader : "";
+          $("fLeader").placeholder = !t ? "Selecione a equipe" : (t.leader ? "" : "Sem líder cadastrado");
+        }
+        renderTeamSelect(rememberedTeam);
+        if (teamSearchPick) teamSearchPick.addEventListener("input", function(){ renderTeamSelect(null); });
+        if (authSearchPick) authSearchPick.addEventListener("input", function(){ renderAuthSelect(null); });
+        teamSel.addEventListener("change", function(){ renderTeamSelect(teamSel.value); });
+        authSel.addEventListener("change", function(){ renderAuthSelect(authSel.value); });
 
-        /* ---------- aba Equipes ---------- */
+        /* ---------- equipes (editável) ---------- */
         var teamList = $("teamList");
         function renderTeamList(){
           var q = $("teamSearch").value.trim().toLowerCase();
           teamList.innerHTML = "";
+          $("teamCount").textContent = teams.length + (teams.length===1 ? " equipe cadastrada" : " equipes cadastradas") + " · toque nos campos para editar";
           var shown = 0;
           teams.forEach(function(t, i){
             if (q && t.prefix.toLowerCase().indexOf(q)===-1 && (t.leader||"").toLowerCase().indexOf(q)===-1) return;
@@ -672,17 +767,15 @@
             var row=document.createElement("div"); row.className="team-row";
             var labP=document.createElement("label"); labP.innerHTML="<span>Prefixo</span>";
             var inpP=document.createElement("input"); inpP.type="text"; inpP.value=t.prefix;
-            inpP.setAttribute("aria-label","Prefixo da equipe " + t.prefix);
+            inpP.setAttribute("aria-label","Prefixo da equipe " + (i+1));
             inpP.addEventListener("change", function(){
               var v = inpP.value.trim().toUpperCase();
-              if (!v){ inpP.value=t.prefix; return; }
+              if (!v){ inpP.value = t.prefix; return; }
               var dup = teams.some(function(x, j){ return j!==i && x.prefix.toLowerCase()===v.toLowerCase(); });
-              if (dup){ toast("Já existe uma equipe com esse prefixo."); inpP.value=t.prefix; return; }
+              if (dup){ inpP.value = t.prefix; toast("Já existe uma equipe com esse prefixo."); return; }
               var wasSelected = teamSel.value === t.prefix;
-              t.prefix = v;
-              renderTeamSelect(wasSelected ? v : teamSel.value);
-              syncSeed(); renderTeamList();
-              toast("Equipe atualizada: " + v + ".");
+              t.prefix = v; syncSeed(); renderTeamSelect(wasSelected ? v : teamSel.value); renderTeamList();
+              toast("Equipe atualizada para " + v + ".");
             });
             labP.appendChild(inpP);
             var labL=document.createElement("label"); labL.innerHTML="<span>Líder</span>";
@@ -690,29 +783,25 @@
             inpL.setAttribute("aria-label","Líder da equipe " + t.prefix);
             inpL.addEventListener("change", function(){
               var v = inpL.value.trim();
-              t.leader = v || null;
-              renderTeamSelect(teamSel.value);
-              syncSeed(); renderTeamList();
-              toast("Líder da equipe " + t.prefix + " atualizado.");
+              t.leader = v || null; syncSeed(); syncLeader(); renderTeamList();
+              toast(v ? ("Líder de " + t.prefix + " agora é " + v + ".") : ("Líder de " + t.prefix + " removido."));
             });
             labL.appendChild(inpL);
             var rm=document.createElement("button"); rm.type="button"; rm.className="btn danger"; rm.textContent="Remover";
+            rm.setAttribute("aria-label","Remover equipe " + t.prefix);
             rm.addEventListener("click", function(){
-              if (!confirm("Remover a equipe " + t.prefix + "?")) return;
               var wasSelected = teamSel.value === t.prefix;
               var current = teamSel.value;
-              teams.splice(i,1);
-              renderTeamSelect(wasSelected ? "" : current);
-              syncSeed(); renderTeamList();
+              teams.splice(i,1); syncSeed();
+              renderTeamSelect(wasSelected ? "" : current); renderTeamList();
               toast("Equipe removida: " + t.prefix + ".");
             });
             row.appendChild(labP); row.appendChild(labL); row.appendChild(rm);
             teamList.appendChild(row);
           });
-          $("teamCount").textContent = shown + (shown===1 ? " equipe" : " equipes") + " de " + teams.length + " cadastradas.";
           if (!shown){
             var p=document.createElement("p"); p.className="empty";
-            p.textContent="Nenhuma equipe encontrada para essa busca.";
+            p.textContent = teams.length ? "Nenhuma equipe encontrada para essa busca." : "Nenhuma equipe cadastrada. Adicione uma equipe nos campos abaixo.";
             teamList.appendChild(p);
           }
         }
@@ -720,45 +809,41 @@
         $("addTeam").addEventListener("click", function(){
           var pInp = $("newTeamPrefix"), lInp = $("newTeamLeader");
           var v = pInp.value.trim().toUpperCase();
-          if (!v){ toast("Digite o prefixo da nova equipe."); return; }
-          if (teams.some(function(x){ return x.prefix.toLowerCase()===v.toLowerCase(); })){
-            toast("Já existe uma equipe com esse prefixo."); return;
-          }
-          teams.push({ prefix:v, leader:(lInp.value.trim() || null) });
-          pInp.value=""; lInp.value="";
-          renderTeamSelect(teamSel.value); syncSeed(); renderTeamList();
+          if (!v){ toast("Digite o prefixo da nova equipe."); pInp.focus(); return; }
+          if (teams.some(function(x){ return x.prefix.toLowerCase()===v.toLowerCase(); })){ toast("Essa equipe já está na lista."); return; }
+          teams.push({ prefix:v, leader: lInp.value.trim() || null });
+          pInp.value=""; lInp.value=""; syncSeed();
+          renderTeamSelect(v); renderTeamList();
           toast("Equipe adicionada: " + v + ".");
         });
-        ["newTeamPrefix","newTeamLeader"].forEach(function(id){
-          $(id).addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addTeam").click(); } });
+        [$("newTeamPrefix"), $("newTeamLeader")].forEach(function(el){
+          el.addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addTeam").click(); } });
         });
 
-        /* ---------- data e dia da semana ---------- */
+        /* ---------- data / dia da semana ---------- */
         var dateInput = $("fDate");
         function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-        /* Abre em branco, como a folha de dezembro: data atual, equipe e
-           autorizador sem seleção, fim do último turno vazio. */
         dateInput.value = todayStr();
         function syncWeekday(){
-          if (!dateInput.value){ $("fWeekday").value=""; return; }
+          if(!dateInput.value){ $("fWeekday").value=""; return; }
           var d = new Date(dateInput.value+"T12:00:00");
           var w = d.toLocaleDateString("pt-BR",{weekday:"long"});
-          $("fWeekday").value = w.charAt(0).toUpperCase() + w.slice(1);
+          $("fWeekday").value = w.charAt(0).toUpperCase()+w.slice(1);
         }
         dateInput.addEventListener("change", syncWeekday); syncWeekday();
+        /* Na planilha de dezembro o "fim do último turno" vem em branco:
+           o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços do dia ---------- */
+        /* ---------- serviços ---------- */
         var svcList = $("svcList");
-
         function renderServices(){
           var q = $("svcSearch").value.trim().toLowerCase();
           svcList.innerHTML = "";
           var shown = 0;
-          /* Serviços mais usados, pelo histórico de dias salvos, fixos no topo. */
           var freq = {};
           history.forEach(function(d){ (d.items || []).forEach(function(it){ freq[it.name] = (freq[it.name] || 0) + (it.qty || 0); }); });
           var ordered = services.map(function(s, i){ return { s:s, i:i, f:freq[s.name] || 0 }; })
-            .sort(function(a,b){ return (b.f - a.f) || (a.i - b.i); });
+            .sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); });
           var topNames = ordered.filter(function(o){ return o.f > 0; }).slice(0, 5).map(function(o){ return o.s.name; });
           ordered.forEach(function(o){
             var s = o.s;
@@ -767,14 +852,14 @@
             var row = document.createElement("div");
             row.className = "svc" + (s.qty>0 ? " has" : " zero");
             var left = document.createElement("div");
-            var nm = document.createElement("div"); nm.className="svc-name"; nm.textContent = s.name;
-            if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; nm.appendChild(badge); }
-            var sub = document.createElement("div"); sub.className="svc-sub";
-            sub.innerHTML = "<b>" + fmt(s.ups) + " UPS</b> por serviço · " + fmt(s.ups*10,1) + " min";
-            left.appendChild(nm); left.appendChild(sub);
+            left.innerHTML = '<div class="svc-name"></div><div class="svc-meta"><b></b> UPS cada · <span></span> min</div>';
+            left.querySelector(".svc-name").textContent = s.name;
+            if (topNames.indexOf(s.name) >= 0){ var badge = document.createElement("span"); badge.className = "freq-badge"; badge.textContent = "Frequente"; left.querySelector(".svc-name").appendChild(badge); }
+            left.querySelector("b").textContent = fmt(s.ups);
+            left.querySelector("span").textContent = fmt(s.ups*10,1);
             var total = document.createElement("div");
             total.className = "svc-total";
-            total.innerHTML = s.qty>0 ? ("<b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10)) : "sem lançamento";
+            total.innerHTML = s.qty>0 ? ("= <b>" + fmt(s.qty*s.ups) + " UPS</b> · " + fmtMin(s.qty*s.ups*10)) : "";
             var stepper = document.createElement("div");
             stepper.className = "stepper";
             var minus = document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Diminuir " + s.name);
@@ -789,18 +874,15 @@
           });
           if (!shown){ var p=document.createElement("p"); p.className="empty"; p.textContent="Nenhum serviço encontrado para essa busca."; svcList.appendChild(p); }
         }
-
         $("svcSearch").addEventListener("input", renderServices);
         $("clearQty").addEventListener("click", function(){ services.forEach(function(s){ s.qty=0; }); renderAll(); toast("Quantidades zeradas."); });
 
-        /* ---------- planos de manobra ---------- */
+        /* ---------- manobras ---------- */
         var manWrap = $("manobraInputs");
         maneuvers.forEach(function(_, i){
-          var lab=document.createElement("label"); lab.className="field";
-          lab.innerHTML="<span>Plano " + (i+1) + " · minutos</span>";
-          var inp=document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric";
-          inp.value=""; inp.placeholder="0";
-          inp.setAttribute("aria-label","Minutos do plano de manobra " + (i+1));
+          var lab = document.createElement("label"); lab.className="field";
+          lab.innerHTML = "<span>Plano de manobra " + (i+1) + " (min)</span>";
+          var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="0";
           inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; renderTotals(); });
           lab.appendChild(inp); manWrap.appendChild(lab);
         });
@@ -810,7 +892,6 @@
           var svcUps = 0, qty = 0;
           services.forEach(function(s){ svcUps += s.qty*s.ups; qty += s.qty; });
           var manMin = maneuvers.reduce(function(a,b){ return a+b; }, 0);
-          /* Cada plano de manobra com minutos conta como 1 serviço. */
           var manCount = maneuvers.filter(function(m){ return m>0; }).length;
           var manUps = manMin/10;
           var totalUps = svcUps + manUps;
@@ -826,38 +907,40 @@
             var diff = Math.round((start-last)/60000);
             if (!isNaN(diff) && diff>=0) restMin = diff;
           }
-          var tacPct = tac>0 ? (totalUps*10)/tac*100 : 0;
           return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
-                   totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin, tacPct:tacPct };
+                   totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
+                   tacPct: tac>0 ? (totalUps*10)/tac*100 : 0 };
         }
         function renderTotals(){
           var c = calc();
           $("totalUps").textContent = fmt(c.totalUps);
           $("totalMin").textContent = fmtMin(c.totalMin);
           $("tacMin").textContent = c.tac ? fmtMin(c.tac) : "0 min";
-          $("tacPctTop").textContent = fmt(c.tacPct,1) + "%";
           $("totalQty").textContent = c.totalQty;
+          $("manobraUps").textContent = fmt(c.manUps) + " UPS";
           $("dBreak").textContent = fmtMin(c.breakMin);
           $("dTac").textContent = fmtMin(c.tac);
           $("dRest").textContent = c.restMin==null ? "—" : fmtMin(c.restMin);
           $("dManobra").textContent = fmtMin(c.manMin) + " · " + fmt(c.manUps) + " UPS";
-          $("tacBar").style.width = Math.min(100, c.tacPct) + "%";
-          var barWrap = $("tacBarWrap");
-          if (barWrap) barWrap.setAttribute("aria-valuenow", String(Math.round(Math.min(100, c.tacPct))));
-          $("tacPct").textContent = fmt(c.tacPct,1) + "% do TAC";
-          $("tacDetail").textContent = fmtMin(c.totalMin) + " produzidos de " + fmtMin(c.tac) + " de TAC líquido";
-
+          /* Aproveitamento do TAC: tempo produzido sobre o TAC líquido. */
+          var tacPct = c.tacPct;
+          $("tacBar").style.width = Math.min(100, tacPct) + "%";
+          var tacWrap = $("tacBarWrap");
+          if (tacWrap) tacWrap.setAttribute("aria-valuenow", String(Math.round(Math.min(100, tacPct))));
+          $("tacPct").textContent = fmt(tacPct,1) + "% do TAC";
+          $("tacDetail").textContent = fmtMin(c.totalMin) + " de " + fmtMin(c.tac) + " de TAC líquido";
+          var topPct = $("tacPctTop"); if (topPct) topPct.textContent = fmt(tacPct,1) + "%";
           renderRanking(c);
         }
-        function renderRanking(pre){
-          var c = pre || calc();
+        function renderRanking(){
+          var c = calc();
           var ranked = services.filter(function(s){ return s.qty>0; })
             .map(function(s){ return { name:s.name, ups:s.qty*s.ups, qty:s.qty, label:s.name + " ×" + s.qty }; });
           if (c.manUps>0){
             ranked.push({ name:"Planos de manobra", ups:c.manUps, qty:c.manCount,
               label:"Planos de manobra ×" + c.manCount + " (" + fmtMin(c.manMin) + ")" });
           }
-          ranked = ranked.sort(function(a,b){ return b.ups-a.ups; }).slice(0, 3);
+          ranked = ranked.sort(function(a,b){ return b.ups-a.ups; }).slice(0,3);
           var box = $("ranking");
           if (!ranked.length){ box.innerHTML = '<p class="empty">Nenhum serviço lançado ainda. Lance quantidades acima ou informe um plano de manobra e o ranking aparece aqui.</p>'; return; }
           var max = ranked[0].ups;
@@ -876,59 +959,53 @@
         dateInput.addEventListener("input", renderTotals);
         function renderAll(){ renderServices(); renderTotals(); }
 
-        /* ---------- salvamento do estado ---------- */
+        /* ---------- tabela UPS editável ---------- */
+        var upsList = $("upsList");
         function syncSeed(){
-          var ss0 = $("saveStatus");
-          if (ss0 && booted) ss0.textContent = "Salvando...";
           var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value };
           $("seedData").textContent = "\n" + JSON.stringify(data, null, 0) + "\n";
-          /* Gravação automática: toda edição vai para o localStorage na hora,
-             e é de lá que a página recarrega tudo ao abrir de novo. */
+          /* Gravação automática de verdade: toda edição (UPS, equipes,
+             autorizadores e histórico) vai para o localStorage na hora, e é
+             de lá que a página recarrega tudo ao abrir de novo. */
           try { if (window.localStorage) window.localStorage.setItem(LS_KEY, JSON.stringify(data)); }
-          catch(e){ /* armazenamento indisponível: o arquivo baixado segue como guarda */ }
-          var ss = $("saveStatus");
-          if (ss && booted){
-            var now = new Date();
-            ss.textContent = "Salvo às " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + ".";
-          }
+          catch(e){ /* armazenamento indisponível neste navegador: o arquivo baixado segue como guarda */ }
+          if (booted) dbDirty = true;
           renderDbStatus();
         }
         function renderDbStatus(){
           var n = history.length;
           var st = $("dbStatus");
           if (st){
-            st.textContent = "Banco de dados: " + n + (n===1 ? " dia salvo" : " dias salvos") + ", guardado automaticamente neste navegador — pode fechar e reabrir que continua aqui.";
+            st.textContent = "Banco de dados: " + n + (n===1 ? " dia salvo" : " dias salvos") + ", guardado automaticamente neste navegador — pode fechar e reabrir que continua aqui." +
+              (dbDirty ? " Para uma cópia fora do navegador, baixe o arquivo atualizado em “Salvar tudo no arquivo”." : "");
+            st.classList.toggle("pending", dbDirty);
           }
           var hs = $("histSummary");
           if (hs){
-            if (!n){ hs.textContent = "Nenhum dia salvo ainda. Feche um dia na aba Calculadora para começar o histórico."; }
+            if (!n){ hs.textContent = "Nenhum dia salvo ainda. Feche um dia na aba Calculadora para começar o banco de dados."; }
             else {
               var tot = history.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
               hs.textContent = "Total guardado: " + n + (n===1 ? " dia" : " dias") + " · " + fmt(tot) + " UPS somadas no histórico.";
             }
           }
         }
-
-        /* ---------- tabela UPS editável ---------- */
-        var upsList = $("upsList");
         function renderUps(){
           var q = $("upsSearch").value.trim().toLowerCase();
           upsList.innerHTML = "";
-          services.forEach(function(s){
+          services.forEach(function(s, i){
             if (q && s.name.toLowerCase().indexOf(q) === -1) return;
             var row = document.createElement("div"); row.className="ups-row";
             var left = document.createElement("div");
             var name = document.createElement("div"); name.className="svc-name"; name.textContent = s.name;
             if (Math.abs(s.ups - s.originalUps) > 1e-12){ var dot=document.createElement("span"); dot.className="changed-dot"; dot.title="Valor alterado"; name.appendChild(dot); }
-            var sub = document.createElement("div"); sub.className="svc-sub";
-            sub.textContent = "Tempo por serviço: " + fmt(s.ups*10,1) + " min";
-            left.appendChild(name); left.appendChild(sub);
+            var meta = document.createElement("div"); meta.className="svc-meta";
+            meta.textContent = "Tempo por serviço: " + fmt(s.ups*10,1) + " min";
             if (s.tabelaUps!=null && Math.abs(s.tabelaUps - s.originalUps) > 1e-9){
               var ref = document.createElement("div"); ref.className="ups-ref";
               ref.textContent = "TABELA UPS da planilha: " + fmt(s.tabelaUps) + " UPS";
-              left.appendChild(ref);
-            }
+              left.appendChild(name); left.appendChild(meta); left.appendChild(ref);
+            } else { left.appendChild(name); left.appendChild(meta); }
             var edit = document.createElement("div"); edit.className="ups-edit";
             var inp = document.createElement("input"); inp.type="number"; inp.step="0.01"; inp.min="0"; inp.inputMode="decimal";
             inp.value = Math.round(s.ups*10000)/10000; inp.setAttribute("aria-label","UPS de " + s.name);
@@ -937,7 +1014,7 @@
               if (isNaN(v) || v<0){ inp.value = Math.round(s.ups*10000)/10000; return; }
               s.ups = v; syncSeed(); renderAll(); renderUps(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
             });
-            var unit = document.createElement("span"); unit.className="svc-sub"; unit.textContent="UPS";
+            var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
             edit.appendChild(inp); edit.appendChild(unit);
             row.appendChild(left); row.appendChild(edit);
             upsList.appendChild(row);
@@ -957,19 +1034,17 @@
             tab.setAttribute("aria-selected","true");
             document.querySelectorAll("section.view").forEach(function(v){ v.classList.remove("active"); });
             $("view-"+tab.getAttribute("data-view")).classList.add("active");
+            window.scrollTo(0, 0);
           });
         });
 
-        /* ---------- fechar o dia e histórico ---------- */
+        /* ---------- fechar o dia ---------- */
         function dayData(){
           var c = calc();
           return { date: dateInput.value, weekday: $("fWeekday").value, team: teamSel.value,
                    leader: $("fLeader").value || "—", auth: authSel.value || "—",
-                   inTime: $("fIn").value, outTime: $("fOut").value,
-                   breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value,
-                   tacMin: c.tac, breakMin: c.breakMin, tacPct: c.tacPct,
+                   inTime: $("fIn").value, outTime: $("fOut").value, tacMin: c.tac, breakMin: c.breakMin,
                    totalUps: c.totalUps, totalMin: c.totalMin, manMin: c.manMin, manCount: c.manCount, manUps: c.manUps, totalQty: c.totalQty,
-                   maneuvers: maneuvers.slice(),
                    items: services.filter(function(s){ return s.qty>0; }).map(function(s){
                      return { name:s.name, qty:s.qty, upsUnit:s.ups, ups:s.qty*s.ups };
                    }) };
@@ -978,9 +1053,8 @@
           renderDbStatus();
           var box = $("histList");
           var mBox = $("monthSummary");
-          if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda.</p>'; if (mBox) mBox.innerHTML=""; return; }
+          if (!history.length){ box.innerHTML = '<p class="empty">Nenhum dia salvo ainda.</p>'; if (mBox) mBox.innerHTML = ""; return; }
           box.innerHTML = "";
-
           if (mBox){
             mBox.innerHTML = "";
             var months = {};
@@ -1009,24 +1083,21 @@
             var left = document.createElement("div");
             var dt = d.date ? new Date(d.date+"T12:00:00").toLocaleDateString("pt-BR") : "—";
             left.innerHTML = "<b></b><br /><small></small>";
-            left.querySelector("b").textContent = dt + " · " + (d.team || "sem equipe");
-            left.querySelector("small").textContent = (d.weekday || "") + " · Líder: " + (d.leader || "—") + " · Autorizador: " + d.auth + " · " + d.inTime + "–" + d.outTime + " · TAC " + fmtMin(d.tacMin);
+            left.querySelector("b").textContent = dt + " · " + d.team;
+            left.querySelector("small").textContent = d.weekday + " · Autorizador: " + d.auth + " · " + d.inTime + "–" + d.outTime + " · TAC " + fmtMin(d.tacMin);
             var dayNums = document.createElement("div");
             dayNums.style.cssText = "font-weight:700;margin-top:2px";
-            var pct = d.tacMin>0 ? (d.totalMin/d.tacMin*100) : 0;
-            dayNums.textContent = fmt(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(pct,1) + "% do TAC" + " · " + (d.totalQty || 0) + " serviços";
+            dayNums.textContent = fmt(d.totalUps) + " UPS · " + fmtMin(d.totalMin) + " · " + fmt(d.tacMin>0 ? d.totalMin/d.tacMin*100 : 0,1) + "% do TAC" + " · " + (d.totalQty || 0) + " serviços";
             left.appendChild(dayNums);
             var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmt(d.totalUps) + " UPS";
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-
             var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia";
-            csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || ""));
+            csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
-              offerCsv(buildDayCsv(d), dayCsvName(d.date));
-              document.querySelector('.tab[data-view="calc"]').click();
-              toast("CSV do dia " + dt + " gerado: " + dayCsvName(d.date) + ". Se o download não começar, use o painel em Fechar o dia.");
+              downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
+              toast("CSV do dia " + dt + " gerado: " + dayCsvName(d.date) + ".");
             });
             dayActions.appendChild(csvDay);
             var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger"; rmDay.textContent="Remover do histórico";
@@ -1037,16 +1108,15 @@
             });
             dayActions.appendChild(rmDay);
             el.appendChild(dayActions);
-            if ((d.items && d.items.length) || d.manMin>0){
+            if (d.items.length || d.manMin>0){
               var ul = document.createElement("ul");
-              (d.items || []).forEach(function(it){ var li=document.createElement("li"); li.textContent = it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"; ul.appendChild(li); });
+              d.items.forEach(function(it){ var li=document.createElement("li"); li.textContent = it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"; ul.appendChild(li); });
               if (d.manMin>0){ var li=document.createElement("li"); li.textContent = "Planos de manobra" + (d.manCount ? " ×" + d.manCount : "") + ": " + fmtMin(d.manMin) + " = " + fmt(d.manMin/10) + " UPS"; ul.appendChild(li); }
               el.appendChild(ul);
             }
             box.appendChild(el);
           });
         }
-
         $("repeatDay").addEventListener("click", function(){
           if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
           var d = history[history.length-1];
@@ -1056,22 +1126,19 @@
             if (found) found.qty = it.qty;
           });
           maneuvers = [0,0,0,0,0];
-          if (Array.isArray(d.maneuvers)) d.maneuvers.forEach(function(m, i){ if (i<5) maneuvers[i] = m || 0; });
-          else if (d.manMin > 0) maneuvers[0] = d.manMin;
+          if (d.manMin > 0) maneuvers[0] = d.manMin;
           manWrap.querySelectorAll("input").forEach(function(inp, i){ inp.value = maneuvers[i] > 0 ? maneuvers[i] : ""; });
           if (d.team) renderTeamSelect(d.team);
           if (d.auth) renderAuthSelect(d.auth);
           if (d.inTime) $("fIn").value = d.inTime;
           if (d.outTime) $("fOut").value = d.outTime;
-          if (d.breakIn) $("fBreakIn").value = d.breakIn;
-          if (d.breakOut) $("fBreakOut").value = d.breakOut;
           dateInput.value = todayStr(); syncWeekday();
           syncSeed(); renderAll();
           toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste o que mudou e salve o dia de hoje.");
         });
         $("saveDay").addEventListener("click", function(){
           var d = dayData();
-          if (d.totalQty<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
+          if (d.totalUps<=0){ toast("Lance pelo menos um serviço ou plano de manobra antes de salvar."); return; }
           history.push(d); syncSeed(); renderHistory();
           toast("Dia salvo no histórico: " + fmt(d.totalUps) + " UPS. Guardado automaticamente neste navegador — pode fechar e reabrir.");
         });
@@ -1080,17 +1147,15 @@
           manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
           renderAll(); toast("Dia limpo. A Tabela UPS foi mantida.");
         });
-
-        /* ---------- CSV ---------- */
+        /* ---------- CSV: do dia, de um dia do histórico e do histórico todo ---------- */
         function csvCell(v){ v = String(v==null ? "" : v); return /[";\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
         function csvRow(cells){ return cells.map(csvCell).join(";"); }
         function buildDayCsv(d){
-          var lines = [csvRow(["Data","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Total UPS","Tempo total (min)","Serviços"]),
-            csvRow([d.date, d.team, d.leader, d.auth, d.inTime, d.outTime, String(d.tacMin).replace(".",","), fmt(d.totalUps), fmt(d.totalMin,1), d.totalQty]),
+          var lines = [csvRow(["Data","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Total UPS","Tempo total (min)"]),
+            csvRow([d.date, d.team, d.leader, d.auth, d.inTime, d.outTime, String(d.tacMin).replace(".",","), fmt(d.totalUps), fmt(d.totalMin,1)]),
             "", csvRow(["Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)"])];
-          (d.items || []).forEach(function(it){ lines.push(csvRow([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1)])); });
+          d.items.forEach(function(it){ lines.push(csvRow([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1)])); });
           if (d.manMin>0) lines.push(csvRow(["PLANOS DE MANOBRA", (d.manCount || 1), fmt((d.manMin/10)/Math.max(1,(d.manCount||1)),4), fmt(d.manMin/10), fmt(d.manMin,1)]));
-          lines.push(csvRow(["TOTAL", d.totalQty, "", fmt(d.totalUps), fmt(d.totalMin,1)]));
           return "\ufeff" + lines.join("\r\n");
         }
         function downloadTextFile(text, filename){
@@ -1099,8 +1164,6 @@
           a.download = filename; document.body.appendChild(a); a.click();
           setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
         }
-
-        /* CSV com painel de conteúdo para copiar e tentar baixar de novo. */
         var lastCsv = { text:"", filename:"" };
         function offerCsv(text, filename){
           lastCsv = { text:text, filename:filename };
@@ -1113,7 +1176,6 @@
           offerCsv(buildDayCsv(d), dayCsvName(d.date));
           toast("CSV do dia gerado: " + dayCsvName(d.date) + ". Se o download não começar sozinho, use o painel logo abaixo dos botões.");
         });
-
         $("csvDownloadAgain").addEventListener("click", function(){
           if (lastCsv.text) downloadTextFile(lastCsv.text, lastCsv.filename);
         });
@@ -1129,8 +1191,8 @@
           var lines = [csvRow(["Data","Dia da semana","Equipe","Líder","Autorizador","Entrada","Saída","TAC (min)","Serviço","Quantidade","UPS unitária","UPS total","Tempo (min)","Total UPS do dia"])];
           history.forEach(function(d){
             var head = [d.date, d.weekday, d.team, d.leader, d.auth, d.inTime, d.outTime, String(d.tacMin).replace(".",",")];
-            if ((d.items && d.items.length) || d.manMin>0){
-              (d.items || []).forEach(function(it){ lines.push(csvRow(head.concat([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1), fmt(d.totalUps)]))); });
+            if (d.items.length || d.manMin>0){
+              d.items.forEach(function(it){ lines.push(csvRow(head.concat([it.name, it.qty, fmt(it.upsUnit,4), fmt(it.ups), fmt(it.ups*10,1), fmt(d.totalUps)]))); });
               if (d.manMin>0) lines.push(csvRow(head.concat(["PLANOS DE MANOBRA", (d.manCount || 1), fmt((d.manMin/10)/Math.max(1,(d.manCount||1)),4), fmt(d.manMin/10), fmt(d.manMin,1), fmt(d.totalUps)])));
             } else {
               lines.push(csvRow(head.concat(["", "", "", fmt(d.totalUps), fmt(d.totalMin,1), fmt(d.totalUps)])));
@@ -1139,8 +1201,6 @@
           downloadTextFile("\ufeff" + lines.join("\r\n"), historyCsvName());
           toast("CSV de todo o histórico gerado: " + historyCsvName() + " · " + history.length + (history.length===1 ? " dia" : " dias") + ".");
         });
-
-        /* ---------- copiar resumo ---------- */
         $("copySummary").addEventListener("click", function(){
           var d = dayData();
           var dt = d.date ? new Date(d.date+"T12:00:00").toLocaleDateString("pt-BR") : "—";
@@ -1148,12 +1208,13 @@
           lines.push("Resumo de produtividade — " + dt + (d.weekday ? " (" + d.weekday + ")" : ""));
           lines.push("Equipe: " + (d.team || "—") + " · Líder: " + d.leader);
           lines.push("Autorizador TAC: " + d.auth);
-          lines.push("Turno: " + d.inTime + "–" + d.outTime + " · Intervalo: " + (d.breakIn || "—") + "–" + (d.breakOut || "—") + " · TAC líquido: " + fmtMin(d.tacMin));
-          lines.push("Aproveitamento do TAC: " + fmt(d.tacPct,1) + "%");
-
+          lines.push("Turno: " + d.inTime + "–" + d.outTime + " · Intervalo: " + fmtMin(d.breakMin) + " · TAC líquido: " + fmtMin(d.tacMin));
           lines.push("");
-          lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS · tempo produtivo " + fmtMin(d.totalMin) + " · " + d.totalQty + " serviços lançados");
-          if ((d.items && d.items.length) || d.manMin>0){
+          lines.push("TOTAL DO DIA: " + fmt(d.totalUps) + " UPS");
+          lines.push("Tempo produzido: " + fmtMin(d.totalMin) + " · Serviços lançados: " + d.totalQty);
+          lines.push("Aproveitamento do TAC: " + fmt(d.tacMin>0 ? d.totalMin/d.tacMin*100 : 0,1) + "% (" +
+            fmtMin(d.totalMin) + " de " + fmtMin(d.tacMin) + " de TAC líquido)");
+          if (d.items.length || d.manMin>0){
             lines.push("");
             lines.push("Serviços:");
             d.items.forEach(function(it){ lines.push("• " + it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"); });
@@ -1164,12 +1225,12 @@
           }
           var txt = lines.join("\n");
           function done(){ toast("Resumo copiado."); }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
           function fallback(){
             var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
             try { document.execCommand("copy"); done(); } catch(e){ toast("Não foi possível copiar neste navegador."); }
             ta.remove();
           }
-          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
         });
 
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
@@ -1182,41 +1243,46 @@
           var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
           a.download = appFileName(); document.body.appendChild(a); a.click();
           setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-          toast(msg || ("Arquivo " + appFileName() + " (" + APP_VERSION + ") baixado. Abra com o Chrome na pasta Downloads."));
+          dbDirty = false; renderDbStatus();
+          toast(msg || ("Arquivo " + appFileName() + " baixado. Abra com o Chrome na pasta Downloads."));
         }
-        $("downloadApp").addEventListener("click", function(){ downloadAppFile(); });
-        $("downloadApp2").addEventListener("click", function(){ downloadAppFile(); });
-        $("saveAllFile").addEventListener("click", function(){ downloadAppFile(); });
-        $("saveHistFile").addEventListener("click", function(){ downloadAppFile(); });
+        $("downloadApp").addEventListener("click", downloadAppFile);
+        $("downloadApp2").addEventListener("click", downloadAppFile);
+        $("saveAllFile").addEventListener("click", downloadAppFile);
+        $("saveHistFile").addEventListener("click", downloadAppFile);
 
-        /* ---------- padrão de fábrica ---------- */
+        /* ---------- restaurar formato de fábrica ---------- */
         var factoryBtn = $("factoryReset");
         var factoryArmed = false, factoryTimer = null;
         factoryBtn.addEventListener("click", function(){
           if (!factoryArmed){
             factoryArmed = true;
             factoryBtn.textContent = "Toque de novo para confirmar a restauração";
-            factoryTimer = setTimeout(function(){ factoryArmed = false; factoryBtn.textContent = "Restaurar padrão de fábrica"; }, 6000);
-            toast("A restauração volta UPS, equipes e autorizadores aos valores da planilha, sem apagar o histórico. Toque de novo para confirmar.");
+            factoryTimer = setTimeout(function(){ factoryArmed = false; factoryBtn.textContent = "Restaurar formato de fábrica"; }, 6000);
+            toast("A restauração desfaz todas as edições e apaga o histórico. Toque de novo no botão para confirmar.");
             return;
           }
           clearTimeout(factoryTimer); factoryArmed = false;
-          factoryBtn.textContent = "Restaurar padrão de fábrica";
-          services.forEach(function(s){ s.ups = s.originalUps; });
+          factoryBtn.textContent = "Restaurar formato de fábrica";
+          services.forEach(function(s){ s.ups = s.originalUps; s.qty = 0; });
           teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
           authorizers = factory.authorizers.slice();
+          history = [];
+          maneuvers = [0,0,0,0,0];
+          manWrap.querySelectorAll("input").forEach(function(i){ i.value=""; });
+          $("fLastEnd").value = "";
           syncSeed();
-          renderTeamSelect(teamSel.value);
-          renderAuthSelect(authSel.value);
+          renderTeamSelect("");
+          renderAuthSelect("");
           renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
-          toast("Padrão de fábrica restaurado: valores da planilha de volta, histórico preservado.");
+          toast("Formato de fábrica restaurado: UPS, equipes e autorizadores originais da planilha.");
         });
 
         /* Manifesto gerado na hora, para o Chrome oferecer a instalação na tela inicial. */
         try {
           var manifest = { name:"Calculadora de Produtividade", short_name:"Produtividade",
-            start_url:".", display:"standalone", background_color:"#14231d", theme_color:"#14231d",
-            icons:[{ src:"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#14231d"/><text x="50" y="66" font-size="46" text-anchor="middle" fill="#f0732a" font-family="Arial" font-weight="bold">UPS</text></svg>'), sizes:"any", type:"image/svg+xml" }] };
+            start_url:".", display:"standalone", background_color:"#082f49", theme_color:"#082f49",
+            icons:[{ src:"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#082f49"/><text x="50" y="66" font-size="46" text-anchor="middle" fill="#38bdf8" font-family="Arial" font-weight="bold">UPS</text></svg>'), sizes:"any", type:"image/svg+xml" }] };
           var mlink = document.createElement("link"); mlink.rel="manifest";
           mlink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type:"application/json" }));
           document.head.appendChild(mlink);
