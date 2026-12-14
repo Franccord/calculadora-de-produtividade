@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v132-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v133-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -201,6 +201,21 @@
          top subido para 196px para nao sumir atras desta barra. */
       nav.tabs{ position:sticky; top:0; z-index:40; display:flex; flex-direction:column; gap:6px; margin:14px -14px 0; padding:10px 14px;
         background:var(--bg); }
+      /* (V133) Item 1: cabecalho fixo cobria botoes e o toque caia no
+         elemento errado (ex.: apos remover um turno extra, o "+ Adicionar
+         turno" parava embaixo do nav.tabs e o toque acertava o "Modo
+         basico"). O nav continua sticky — o que muda e para onde o
+         programa rola um elemento: com scroll-margin-top, todo
+         scrollIntoView (e o scrollIntoViewIfNeeded do toque) deixa o
+         alvo ABAIXO da barra fixa, nunca embaixo dela. 320px = altura
+         da nav presa COM o menu "Mais abas" aberto (294-297px, nas abas
+         escondidas o menu abre junto por desenho) + respiro; com o menu
+         fechado a nav tem 186-189px. Na Calculadora o pin
+         (.calc-team-pin, top:196px, ate ~180px de altura com a letra
+         grande) tambem prende: la a margem e 390px (196+180+14). So
+         afeta para onde se rola; nao muda layout, posicao nem tamanho. */
+      section.view .btn, section.view .card, section.view input, section.view select, section.view textarea, section.view .day, section.view .extra-shift-row{ scroll-margin-top:320px; }
+      #view-calc .btn, #view-calc .card, #view-calc input, #view-calc select, #view-calc textarea{ scroll-margin-top:390px; }
       .tabs-primary{ display:flex; gap:6px; }
       .tab{ flex:1 1 0; border:2px solid var(--sky-border); background:var(--surface); color:var(--sky-dark);
         border-radius:12px; padding:9px 8px; font:inherit; font-weight:800; font-size:.88rem; line-height:1.2; text-align:center; cursor:pointer; min-height:48px; }
@@ -244,7 +259,15 @@
       label.field span.date-nav-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-bottom:0; font-size:1rem; letter-spacing:normal; text-transform:none; } /* (V132) Item 1: flex-wrap — rede de seguranca para telas muito
          estreitas: se o campo + os 2 botoes nao couberem na linha,
          o botao desce em vez de o texto da data ser cortado. */
-      label.field span.date-nav-row input{ flex:1 1 auto; min-width:calc(11ch + 26px); width:auto; } /* (V132) Item 1: o campo nunca mais fica mais estreito que a data
+      label.field span.date-nav-row input{ flex:1 1 0; min-width:calc(11ch + 26px); width:auto; } /* (V133) Item 2: o botao › descia para a 2a linha de 618 a ~670px
+         (normal) e a 390px e de 618 a ~790px (grande). A base flex
+         "auto" era o tamanho do conteudo e, sem size, o input tem
+         size padrao 20: ~204px normal / ~266px grande — no trilho
+         de 270px nao cabia ‹ + campo + › + gaps e o flex-wrap descia
+         o ›. Com base 0 o campo encolhe ate o min-width (136/158px)
+         e cresce para preencher o trilho: 39+39+16+136 = 230px e
+         39+39+16+158 = 252px, tudo na mesma linha em 618-800px e a
+         390px grande. A data continua inteira pelo min-width. */ /* (V132) Item 1: o campo nunca mais fica mais estreito que a data
          — 10 caracteres + 1ch de folga, mais 22px de padding (11px
          cada lado) e 4px de borda (box-sizing e border-box). O ch
          acompanha a fonte, entao vale tambem com a letra grande. */
@@ -1215,9 +1238,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v132-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v132-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v132-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v133-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v133-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v133-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1853,8 +1876,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v132-ask-overlay" hidden>
-          <div class="v132-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v133-ask-overlay" hidden>
+          <div class="v133-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1872,7 +1895,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v132-ask-btns">
+            <div class="v133-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2152,7 +2175,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V132</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V133</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2418,7 +2441,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V132</b></div>
+            <div class="chip"><span>Versão</span><b>V133</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2583,7 +2606,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V132 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v132.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V133 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v133.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2807,8 +2830,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V132";
-        var APP_VERSION_FILE = "v132";
+        var APP_VERSION = "V133";
+        var APP_VERSION_FILE = "v133";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4866,7 +4889,7 @@
               lab.appendChild(inp); row.appendChild(lab);
             });
             var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn extra-shift-remove"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover turno extra " + (idx + 1));
-            rm.addEventListener("click", function(){ extraShifts.splice(idx, 1); renderExtraShifts(); renderTotals(); scheduleSyncSeed(); scheduleAutoSaveDay(); });
+            rm.addEventListener("click", function(){ extraShifts.splice(idx, 1); renderExtraShifts(); renderTotals(); scheduleSyncSeed(); scheduleAutoSaveDay(); uncoverStickyTrapped(); });
             row.appendChild(rm); box.appendChild(row);
           });
         }
@@ -5705,11 +5728,105 @@
           else if (name === "fav"){ renderFavList(); }
           else if (name === "ajustes"){ viewRendered.ajustes = true; if (typeof renderGoalUi === "function") renderGoalUi(); }
         }
+        /* (V133) Item 1: cabecalho fixo cobria botoes e o toque caia no
+           elemento errado — ex.: apos remover um turno extra, o botao
+           "+ Adicionar turno" parava embaixo do nav.tabs (sticky desde a (V131))
+           e o toque acertava o "Modo basico", virando o app inteiro para
+           o basico sem o usuario perceber. O nav continua sticky: o que
+           muda e que o programa nao deixa mais um botao de acao preso
+           embaixo de uma barra fixa. uncoverStickyTrapped() procura, na
+           aba ativa, botoes/campos cujo CENTRO esteja coberto pelo
+           nav.tabs ou pelo .calc-team-pin presos e sobe a rolagem so o
+           bastante para o botao sair de baixo da barra. Repete a varredura
+           ate nao haver mais botao preso (no maximo 4 giros): a propria
+           rolagem pode puxar para a faixa um botao que estava acima da tela
+           — uma passada so deixava esse botao preso. Cada giro so anda o
+           bastante para o botao sair de baixo da barra, e o giro para no
+           topo da pagina. So age quando o toque cairia
+           mesmo no elemento errado (elementFromPoint); botao visivel
+           ou so meio coberto nao mexe a tela. Chamado na troca de aba
+           (que restaura o scrollY e pode deixar botoes da aba nova sob
+           o cabecalho) e ao remover um turno extra (o conteudo sobe e
+           o botao pode parar sob o cabecalho sem ninguem rolar).
+           A troca de aba tambem guarda a posicao de rolagem de cada aba
+           (viewScrollY): antes, a troca restaurava uma unica posicao
+           global, e ao ir para uma aba mais curta o navegador cortava a
+           posicao — ao voltar, a aba longa reabria na posicao cortada e o
+           botao que estava sob a barra acabava na borda inferior da tela,
+           fora do alcance do toque. Aba nunca visitada continua na posicao
+           atual, como antes. O
+           scroll-margin-top do CSS cobre os casos em que o programa
+           rola um elemento para a tela (scrollIntoView e afins). */
+        function stickyTopBands(){
+          var bands = [];
+          var nav = document.querySelector("nav.tabs");
+          if (nav){
+            var r = nav.getBoundingClientRect();
+            if (getComputedStyle(nav).position === "sticky" && r.top <= 1 && r.bottom > 0) bands.push([0, r.bottom]);
+          }
+          var pin = document.querySelector(".calc-team-pin");
+          if (pin){
+            var pr = pin.getBoundingClientRect();
+            if (getComputedStyle(pin).position === "sticky" && pr.top <= 197 && pr.bottom > 0) bands.push([pr.top, pr.bottom]);
+          }
+          return bands;
+        }
+        function stickyTrappedNeed(bands, view){
+          var els = view.querySelectorAll("button, input, select, textarea, a[href]");
+          var need = 0;
+          for (var i = 0; i < els.length; i++){
+            var el = els[i];
+            if (el.disabled) continue;
+            var cs = getComputedStyle(el);
+            if (cs.display === "none" || cs.visibility === "hidden") continue;
+            var r = el.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            if (cx < 0 || cy < 0 || cx >= window.innerWidth || cy >= window.innerHeight) continue;
+            for (var b = 0; b < bands.length; b++){
+              if (cy > bands[b][0] && cy < bands[b][1]){
+                var at = document.elementFromPoint(cx, cy);
+                if (at && at !== el && !el.contains(at) && at.closest && at.closest("nav.tabs, .calc-team-pin")){
+                  var up = bands[b][1] - r.top + 8;
+                  if (up > need) need = up;
+                }
+              }
+            }
+          }
+          return need;
+        }
+        function uncoverStickyTrapped(){
+          try {
+            var bands = stickyTopBands();
+            if (!bands.length) return false;
+            var view = document.querySelector("section.view.active");
+            if (!view) return false;
+            var moved = false;
+            for (var pass = 0; pass < 4; pass++){
+              var need = stickyTrappedNeed(bands, view);
+              if (need <= 0) break;
+              var y0 = window.scrollY || window.pageYOffset || 0;
+              var y = Math.max(0, y0 - need);
+              if (y >= y0) break;
+              try { window.scrollTo({ top: y, behavior: "instant" }); } catch(e){ window.scrollTo(0, y); }
+              moved = true;
+            }
+            return moved;
+          } catch(e){}
+          return false;
+        }
+        /* Posicao de rolagem guardada por aba (Item 1, ver o comentario
+           acima): cada aba lembra onde estava quando se sai dela; aba
+           nunca visitada continua na posicao atual, como antes. */
+        var viewScrollY = {};
         tabs.forEach(function(tab){
           tab.addEventListener("click", function(){
-            /* Troca de aba sem rolar a página: guarda a posição atual da tela
-               e restaura depois da troca, para a tela ficar no mesmo lugar. */
+            /* Troca de aba sem rolar a pagina: cada aba lembra onde estava
+               (viewScrollY). Aba nunca visitada continua na posicao atual,
+               como antes. */
             var keepY = window.scrollY || window.pageYOffset || 0;
+            var curViewName = document.body.getAttribute("data-view");
+            if (curViewName) viewScrollY[curViewName] = keepY;
             tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
             tab.setAttribute("aria-selected","true");
             document.querySelectorAll("section.view").forEach(function(v){ v.classList.remove("active"); });
@@ -5718,7 +5835,9 @@
             document.body.setAttribute("data-view", viewName);
             ensureView(viewName);
             syncMoreTabsBtn();
-            window.scrollTo(0, keepY);
+            var restoreY = (viewScrollY[viewName] !== undefined) ? viewScrollY[viewName] : keepY;
+            window.scrollTo(0, restoreY);
+            uncoverStickyTrapped();
           });
         });
 
