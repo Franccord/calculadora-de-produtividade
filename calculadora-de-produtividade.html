@@ -482,7 +482,7 @@
       body.field-mode .wrap{ padding-top:10px; }
       body.field-mode nav.tabs, body.field-mode .theme-bar, body.field-mode footer,
       body.field-mode #view-calc .card:not(#servicesCard):not(#manobraCard),
-      body.field-mode #view-turno, body.field-mode #view-ups, body.field-mode #view-autorizador, body.field-mode #view-equipes,
+      body.field-mode #view-turno, body.field-mode #view-tabelas,
       body.field-mode #view-hist, body.field-mode #view-install, body.field-mode #view-relatorios, body.field-mode #view-ajustes,
       body.field-mode .score-details, body.field-mode .score-details-btn, body.field-mode .score-exec{ display:none !important; }
       body.field-mode .field-bar{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#000; color:#fff;
@@ -649,6 +649,19 @@
       .btn.danger{ color:var(--warn); }
       .add-row{ margin-top:14px; }
       .add-grid{ display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:14px; }
+      .cat-card{ border:2px solid var(--sky-border); border-radius:14px; padding:12px; margin-top:14px; background:var(--surface); }
+      .cat-card h3{ margin:0 0 4px; font-size:1rem; }
+      .cat-card .sub{ margin:0 0 8px; }
+      .cat-row-item{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+      .cat-row-item b{ flex:1; }
+      .cat-row{ margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+      .cat-select{ max-width:230px; }
+      .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; }
+      /* (V87, ideia 3) Linhas da Tabela UPS nascem recolhidas: só nome e UPS à vista; restaurar, remover e categoria só aparecem na linha aberta. */
+      .ups-row{ cursor:pointer; }
+      .ups-row:not(.expanded) .ups-restore-btn,
+      .ups-row:not(.expanded) .btn.danger,
+      .ups-row:not(.expanded) .cat-row{ display:none; }
       .add-grid label span{ display:block; font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
 
       /* ---------- Histórico ---------- */
@@ -876,14 +889,12 @@
         <div class="tabs-primary" role="tablist" aria-label="Abas principais">
           <button class="tab tab-primary" role="tab" aria-selected="true" data-view="turno">Turno</button>
           <button class="tab tab-primary" role="tab" aria-selected="false" data-view="calc">Calculadora</button>
+          <button class="tab tab-primary" role="tab" aria-selected="false" data-view="tabelas">Tabelas</button>
+          <button class="tab tab-primary" role="tab" aria-selected="false" data-view="relatorios">Relatórios</button>
         </div>
         <button type="button" class="more-tabs-btn" id="moreTabsToggle" aria-expanded="false" aria-controls="moreTabs"><span class="more-active-dot" aria-hidden="true"></span>Mais abas<span class="more-arrow" aria-hidden="true">▾</span></button>
         <div class="tabs-more" id="moreTabs" role="tablist" aria-label="Mais abas" hidden>
-          <button class="tab" role="tab" aria-selected="false" data-view="ups">Tabela UPS</button>
-          <button class="tab" role="tab" aria-selected="false" data-view="autorizador">Autorizador TAC</button>
-          <button class="tab" role="tab" aria-selected="false" data-view="equipes">Equipes</button>
           <button class="tab" role="tab" aria-selected="false" data-view="hist">Histórico</button>
-          <button class="tab" role="tab" aria-selected="false" data-view="relatorios">Relatórios</button>
           <button class="tab" role="tab" aria-selected="false" data-view="ajustes">Ajustes</button>
           <button class="tab" role="tab" aria-selected="false" data-view="install">Instalar no Android</button>
         </div>
@@ -960,7 +971,7 @@
             <button class="btn" id="fieldModeOff" type="button">Sair do modo campo</button>
           </div>
           <h2>Serviços do dia</h2>
-          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Os mais usados ficam fixados no topo. Digite a quantidade e tecle Enter para concluir o lançamento. A tela cheia só é ativada pelo ícone de tela cheia no placar “Resultado do dia”: toque nele para entrar e toque de novo para voltar à tela normal. Para sair também valem Esc no computador ou Voltar no celular.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os grupos são Emergência, Corte, Ligação, Vistoria e Manobra. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
+          <p class="sub">Toque no grupo para abrir, ou busque o serviço direto. Digite a quantidade e tecle Enter para concluir o lançamento.</p><details class="more-info"><summary>Ver detalhes</summary><p>Os serviços ficam organizados em grupos por categoria — você escolhe a categoria de cada serviço na aba Tabelas e pode criar ou remover categorias lá. O último grupo aberto volta aberto na próxima vez. Toque em + e − ou digite a quantidade: cada serviço vale a sua UPS × quantidade, e 1 UPS = 10 minutos. Serviços muito usados trazem a marca “Frequente” e também aparecem fixados no topo, na caixa “Mais usados”.</p></details>
           <div class="search-row">
             <input type="search" id="svcSearch" placeholder="Buscar serviço… (ex.: corte, poda, religação)" aria-label="Buscar serviço" />
             <button class="btn" id="clearQty" type="button">Zerar quantidades</button>
@@ -986,7 +997,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V86</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v86.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v86.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V87</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1021,35 +1032,19 @@
       </section>
 
       <!-- ============ TABELA UPS ============ -->
-      <section class="view" id="view-ups">
-        <div class="card" id="dayReportCard" aria-live="polite">
-          <h2>Relatório do dia</h2>
-          <p class="sub">Equipe, líder, autorizador e os serviços lançados do dia.</p><details class="more-info"><summary>Ver detalhes</summary><p>Este relatório atualiza na hora, a cada escolha na aba Turno e a cada lançamento na aba Calculadora: mostra a equipe selecionada, o líder, o autorizador do TAC e o resumo de todos os serviços lançados.</p></details>
-          <div class="report-grid">
-            <div class="report-field wide"><span>Equipe selecionada</span><b id="repTeam" class="missing">— nenhuma equipe selecionada —</b></div>
-            <div class="report-field"><span>Líder da equipe</span><b id="repLeader" class="missing">—</b></div>
-            <div class="report-field"><span>Autorizador TAC</span><b id="repAuth" class="missing">— nenhum autorizador selecionado —</b></div>
-            <div class="report-field"><span>Data do turno</span><b id="repDate">—</b></div>
-            <div class="report-field"><span>Turno · TAC líquido</span><b id="repShift">—</b></div>
-          </div>
-          <div class="report-title">Serviços executados</div>
-          <div id="repList"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p></div>
-          <div class="derived">
-            <div class="chip"><span>Total do dia</span><b class="mono" id="repTotalUps">0,00 UPS</b></div>
-            <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
-            <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
-            <div class="chip"><span id="repMetaLabel">Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
-          </div>
-          <div class="actions" style="margin-top:14px">
-            <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
-            <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
-          </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v86.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
-        </div>
+      
 
-        <div class="card">
+      <!-- ============ AUTORIZADOR TAC ============ -->
+      
+
+      <!-- ============ EQUIPES ============ -->
+      
+
+      <!-- ============ TABELAS ============ -->
+      <section class="view" id="view-tabelas">
+<div class="card" id="upsCard">
           <h2>Tabela UPS editável</h2>
-          <p class="sub">Mude a pontuação de qualquer serviço, adicione um serviço novo ou remova um que não usa mais: tudo vale na hora e salva sozinho.</p><details class="more-info"><summary>Ver detalhes</summary><p>O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. Para voltar um serviço só ao valor original, toque no ícone ↺ ao lado dele (restaurar UPS individual); para voltar a tabela inteira de uma vez, toque em “↺ Restaurar valores da planilha” logo abaixo (restaurar UPS geral).</p></details>
+          <p class="sub">Mude a pontuação de qualquer serviço, adicione um novo ou remova um que não usa mais. Toque numa linha para abrir os botões dela.</p><details class="more-info"><summary>Ver detalhes</summary><p>O valor em laranja é o da planilha; o ponto laranja marca o que você alterou. ↺ volta um serviço só ao valor original; “Restaurar valores” volta a tabela inteira.</p></details>
           <div class="meta-ups-box" aria-live="polite">
             <div class="meta-ups-head"><span id="upsMetaGoalLabel">Meta do dia · 42 UPS</span><strong id="upsMetaPct">0,0% realizado</strong></div>
             <div class="meta-ups-bar" id="upsMetaBarWrap"><div id="upsMetaBar"></div></div>
@@ -1081,18 +1076,25 @@
               </div>
             </div>
           </div>
+          <div class="cat-card" id="catCard">
+            <h3>Categorias dos serviços</h3>
+            <p class="sub">Os grupos da Calculadora são as categorias: toque na categoria de um serviço na lista abaixo para trocar de grupo. Aqui você cria uma categoria nova e remove uma que não usa mais — os serviços dela voltam para a categoria automática.</p>
+            <div id="catList"></div>
+            <div class="add-row">
+              <input type="text" id="newCatName" placeholder="Nome da nova categoria" aria-label="Nome da nova categoria" />
+              <button class="btn teal" id="addCat" type="button">Adicionar categoria</button>
+            </div>
+          </div>
           <div class="add-grid">
             <label><span>Nome do novo serviço</span><input type="text" id="newServiceName" placeholder="Ex.: Nome do serviço" aria-label="Nome do novo serviço" /></label>
             <label><span>UPS</span><input type="number" id="newServiceUps" step="0.01" min="0" inputmode="decimal" placeholder="Ex.: 2,5" aria-label="UPS do novo serviço" /></label>
+            <label><span>Categoria</span><select id="newServiceCat" aria-label="Categoria do novo serviço"></select></label>
             <button class="btn teal" id="addService" type="button">Adicionar serviço</button>
           </div>
           <div id="upsList"></div>
         </div>
-      </section>
 
-      <!-- ============ AUTORIZADOR TAC ============ -->
-      <section class="view" id="view-autorizador">
-        <div class="card">
+<div class="card" id="authCard">
           <h2>Autorizador TAC</h2>
           <p class="sub">Quem autoriza o TAC do turno. Toque no nome para alterar, Remover para excluir ou adicione um novo no início da lista.</p>
           <div class="search-row" style="margin-bottom:10px"><input type="search" id="authSearchTab" placeholder="Pesquisar autorizador… (ex.: Álvaro Junior, Felipe)" aria-label="Pesquisar autorizador" /></div>
@@ -1102,11 +1104,8 @@
           </div>
           <div id="authList"></div>
         </div>
-      </section>
 
-      <!-- ============ EQUIPES ============ -->
-      <section class="view" id="view-equipes">
-        <div class="card">
+<div class="card" id="teamCard">
           <h2>Equipes</h2>
           <p class="sub">Prefixo e líder de cada equipe. Edite nos campos, remova ou adicione — a aba Turno atualiza na hora.</p>
           <div class="search-row">
@@ -1126,7 +1125,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v86.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v86.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v86.csv</code>), sempre com a versão V86 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Para uma cópia fora do navegador, baixe o arquivo atualizado ou o CSV do histórico na aba Relatórios.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1135,7 +1134,7 @@
 
         <div class="card" id="chartCard">
           <h2>Gráfico de evolução</h2>
-          <p class="sub">UPS por dia, por equipe ou individual, com o prefixo de cada equipe nas barras e na legenda. Toque numa barra para ver o detalhe do dia.</p>
+          <p class="sub">UPS por dia, por equipe ou individual. Toque numa barra para ver o detalhe do dia.</p>
           <div class="month-mode-row" role="group" aria-label="Tipo do gráfico: por equipe ou individual">
             <button class="btn primary" id="chartModeTeam" type="button" aria-pressed="true">Por equipe</button>
             <button class="btn" id="chartModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
@@ -1166,7 +1165,7 @@
 
         <div class="card" id="monthReportCard">
           <h2>Relatório mensal de UPS</h2>
-          <p class="sub">Relatório de UPS do mês, por equipe ou individual (dia a dia).</p><details class="more-info"><summary>Ver detalhes</summary><p><strong>Por equipe</strong> soma os dias de cada equipe num ranking de quem mais produziu (UPS, dias trabalhados, serviços e média por dia); <strong>Individual</strong> mostra cada dia salvo separadamente, um por um, com data, equipe, líder, autorizador, UPS e o % da meta daquele dia. O PDF e o CSV saem do jeito escolhido aqui, pelos botões logo abaixo da prévia.</p></details>
+          <p class="sub">Relatório de UPS do mês, por equipe ou individual (dia a dia).</p><details class="more-info"><summary>Ver detalhes</summary><p><strong>Por equipe</strong> soma os dias num ranking de quem mais produziu; <strong>Individual</strong> mostra cada dia, um por um. O PDF e o CSV saem do jeito escolhido aqui.</p></details>
           <div class="month-mode-row" role="group" aria-label="Tipo do relatório de UPS: por equipe ou individual">
             <button class="btn primary" id="monthModeTeam" type="button" aria-pressed="true">Por equipe</button>
             <button class="btn" id="monthModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
@@ -1182,7 +1181,7 @@
 
         <div class="card" id="backupCard">
           <h2>Backup e restauração do banco</h2>
-          <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info qmark"><summary aria-label="Detalhes do backup">?</summary><p>Exporte esse arquivo para guardar uma cópia fora do aparelho, se limpar o navegador ou trocar de celular. Antes de baixar, a calculadora mostra uma prévia com o resumo do que vai no arquivo — quantos dias, equipes, autorizadores e metas — e a opção de enviar o backup por WhatsApp. Na soma, entram os dias salvos, as equipes e os autorizadores que ainda não existem aqui; se o mesmo dia e a mesma equipe já existirem, o que já está no aparelho é mantido e nada é duplicado. Os UPS editados e as metas deste aparelho não mudam — só a equipe nova que vier no backup traz a meta própria dela, se tiver. No fim, a calculadora mostra o resumo da soma: quantos dias entraram, quantos já existiam e quantas equipes e autorizadores novos chegaram. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p></details>
+          <p class="sub">Um arquivo só com tudo: equipes, Tabela UPS, autorizadores, metas e histórico.</p><details class="more-info qmark"><summary aria-label="Detalhes do backup">?</summary><p>Guarde uma cópia fora do aparelho. Antes de baixar, a prévia mostra o resumo e a opção de WhatsApp. Na soma, entram só os dias, as equipes e os autorizadores que ainda não existem aqui; nada é duplicado. O arquivo vale nas duas versões da calculadora (esta e a do Muse).</p></details>
           <p class="backup-diff"><strong>O arquivo gerado é o mesmo nos dois casos.</strong> O que muda é a importação: <strong>Restaurar backup</strong> substitui tudo o que está neste aparelho; <strong>Importar e somar</strong> mantém o que já tem e adiciona o novo.</p>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
@@ -1201,7 +1200,7 @@
         </div>
         <div class="card" id="tablesCard">
           <h2>Tabelas para preencher (UPS, equipes e autorizadores)</h2>
-          <p class="sub">Exporte as três tabelas em CSV, preencha no Excel ou no Planilhas Google e importe de volta: só entra o que for novo e válido — duplicado e inválido é ignorado, nada é apagado.</p><details class="more-info qmark"><summary aria-label="Detalhes das tabelas">?</summary><p>Os arquivos usam ponto e vírgula (;) como separador e vírgula decimal (5,0), do jeito que o Excel em português já abre certo — se for salvar no Excel, escolha “CSV UTF-8”. <strong>Tabela UPS:</strong> uma linha por serviço; a UPS nova só vale se o nome do serviço for igual a um que já existe e o número for válido — se o serviço aparecer duas vezes no arquivo, vale a primeira. <strong>Equipes:</strong> uma linha por equipe; o prefixo novo entra com o líder do arquivo e o prefixo que já existe é ignorado por inteiro. <strong>Autorizadores:</strong> um nome por linha; o nome que já existe é ignorado. Antes de aplicar, a calculadora mostra a prévia com o que vai entrar e o que foi ignorado — nada muda até você tocar em “Aplicar importação”.</p></details>
+          <p class="sub">Exporte as três tabelas em CSV, preencha no Excel ou no Planilhas Google e importe de volta: só entra o que for novo e válido — duplicado e inválido é ignorado, nada é apagado.</p><details class="more-info qmark"><summary aria-label="Detalhes das tabelas">?</summary><p>Os arquivos usam ponto e vírgula (;) como separador e vírgula decimal (5,0), do jeito que o Excel em português já abre certo — se for salvar no Excel, escolha “CSV UTF-8”. <strong>Tabela UPS:</strong> uma linha por serviço; a UPS nova só vale se o nome do serviço for igual a um que já existe e o número for válido — se o serviço aparecer duas vezes no arquivo, vale a primeira. A terceira coluna, Categoria, troca o grupo do serviço na Calculadora — se estiver vazia, não muda nada; se trouxer um nome novo, a categoria é criada. <strong>Equipes:</strong> uma linha por equipe; o prefixo novo entra com o líder do arquivo e o prefixo que já existe é ignorado por inteiro. <strong>Autorizadores:</strong> um nome por linha; o nome que já existe é ignorado. Antes de aplicar, a calculadora mostra a prévia com o que vai entrar e o que foi ignorado — nada muda até você tocar em “Aplicar importação”.</p></details>
           <p class="save-status" id="tablesStatus">Nenhuma tabela exportada ou importada nesta sessão ainda.</p>
           <div class="actions">
             <button class="btn" id="exportUpsTable" type="button">📊 Tabela UPS (CSV)</button>
@@ -1225,10 +1224,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v86.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v86.csv</code> e <code class="file">historico-produtividade-v86.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v86.html (V86)</button>
+          <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v87.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V86</b></div>
+            <div class="chip"><span>Versão</span><b>V87</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1250,13 +1249,13 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v86.html (V86)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v87.html (V86)</button>
           </div>
         </div>
 
         <div class="card" id="factoryCard">
           <h2>Formato original de fábrica</h2>
-          <p class="sub">Volta tudo ao formato original da planilha e apaga o histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>A tabela original da planilha CALCULADORA — DEZEMBRO 2026 fica guardada intacta dentro da calculadora: os 50 serviços com as UPS originais, as 65 equipes e os 11 autorizadores. A restauração volta Tabela UPS, equipes e autorizadores a esse formato, devolve a meta de UPS ao padrão de fábrica de 42 UPS (apagando as metas por equipe, para todas voltarem a usar os 42) e apaga o histórico de dias salvos e os lançamentos do dia atual.</p></details>
+          <p class="sub">Volta tudo ao formato original da planilha e apaga o histórico.</p><details class="more-info"><summary>Ver detalhes</summary><p>Volta Tabela UPS, equipes e autorizadores ao formato da planilha, a meta a 42 UPS e apaga o histórico e os lançamentos do dia.</p></details>
           <div class="derived">
             <div class="chip"><span>Serviços</span><b>50 · UPS originais</b></div>
             <div class="chip"><span>Equipes</span><b>65 prefixos</b></div>
@@ -1276,6 +1275,31 @@
         <div class="rel-summary" aria-live="polite"><span id="relSummaryText">0 dias salvos · Último backup: ainda não feito · Meta atual: 42 UPS</span></div>
         <!-- Aviso só quando precisa: só aparece com dia salvo sem backup. -->
         <div class="backup-reminder" id="relBackupReminder" hidden><span id="relBackupReminderText"></span><button class="btn" id="relBackupReminderBtn" type="button">Ir para o backup</button></div>
+
+<div class="card" id="dayReportCard" aria-live="polite">
+          <h2>Relatório do dia</h2>
+          <p class="sub">Equipe, líder, autorizador e os serviços lançados do dia.</p><details class="more-info"><summary>Ver detalhes</summary><p>Atualiza na hora, a cada escolha na aba Turno e a cada lançamento na Calculadora.</p></details>
+          <div class="report-grid">
+            <div class="report-field wide"><span>Equipe selecionada</span><b id="repTeam" class="missing">— nenhuma equipe selecionada —</b></div>
+            <div class="report-field"><span>Líder da equipe</span><b id="repLeader" class="missing">—</b></div>
+            <div class="report-field"><span>Autorizador TAC</span><b id="repAuth" class="missing">— nenhum autorizador selecionado —</b></div>
+            <div class="report-field"><span>Data do turno</span><b id="repDate">—</b></div>
+            <div class="report-field"><span>Turno · TAC líquido</span><b id="repShift">—</b></div>
+          </div>
+          <div class="report-title">Serviços executados</div>
+          <div id="repList"><p class="empty">Nenhum serviço lançado ainda. Lance quantidades na aba Calculadora e o relatório aparece aqui.</p></div>
+          <div class="derived">
+            <div class="chip"><span>Total do dia</span><b class="mono" id="repTotalUps">0,00 UPS</b></div>
+            <div class="chip"><span>Tempo produzido</span><b class="mono" id="repTotalMin">0 min</b></div>
+            <div class="chip"><span>Serviços lançados</span><b class="mono" id="repQty">0</b></div>
+            <div class="chip"><span id="repMetaLabel">Meta UPS 42</span><b class="mono" id="repMeta">0,0% realizado</b></div>
+          </div>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
+            <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
+          </div>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O PDF sai em A4, estilo comprovante, com equipe, data, horários, serviços, totais e meta — confira na prévia antes de baixar.</p></details>
+        </div>
 
         <!-- 1º grupo: relatório do dia + o gráfico de evolução de verdade
              (o cartão do gráfico é movido para cá; o Histórico fica só
@@ -1343,9 +1367,15 @@
         </div>
 
         <div id="relFactorySlot" style="margin-top:14px"></div>
+
+        <div class="card" id="helpCard">
+          <h2>Ajuda rápida</h2>
+          <p class="sub">O essencial, num só lugar.</p>
+          <details class="more-info"><summary>Ver detalhes</summary><p>• Lançar: escolha a equipe na aba Turno, abra o grupo do serviço na Calculadora e digite a quantidade (Enter confirma).<br>• O dia salva sozinho quando há lançamento e equipe — a linha “Dia salvo automaticamente” confirma, com a hora.<br>• Sem equipe, o dia não salva e o PDF não é gerado.<br>• Categorias: na aba Tabelas, toque na categoria de um serviço para trocar de grupo; crie e remova categorias no cartão “Categorias dos serviços”.<br>• Repetir o dia anterior: aba Turno, “Repetir o dia anterior”.<br>• Backup: aba Relatórios, “Arquivo e restauração” — gerar, restaurar ou somar. Ao trocar de arquivo, gere o backup na versão velha e restaure na nova uma vez.<br>• Desfazer: apagou um dia, serviço, equipe, autorizador ou categoria sem querer? Toque em “Desfazer” no aviso do rodapé, por 8 segundos.</p></details>
+        </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V86 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v86.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V87 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v87.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1432,7 +1462,7 @@
          junto para que o arquivo baixado na aba "Instalar no Android" funcione
          como cópia de segurança, já abrindo com tudo salvo. -->
     <script type="application/json" id="factoryData">
-{"services":[
+{"categories":["Emergência","Corte","Ligação","Vistoria","Manobra"],"services":[
 {"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
 {"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},
 {"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},
@@ -1492,7 +1522,7 @@
     </script>
 
     <script type="application/json" id="seedData">
-{"services":[
+{"categories":["Emergência","Corte","Ligação","Vistoria","Manobra"],"services":[
 {"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},
 {"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},
 {"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},
@@ -1592,8 +1622,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V86";
-        var APP_VERSION_FILE = "v86";
+        var APP_VERSION = "V87";
+        var APP_VERSION_FILE = "v87";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -1614,9 +1644,23 @@
         (storedArray("services") || []).forEach(function(s){ if (s && s.name) storedUps[s.name] = s.ups; });
         var factoryUps = {};
         factory.services.forEach(function(s){ factoryUps[s.name] = s.ups; });
+        /* (V87) Categorias dos serviços: a lista vive no banco local e
+           viaja no backup; começa com as 5 da fábrica. Cada serviço
+           guarda a categoria escolhida (cat); sem ela, vale a regra
+           automática por palavra-chave (autoGroupOf). */
+        var FACTORY_CATEGORIES = (factory.categories && factory.categories.slice()) || ["Emergência", "Corte", "Ligação", "Vistoria", "Manobra"];
+        var categories = (function(){
+          var src = storedArray("categories") || (seed && Array.isArray(seed.categories) ? seed.categories : null);
+          var list = [];
+          (src || []).forEach(function(c){ if (typeof c === "string" && c.trim() && list.indexOf(c.trim()) === -1) list.push(c.trim()); });
+          return list.length ? list : FACTORY_CATEGORIES.slice();
+        })();
+        var storedCat = {};
+        (storedArray("services") || []).forEach(function(s){ if (s && s.name && typeof s.cat === "string" && s.cat) storedCat[s.name] = s.cat; });
         var services = seed.services.map(function(s){
           var ups = (s.name in storedUps && isFinite(storedUps[s.name]) && storedUps[s.name] >= 0) ? storedUps[s.name] : s.ups;
-          return { name:s.name, ups:ups, tabelaUps:s.tabelaUps,
+          var cat = (s.name in storedCat) ? storedCat[s.name] : ((typeof s.cat === "string" && s.cat) ? s.cat : null);
+          return { name:s.name, ups:ups, tabelaUps:s.tabelaUps, cat:cat,
                    originalUps: (s.name in factoryUps) ? factoryUps[s.name] : s.ups, qty:0 };
         });
         var maneuvers = [0,0,0,0,0];
@@ -1633,7 +1677,7 @@
            (Tabela UPS, Autorizador, Equipes, Histórico e Relatórios) só são
            montadas na primeira vez que a aba é aberta — o arranque fica
            mais leve, principalmente em celular simples. */
-        var viewRendered = { ups:false, autorizador:false, equipes:false, hist:false, relatorios:false, ajustes:false };
+        var viewRendered = { tabelas:false, hist:false, relatorios:false, ajustes:false };
         var booted = false;
         var dbDirty = false;
 
@@ -1994,7 +2038,7 @@
         /* ---------- autorizadores do TAC (editável) ---------- */
         var authList = $("authList");
         function renderAuthList(){
-          if (!viewRendered.autorizador) return;
+          if (!viewRendered.tabelas) return;
           authList.innerHTML = "";
           if (!authorizers.length){
             var p=document.createElement("p"); p.className="empty";
@@ -2142,7 +2186,7 @@
         /* ---------- equipes (editável) ---------- */
         var teamList = $("teamList");
         function renderTeamList(){
-          if (!viewRendered.equipes) return;
+          if (!viewRendered.tabelas) return;
           var q = $("teamSearch").value.trim().toLowerCase();
           teamList.innerHTML = "";
           $("teamCount").textContent = teams.length + (teams.length===1 ? " equipe cadastrada" : " equipes cadastradas") + " · toque nos campos para editar";
@@ -2230,9 +2274,8 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32) ---------- */
-        /* Cada serviço cai num grupo pela palavra-chave do nome:
-           Emergência, Corte, Ligação, Vistoria ou Manobra.
+        /* ---------- serviços por grupo (V32, V87) ---------- */
+        /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
            quantidades já lançadas; a busca no topo mostra só os
@@ -2246,16 +2289,32 @@
            os planos de manobra.
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
-           obrigatório e o PDF não é gerado. */
-        var SVC_GROUPS = ["Emergência", "Corte", "Ligação", "Vistoria", "Manobra"];
-        function svcGroupOf(name){
-          var n = " " + name.toUpperCase() + " ";
+           obrigatório e o PDF não é gerado.
+           V87: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           Vistoria, Manobra) deixaram de ser fixas: a lista vive no
+           banco local, pode ganhar e perder categorias, e cada serviço
+           guarda a sua (s.cat). */
+        var SVC_GROUPS = categories;
+        function autoGroupOf(name){
+          var n = " " + (name || "").toUpperCase() + " ";
           if (n.indexOf("MANOBRA") > -1 || n.indexOf("MISCELANEA") > -1 || n.indexOf("5S/TPM") > -1) return "Manobra";
           if (n.indexOf("EMERGENCIA") > -1 || n.indexOf("ASSISTENCIA NR") > -1 || n.indexOf("CHAVE RELIGADORA") > -1 || n.indexOf("ALVO DE FISCALIZ") > -1) return "Emergência";
           if (n.indexOf("CORTE") > -1 || n.indexOf("DEBITO PAGO") > -1 || n.indexOf("DESLIGAMENTO DE UC") > -1) return "Corte";
           if (n.indexOf("RELIGACAO") > -1 || n.indexOf(" LN ") > -1 || n.indexOf("LIGACAO") > -1 || n.indexOf("PADRAO") > -1 || n.indexOf("PENDÊNCIA DE CONEXÃO") > -1 ||
               n.indexOf("DESLOCAMENTO DE RAMAL") > -1 || n.indexOf("SUBSTITUICAO DE RAMAL") > -1 || n.indexOf("RAMAL RETIRADO") > -1 || n.indexOf("MUDANCA DE MEDIDOR") > -1) return "Ligação";
           return "Vistoria";
+        }
+        /* (V87) Grupo efetivo do serviço: a categoria escolhida, se ainda
+           existir; senão a regra automática; se nem ela existir mais na
+           lista (categoria removida), o primeiro grupo da lista — assim
+           nenhum serviço some da Calculadora. Aceita o objeto do serviço
+           ou só o nome (neste caso só vale a regra automática). */
+        function svcGroupOf(s){
+          var name = (typeof s === "string") ? s : ((s && s.name) || "");
+          if (s && typeof s === "object" && s.cat && SVC_GROUPS.indexOf(s.cat) > -1) return s.cat;
+          var auto = autoGroupOf(name);
+          if (SVC_GROUPS.indexOf(auto) > -1) return auto;
+          return SVC_GROUPS[0] || auto;
         }
         var openGroups = {};
         var lastGroup = "";
@@ -2277,7 +2336,7 @@
             var titleEl = g.querySelector(".svc-group-head span");
             if (!titleEl) return;
             var gname = titleEl.textContent;
-            var members = services.filter(function(s){ return svcGroupOf(s.name) === gname; });
+            var members = services.filter(function(s){ return svcGroupOf(s) === gname; });
             var launchedQty = members.reduce(function(a, s){ return a + (s.qty || 0); }, 0);
             var badge = g.querySelector(".svc-group-count");
             if (badge) badge.textContent = launchedQty > 0 ? (launchedQty + (launchedQty === 1 ? " lançado" : " lançados")) : "";
@@ -2292,7 +2351,7 @@
         function afterQtyChange(s){
           /* (V52-5) Lançar um serviço marca o grupo dele como o último
              usado: ele abre sozinho e volta aberto na próxima abertura. */
-          var gname = svcGroupOf(s.name);
+          var gname = svcGroupOf(s);
           lastGroup = gname; openGroups[gname] = true;
           var ups = svcRowUpdaters[s.name] || [];
           ups.forEach(function(fn){ fn(); });
@@ -2380,7 +2439,7 @@
             svcList.appendChild(freqBox);
           }
           SVC_GROUPS.forEach(function(gname){
-            var members = services.filter(function(s){ return svcGroupOf(s.name) === gname; })
+            var members = services.filter(function(s){ return svcGroupOf(s) === gname; })
               .filter(function(s){ return !q || s.name.toLowerCase().indexOf(q) > -1; });
             if (!members.length) return;
             var launchedQty = members.reduce(function(a, s){ return a + (s.qty || 0); }, 0);
@@ -2745,7 +2804,7 @@
            o restante do banco local. */
         var hideDayBar = !((stored && stored.hideDayBar === false) || (!stored && seed && seed.hideDayBar === false));
         function syncSeed(){
-          var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
+          var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
                        lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
@@ -2851,13 +2910,115 @@
             }
           }
         }
+        /* ---------- (V87) Categorias: criar, remover e trocar ---------- */
+        function ensureCategory(name){
+          if (typeof name !== "string") return null;
+          var n = name.trim();
+          if (!n) return null;
+          var found = SVC_GROUPS.filter(function(g){ return g.toLowerCase() === n.toLowerCase(); })[0];
+          if (found) return found;
+          SVC_GROUPS.push(n);
+          return n;
+        }
+        function setCategories(list){
+          SVC_GROUPS.splice(0, SVC_GROUPS.length);
+          (list || []).forEach(function(c){ if (typeof c === "string" && c.trim() && SVC_GROUPS.indexOf(c.trim()) === -1) SVC_GROUPS.push(c.trim()); });
+          if (!SVC_GROUPS.length) SVC_GROUPS.push("Sem categoria");
+        }
+        function buildCatSelect(s){
+          var sel = document.createElement("select");
+          sel.className = "cat-select";
+          sel.setAttribute("aria-label", "Categoria de " + s.name);
+          var auto = document.createElement("option"); auto.value = ""; auto.textContent = "Automático (" + svcGroupOf(s) + ")"; sel.appendChild(auto);
+          SVC_GROUPS.forEach(function(g){ var o = document.createElement("option"); o.value = g; o.textContent = g; sel.appendChild(o); });
+          sel.value = s.cat || "";
+          sel.addEventListener("change", function(){
+            s.cat = sel.value || null;
+            syncSeed(); renderAll(); renderUps(); renderCatManager();
+            toast(s.name + " agora está em " + svcGroupOf(s) + ".");
+          });
+          return sel;
+        }
+        function fillFormCatSelect(){
+          var sel = $("newServiceCat"); if (!sel) return;
+          var cur = sel.value;
+          sel.innerHTML = "";
+          var auto = document.createElement("option"); auto.value = ""; auto.textContent = "Automática"; sel.appendChild(auto);
+          SVC_GROUPS.forEach(function(g){ var o = document.createElement("option"); o.value = g; o.textContent = g; sel.appendChild(o); });
+          sel.value = (cur && (cur === "" || SVC_GROUPS.indexOf(cur) > -1)) ? cur : "";
+        }
+        function renderCatManager(){
+          var list = $("catList"); if (!list) return;
+          list.innerHTML = "";
+          SVC_GROUPS.forEach(function(g){
+            var row = document.createElement("div"); row.className = "cat-row-item";
+            var nm = document.createElement("b"); nm.textContent = g;
+            var ct = document.createElement("span"); ct.className = "svc-meta";
+            var n = services.filter(function(s){ return svcGroupOf(s) === g; }).length;
+            ct.textContent = n + (n === 1 ? " serviço" : " serviços");
+            var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn danger"; rm.textContent = "Remover";
+            rm.setAttribute("aria-label", "Remover categoria " + g);
+            rm.addEventListener("click", function(){ removeCategory(g); });
+            row.appendChild(nm); row.appendChild(ct); row.appendChild(rm);
+            list.appendChild(row);
+          });
+          fillFormCatSelect();
+        }
+        function addCategoryFromForm(){
+          var inp = $("newCatName"); if (!inp) return;
+          var name = inp.value.trim();
+          if (!name){ toast("Digite o nome da nova categoria."); inp.focus(); return; }
+          if (name.toLowerCase() === "automático" || name.toLowerCase() === "automatico"){ toast("“Automático” é reservado: escolha outro nome."); return; }
+          if (SVC_GROUPS.some(function(g){ return g.toLowerCase() === name.toLowerCase(); })){ toast("Já existe uma categoria com esse nome."); return; }
+          SVC_GROUPS.push(name);
+          inp.value = "";
+          syncSeed(); renderCatManager(); renderUps(); renderAll();
+          toast("Categoria criada: " + name + ".");
+        }
+        function removeCategory(g){
+          if (SVC_GROUPS.length <= 1){ toast("Deixe ao menos uma categoria: não dá para remover a última."); return; }
+          var affected = services.filter(function(s){ return s.cat === g; });
+          askConfirm("Remover categoria?", "Remover a categoria " + g + "? " + (affected.length ? ("Os " + affected.length + (affected.length === 1 ? " serviço" : " serviços") + " dela voltam para a categoria automática (pela palavra-chave do nome).") : "Nenhum serviço está nela.") + " Dá para desfazer no aviso que aparece depois.", "Remover", function(){
+            var ix = SVC_GROUPS.indexOf(g);
+            var snapshot = affected.map(function(s){ return s.name; });
+            SVC_GROUPS.splice(ix, 1);
+            affected.forEach(function(s){ s.cat = null; });
+            syncSeed(); renderCatManager(); renderUps(); renderAll();
+            showUndo("Categoria removida: " + g + ".", function(){
+              if (SVC_GROUPS.indexOf(g) === -1) SVC_GROUPS.splice(Math.min(ix, SVC_GROUPS.length), 0, g);
+              snapshot.forEach(function(nm){
+                var sv = services.filter(function(x){ return x.name === nm; })[0];
+                if (sv && !sv.cat) sv.cat = g;
+              });
+              syncSeed(); renderCatManager(); renderUps(); renderAll();
+              toast("Categoria de volta: " + g + ".");
+            });
+          });
+        }
+        var addCatBtn = $("addCat");
+        if (addCatBtn) addCatBtn.addEventListener("click", addCategoryFromForm);
+        var newCatInp = $("newCatName");
+        if (newCatInp) newCatInp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addCategoryFromForm(); } });
+
+        /* (V87, ideia 3) Linhas da Tabela UPS abertas (nome -> true). */
+        var expandedUps = {};
+
         function renderUps(){
-          if (!viewRendered.ups) return;
+          if (!viewRendered.tabelas) return;
           var q = $("upsSearch").value.trim().toLowerCase();
           upsList.innerHTML = "";
           services.forEach(function(s, i){
             if (q && s.name.toLowerCase().indexOf(q) === -1) return;
             var row = document.createElement("div"); row.className="ups-row";
+            /* (V87, ideia 3) Linha recolhida por padrão: tocar nela abre
+               os botões (restaurar, remover) e a categoria; tocar de novo
+               fecha. O estado aberto sobrevive à redesenho da lista. */
+            if (expandedUps[s.name]) row.classList.add("expanded");
+            row.addEventListener("click", function(e){
+              if (e.target.closest("input,select,button")) return;
+              if (row.classList.contains("expanded")){ row.classList.remove("expanded"); delete expandedUps[s.name]; }
+              else { row.classList.add("expanded"); expandedUps[s.name] = true; }
+            });
             var left = document.createElement("div");
             var name = document.createElement("div"); name.className="svc-name"; name.textContent = s.name;
             if (Math.abs(s.ups - s.originalUps) > 1e-12){ var dot=document.createElement("span"); dot.className="changed-dot"; dot.title="Valor alterado"; name.appendChild(dot); }
@@ -2868,6 +3029,13 @@
               ref.textContent = "TABELA UPS da planilha: " + fmt(s.tabelaUps) + " UPS";
               left.appendChild(name); left.appendChild(meta); left.appendChild(ref);
             } else { left.appendChild(name); left.appendChild(meta); }
+            /* (V87) Seletor de categoria do serviço: "Automático" deixa
+               valer a regra por palavra-chave; escolher uma categoria
+               fixa o serviço naquele grupo da Calculadora. */
+            var catRow = document.createElement("div"); catRow.className = "cat-row";
+            var catLab = document.createElement("span"); catLab.className = "svc-meta"; catLab.textContent = "Categoria: ";
+            catRow.appendChild(catLab); catRow.appendChild(buildCatSelect(s));
+            left.appendChild(catRow);
             var edit = document.createElement("div"); edit.className="ups-edit";
             var inp = document.createElement("input"); inp.type="number"; inp.step="0.01"; inp.min="0"; inp.inputMode="decimal";
             inp.value = Math.round(s.ups*10000)/10000; inp.setAttribute("aria-label","UPS de " + s.name);
@@ -2906,12 +3074,12 @@
                 var ix = services.indexOf(s);
                 if (ix < 0) return;
                 services.splice(ix, 1);
-                syncSeed(); renderUps(); renderAll(); scheduleAutoSaveDay();
+                syncSeed(); renderUps(); renderCatManager(); renderAll(); scheduleAutoSaveDay();
                 showUndo("Serviço removido: " + s.name + ".", function(){
                   var exists = services.some(function(x){ return x.name.toLowerCase() === s.name.toLowerCase(); });
                   if (exists){ toast("Esse serviço já está na tabela."); return; }
                   services.splice(Math.min(ix, services.length), 0, s);
-                  syncSeed(); renderUps(); renderAll(); scheduleAutoSaveDay();
+                  syncSeed(); renderUps(); renderCatManager(); renderAll(); scheduleAutoSaveDay();
                   toast("Serviço de volta na tabela: " + s.name + ".");
                 });
               });
@@ -2941,10 +3109,12 @@
           if (services.some(function(x){ return x.name.toLowerCase() === name.toLowerCase(); })){ toast("Já existe um serviço com esse nome."); return; }
           var v = parseFloat(String(uInp.value).replace(",", "."));
           if (isNaN(v) || v < 0){ toast("Digite uma UPS válida para o novo serviço."); uInp.focus(); return; }
-          services.push({ name:name, ups:v, tabelaUps:null, originalUps:v, qty:0 });
+          var catSel = $("newServiceCat");
+          var cat = (catSel && catSel.value) ? catSel.value : null;
+          services.push({ name:name, ups:v, tabelaUps:null, originalUps:v, qty:0, cat:cat });
           nInp.value = ""; uInp.value = "";
           var q = $("upsSearch"); if (q) q.value = "";
-          syncSeed(); renderUps(); renderAll();
+          syncSeed(); renderUps(); renderCatManager(); renderAll();
           toast("Serviço adicionado: " + name + " (" + fmt(v) + " UPS).");
         }
         var addServiceBtn = $("addService");
@@ -2961,7 +3131,7 @@
         var tabs = document.querySelectorAll(".tab");
         var moreTabsBtn = $("moreTabsToggle");
         var moreTabsBox = $("moreTabs");
-        var MORE_VIEWS = ["ups", "autorizador", "equipes", "hist", "relatorios", "ajustes", "install"];
+        var MORE_VIEWS = ["hist", "ajustes", "install"];
         function setMoreTabs(open){
           if (!moreTabsBtn || !moreTabsBox) return;
           moreTabsBox.hidden = !open;
@@ -2982,9 +3152,7 @@
           });
         }
         function ensureView(name){
-          if (name === "ups" && !viewRendered.ups){ viewRendered.ups = true; renderUps(); }
-          else if (name === "autorizador" && !viewRendered.autorizador){ viewRendered.autorizador = true; renderAuthList(); }
-          else if (name === "equipes" && !viewRendered.equipes){ viewRendered.equipes = true; renderTeamList(); }
+          if (name === "tabelas" && !viewRendered.tabelas){ viewRendered.tabelas = true; renderUps(); renderCatManager(); renderTeamList(); renderAuthList(); }
           /* (V69) Histórico e Relatórios redesenham a CADA abertura, não
              só na primeira: dias salvos depois da primeira visita têm de
              aparecer no histórico, no gráfico e no mensal sem recarregar
@@ -5396,7 +5564,7 @@
                    maneuvers: manMin > 0 ? [manMin] : [] };
         }
         function buildBackupText(){
-          var data = { services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps }; }),
+          var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: history,
                        lastTeam: teamSel.value, lastAuth: authSel.value,
                        lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: $("fLastEnd").value },
@@ -5407,7 +5575,7 @@
           /* Espelho no formato da versão principal do Muse (campos no
              nível de cima do arquivo): o mesmo backup exportado aqui
              também é aceito na restauração de lá, e o de lá é aceito aqui. */
-          var mirror = { services: services.map(function(s, i){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, origin:"planilha", sortOrder:i }; }),
+          var mirror = { services: services.map(function(s, i){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null, origin:"planilha", sortOrder:i }; }),
                          teams: teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; }),
                          authorizers: authorizers.slice(),
                          days: history.map(dayToMainFormat),
@@ -5536,13 +5704,18 @@
                    para o mais novo. */
                 newHistory = rawDays.map(function(d){ return convertMainDay(d, newGoals.general); }).filter(function(d){ return d && d.date; }).reverse();
               }
-              var upsMap = null;
+              /* (V87) Categorias do backup: entram as que faltam aqui e
+                 cada serviço traz a categoria que tinha lá. */
+              if (Array.isArray(src.categories) && src.categories.length){
+                src.categories.forEach(function(c){ if (typeof c === "string" && c.trim()) ensureCategory(c.trim()); });
+              }
+              var upsMap = null, catMap = {};
               if (Array.isArray(src.services)){
                 upsMap = {};
-                src.services.forEach(function(s){ if (s && s.name && isFinite(s.ups)) upsMap[s.name] = Number(s.ups); });
+                src.services.forEach(function(s){ if (s && s.name && isFinite(s.ups)) upsMap[s.name] = Number(s.ups); if (s && s.name && typeof s.cat === "string" && s.cat) catMap[s.name] = s.cat; });
               }
               /* Tudo conferido: aplica a restauração de uma vez. */
-              if (upsMap) services.forEach(function(s){ if (s.name in upsMap && upsMap[s.name] >= 0) s.ups = upsMap[s.name]; s.qty = 0; });
+              if (upsMap) services.forEach(function(s){ if (s.name in upsMap && upsMap[s.name] >= 0) s.ups = upsMap[s.name]; if (s.name in catMap && SVC_GROUPS.indexOf(catMap[s.name]) > -1) s.cat = catMap[s.name]; s.qty = 0; });
               if (Array.isArray(src.services)){
                 /* (V85) Serviços que vieram no backup e ainda não existem
                    aqui entram na Tabela UPS, com a UPS e o valor da
@@ -5555,7 +5728,7 @@
                   if (s && s.name && !hasSvc(s.name) && isFinite(s.ups) && s.ups >= 0){
                     knownSvc[s.name] = true;
                     var tab = (s.tabelaUps != null && isFinite(s.tabelaUps)) ? Number(s.tabelaUps) : null;
-                    services.push({ name:s.name, ups:Number(s.ups), tabelaUps:tab, originalUps:(tab == null ? Number(s.ups) : tab), qty:0 });
+                    services.push({ name:s.name, ups:Number(s.ups), tabelaUps:tab, originalUps:(tab == null ? Number(s.ups) : tab), qty:0, cat: (typeof s.cat === "string" && SVC_GROUPS.indexOf(s.cat) > -1) ? s.cat : null });
                   }
                 });
               }
@@ -5588,7 +5761,7 @@
               if (src.theme) applyTheme(src.theme, false);
               if (typeof src.hideDayBar === "boolean") applyDayBar(src.hideDayBar, false);
               syncSeed();
-              renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+              renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
               var st = $("backupStatus");
               if (st) st.textContent = "Backup restaurado de " + file.name + ": " + teams.length + " equipes, " + authorizers.length + " autorizadores e " + history.length + (history.length === 1 ? " dia" : " dias") + " no histórico.";
               toast("Backup restaurado: equipes, UPS, autorizadores, metas e histórico voltaram do arquivo.");
@@ -5688,6 +5861,8 @@
               inAuth.forEach(function(a){
                 if (!knownAuth[a]){ knownAuth[a] = true; authorizers.push(a); addedAuth++; }
               });
+              /* (V87) Categorias do backup que faltam aqui entram na lista. */
+              if (Array.isArray(src.categories)) src.categories.forEach(function(c){ if (typeof c === "string" && c.trim()) ensureCategory(c.trim()); });
               /* (V85) Serviços do backup que ainda não existem aqui entram
                  na Tabela UPS; as UPS dos que já existem não mudam, como o
                  restante da soma. */
@@ -5699,7 +5874,7 @@
                 if (s && s.name && !hasSvc(s.name) && isFinite(s.ups) && s.ups >= 0){
                   knownSvc[s.name] = true;
                   var tab = (s.tabelaUps != null && isFinite(s.tabelaUps)) ? Number(s.tabelaUps) : null;
-                  services.push({ name:s.name, ups:Number(s.ups), tabelaUps:tab, originalUps:(tab == null ? Number(s.ups) : tab), qty:0 });
+                  services.push({ name:s.name, ups:Number(s.ups), tabelaUps:tab, originalUps:(tab == null ? Number(s.ups) : tab), qty:0, cat: (typeof s.cat === "string" && SVC_GROUPS.indexOf(s.cat) > -1) ? s.cat : null });
                   addedSvc++;
                 }
               });
@@ -5722,7 +5897,7 @@
               syncSeed();
               renderTeamSelect(teamSel.value);
               renderAuthSelect(authSel.value);
-              renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+              renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
               var summary = addedDays + (addedDays === 1 ? " dia adicionado" : " dias adicionados") + ", " +
                 keptDays + (keptDays === 1 ? " dia já existia e foi mantido" : " dias já existiam e foram mantidos") + ", " +
                 addedTeams + (addedTeams === 1 ? " equipe nova" : " equipes novas") + " e " +
@@ -5747,8 +5922,8 @@
            é apagado. A prévia mostra o que vai entrar e o que foi
            ignorado; nada muda até "Aplicar importação". */
         function buildUpsTableCsv(){
-          var lines = [csvRow(["Serviço","UPS"])];
-          services.forEach(function(s){ lines.push(csvRow([s.name, fmt(s.ups)])); });
+          var lines = [csvRow(["Serviço","UPS","Categoria"])];
+          services.forEach(function(s){ lines.push(csvRow([s.name, fmt(s.ups), svcGroupOf(s)])); });
           return "\ufeff" + lines.join("\r\n");
         }
         function buildTeamsTableCsv(){
@@ -5812,8 +5987,10 @@
             if (!name || !hasOwn(svcByName, name) || v == null){ pv.ups.invalid.push(name || "(linha sem serviço)"); return; }
             if (hasOwn(seenUps, name)){ pv.ups.dup.push(name); return; }
             seenUps[name] = true;
-            if (svcByName[name].ups === v){ pv.ups.same.push(name); }
-            else pv.ups.update.push({ name:name, from:svcByName[name].ups, to:v });
+            var newCat = String(r[2] == null ? "" : r[2]).trim() || null;
+            var catDiff = !!(newCat && newCat !== svcGroupOf(svcByName[name]));
+            if (svcByName[name].ups === v && !catDiff){ pv.ups.same.push(name); }
+            else pv.ups.update.push({ name:name, from:svcByName[name].ups, to:v, cat:newCat, catDiff:catDiff });
           });
           var knownTeams = {};
           teams.forEach(function(t){ knownTeams[teamKey(t.prefix)] = true; });
@@ -5865,7 +6042,7 @@
           }
           var h = "";
           if (parsed.ups){
-            h += "<strong>Tabela UPS:</strong> " + pv.ups.update.length + (pv.ups.update.length === 1 ? " UPS para atualizar" : " UPS para atualizar") + " · " + (pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) + " linhas ignoradas (" + pv.ups.dup.length + " duplicadas, " + pv.ups.invalid.length + " inválidas, " + pv.ups.same.length + " sem mudança).";
+            h += "<strong>Tabela UPS:</strong> " + pv.ups.update.length + (pv.ups.update.length === 1 ? " linha para atualizar" : " linhas para atualizar") + " · " + (pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length) + " linhas ignoradas (" + pv.ups.dup.length + " duplicadas, " + pv.ups.invalid.length + " inválidas, " + pv.ups.same.length + " sem mudança).";
             h += tablesIgnoredExamples(pv.ups.dup.concat(pv.ups.invalid));
           }
           if (parsed.teams){
@@ -5895,7 +6072,8 @@
           if (!pv) return;
           var svcByName = {};
           services.forEach(function(s){ svcByName[s.name] = s; });
-          pv.ups.update.forEach(function(u){ if (svcByName[u.name]) svcByName[u.name].ups = u.to; });
+          var upsChanged = 0, catChanged = 0;
+          pv.ups.update.forEach(function(u){ if (svcByName[u.name]){ if (svcByName[u.name].ups !== u.to){ svcByName[u.name].ups = u.to; upsChanged++; } if (u.cat){ ensureCategory(u.cat); svcByName[u.name].cat = u.cat; catChanged++; } } });
           pv.teams.add.forEach(function(t){ teams.push({ prefix:t.prefix, leader:t.leader }); });
           pv.auth.add.forEach(function(a){ authorizers.push(a); });
           tablesPending = null;
@@ -5907,8 +6085,8 @@
           syncSeed();
           renderTeamSelect(teamSel.value);
           renderAuthSelect(authSel.value);
-          renderAuthList(); renderTeamList(); renderUps(); renderAll();
-          var summary = pv.ups.update.length + (pv.ups.update.length === 1 ? " UPS atualizada" : " UPS atualizadas") + ", " +
+          renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll();
+          var summary = upsChanged + (upsChanged === 1 ? " UPS atualizada" : " UPS atualizadas") + (catChanged ? (", " + catChanged + (catChanged === 1 ? " categoria trocada" : " categorias trocadas")) : "") + ", " +
             pv.teams.add.length + (pv.teams.add.length === 1 ? " equipe nova" : " equipes novas") + " e " +
             pv.auth.add.length + (pv.auth.add.length === 1 ? " autorizador novo" : " autorizadores novos") + ".";
           var ign = pv.ups.dup.length + pv.ups.same.length + pv.ups.invalid.length + pv.teams.dup.length + pv.teams.invalid.length + pv.auth.dup.length + pv.auth.invalid.length;
@@ -6034,8 +6212,9 @@
         factoryBtn.addEventListener("click", function(){
           /* (V64) Confirmação em mensagem antes de executar: a restauração
              só acontece no botão "Restaurar fábrica" do modal. */
-          askConfirm("Restaurar formato de fábrica?", "Isso desfaz todas as edições e apaga o histórico de dias salvos e os lançamentos do dia atual. Tabela UPS, equipes e autorizadores voltam ao formato original da planilha e a meta volta a 42 UPS. Essa ação não pode ser desfeita.", "Restaurar fábrica", function(){
-          services.forEach(function(s){ s.ups = s.originalUps; s.qty = 0; });
+          askConfirm("Restaurar formato de fábrica?", "Isso desfaz todas as edições e apaga o histórico de dias salvos e os lançamentos do dia atual. Tabela UPS, equipes e autorizadores voltam ao formato original da planilha, as categorias voltam às 5 originais e a meta volta a 42 UPS. Essa ação não pode ser desfeita.", "Restaurar fábrica", function(){
+          services.forEach(function(s){ s.ups = s.originalUps; s.cat = null; s.qty = 0; });
+          setCategories(FACTORY_CATEGORIES);
           teams = factory.teams.map(function(t){ return { prefix:t.prefix, leader:t.leader || null }; });
           authorizers = factory.authorizers.slice();
           /* Meta de UPS de fábrica: a meta geral volta ao padrão da
@@ -6050,9 +6229,9 @@
           syncSeed();
           renderTeamSelect("");
           renderAuthSelect("");
-          renderAuthList(); renderTeamList(); renderUps(); renderAll(); renderHistory();
+          renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
           if (typeof renderGoalUi === "function") renderGoalUi();
-          toast("Formato de fábrica restaurado: UPS, equipes e autorizadores originais da planilha e meta de UPS de volta a 42.");
+          toast("Formato de fábrica restaurado: UPS, categorias, equipes e autorizadores originais da planilha e meta de UPS de volta a 42.");
           });
         });
 
@@ -6571,7 +6750,7 @@
           var msg = $(msgId);
           var q = relNormalizeTxt(inp.value).trim();
           function fail(){
-            if (msg){ msg.hidden = false; msg.textContent = q ? ("Nada encontrado para “" + inp.value + "”. Tente: backup, meta, gráfico, mensal, cor ou csv.") : "Digite uma palavra: backup, meta, gráfico, mensal, cor, csv…"; }
+            if (msg){ msg.hidden = false; msg.textContent = q ? ("Nada encontrado para “" + inp.value + "”. Tente: tabelas, backup, meta, gráfico, mensal, cor ou csv.") : "Digite uma palavra: tabelas, backup, meta, gráfico, mensal, cor, csv…"; }
           }
           if (!q){ fail(); return; }
           var targets = [
@@ -6581,6 +6760,10 @@
             { k:["csv"], view:"relatorios", el:function(){ return $("relFilesCard"); } },
             { k:["grafico","evolucao","imagem","png"], view:"relatorios", el:function(){ return $("chartCard"); } },
             { k:["mensal","mes"], view:"relatorios", el:function(){ return $("monthReportCard"); } },
+            { k:["categoria","categorias"], view:"tabelas", el:function(){ return $("catCard"); } },
+            { k:["equipe","equipes","lider"], view:"tabelas", el:function(){ return $("teamCard"); } },
+            { k:["autorizador","tac"], view:"tabelas", el:function(){ return $("authCard"); } },
+            { k:["ups","servico","servicos"], view:"tabelas", el:function(){ return $("upsCard"); } },
             { k:["meta"], view:"ajustes", el:function(){ return $("ajGoalBlock"); } },
             { k:["cor","layout","tema"], view:"ajustes", el:function(){ return $("ajThemeBlock"); } },
             { k:["esconder","barra"], view:"ajustes", el:function(){ return $("ajDayBarRow"); } },
