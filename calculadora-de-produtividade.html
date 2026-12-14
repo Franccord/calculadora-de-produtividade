@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v134-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v135-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -391,7 +391,9 @@
       /* (V131) Item 5: com o botao do teclado o stepper fica mais largo
          (4 botoes); a coluna do nome pode encolher e a palavra comprida
          quebra, em vez de empurrar o stepper para fora da tela no
-         celular — o mesmo conserto da (V125-16) nas listas do basico. */
+         celular — o mesmo conserto da (V125-16) nas listas do basico.
+         (V135) Item 1: o botao do teclado saiu, mas a regra fica — o
+         stepper continua com 214px e o nome comprido ainda precisa quebrar. */
       #svcList .svc, #launchedList .svc{ grid-template-columns:minmax(0,1fr) auto; }
       #svcList .svc > div, #launchedList .svc > div{ min-width:0; overflow-wrap:anywhere; }
       /* (V99) Estrela de favorito nas linhas de serviço. */
@@ -411,11 +413,20 @@
       .stepper button{ width:58px; height:58px; min-width:58px; border-radius:14px; border:2px solid var(--sky-border); background:var(--sky-soft);
         color:var(--sky-dark); font-size:1.7rem; font-weight:800; cursor:pointer; line-height:1; touch-action:manipulation; }
       .stepper button.plus{ background:var(--sky-strong); border-color:var(--sky-strong); color:#fff; }
-      /* (V131) Item 5: botao do teclado grande no avancado — abre o
-         mesmo teclado do basico. So existe nas linhas editaveis do
-         avancado (o.stepper do basico nao tem ele: la o toque no
-         numero ja abre o teclado). */
-      .stepper button.kbd-btn{ width:44px; min-width:44px; font-size:1.3rem; background:var(--surface); color:var(--sky-dark); }
+      /* (V135) Item 1: o botao do teclado saiu da Calculadora do
+         avancado — o toque no numero abre o mesmo teclado do basico.
+         O stepper do avancado passa a ter o mesmo tamanho do basico
+         (botoes 64px, campo 70x64 com cursor de toque), medido no
+         navegador: antes 58px / 64x58. O modo campo tem regra propria
+         (84px) e fica de fora — por isso o :not(.field-mode). */
+      body:not(.field-mode) #svcList .stepper button, body:not(.field-mode) #launchedList .stepper button{ width:64px; height:64px; min-width:64px; }
+      body:not(.field-mode) #svcList .stepper input, body:not(.field-mode) #launchedList .stepper input{ width:70px; height:64px; cursor:pointer; }
+      /* (V135) Item 1: sem o botao do teclado o stepper do modo campo
+         (flex, ajustado ao conteudo) encolheria e os botoes -/+ cairiam
+         de 49px para 39px a 390px, medido no navegador. O minimo de 49px
+         devolve o tamanho do toque anterior; fora da faixa estreita os
+         botoes ja sao 84px/92px e a regra nao muda nada. */
+      body.field-mode #svcList .stepper button, body.field-mode #launchedList .stepper button{ min-width:49px; }
       .stepper input{ width:64px; height:58px; text-align:center; font-weight:700; font-size:1.1rem; padding:9px 4px; }
       .svc-total{ font-size:.92rem; color:var(--muted); }
       .svc-total b{ color:var(--ink); font-size:.95rem; }
@@ -1261,9 +1272,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v134-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v134-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v134-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v135-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v135-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v135-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         :root{
           --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
@@ -1853,8 +1864,11 @@
              da tela; abre ao tocar no numero da quantidade (lista de
              servicos e "Lancados hoje"). A barrinha aparece ao zerar um
              servico e some sozinha em 5 segundos. (V131) Item 5: o
-             teclado agora serve tambem o avancado (botao ⌨ nas linhas da
-             Calculadora e toque no campo em "Lancados hoje"); na hora de
+             teclado agora serve tambem o avancado (botao do teclado nas
+             linhas da Calculadora e toque no campo em "Lancados hoje").
+             (V135) Item 1: o botao do teclado saiu — no avancado o toque
+             no numero abre o teclado, igual ao basico e a "Lancados
+             hoje"; na hora de
              abrir, o proprio programa tira ele da #basicView e poe no
              <body>, porque dentro da #basicView ele sumiria no avancado.
              A barrinha Desfazer continua so no basico, dentro da
@@ -1899,8 +1913,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v134-ask-overlay" hidden>
-          <div class="v134-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v135-ask-overlay" hidden>
+          <div class="v135-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1918,7 +1932,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v134-ask-btns">
+            <div class="v135-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2198,7 +2212,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V134</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V135</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2464,7 +2478,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V134</b></div>
+            <div class="chip"><span>Versão</span><b>V135</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2629,7 +2643,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V134 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v134.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V135 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v135.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2853,8 +2867,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V134";
-        var APP_VERSION_FILE = "v134";
+        var APP_VERSION = "V135";
+        var APP_VERSION_FILE = "v135";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -4089,8 +4103,11 @@
            basicBuildSvcRow (basico) e a linha embutida de renderLaunchedToday
            tinham o mesmo esqueleto — nome/meta, stepper -/+ e total. As
            diferencas sao DE PROPOSITO e ficam ligadas por opcao: estrela de
-           favorito e Enter do modo campo so no avancado; teclado so no
-           basico; Desfazer do basico so no - do basico. (V130) Item 3: a
+           favorito so no avancado; teclado no basico e no avancado — (V135)
+           Item 1: o avancado usa o mesmo teclado do basico e o campo
+           virou so-leitura, e o Enter do modo campo saiu das linhas da
+           Calculadora (continua nos planos de manobra); Desfazer do
+           basico so no - do basico. (V130) Item 3: a
            etiqueta "ja lancado" saiu. Nada muda no comportamento de
            cada uso. */
         function buildSvcRowUnified(s, o){
@@ -4120,9 +4137,7 @@
           var minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "Diminuir " + s.name);
           var input = document.createElement("input"); input.type = "number"; input.min = "0"; input.inputMode = "numeric"; input.value = s.qty; input.setAttribute("aria-label", "Quantidade de " + s.name);
           if (o.readOnly){ input.readOnly = true; input.tabIndex = -1; }
-          if (o.enterKeyHint) input.enterKeyHint = "done";
           var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.className = "plus"; plus.setAttribute("aria-label", "Aumentar " + s.name);
-          var kbdBtn = null; /* (V131) Item 5: botao do teclado grande (so no avancado editavel) */
           /* (V52-5) Na busca, a linha mostra a quantidade atual e a UPS do
              serviço mesmo sem abrir grupo nenhum — inclusive com
              quantidade zero, para conferir antes de lançar. */
@@ -4157,56 +4172,19 @@
             if (o.undoRun) basicUndoRunSvc = null;
             s.qty = s.qty + 1; afterQtyChange(s, o.keepGroups); /* (V131) Item 6: o + da secao "Lancados hoje" do avancado nao abre/fecha grupos */
           });
-          if (o.editable){
-            input.addEventListener("change", function(){ var v = parseInt(input.value, 10); s.qty = isNaN(v) || v < 0 ? 0 : v; afterQtyChange(s); });
-            /* (V53 — listener de Enter, confirmado nesta revisão) Enter
-               conclui o lançamento do serviço: tem o mesmo efeito de
-               confirmar a quantidade (aplica o valor digitado e atualiza
-               placar, selos e ranking, via afterQtyChange) e sai do campo
-               (blur fecha o teclado). Vale para TODAS as linhas de
-               serviço — grupos e resultados da busca — porque todas são criadas por esta mesma função
-               buildSvcRow. Aceita e.key "Enter" e, como reserva para
-               teclados/WebViews que não preenchem e.key, o código 13;
-               ignora o Enter que só confirma uma composição de teclado
-               (isComposing / código 229). */
-            input.addEventListener("keydown", function(e){
-              var isEnter = (e.key === "Enter") || (e.keyCode === 13) || (e.which === 13);
-              if (isEnter && !e.isComposing && e.keyCode !== 229){
-                e.preventDefault();
-                var v = parseInt(input.value, 10); s.qty = isNaN(v) || v < 0 ? 0 : v;
-                afterQtyChange(s);
-                /* (V123-10) No modo campo, o Enter avança para o próximo
-                   serviço do grupo (na ordem de exibição), em vez de só
-                   fechar o teclado — dá para lançar em sequência sem
-                   tocar na tela. No último serviço do grupo (sem próxima
-                   linha) e fora do modo campo, continua como antes (blur). */
-                if (document.body.classList.contains("field-mode")){
-                  var nextRow = row.nextElementSibling;
-                  var nextInput = nextRow ? nextRow.querySelector("input") : null;
-                  if (nextInput){ nextInput.focus(); return; }
-                }
-                input.blur();
-              }
-            });
-            /* (V131) Item 5: botao do teclado grande no avancado — abre o
-               mesmo teclado do basico (nome do servico + "Quantidade
-               atual" no cabecalho). E um botao a parte, nao o campo: o
-               campo continua editavel e a digitacao direta nao muda — se
-               o teclado abrisse ao tocar no campo, o teclado do sistema
-               abriria junto no celular. Em "Lancados hoje" do avancado o
-               campo e so-leitura, entao la o toque no campo abre o
-               teclado (opcao keypad, abaixo). */
-            kbdBtn = document.createElement("button");
-            kbdBtn.type = "button"; kbdBtn.className = "kbd-btn";
-            kbdBtn.textContent = "⌨";
-            kbdBtn.setAttribute("aria-label", "Abrir teclado grande para " + s.name);
-            kbdBtn.setAttribute("title", "Teclado grande");
-            kbdBtn.addEventListener("click", function(){ basicOpenKeypad(s, input, row); });
-          } else if (o.keypad){
+          /* (V135) Item 1: a Calculadora do avancado usa o mesmo teclado
+             do basico — o campo e so-leitura e o toque no numero abre o
+             teclado grande (opcao keypad, igual a "Lancados hoje" e ao
+             basico). A digitacao direta no campo saiu daqui (o campo
+             deixa de ser editavel para o teclado do sistema nao abrir
+             junto) e, com ela, o Enter que confirmava a quantidade e o
+             avanco para a proxima linha no modo campo (V123-10): o Enter
+             continua valendo nos planos de manobra, que seguem com campo
+             editavel. */
+          if (o.keypad){
             input.addEventListener("click", function(){ basicOpenKeypad(s, input, row); });
           }
           stepper.appendChild(minus); stepper.appendChild(input); stepper.appendChild(plus);
-          if (kbdBtn) stepper.appendChild(kbdBtn); /* (V131) Item 5: o ⌨ vai depois do + */
           row.appendChild(left); row.appendChild(stepper); row.appendChild(total);
           /* (V105) Com "Favoritos" ligado, o ⋮⋮ muda a ordem dos
              favoritos direto na Calculadora, sem precisar ir na aba
@@ -4223,7 +4201,7 @@
           return row;
         }
         function buildSvcRow(s, inSearch){
-          return buildSvcRowUnified(s, { star: true, editable: true, enterKeyHint: true, inSearch: inSearch, register: "adv" });
+          return buildSvcRowUnified(s, { star: true, readOnly: true, keypad: true, inSearch: inSearch, register: "adv" }); /* (V135) Item 1: a linha do avancado vira so-leitura e o toque no numero abre o teclado grande, igual ao basico e a "Lancados hoje" */
         }
         /* (V134) Item 1: mede as caixas da Calculadora do avancado no
            mesmo padrao do basico (V130 Item 5): conteudo curto ->
@@ -11143,9 +11121,10 @@
         var basicKeypadPrevQty = 0;
         /* (V131) Item 5: o modo do teclado ("basic" ou "adv") — lido do
            data-mode ao abrir. Decide o ao-vivo (placar do basico ou do
-           avancado) e se o Desfazer do basico aparece ao zerar. E se o
-           campo era editavel antes de abrir (para devolver a digitacao
-           direta ao fechar). */
+           avancado) e se o Desfazer do basico aparece ao zerar. (V135)
+           Item 1: no avancado o campo ja nasce so-leitura, entao a
+           trava de so-leitura ao abrir e a devolucao ao fechar viraram
+           sem efeito — o codigo fica, por seguranca. */
         var basicKeypadMode = "basic";
         var basicKeypadInputWasReadOnly = true;
         function basicKeypadValue(){
@@ -11190,11 +11169,11 @@
           basicKeypadPrevQty = s.qty || 0;
           basicKeypadOpen = true;
           /* (V131) Item 5: o modo do teclado vem do modo atual da tela.
-             No avancado, o campo fica so-leitura enquanto o teclado
-             esta aberto — para o teclado do sistema nao abrir junto no
-             celular — e volta a ser editavel ao fechar (basicCloseKeypad).
-             A digitacao direta continua normal com o teclado fechado. O
-             foco continua no campo: e ele que mostra o valor digitado. */
+             (V135) Item 1: no avancado o campo ja nasce so-leitura, entao
+             a trava abaixo ("so-leitura enquanto o teclado esta aberto")
+             nao muda nada — e o campo NAO volta a ser editavel ao fechar,
+             porque a digitacao direta saiu da Calculadora do avancado.
+             O foco continua no campo: e ele que mostra o valor digitado. */
           basicKeypadMode = (document.documentElement.getAttribute("data-mode") === "avancado") ? "adv" : "basic";
           basicKeypadInputWasReadOnly = input ? !!input.readOnly : true;
           if (basicKeypadMode === "adv" && input && !input.readOnly) input.readOnly = true;
@@ -11253,9 +11232,10 @@
           } catch(e){}
         }
         function basicCloseKeypad(){
-          /* (V131) Item 5: devolve a digitacao direta ao campo do avancado
-             (o campo ficou so-leitura com o teclado aberto para o teclado
-             do sistema nao abrir junto). */
+          /* (V131) Item 5: devolvia a digitacao direta ao campo do avancado
+             (o campo ficava so-leitura com o teclado aberto para o teclado
+             do sistema nao abrir junto). (V135) Item 1: sem efeito no
+             avancado — o campo ja nasce so-leitura e continua assim. */
           if (basicKeypadInput && basicKeypadMode === "adv" && !basicKeypadInputWasReadOnly) basicKeypadInput.readOnly = false;
           basicKeypadOpen = false;
           basicKeypadSvc = null; basicKeypadInput = null; basicKeypadRow = null;
