@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recriação fiel ao registro histórico da V13 (o arquivo original não foi guardado). -->
+<!-- Recriação fiel ao registro histórico da V14 (o arquivo original não foi guardado). -->
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -107,7 +107,6 @@
       .combo-item.selected{ background:var(--sky-soft); }
       .combo-item:active{ background:var(--sky-soft); }
       .combo-empty{ margin:0; padding:13px 12px; color:var(--muted); font-size:.9rem; }
-      .combo-section{ padding:9px 12px 5px; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); background:var(--sky-soft); }
       /* Horários lado a lado — bem visível */
       .times-title{ font-size:.82rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--sky-dark); margin:16px 0 8px; display:flex; align-items:center; gap:8px; }
       .times-title::after{ content:""; flex:1; height:3px; background:var(--sky); border-radius:99px; }
@@ -276,19 +275,24 @@
 
           <div style="height:12px"></div>
           <div class="picker-block">
-            <span>👥 Equipe e autorizador</span>
-            <div class="combo" id="teamAuthCombo">
-              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamAuthPick" placeholder="Pesquisar equipe ou autorizador… ex.: PA-PAP, Ancelmo, Felipe" aria-label="Pesquisar equipe ou autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="teamAuthPickClear" aria-label="Limpar a pesquisa" hidden>×</button></div>
-              <div class="combo-list" id="teamAuthComboList" role="listbox" aria-label="Equipes e autorizadores TAC" hidden></div>
+            <span>👥 Equipe</span>
+            <div class="combo" id="teamCombo">
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="teamPick" placeholder="Escolher ou pesquisar equipe… ex.: PA-PAP, Ancelmo" aria-label="Escolher ou pesquisar equipe" autocomplete="off" /><button type="button" class="combo-clear" id="teamPickClear" aria-label="Limpar equipe" hidden>×</button></div>
+              <div class="combo-list" id="teamComboList" role="listbox" aria-label="Equipes" hidden></div>
             </div>
-            <p class="picker-hint" id="teamAuthPickHint"></p>
-            <div class="derived" style="margin-top:8px">
-              <div class="chip"><span>Equipe</span><b id="combinedTeamSel">—</b></div>
-              <div class="chip"><span>Autorizador TAC</span><b id="combinedAuthSel">—</b></div>
-            </div>
+            <p class="picker-hint" id="teamPickHint"></p>
             <input type="hidden" id="fTeam" />
-            <input type="hidden" id="fAuth" />
             <label class="field" style="margin-top:8px"><span>Líder da equipe</span><input type="text" id="fLeader" readonly placeholder="—" /></label>
+          </div>
+
+          <div class="picker-block">
+            <span>Autorizador TAC</span>
+            <div class="combo" id="authCombo">
+              <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Ancelmo bosco" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
+              <div class="combo-list" id="authComboList" role="listbox" aria-label="Autorizadores TAC" hidden></div>
+            </div>
+            <p class="picker-hint" id="authPickHint"></p>
+            <input type="hidden" id="fAuth" />
           </div>
 
           <div class="times-title">Horários — turno e intervalo</div>
@@ -339,7 +343,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V13</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro: <code class="file">calculadora-de-produtividade.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD.csv</code> — ou copiar o resumo. Versão atual: <strong>V14</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
@@ -424,10 +428,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code> (versão <strong>V13</strong>). Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados são <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade.html</code> (versão <strong>V14</strong>). Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados são <code class="file">produtividade-AAAA-MM-DD.csv</code> e <code class="file">historico-produtividade.csv</code>.</p>
           <button class="btn primary big-download" id="downloadApp" type="button">⬇ Baixar calculadora-de-produtividade.html</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V13</b></div>
+            <div class="chip"><span>Versão</span><b>V14</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -467,7 +471,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V13 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
+      <footer>Calculadora de Produtividade · Versão V14 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência.</footer>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -612,7 +616,7 @@
            aqui ao fechar e reabrir a calculadora. O arquivo baixado continua
            existindo como cópia de segurança desse mesmo estado. */
         var LS_KEY = "calculadoraProdutividade:v1";
-        var APP_VERSION = "V13";
+        var APP_VERSION = "V14";
         function appFileName(){ return "calculadora-de-produtividade.html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + ".csv"; }
         function historyCsvName(){ return "historico-produtividade.csv"; }
@@ -657,13 +661,15 @@
         var teamSel = $("fTeam");
         var authSel = $("fAuth");
         var authorizers = (storedArray("authorizers") || seed.authorizers).slice();
-        /* Caixa combinada única de equipe e autorizador: digitar filtra as
-           duas listas ao mesmo tempo e tocar num resultado preenche o campo
-           certo — buscar a equipe não apaga o autorizador, nem o contrário. */
-        var combinedPick = $("teamAuthPick");
-        var combinedDrop = $("teamAuthComboList");
-        var combinedHint = $("teamAuthPickHint");
-        var combinedClear = $("teamAuthPickClear");
+        /* Uma caixa para equipe e uma caixa para autorizador: cada caixa
+           pesquisa e escolhe ao mesmo tempo, igual à busca dos serviços —
+           tocar na caixa abre a lista completa para escolher; digitar
+           filtra a lista na hora e tocar num resultado escolhe. Não há
+           caixa de pesquisa separada nem segunda lista de seleção. */
+        var teamPick = $("teamPick"), authPick = $("authPick");
+        var teamDrop = $("teamComboList"), authDrop = $("authComboList");
+        var teamHint = $("teamPickHint"), authHint = $("authPickHint");
+        var teamClear = $("teamPickClear"), authClear = $("authPickClear");
         function teamMatches(q){
           q = (q || "").trim().toLowerCase();
           if (!q) return teams.slice();
@@ -674,66 +680,89 @@
           if (!q) return authorizers.slice();
           return authorizers.filter(function(a){ return a.toLowerCase().indexOf(q)>-1; });
         }
-        function updateCombinedHint(){
-          var ct = $("combinedTeamSel"), ca = $("combinedAuthSel");
-          if (ct) ct.textContent = teamSel.value || "—";
-          if (ca) ca.textContent = authSel.value || "—";
-          if (combinedHint) combinedHint.textContent =
-            "Equipe: " + (teamSel.value || "nenhuma") + " · Autorizador: " + (authSel.value || "nenhum") +
-            " — digite para pesquisar os dois na mesma caixa e toque num resultado.";
-          if (combinedClear) combinedClear.hidden = !(combinedPick && combinedPick.value);
+        function updateTeamHint(){
+          if (!teamHint) return;
+          if (teamSel.value){
+            var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
+            teamHint.textContent = "Equipe selecionada: " + teamSel.value + (t && t.leader ? " — líder " + t.leader : "") + ". Toque na caixa para trocar.";
+          } else {
+            teamHint.textContent = teams.length ? (teams.length + " equipes — toque na caixa para escolher ou digite para pesquisar") : "Nenhuma equipe cadastrada";
+          }
+          if (teamClear) teamClear.hidden = !(teamPick && teamPick.value);
         }
-        function combinedPickResult(kind, value){
-          if (kind === "team") renderTeamSelect(value); else renderAuthSelect(value);
-          if (combinedPick) combinedPick.value = "";
-          if (combinedDrop) combinedDrop.hidden = true;
-          updateCombinedHint();
-          if (combinedPick) combinedPick.blur();
+        function updateAuthHint(){
+          if (!authHint) return;
+          authHint.textContent = authSel.value
+            ? ("Autorizador selecionado: " + authSel.value + ". Toque na caixa para trocar.")
+            : (authorizers.length ? (authorizers.length + " autorizadores — toque na caixa para escolher ou digite para pesquisar") : "Nenhum autorizador cadastrado");
+          if (authClear) authClear.hidden = !(authPick && authPick.value);
         }
-        function renderCombinedDropdown(){
-          if (!combinedDrop || !combinedPick) return;
-          var q = combinedPick.value.trim().toLowerCase();
-          var tList = teamMatches(q), aList = authMatches(q);
-          combinedDrop.innerHTML = "";
-          function section(title){
-            var d=document.createElement("div"); d.className="combo-section"; d.textContent=title;
-            combinedDrop.appendChild(d);
+        function renderTeamDropdown(){
+          if (!teamDrop || !teamPick) return;
+          var raw = teamPick.value.trim();
+          var q = (teamSel.value && raw===teamSel.value) ? "" : raw.toLowerCase();
+          var list = teamMatches(q);
+          teamDrop.innerHTML = "";
+          if (!list.length){
+            var p=document.createElement("p"); p.className="combo-empty"; p.textContent="Nenhuma equipe encontrada para essa busca.";
+            teamDrop.appendChild(p);
+          } else {
+            list.forEach(function(t){
+              var b=document.createElement("button"); b.type="button"; b.className="combo-item" + (t.prefix===teamSel.value ? " selected" : "");
+              b.setAttribute("role","option"); b.setAttribute("aria-selected", t.prefix===teamSel.value ? "true" : "false");
+              var strong=document.createElement("strong"); strong.textContent=t.prefix;
+              var span=document.createElement("span"); span.textContent=t.leader || "";
+              b.appendChild(strong); b.appendChild(span);
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(t.prefix); teamDrop.hidden=true; teamPick.blur(); });
+              teamDrop.appendChild(b);
+            });
           }
-          function item(kind, main, side, selected){
-            var b=document.createElement("button"); b.type="button";
-            b.className="combo-item" + (selected ? " selected" : "");
-            b.setAttribute("role","option"); b.setAttribute("aria-selected", selected ? "true" : "false");
-            var strong=document.createElement("strong"); strong.textContent=main;
-            var span=document.createElement("span"); span.textContent=side;
-            b.appendChild(strong); b.appendChild(span);
-            b.addEventListener("mousedown", function(e){ e.preventDefault(); combinedPickResult(kind, main); });
-            combinedDrop.appendChild(b);
+          if (teamHint){
+            if (!q) teamHint.textContent = teams.length + " equipes — toque numa equipe para escolher";
+            else if (!list.length) teamHint.textContent = "Nenhuma equipe encontrada para essa busca";
+            else teamHint.textContent = list.length===1 ? "1 equipe encontrada — toque nela para escolher" : list.length + " de " + teams.length + " equipes encontradas — toque numa para escolher";
           }
-          if (!tList.length && !aList.length){
-            var p=document.createElement("p"); p.className="combo-empty";
-            p.textContent="Nenhuma equipe nem autorizador encontrado para essa busca.";
-            combinedDrop.appendChild(p);
+        }
+        function renderAuthDropdown(){
+          if (!authDrop || !authPick) return;
+          var raw = authPick.value.trim();
+          var q = (authSel.value && raw===authSel.value) ? "" : raw.toLowerCase();
+          var list = authMatches(q);
+          authDrop.innerHTML = "";
+          if (!list.length){
+            var p=document.createElement("p"); p.className="combo-empty"; p.textContent="Nenhum autorizador encontrado para essa busca.";
+            authDrop.appendChild(p);
+          } else {
+            list.forEach(function(a){
+              var b=document.createElement("button"); b.type="button"; b.className="combo-item" + (a===authSel.value ? " selected" : "");
+              b.setAttribute("role","option"); b.setAttribute("aria-selected", a===authSel.value ? "true" : "false");
+              var strong=document.createElement("strong"); strong.textContent=a;
+              b.appendChild(strong);
+              b.addEventListener("mousedown", function(e){ e.preventDefault(); renderAuthSelect(a); authDrop.hidden=true; authPick.blur(); });
+              authDrop.appendChild(b);
+            });
           }
-          if (tList.length){ section("Equipes"); tList.forEach(function(t){ item("team", t.prefix, t.leader ? ("Líder " + t.leader) : "Equipe", t.prefix===teamSel.value); }); }
-          if (aList.length){ section("Autorizadores TAC"); aList.forEach(function(a){ item("auth", a, "Autorizador TAC", a===authSel.value); }); }
-          if (combinedHint){
-            if (!q) combinedHint.textContent = teams.length + " equipes e " + authorizers.length + " autorizadores — toque num resultado para escolher";
-            else combinedHint.textContent = tList.length + (tList.length===1 ? " equipe" : " equipes") + " e " +
-              aList.length + (aList.length===1 ? " autorizador" : " autorizadores") + " encontrados — toque num resultado para escolher";
+          if (authHint){
+            if (!q) authHint.textContent = authorizers.length + " autorizadores — toque num nome para escolher";
+            else if (!list.length) authHint.textContent = "Nenhum autorizador encontrado para essa busca";
+            else authHint.textContent = list.length===1 ? "1 autorizador encontrado — toque nele para escolher" : list.length + " de " + authorizers.length + " autorizadores encontrados — toque num para escolher";
           }
-          if (combinedClear) combinedClear.hidden = !combinedPick.value;
         }
         function renderTeamSelect(keep){
           var current = keep != null ? keep : teamSel.value;
           teamSel.value = teams.some(function(t){ return t.prefix===current; }) ? current : "";
-          updateCombinedHint();
+          if (teamPick) teamPick.value = teamSel.value;
+          if (teamDrop) teamDrop.hidden = true;
+          updateTeamHint();
           syncLeader();
           if (booted) syncSeed();
         }
         function renderAuthSelect(keep){
           var current = keep != null ? keep : authSel.value;
           authSel.value = authorizers.indexOf(current)>=0 ? current : "";
-          updateCombinedHint();
+          if (authPick) authPick.value = authSel.value;
+          if (authDrop) authDrop.hidden = true;
+          updateAuthHint();
           if (booted) syncSeed();
         }
         var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
@@ -794,26 +823,39 @@
           $("fLeader").placeholder = !t ? "Selecione a equipe" : (t.leader ? "" : "Sem líder cadastrado");
         }
         renderTeamSelect(rememberedTeam);
-        if (combinedPick){
-          combinedPick.addEventListener("focus", function(){ renderCombinedDropdown(); combinedDrop.hidden=false; });
-          combinedPick.addEventListener("click", function(){ renderCombinedDropdown(); combinedDrop.hidden=false; });
-          combinedPick.addEventListener("input", function(){ renderCombinedDropdown(); combinedDrop.hidden=false; });
-          combinedPick.addEventListener("keydown", function(e){
-            if (e.key==="Enter"){
-              e.preventDefault();
-              var q=combinedPick.value.trim().toLowerCase();
-              var tList=teamMatches(q), aList=authMatches(q);
-              if (tList.length + aList.length === 1){
-                if (tList.length) combinedPickResult("team", tList[0].prefix);
-                else combinedPickResult("auth", aList[0]);
-              }
-            }
-            else if (e.key==="Escape"){ combinedDrop.hidden=true; combinedPick.blur(); }
+        if (teamPick){
+          teamPick.addEventListener("focus", function(){ renderTeamDropdown(); teamDrop.hidden=false; });
+          teamPick.addEventListener("click", function(){ renderTeamDropdown(); teamDrop.hidden=false; });
+          teamPick.addEventListener("input", function(){
+            if (teamSel.value && teamPick.value.trim()!==teamSel.value){ teamSel.value=""; syncLeader(); }
+            if (teamClear) teamClear.hidden = !teamPick.value;
+            renderTeamDropdown(); teamDrop.hidden=false;
           });
-          combinedPick.addEventListener("blur", function(){ setTimeout(function(){ if (combinedDrop) combinedDrop.hidden=true; updateCombinedHint(); if (booted) syncSeed(); }, 180); });
+          teamPick.addEventListener("keydown", function(e){
+            if (e.key==="Enter"){ e.preventDefault(); var raw=teamPick.value.trim(); var q=(teamSel.value && raw===teamSel.value)?"":raw.toLowerCase(); var list=teamMatches(q); if (list.length===1){ renderTeamSelect(list[0].prefix); teamPick.blur(); } }
+            else if (e.key==="Escape"){ teamDrop.hidden=true; teamPick.blur(); }
+          });
+          teamPick.addEventListener("blur", function(){ setTimeout(function(){ if (teamDrop) teamDrop.hidden=true; updateTeamHint(); if (booted) syncSeed(); }, 180); });
         }
-        if (combinedClear){
-          combinedClear.addEventListener("mousedown", function(e){ e.preventDefault(); combinedPick.value=""; combinedPick.focus(); renderCombinedDropdown(); combinedDrop.hidden=false; });
+        if (teamClear){
+          teamClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderTeamSelect(""); teamPick.focus(); renderTeamDropdown(); teamDrop.hidden=false; });
+        }
+        if (authPick){
+          authPick.addEventListener("focus", function(){ renderAuthDropdown(); authDrop.hidden=false; });
+          authPick.addEventListener("click", function(){ renderAuthDropdown(); authDrop.hidden=false; });
+          authPick.addEventListener("input", function(){
+            if (authSel.value && authPick.value.trim()!==authSel.value){ authSel.value=""; }
+            if (authClear) authClear.hidden = !authPick.value;
+            renderAuthDropdown(); authDrop.hidden=false;
+          });
+          authPick.addEventListener("keydown", function(e){
+            if (e.key==="Enter"){ e.preventDefault(); var raw=authPick.value.trim(); var q=(authSel.value && raw===authSel.value)?"":raw.toLowerCase(); var list=authMatches(q); if (list.length===1){ renderAuthSelect(list[0]); authPick.blur(); } }
+            else if (e.key==="Escape"){ authDrop.hidden=true; authPick.blur(); }
+          });
+          authPick.addEventListener("blur", function(){ setTimeout(function(){ if (authDrop) authDrop.hidden=true; updateAuthHint(); if (booted) syncSeed(); }, 180); });
+        }
+        if (authClear){
+          authClear.addEventListener("mousedown", function(e){ e.preventDefault(); renderAuthSelect(""); authPick.focus(); renderAuthDropdown(); authDrop.hidden=false; });
         }
 
         /* ---------- equipes (editável) ---------- */
