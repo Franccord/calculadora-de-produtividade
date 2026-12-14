@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v139-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v140-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1272,21 +1272,28 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v139-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v139-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v139-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v140-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v140-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v140-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
+        /* (V140) Item 2: o escuro automatico do avancado copia o escuro
+           do basico (preto, cinza e verde) — antes era azul escuro
+           proprio do avancado. O basico nao muda: o body.basic-mode
+           dentro do @media ja usava estes valores, e os que ele nao
+           cobre (teal-soft, placar, sombra) ja eram os mesmos. */
         :root{
-          --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
-          --line:#1e4a66; --accent:#0ea5e9; --teal-soft:#0c2f47;
-          --sky:#38bdf8; --sky-strong:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:#0c2f47; --sky-border:#0369a1;
+          --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+          --line:#3a3a42; --accent:#22c55e; --teal-soft:#0c2f47;
+          --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
           --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
           --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
         }
+        /* (V140) Item 2: igual ao bloco acima, na cor verde e laranja —
+           o escuro automatico do avancado copia o escuro do basico. */
         :root[data-theme="original"]{
-          --bg:#0d1511; --surface:#182420; --surface2:#1f2f28; --ink:#e9f0ea; --muted:#9db3a8;
-          --line:#2c3d35; --accent:#f0732a; --teal-soft:#3a2412;
-          --sky:#f0732a; --sky-strong:#e4570b; --sky-dark:#f5a06b; --sky-soft:#2e2013; --sky-border:#8a4515;
+          --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+          --line:#3a3a42; --accent:#22c55e; --teal-soft:#3a2412;
+          --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
           --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
           --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
         }
@@ -1461,19 +1468,25 @@
         --score-bg:#14231d; --score-ink:#f7faf7; --score-muted:#a7bcb0;
         --shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.10);
       }
+      /* (V140) Item 2: o Escuro forcado do avancado copia o escuro do
+         basico (preto, cinza e verde) — os mesmos valores do bloco
+         "Escuro forcado" do basico. O claro ja era igual nos dois
+         modos; o papel do relatorio (.a4-sheet/.rc-*) continua branco. */
       html[data-basic-theme="escuro"] body:not(.basic-mode):not(.field-mode){
         color-scheme:dark;
-        --bg:#0c1a24; --surface:#132635; --surface2:#1a3247; --ink:#e0f2fe; --muted:#9fc6dd;
-        --line:#1e4a66; --accent:#0ea5e9; --teal-soft:#0c2f47;
-        --sky:#38bdf8; --sky-strong:#38bdf8; --sky-dark:#7dd3fc; --sky-soft:#0c2f47; --sky-border:#0369a1;
+        --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+        --line:#3a3a42; --accent:#22c55e; --teal-soft:#0c2f47;
+        --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
         --score-bg:#082f49; --score-ink:#f0f9ff; --score-muted:#7dd3fc;
         --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
       }
+      /* (V140) Item 2: igual ao bloco acima, na cor verde e laranja —
+         o Escuro forcado do avancado copia o escuro do basico. */
       html[data-basic-theme="escuro"][data-theme="original"] body:not(.basic-mode):not(.field-mode){
         color-scheme:dark;
-        --bg:#0d1511; --surface:#182420; --surface2:#1f2f28; --ink:#e9f0ea; --muted:#9db3a8;
-        --line:#2c3d35; --accent:#f0732a; --teal-soft:#3a2412;
-        --sky:#f0732a; --sky-strong:#e4570b; --sky-dark:#f5a06b; --sky-soft:#2e2013; --sky-border:#8a4515;
+        --bg:#1b1b1f; --surface:#26262c; --surface2:#2e2e35; --ink:#f2f2f5; --muted:#b9b9c2;
+        --line:#3a3a42; --accent:#22c55e; --teal-soft:#3a2412;
+        --sky:#22c55e; --sky-strong:#22c55e; --sky-dark:#4ade80; --sky-soft:#17351f; --sky-border:#3f3f46;
         --score-bg:#0a120e; --score-ink:#f7faf7; --score-muted:#8fa89b;
         --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
       }
@@ -1913,8 +1926,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v139-ask-overlay" hidden>
-          <div class="v139-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v140-ask-overlay" hidden>
+          <div class="v140-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -1932,7 +1945,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v139-ask-btns">
+            <div class="v140-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2212,7 +2225,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V139</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V140</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2481,7 +2494,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V139</b></div>
+            <div class="chip"><span>Versão</span><b>V140</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -2614,6 +2627,21 @@
           <div id="relThemeSlot"></div>
         </div>
 
+        <!-- (V140) Item 2: Layout de cor — o claro/escuro do basico no
+             avancado: a mesma preferencia do menu "Aa" (basicTheme).
+             Automatico segue o celular; Claro e Escuro forcam. -->
+        <div class="setting-row" id="ajLayoutCorRow">
+          <div class="setting-text">
+            <span class="setting-label" id="layoutCorSettingLabel">Layout de cor</span>
+            <span class="setting-hint">Automático segue o claro ou escuro do celular.</span>
+          </div>
+          <select id="layoutCorSelect" aria-labelledby="layoutCorSettingLabel">
+            <option value="auto">Automático</option>
+            <option value="claro">Claro</option>
+            <option value="escuro">Escuro</option>
+          </select>
+        </div>
+
         <div class="setting-row" id="ajDayBarRow">
           <div class="setting-text">
             <span class="setting-label" id="dayBarSettingLabel">Esconder “Copiar resumo” e “Salvar dia” da tela</span>
@@ -2646,7 +2674,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V139 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v139.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V140 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v140.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -2880,8 +2908,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V139";
-        var APP_VERSION_FILE = "v139";
+        var APP_VERSION = "V140";
+        var APP_VERSION_FILE = "v140";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -7167,6 +7195,14 @@
            em todos os caminhos. A imagem nunca perde qualidade para
            ficar rápida. */
         function drawDayImage(r, onReady){
+          /* (V140) Item 1: aviso enquanto a imagem e gerada — so nos
+             caminhos de envio automatico (onReady e funcao: historico
+             do basico, finalizacao do turno e botao do Historico do
+             avancado). Nao deixa mais rapido, so mostra que o programa
+             esta trabalhando enquanto o APK prepara o compartilhamento.
+             O "Gerar imagem" do avancado nao passa onReady, entao nao
+             mostra o aviso (ele abre a previa sem enviar). */
+          if (typeof onReady === "function") toast("Gerando imagem do relatório...");
           var W = 480, PAD = 22, CW = W - 2 * PAD, SCALE = 2;
           var d = r.d, c = r.c;
           var secs = dayReportSections(r);
@@ -10271,6 +10307,8 @@
             goalSettings: goalSettings, maneuvers: maneuvers, closedDay: closedDay,
             /* (V124) Modo: o Desfazer devolve o modo anterior. */
             appMode: appMode,
+            /* (V140) Item 2: o Desfazer devolve o tema anterior. */
+            basicTheme: basicThemeGet(),
             /* (V119) Favoritos e filtro: o Desfazer já os devolvia
                (lê s.favorites/s.favOnly), mas o snapshot não os
                guardava — Restaurar fábrica + Desfazer apagava os
@@ -10298,6 +10336,10 @@
           goalSettings.useShiftEndReminder = true;
           goalSettings.showTacInReport = false;
           goalSettings.roundUps = true; /* (V137) Item 1: fábrica volta marcada */
+          /* (V140) Item 2: o tema volta para Automatico (fabrica) —
+             segue o claro/escuro do celular. */
+          try { window.localStorage.setItem(BASIC_THEME_KEY, "auto"); } catch(e){}
+          applyBasicTheme();
           closedDay = "";
           /* (V124) Modo de fábrica: básico (abertura padrão). */
           appMode = "basico"; applyMode("basico", false);
@@ -10336,6 +10378,12 @@
             if (typeof s.closedDay === "string") closedDay = s.closedDay;
             /* (V124) Desfazer devolve o modo anterior. */
             if (s.appMode === "basico" || s.appMode === "avancado"){ appMode = s.appMode; applyMode(s.appMode, false); }
+            /* (V140) Item 2: Desfazer devolve o tema anterior (o
+               snapshot guarda basicTheme). */
+            if (s.basicTheme === "claro" || s.basicTheme === "escuro" || s.basicTheme === "auto"){
+              try { window.localStorage.setItem(BASIC_THEME_KEY, s.basicTheme); } catch(e){}
+              applyBasicTheme();
+            }
             favorites.length = 0; (s.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
             favOnly = (s.favOnly === true);
             maneuvers.length = 0; s.maneuvers.forEach(function(x){ maneuvers.push(x); });
@@ -10776,6 +10824,11 @@
           if (lb2) lb2.textContent = "Tema: " + BASIC_THEME_LABEL[st];
           var ic2 = $("advAaThemeIcon");
           if (ic2) ic2.innerHTML = ADV_THEME_ICONS[st];
+          /* (V140) Item 2: o mesmo estado no seletor "Layout de cor"
+             de Ajustes — mudar pelo menu "Aa" (basico ou avancado)
+             atualiza o seletor, e vice-versa. */
+          var lc = $("layoutCorSelect");
+          if (lc) lc.value = st;
           return st;
         }
         function basicAaMenuClose(){
@@ -10852,6 +10905,21 @@
           try { window.localStorage.setItem(BASIC_THEME_KEY, next); } catch(e){}
           applyBasicTheme();
           advAaMenuClose();
+        });
+        /* (V140) Item 2: "Layout de cor" em Ajustes — a mesma chave do
+           menu "Aa" (basicTheme): escolher aqui muda o tema no programa
+           inteiro (basico e avancado); o menu "Aa" mostra o mesmo estado
+           porque applyBasicTheme sincroniza tudo. Padrao de fabrica:
+           Automatico (segue o celular). */
+        function basicThemeSet(v){
+          if (v !== "claro" && v !== "escuro" && v !== "auto") return;
+          try { window.localStorage.setItem(BASIC_THEME_KEY, v); } catch(e){}
+          applyBasicTheme();
+        }
+        var layoutCorSel = $("layoutCorSelect");
+        if (layoutCorSel) layoutCorSel.addEventListener("change", function(){
+          basicThemeSet(layoutCorSel.value);
+          toast("Layout de cor: " + BASIC_THEME_LABEL[basicThemeGet()] + ".");
         });
         document.addEventListener("click", function(ev){
           var m = $("advAaMenu");
