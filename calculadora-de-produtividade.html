@@ -556,6 +556,22 @@
       #chartDetail p{ margin:2px 0; font-size:.9rem; color:var(--ink); }
       #chartDetail ul{ margin:6px 0 2px; padding-left:18px; font-size:.88rem; color:var(--ink); }
       #chartDetail .cd-close{ float:right; }
+      /* ---------- (V69) Gráfico em Relatórios: rolagem no mês, espelho
+         desenhado e títulos dos 3 grupos da aba ---------- */
+      .chart-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .chart-scroll .chart-svg{ min-width:600px; }
+      #relChartDetail{ margin-top:12px; border:2px solid var(--sky-border); border-radius:12px; padding:12px 14px; background:var(--sky-soft); }
+      #relChartDetail[hidden]{ display:none !important; }
+      #relChartDetail h3{ margin:0 0 4px; font-size:1rem; color:var(--ink); }
+      #relChartDetail p{ margin:2px 0; font-size:.9rem; color:var(--ink); }
+      #relChartDetail ul{ margin:6px 0 2px; padding-left:18px; font-size:.88rem; color:var(--ink); }
+      #relChartDetail .cd-close{ float:right; }
+      .rel-group-title{ font-size:1.15rem; font-weight:800; color:var(--ink); margin:22px 2px 10px; }
+      .rel-group-title:first-of-type{ margin-top:16px; }
+      .fp-chart{ margin:0 0 14px; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--surface); overflow-x:auto; }
+      .fp-chart .chart-svg{ min-width:520px; }
+      .day-actions-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .day-actions-row .btn{ flex:1 1 140px; }
       .month-rank-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px; }
       .month-rank-head b{ font-size:1rem; }
       .month-rank-head b::first-letter{ text-transform:uppercase; }
@@ -748,8 +764,7 @@
         font-weight:800; font-size:.98rem; line-height:1.45; margin-bottom:14px; box-shadow:var(--shadow); }
       .rel-summary span{ display:block; overflow-wrap:anywhere; }
       /* Avançado recolhido por padrão (backup, CSV e compartilhar). */
-      #relAdvanced{ margin-top:14px; }
-      #relAdvanced[hidden]{ display:none !important; }
+
       /* Detalhe atrás de um “?”: botão redondo no lugar de texto longo. */
       details.more-info.qmark{ margin:0 0 10px; display:inline-block; vertical-align:middle; }
       details.more-info.qmark summary{ display:inline-flex; align-items:center; justify-content:center;
@@ -957,7 +972,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V68</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v68.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v68.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V69</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v69.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v69.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
@@ -1012,16 +1027,9 @@
           </div>
           <div class="actions" style="margin-top:14px">
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
+            <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <div class="more-wrap">
-            <button class="btn more-toggle" id="upsDayMoreToggle" type="button" data-menu="upsDayMore" aria-expanded="false" aria-controls="upsDayMore">Mais ações ⋯</button>
-            <div class="more-menu" id="upsDayMore" hidden>
-              <div class="actions">
-                <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
-              </div>
-            </div>
-          </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v68.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v69.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1098,7 +1106,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v68.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v68.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v68.csv</code>), sempre com a versão V68 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Backup, CSV e compartilhar”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v69.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v69.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v69.csv</code>), sempre com a versão V69 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1129,24 +1137,16 @@
           <p class="sub" id="chartNote" style="margin:8px 0 0"></p>
           <div id="chartDetail" hidden></div>
           <div id="chartTotals" style="margin-top:12px"></div>
-          <p class="sub" style="margin:10px 0 0">Para gerar o PDF ou salvar a imagem do gráfico, use a aba “Relatórios”.</p>
           <div class="actions" id="chartActions" style="margin-top:12px">
             <button class="btn primary" id="chartPdf" type="button">📊 Gerar PDF</button>
+            <button class="btn teal" id="chartImage" type="button">🖼 Gerar imagem</button>
           </div>
-          <div class="more-wrap" id="chartMoreWrap">
-            <button class="btn more-toggle adv-action" id="chartMoreToggle" type="button" data-menu="chartMore" aria-expanded="false" aria-controls="chartMore">Mais ações ⋯</button>
-            <div class="more-menu" id="chartMore" hidden>
-              <div class="actions">
-                <button class="btn teal adv-action" id="chartImage" type="button">🖼 Gerar imagem</button>
-              </div>
-            </div>
-          </div>
-          <p class="sub" id="chartActionsNote" style="margin:6px 0 0">O PDF sai no modo escolhido no gráfico, na aba Histórico (Por equipe ou Individual). O PDF e a imagem (PNG) abrem uma prévia de visualização antes de salvar, e na prévia dá para enviar por WhatsApp.</p>
+          <p class="sub" id="chartActionsNote" style="margin:6px 0 0">O PDF sai com o desenho do gráfico em vetor, no modo escolhido acima (Por equipe ou Individual). O PDF e a imagem (PNG) abrem uma prévia de visualização antes de salvar, e na prévia dá para enviar por WhatsApp.</p>
         </div>
 
         <div class="card" id="monthReportCard">
           <h2>Relatório mensal de UPS</h2>
-          <p class="sub">Relatório de UPS do mês, por equipe ou individual (dia a dia).</p><details class="more-info"><summary>Ver detalhes</summary><p><strong>Por equipe</strong> soma os dias de cada equipe num ranking de quem mais produziu (UPS, dias trabalhados, serviços e média por dia); <strong>Individual</strong> mostra cada dia salvo separadamente, um por um, com data, equipe, líder, autorizador, UPS e o % da meta daquele dia. O PDF e o CSV saem do jeito escolhido aqui e são gerados na aba “Relatórios”, que também mostra a prévia do mês.</p></details>
+          <p class="sub">Relatório de UPS do mês, por equipe ou individual (dia a dia).</p><details class="more-info"><summary>Ver detalhes</summary><p><strong>Por equipe</strong> soma os dias de cada equipe num ranking de quem mais produziu (UPS, dias trabalhados, serviços e média por dia); <strong>Individual</strong> mostra cada dia salvo separadamente, um por um, com data, equipe, líder, autorizador, UPS e o % da meta daquele dia. O PDF e o CSV saem do jeito escolhido aqui, pelos botões logo abaixo da prévia.</p></details>
           <div class="month-mode-row" role="group" aria-label="Tipo do relatório de UPS: por equipe ou individual">
             <button class="btn primary" id="monthModeTeam" type="button" aria-pressed="true">Por equipe</button>
             <button class="btn" id="monthModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
@@ -1155,15 +1155,9 @@
           <div class="search-row">
             <input type="text" id="monthPick" inputmode="numeric" autocomplete="off" placeholder="mm/aaaa" aria-label="Mês do relatório mensal de UPS" />
             <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF</button>
-            <button class="btn more-toggle adv-action" id="monthMoreToggle" type="button" data-menu="monthMore" aria-expanded="false" aria-controls="monthMore">Mais ações ⋯</button>
-          </div>
-          <div class="more-menu" id="monthMore" hidden>
-            <div class="actions">
-              <button class="btn teal adv-action" id="monthCsv" type="button">📊 Gerar CSV</button>
-            </div>
+            <button class="btn teal" id="monthCsv" type="button">📊 Gerar CSV</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
-          <p class="sub" style="margin:10px 0 0">Para gerar o PDF ou baixar o CSV do relatório, use a aba “Relatórios”.</p>
         </div>
 
         <div class="card" id="backupCard">
@@ -1172,19 +1166,14 @@
           <p class="backup-diff"><strong>O arquivo gerado é o mesmo nos dois casos.</strong> O que muda é a importação: <strong>Restaurar backup</strong> substitui tudo o que está neste aparelho; <strong>Importar e somar</strong> mantém o que já tem e adiciona o novo.</p>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary adv-action" id="exportBackup" type="button">💾 Exportar backup</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup</button>
+            <button class="btn teal" id="importBackupSumBtn" type="button">➕ Importar e somar (mantém e adiciona)</button>
           </div>
-          <div class="more-wrap">
-            <button class="btn more-toggle" id="backupMoreToggle" type="button" data-menu="backupMore" aria-expanded="false" aria-controls="backupMore">Mais ações ⋯</button>
-            <div class="more-menu" id="backupMore" hidden>
-              <button class="btn teal" id="importBackupSumBtn" type="button">➕ Importar e somar (mantém e adiciona)</button>
-              <p class="sub" style="margin:8px 0 0">Mantém tudo o que já está aqui e adiciona o que veio no arquivo: dias novos entram, dias repetidos ficam como estão, e equipes e autorizadores que faltam são adicionados.</p>
-              <div class="danger-zone">
-                <span class="danger-zone-title">Zona de perigo</span>
-                <button class="btn danger-solid" id="importBackupBtn" type="button">⬆ Restaurar backup (substitui tudo)</button>
-                <p class="sub" style="margin:8px 0 0">Substitui tudo o que está neste aparelho pelos dados do arquivo escolhido.</p>
-              </div>
-            </div>
+          <p class="sub" style="margin:8px 0 0">Importar e somar mantém tudo o que já está aqui e adiciona o que veio no arquivo: dias novos entram, dias repetidos ficam como estão, e equipes e autorizadores que faltam são adicionados.</p>
+          <div class="danger-zone">
+            <span class="danger-zone-title">Zona de perigo</span>
+            <button class="btn danger-solid" id="importBackupBtn" type="button">⬆ Restaurar backup (substitui tudo)</button>
+            <p class="sub" style="margin:8px 0 0">Substitui tudo o que está neste aparelho pelos dados do arquivo escolhido.</p>
           </div>
           <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           <input type="file" id="backupFileSum" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar e somar" />
@@ -1195,10 +1184,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v68.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v68.csv</code> e <code class="file">historico-produtividade-v68.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v68.html (V68)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v69.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v69.csv</code> e <code class="file">historico-produtividade-v69.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v69.html (V69)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V68</b></div>
+            <div class="chip"><span>Versão</span><b>V69</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1220,7 +1209,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v68.html (V68)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v69.html (V69)</button>
           </div>
         </div>
 
@@ -1239,66 +1228,61 @@
         </div>
       </section>
 
-      <!-- ============ RELATÓRIOS (V66: aba separada dos Ajustes) ============ -->
+      <!-- ============ RELATÓRIOS (V69: 3 grupos, tudo visível, sem
+           “Mostrar mais”) ============ -->
       <section class="view" id="view-relatorios">
-        <!-- (V66-4) Resumo no topo: dias salvos, último backup e meta atual
-             numa linha só, com os botões abaixo. -->
+        <!-- Resumo no topo: dias salvos, último backup e meta atual. -->
         <div class="rel-summary" aria-live="polite"><span id="relSummaryText">0 dias salvos · Último backup: ainda não feito · Meta atual: 42 UPS</span></div>
-        <!-- (V66-8) Aviso só quando precisa: só aparece com dia salvo sem backup. -->
+        <!-- Aviso só quando precisa: só aparece com dia salvo sem backup. -->
         <div class="backup-reminder" id="relBackupReminder" hidden><span id="relBackupReminderText"></span><button class="btn" id="relBackupReminderBtn" type="button">Ir para o backup</button></div>
 
-        <!-- (V66-9) Busca dentro da aba: digitar “backup” ou “meta” leva direto. -->
-        <div class="card rel-search-card">
-          <div class="search-row">
-            <input type="search" id="relSearch" placeholder="Buscar aqui… ex.: backup, meta, gráfico, csv" aria-label="Buscar em Relatórios e Ajustes" autocomplete="off" />
-            <button class="btn primary" id="relSearchBtn" type="button">Buscar</button>
-          </div>
-          <p class="sub" id="relSearchMsg" style="margin:8px 0 0" hidden></p>
-        </div>
-
-        <!-- (V66-5/10) Ordem por uso: 1º o relatório do dia, com a prévia
-             embutida aqui mesmo (o cartão do dia é movido para este slot). -->
+        <!-- 1º grupo: relatório do dia + o gráfico de evolução de verdade
+             (o cartão do gráfico é movido para cá; o Histórico fica só
+             com os dias salvos). -->
+        <h2 class="rel-group-title">Relatório do dia com gráficos</h2>
         <div id="relDaySlot"></div>
+        <div id="relChartSlot"></div>
 
-        <!-- 2º o relatório mensal, também com prévia embutida nesta aba. -->
-        <div class="card" id="relMonthCard">
-          <h2>Relatório mensal</h2>
-          <p class="sub">Prévia do mês aqui mesmo, sem trocar de tela. Mês e modo (Por equipe ou Individual) são escolhidos na aba Histórico. O relatório mensal usa os dias salvos no histórico — sem dia salvo, toque nos botões abaixo e a calculadora avisa o que falta. Os botões de PDF e CSV do mensal ficam aqui, nesta aba, e não no Histórico.</p>
-          <div id="relMonthPreview" aria-live="polite"></div>
-          <div id="relMonthSlot"></div>
-        </div>
-
-        <!-- 3º o gráfico de evolução. -->
-        <div class="card" id="relChartCard">
+        <!-- 2º grupo: relatório mensal + uma cópia desenhada do gráfico,
+             espelhada do gráfico de verdade, com controles próprios
+             sincronizados. -->
+        <h2 class="rel-group-title">Relatório mensal com gráficos</h2>
+        <div id="relMonthSlot"></div>
+        <div class="card" id="relChartMirrorCard">
           <h2>Gráfico de evolução</h2>
-          <p class="sub">O PDF e a imagem saem do gráfico montado na aba Histórico, no modo escolhido lá (Por equipe ou Individual). O gráfico usa os dias salvos no histórico — sem dia salvo, toque nos botões abaixo e a calculadora avisa o que falta. Os botões do gráfico ficam aqui, nesta aba, e não no Histórico.</p>
-          <div id="relChartSlot"></div>
+          <p class="sub">Cópia desenhada do gráfico de evolução. Toque numa barra para ver o detalhe do dia.</p>
+          <div class="month-mode-row" role="group" aria-label="Tipo do gráfico: por equipe ou individual">
+            <button class="btn primary" id="relChartModeTeam" type="button" aria-pressed="true">Por equipe</button>
+            <button class="btn" id="relChartModeIndividual" type="button" aria-pressed="false">Individual (dia a dia)</button>
+          </div>
+          <div class="search-row" role="group" aria-label="Período do gráfico">
+            <button class="btn primary" id="relChartWeek" type="button" aria-pressed="true">Semana</button>
+            <button class="btn" id="relChartMonth" type="button" aria-pressed="false">Mês</button>
+          </div>
+          <div class="search-row" style="margin-top:10px">
+            <label class="field" style="flex:1 1 220px;min-width:0"><span>Equipe no gráfico</span>
+              <select id="relChartTeamFilter" aria-label="Filtrar o gráfico por equipe">
+                <option value="">Todas as equipes</option>
+              </select>
+            </label>
+          </div>
+          <div class="chart-legend" id="relChartLegend" aria-label="Legenda das equipes no gráfico"></div>
+          <div id="relChartBox" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para ver o gráfico de evolução.</p></div>
+          <p class="sub" id="relChartNote" style="margin:8px 0 0"></p>
+          <div id="relChartDetail" hidden></div>
+          <div id="relChartTotals" style="margin-top:12px"></div>
         </div>
 
-        <!-- Por último, o avançado: backup, CSV e compartilhar recolhidos
-             por padrão (V66-3), atrás de “Mostrar mais”. -->
-        <div class="card" id="relAdvancedCard">
-          <h2>Backup, CSV e compartilhar</h2>
-          <p class="sub">Ficam recolhidos — toque em “Mostrar mais” para abrir.</p>
-          <button class="btn primary adv-action" id="relAdvancedToggle" type="button" aria-expanded="false" aria-controls="relAdvanced">Mostrar mais ▾</button>
-          <div id="relAdvanced" hidden>
-            <div id="relBackupSlot"></div>
-            <div id="relShareBlock" style="margin-top:18px">
-              <h3 style="font-size:1rem;margin-bottom:4px">Compartilhar</h3>
-              <p class="sub">O arquivo único da calculadora, já com tudo salvo, para guardar fora do navegador ou enviar para alguém.</p>
-              <div class="actions">
-                <button class="btn primary adv-action" id="saveHistFile" type="button">💾 Salvar tudo no arquivo</button>
-              </div>
-              <div class="more-wrap">
-                <button class="btn more-toggle adv-action" id="relShareMoreToggle" type="button" data-menu="relShareMore" aria-expanded="false" aria-controls="relShareMore">Ver mais ▾</button>
-                <div class="more-menu" id="relShareMore" hidden>
-                  <div class="actions">
-                    <button class="btn adv-action" id="exportAllCsv" type="button">📊 CSV do histórico</button>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <!-- 3º grupo: arquivo e restauração — salvar tudo, CSV do
+             histórico e o cartão de backup, tudo visível. -->
+        <div class="card" id="relFilesCard">
+          <h2>Arquivo e restauração</h2>
+          <p class="sub">O arquivo único da calculadora com tudo salvo, o CSV de todo o histórico e o backup do banco.</p>
+          <div class="actions">
+            <button class="btn primary" id="saveHistFile" type="button">💾 Salvar tudo no arquivo</button>
+            <button class="btn" id="exportAllCsv" type="button">📊 CSV do histórico</button>
           </div>
+          <div id="relBackupSlot"></div>
         </div>
       </section>
 
@@ -1343,7 +1327,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V68 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v68.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V69 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v69.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1587,8 +1571,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V68";
-        var APP_VERSION_FILE = "v68";
+        var APP_VERSION = "V69";
+        var APP_VERSION_FILE = "v69";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -2730,7 +2714,7 @@
             el.hidden = !show;
             if (show){
               var tx = $("backupReminderText");
-              if (tx) tx.textContent = "⚠ " + pending + (pending === 1 ? " dia salvo" : " dias salvos") + " sem backup exportado. Exporte o backup em “Relatórios → Backup, CSV e compartilhar” para não perder o histórico se limpar o navegador ou trocar de celular.";
+              if (tx) tx.textContent = "⚠ " + pending + (pending === 1 ? " dia salvo" : " dias salvos") + " sem backup exportado. Exporte o backup em “Relatórios → Arquivo e restauração” para não perder o histórico se limpar o navegador ou trocar de celular.";
             }
           }
           var relEl = $("relBackupReminder");
@@ -2864,8 +2848,13 @@
           if (name === "ups" && !viewRendered.ups){ viewRendered.ups = true; renderUps(); }
           else if (name === "autorizador" && !viewRendered.autorizador){ viewRendered.autorizador = true; renderAuthList(); }
           else if (name === "equipes" && !viewRendered.equipes){ viewRendered.equipes = true; renderTeamList(); }
-          else if (name === "hist" && !viewRendered.hist){ viewRendered.hist = true; renderHistory(); }
-          else if (name === "relatorios" && !viewRendered.relatorios){ viewRendered.relatorios = true; renderMonthlyReport(); renderBackupReminder(); }
+          /* (V69) Histórico e Relatórios redesenham a CADA abertura, não
+             só na primeira: dias salvos depois da primeira visita têm de
+             aparecer no histórico, no gráfico e no mensal sem recarregar
+             a página — era isso que deixava o gráfico com o estado vazio
+             antigo ao voltar para Relatórios. */
+          else if (name === "hist"){ viewRendered.hist = true; renderHistory(); }
+          else if (name === "relatorios"){ viewRendered.relatorios = true; renderChart(); renderMonthlyReport(); renderBackupReminder(); }
           else if (name === "ajustes" && !viewRendered.ajustes){ viewRendered.ajustes = true; if (typeof renderGoalUi === "function") renderGoalUi(); }
         }
         tabs.forEach(function(tab){
@@ -2979,44 +2968,24 @@
             var ups = document.createElement("div"); ups.className="day-ups mono"; ups.textContent = fmt(d.totalUps) + " UPS";
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
-            /* (V68) Ver relatório: reabre a prévia do comprovante deste dia
-               salvo, com Salvar PDF e WhatsApp — o relatório de um dia já
-               salvo volta a poder ser aberto, sem lançar o dia de novo. */
-            var viewRepWrap = document.createElement("div"); viewRepWrap.className="actions"; viewRepWrap.style.marginTop = "10px";
+            /* (V69) Histórico só com os dias salvos: cada dia traz os três
+               botões numa linha só — Ver relatório, Baixar CSV e Remover
+               dia — sem "Mais ações ⋯" e sem nada fora do lugar. Ver
+               relatório reabre a prévia do comprovante do dia salvo, com
+               Salvar PDF e WhatsApp; Remover pede confirmação antes. */
+            var dayBtns = document.createElement("div"); dayBtns.className="day-actions-row";
             var viewRep = document.createElement("button"); viewRep.type="button"; viewRep.className="btn primary"; viewRep.textContent="📄 Ver relatório";
             viewRep.setAttribute("aria-label", "Ver relatório do dia " + (d.date || "") + " da equipe " + (d.team || ""));
             viewRep.addEventListener("click", function(){ openSavedDayPreview(d); });
-            viewRepWrap.appendChild(viewRep);
-            el.appendChild(viewRepWrap);
-            /* (V64) Histórico só para ver: as ações do dia ficam atrás de
-               "Mais ações ⋯" — CSV no menu e Remover na zona de perigo,
-               com confirmação antes de apagar. */
-            var dayMoreWrap = document.createElement("div"); dayMoreWrap.className="more-wrap";
-            var dayActions = document.createElement("div"); dayActions.className="more-menu"; dayActions.hidden = true;
-            dayActions.id = "dayMore-" + realIdx;
-            var dayMoreBtn = document.createElement("button"); dayMoreBtn.type="button"; dayMoreBtn.className="btn more-toggle"; dayMoreBtn.textContent="Mais ações ⋯";
-            dayMoreBtn.setAttribute("aria-expanded","false");
-            dayMoreBtn.setAttribute("data-menu", dayActions.id);
-            dayMoreBtn.setAttribute("aria-controls", dayActions.id);
-            dayMoreBtn.addEventListener("click", function(){
-              var willOpen = dayActions.hidden;
-              closeMoreMenus(dayActions);
-              dayActions.hidden = !willOpen;
-              dayMoreBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-            });
-            var csvRowWrap = document.createElement("div"); csvRowWrap.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal adv-action"; csvDay.textContent="📊 Baixar CSV";
+            dayBtns.appendChild(viewRep);
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="📊 Baixar CSV";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               /* (V67) CSV do dia salvo abre a prévia antes de baixar. */
               offerCsv(buildDayCsv(d), dayCsvName(d.date),
                 "CSV de produtividade — " + (d.team || "equipe") + " · " + dt + " · " + fmt(d.totalUps) + " UPS · " + (d.totalQty || 0) + " serviços. Arquivo: " + dayCsvName(d.date) + ".");
             });
-            csvRowWrap.appendChild(csvDay);
-            dayActions.appendChild(csvRowWrap);
-            var dangerZone = document.createElement("div"); dangerZone.className="danger-zone";
-            var dzTitle = document.createElement("span"); dzTitle.className="danger-zone-title"; dzTitle.textContent="Zona de perigo";
-            dangerZone.appendChild(dzTitle);
+            dayBtns.appendChild(csvDay);
             var rmDay = document.createElement("button"); rmDay.type="button"; rmDay.className="btn danger-solid"; rmDay.textContent="🗑 Remover dia";
             rmDay.setAttribute("aria-label","Remover dia " + (d.date || "") + " do histórico");
             rmDay.addEventListener("click", function(){
@@ -3025,10 +2994,8 @@
                 toast("Dia removido do histórico.");
               });
             });
-            dangerZone.appendChild(rmDay);
-            dayActions.appendChild(dangerZone);
-            dayMoreWrap.appendChild(dayMoreBtn); dayMoreWrap.appendChild(dayActions);
-            el.appendChild(dayMoreWrap);
+            dayBtns.appendChild(rmDay);
+            el.appendChild(dayBtns);
             if (d.items.length || d.manMin>0){
               var ul = document.createElement("ul");
               d.items.forEach(function(it){ var li=document.createElement("li"); li.textContent = it.name + " ×" + it.qty + " = " + fmt(it.ups) + " UPS"; ul.appendChild(li); });
@@ -3883,11 +3850,31 @@
             sel.value = chartTeamFilter || "";
             if (sel.value !== cur && cur) { /* seleção refeita a partir de chartTeamFilter */ }
           }
+          /* (V69) Controles próprios da cópia em Relatórios, sempre
+             sincronizados com o estado do gráfico de verdade: apertar
+             num lado vale no outro. */
+          var rT = $("relChartModeTeam"), rI = $("relChartModeIndividual");
+          if (rT){ rT.className = "btn" + (chartViewMode === "team" ? " primary" : ""); rT.setAttribute("aria-pressed", chartViewMode === "team" ? "true" : "false"); }
+          if (rI){ rI.className = "btn" + (chartViewMode === "individual" ? " primary" : ""); rI.setAttribute("aria-pressed", chartViewMode === "individual" ? "true" : "false"); }
+          var rW = $("relChartWeek"), rM = $("relChartMonth");
+          if (rW){ rW.className = "btn" + (chartMode === "week" ? " primary" : ""); rW.setAttribute("aria-pressed", chartMode === "week" ? "true" : "false"); }
+          if (rM){ rM.className = "btn" + (chartMode === "month" ? " primary" : ""); rM.setAttribute("aria-pressed", chartMode === "month" ? "true" : "false"); }
+          var rSel = $("relChartTeamFilter");
+          if (rSel && sel){
+            rSel.innerHTML = sel.innerHTML;
+            rSel.value = chartTeamFilter || "";
+          }
         }
-        function hideChartDetail(){ var det = $("chartDetail"); if (det){ det.hidden = true; det.innerHTML = ""; } }
-        function showChartDetail(days){
-          var det = $("chartDetail"); if (!det || !days.length) return;
-          var html = '<button type="button" class="btn cd-close" id="chartDetailClose">Fechar</button>';
+        function hideChartDetail(){
+          var det = $("chartDetail"); if (det){ det.hidden = true; det.innerHTML = ""; }
+          var rdet = $("relChartDetail"); if (rdet){ rdet.hidden = true; rdet.innerHTML = ""; }
+        }
+        function showChartDetail(days){ showChartDetailIn(days, $("chartDetail")); }
+        /* (V69) O detalhe do dia pode abrir no gráfico de verdade ou na
+           cópia desenhada de Relatórios — o conteúdo é o mesmo. */
+        function showChartDetailIn(days, det){
+          if (!det || !days.length) return;
+          var html = '<button type="button" class="btn cd-close">Fechar</button>';
           days.forEach(function(d, di){
             var dGoal = (d.goal > 0) ? d.goal : goalForTeam(d.team);
             var dtTxt = d.date ? new Date(d.date + "T12:00:00").toLocaleDateString("pt-BR") : "—";
@@ -3908,8 +3895,8 @@
           });
           det.innerHTML = html;
           det.hidden = false;
-          var closeBtn = $("chartDetailClose");
-          if (closeBtn) closeBtn.addEventListener("click", hideChartDetail);
+          var closeBtn = det.querySelector(".cd-close");
+          if (closeBtn) closeBtn.addEventListener("click", function(){ det.hidden = true; det.innerHTML = ""; });
           try { det.scrollIntoView({ block:"nearest", behavior:"smooth" }); } catch(e){}
         }
         function renderChartTotals(entries, groups, periodTotal){
@@ -3950,11 +3937,15 @@
         }
         function renderChart(){
           var box = $("chartBox"); if (!box) return;
-          if (!viewRendered.hist) return;
+          /* (V69) Sem a trava antiga: o gráfico é desenhado no DOM mesmo
+             quando a aba Relatórios é aberta antes do Histórico — antes,
+             renderChart() abortava se o Histórico nunca tivesse aberto e
+             o gráfico simplesmente não existia em Relatórios. */
           var note = $("chartNote");
           var legend = $("chartLegend");
           syncChartUi();
           if (!history.length){
+            box.classList.remove("chart-scroll");
             box.innerHTML = '<p class="empty">Nenhum dia salvo ainda — o gráfico de evolução aparece depois do primeiro dia salvo no histórico.</p>' + SAVE_FIRST_HTML;
             wireSaveFirstButtons(box);
             if (note) note.textContent = "";
@@ -3969,6 +3960,7 @@
           var periodTotal = entries.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
           chartLast = { dates: dates, entries: entries, groups: groups, periodTotal: periodTotal, label: chartPeriodLabel(dates) };
           if (!entries.length){
+            box.classList.remove("chart-scroll");
             box.innerHTML = '<p class="empty">Nenhum dia salvo neste período' + (chartTeamFilter ? " para a equipe " + escHtml(chartTeamFilter) : "") + '. Mude o período, troque a equipe ou salve dias no histórico.</p>';
             if (note) note.textContent = "";
             if (legend) legend.innerHTML = "";
@@ -4097,6 +4089,10 @@
           svg += '<line x1="' + mL + '" y1="' + (mT + plotH) + '" x2="' + (W - mR) + '" y2="' + (mT + plotH) + '" stroke="' + axisC + '" stroke-width="1.4"/>';
           svg += "</svg>";
           box.innerHTML = svg;
+          /* (V69) No modo Mês, o gráfico ganha largura mínima de 600 px
+             com rolagem lateral, para as barras não ficarem com ~6 px
+             no celular; na Semana, volta à largura da tela. */
+          box.classList.toggle("chart-scroll", chartMode === "month");
           /* Legenda (dica 1): prefixo de cada equipe com a sua cor. */
           if (legend){
             legend.innerHTML = "";
@@ -4151,6 +4147,74 @@
         if (chartModeIndBtn) chartModeIndBtn.addEventListener("click", function(){ chartViewMode = "individual"; hideChartDetail(); renderChart(); });
         var chartTeamFilterEl = $("chartTeamFilter");
         if (chartTeamFilterEl) chartTeamFilterEl.addEventListener("change", function(){ chartTeamFilter = chartTeamFilterEl.value || ""; hideChartDetail(); renderChart(); });
+        /* ---------- (V69) Cópia desenhada do gráfico em Relatórios ----------
+           O gráfico de verdade (acima, no grupo “Relatório do dia com
+           gráficos”) é espelhado para o cartão do relatório mensal por
+           MutationObserver: mesmo SVG (barras), mesma legenda, mesmos
+           totais e mesma nota. A cópia tem controles próprios
+           (modo/período/filtro) que mexem no mesmo estado e redesenham
+           os dois lados, e tocar numa barra da cópia abre o detalhe do
+           dia nela mesma. */
+        function syncChartMirror(){
+          var srcBox = $("chartBox"), dstBox = $("relChartBox");
+          if (!srcBox || !dstBox) return;
+          dstBox.innerHTML = srcBox.innerHTML;
+          var copiedSvg = dstBox.querySelector("svg");
+          if (copiedSvg) copiedSvg.removeAttribute("id");
+          dstBox.classList.toggle("chart-scroll", srcBox.classList.contains("chart-scroll"));
+          wireSaveFirstButtons(dstBox);
+          var sL = $("chartLegend"), dL = $("relChartLegend");
+          if (sL && dL) dL.innerHTML = sL.innerHTML;
+          var sN = $("chartNote"), dN = $("relChartNote");
+          if (sN && dN) dN.textContent = sN.textContent;
+          var sT = $("chartTotals"), dT = $("relChartTotals");
+          if (sT && dT) dT.innerHTML = sT.innerHTML;
+        }
+        (function setupChartMirror(){
+          var srcBox = $("chartBox"); if (!srcBox) return;
+          syncChartMirror();
+          if (window.MutationObserver){
+            var mo = new MutationObserver(function(){ syncChartMirror(); });
+            mo.observe(srcBox, { childList:true, subtree:true, attributes:true, attributeFilter:["class"] });
+            var sL = $("chartLegend"); if (sL) mo.observe(sL, { childList:true, subtree:true });
+            var sN = $("chartNote"); if (sN) mo.observe(sN, { childList:true, characterData:true, subtree:true });
+            var sT = $("chartTotals"); if (sT) mo.observe(sT, { childList:true, subtree:true });
+          }
+          var dstBox = $("relChartBox");
+          if (dstBox){
+            function mirrorBarOpen(rect){
+              if (!chartLast) return;
+              var entries = chartLast.entries, groups = chartLast.groups;
+              if (chartViewMode === "individual"){
+                var idx = Number(rect.getAttribute("data-chart-idx"));
+                if (entries[idx]) showChartDetailIn([entries[idx]], $("relChartDetail"));
+              } else {
+                var dk = rect.getAttribute("data-chart-date"), gk = rect.getAttribute("data-chart-group");
+                var days = entries.filter(function(d){
+                  return d.date === dk && groups.groupOf[d.team || "— sem equipe —"] === gk;
+                });
+                showChartDetailIn(days, $("relChartDetail"));
+              }
+            }
+            dstBox.addEventListener("click", function(e){
+              var rect = e.target && e.target.closest ? e.target.closest(".bar-hit") : null;
+              if (rect) mirrorBarOpen(rect);
+            });
+            dstBox.addEventListener("keydown", function(e){
+              if (e.key !== "Enter" && e.key !== " ") return;
+              var rect = e.target && e.target.closest ? e.target.closest(".bar-hit") : null;
+              if (rect){ e.preventDefault(); mirrorBarOpen(rect); }
+            });
+          }
+          var rT = $("relChartModeTeam"), rI = $("relChartModeIndividual");
+          if (rT) rT.addEventListener("click", function(){ chartViewMode = "team"; hideChartDetail(); renderChart(); });
+          if (rI) rI.addEventListener("click", function(){ chartViewMode = "individual"; hideChartDetail(); renderChart(); });
+          var rW = $("relChartWeek"), rM = $("relChartMonth");
+          if (rW) rW.addEventListener("click", function(){ chartMode = "week"; hideChartDetail(); renderChart(); });
+          if (rM) rM.addEventListener("click", function(){ chartMode = "month"; hideChartDetail(); renderChart(); });
+          var rSel = $("relChartTeamFilter");
+          if (rSel) rSel.addEventListener("change", function(){ chartTeamFilter = rSel.value || ""; hideChartDetail(); renderChart(); });
+        })();
         /* PDF do gráfico (dica 6): sai no modo escolhido no gráfico —
            Por equipe ou Individual — como no relatório mensal. */
         function chartPdfName(){
@@ -4190,16 +4254,111 @@
             });
           }
           lines.push({ t:"Gerado em " + nowD.toLocaleDateString("pt-BR") + " às " + String(nowD.getHours()).padStart(2,"0") + ":" + String(nowD.getMinutes()).padStart(2,"0") + " · Versão " + APP_VERSION, size:8.5, color:[92,106,99], gap:12, rule:true });
-          var blob = buildSimplePdfBlob("Gráfico de evolução — " + (chartViewMode === "individual" ? "Individual" : "Por equipe"), chartLast.label + " · papel A4", lines);
+          /* (V69) O PDF do gráfico agora traz o DESENHO em vetor — barras,
+             linha da meta e legenda desenhados como retas e retângulos do
+             próprio PDF, nos dois modos — e não só os números. */
+          var pdfGoal = chartTeamFilter ? goalForTeam(chartTeamFilter) : goalSettings.general;
+          var pdfGoalLabel = chartTeamFilter
+            ? "Meta " + chartTeamFilter + " " + fmtGoal(pdfGoal) + " UPS" + (goalSettings.byTeam[chartTeamFilter] > 0 ? " (própria)" : " (geral)")
+            : "Meta geral " + fmtGoal(pdfGoal) + " UPS";
+          function hexRgb(hex){
+            var n = parseInt(String(hex || "#94a3b8").slice(1), 16);
+            return [ (n >> 16) & 255, (n >> 8) & 255, n & 255 ];
+          }
+          var chartDraw = function(api){
+            var plotH = 150, x0 = api.M + 26, x1 = api.M + api.CW, plotW = x1 - x0;
+            var topY = api.top, baseY = topY - plotH;
+            var maxV = pdfGoal;
+            if (chartViewMode === "individual"){
+              entries.forEach(function(d){ if ((d.totalUps || 0) > maxV) maxV = d.totalUps || 0; });
+            } else {
+              var dTot = {};
+              entries.forEach(function(d){ dTot[d.date] = (dTot[d.date] || 0) + (d.totalUps || 0); });
+              Object.keys(dTot).forEach(function(k){ if (dTot[k] > maxV) maxV = dTot[k]; });
+            }
+            maxV = Math.max(10, maxV * 1.18);
+            api.setStroke(213, 222, 227);
+            for (var gi = 0; gi <= 4; gi++){
+              var gy = baseY + plotH * gi / 4;
+              api.cmd("0.7 w " + x0 + " " + gy.toFixed(2) + " m " + x1 + " " + gy.toFixed(2) + " l S");
+              api.text(fmt(maxV * gi / 4, 0), x0 - 4, gy - 3, 8, "regular", "right", 92, 106, 99);
+            }
+            if (chartViewMode === "individual"){
+              var slot = plotW / entries.length;
+              var bw = Math.max(3, Math.min(30, slot * 0.62));
+              entries.forEach(function(d, idx){
+                var cx = x0 + slot * idx + slot / 2;
+                var ups = d.totalUps || 0;
+                var bh = ups > 0 ? Math.max(1.5, plotH * ups / maxV) : 0;
+                if (bh > 0){
+                  var cI = hexRgb(groups.colorOf[d.team || "— sem equipe —"] || CHART_OTHER);
+                  api.setFill(cI[0], cI[1], cI[2]);
+                  api.cmd((cx - bw / 2).toFixed(2) + " " + baseY.toFixed(2) + " " + bw.toFixed(2) + " " + bh.toFixed(2) + " re f");
+                  api.text(fmt(ups, ups % 1 ? 1 : 0), cx, baseY + bh + 4, 8, "bold", "center", 22, 34, 43);
+                }
+                var dtI = new Date(d.date + "T12:00:00");
+                api.text(String(dtI.getDate()).padStart(2, "0") + "/" + String(dtI.getMonth() + 1).padStart(2, "0"), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
+              });
+            } else {
+              var byDG = {};
+              entries.forEach(function(d){
+                var g = groups.groupOf[d.team || "— sem equipe —"];
+                if (!byDG[d.date]) byDG[d.date] = {};
+                byDG[d.date][g] = (byDG[d.date][g] || 0) + (d.totalUps || 0);
+              });
+              var dates = chartLast.dates;
+              var slotT = plotW / dates.length;
+              var bwT = Math.max(3, Math.min(28, slotT * 0.62));
+              dates.forEach(function(k, idx){
+                var cx = x0 + slotT * idx + slotT / 2;
+                var yCur = baseY, tot = 0;
+                groups.groups.forEach(function(g){
+                  var v = (byDG[k] && byDG[k][g]) || 0;
+                  if (v <= 0) return;
+                  tot += v;
+                  var segH = Math.max(1.5, plotH * v / maxV);
+                  var cT = hexRgb(g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER));
+                  api.setFill(cT[0], cT[1], cT[2]);
+                  api.cmd((cx - bwT / 2).toFixed(2) + " " + yCur.toFixed(2) + " " + bwT.toFixed(2) + " " + segH.toFixed(2) + " re f");
+                  yCur += segH;
+                });
+                if (tot > 0) api.text(fmt(tot, tot % 1 ? 1 : 0), cx, yCur + 4, 8, "bold", "center", 22, 34, 43);
+                var dtT = new Date(k + "T12:00:00");
+                api.text(chartMode === "week" ? String(dtT.getDate()).padStart(2, "0") + "/" + String(dtT.getMonth() + 1).padStart(2, "0") : String(dtT.getDate()), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
+              });
+            }
+            var goalY = baseY + plotH * pdfGoal / maxV;
+            api.setStroke(220, 38, 38);
+            api.cmd("1.4 w [6 4] 0 d " + x0 + " " + goalY.toFixed(2) + " m " + x1 + " " + goalY.toFixed(2) + " l S");
+            api.cmd("[] 0 d");
+            api.text(pdfGoalLabel, x1, goalY + 4, 8, "bold", "right", 220, 38, 38);
+            var lx = x0, ly = baseY - 26;
+            groups.groups.forEach(function(g){
+              var cL = hexRgb(g === "Outras equipes" ? CHART_OTHER : (groups.colorOf[g] || CHART_OTHER));
+              var label = g === "Outras equipes" ? "Outras equipes" : g;
+              var wTxt = label.length * 4 + 22;
+              if (lx + wTxt > x1){ lx = x0; ly -= 13; }
+              api.setFill(cL[0], cL[1], cL[2]);
+              api.cmd(lx.toFixed(2) + " " + (ly - 2).toFixed(2) + " 8 8 re f");
+              api.text(label, lx + 11, ly, 8, "regular", "left", 22, 34, 43);
+              lx += wTxt;
+            });
+            return (topY - ly) + 16;
+          };
+          var blob = buildSimplePdfBlob("Gráfico de evolução — " + (chartViewMode === "individual" ? "Individual" : "Por equipe"), chartLast.label + " · papel A4", lines, chartDraw);
+          /* (V69) A prévia mostra o gráfico DESENHADO (o mesmo SVG da tela)
+             antes dos números. */
+          var svgElNow = $("chartSvg");
+          var svgHtmlNow = svgElNow ? svgElNow.outerHTML.replace('id="chartSvg"', "") : "";
           /* (V67) Prévia do PDF do gráfico antes de salvar, com WhatsApp. */
           openFilePreview({
             title: "Prévia — PDF do gráfico de evolução",
-            sub: "Confira o conteúdo abaixo. Se estiver tudo certo, salve o PDF ou envie por WhatsApp.",
+            sub: "Confira o gráfico desenhado e os números abaixo. Se estiver tudo certo, salve o PDF ou envie por WhatsApp.",
             fileName: chartPdfName(),
             saveLabel: "⬇ Salvar PDF",
             blob: blob,
             shareText: "Gráfico de evolução de UPS (" + (chartViewMode === "individual" ? "individual" : "por equipe") + ") — " + chartLast.label + " · total do período: " + fmt(periodTotal) + " UPS · " + entries.length + (entries.length === 1 ? " dia salvo" : " dias salvos") + ". Arquivo: " + chartPdfName() + ".",
-            render: function(el){ el.innerHTML = simpleLinesPreviewHtml("Gráfico de evolução — " + (chartViewMode === "individual" ? "Individual" : "Por equipe"), chartLast.label + " · papel A4", lines); },
+            render: function(el){ el.innerHTML = (svgHtmlNow ? '<div class="fp-chart">' + svgHtmlNow + "</div>" : "") + simpleLinesPreviewHtml("Gráfico de evolução — " + (chartViewMode === "individual" ? "Individual" : "Por equipe"), chartLast.label + " · papel A4", lines); },
             savedMsg: "PDF do gráfico gerado: " + chartPdfName() + "."
           });
         });
@@ -4428,7 +4587,7 @@
         });
         /* PDF simples de texto (A4), para o relatório mensal: monta o arquivo
            no aparelho, sem biblioteca externa, como o comprovante do dia. */
-        function buildSimplePdfBlob(title, subtitle, lines){
+        function buildSimplePdfBlob(title, subtitle, lines, chartDraw){
           var W = 595.28, H = 841.89, M = 42, CW = W - 2 * M;
           var pages = [], cur = null, y = 0;
           function newPage(){ cur = []; pages.push(cur); y = H - 56; }
@@ -4458,6 +4617,13 @@
           text(title, W / 2, H - 54, 16, "bold", "center", 240, 249, 255);
           text(subtitle, W / 2, H - 72, 9.5, "regular", "center", 186, 230, 253);
           y = H - 122;
+          /* (V69) Desenho em vetor opcional no topo da primeira página
+             (o gráfico de evolução): quem chama recebe as ferramentas de
+             desenho e devolve a altura usada; os números vêm depois. */
+          if (chartDraw){
+            var usedH = chartDraw({ cmd:cmd, setFill:setFill, setStroke:setStroke, text:text, M:M, CW:CW, top:y, W:W, H:H }) || 0;
+            y -= usedH;
+          }
           lines.forEach(function(ln){
             var size = ln.size || 9.5;
             var lh = size + 5 + (ln.gap || 0);
@@ -4602,6 +4768,16 @@
           if (cfg.makeBlob){ cfg.makeBlob(cb); return; }
           cb(null);
         }
+        /* (V69) Abre o WhatsApp (wa.me) com o texto pronto e CONFERE se a
+           aba abriu de verdade: window.open devolve null quando o
+           navegador bloqueia a abertura. Quem chama usa o retorno para
+           avisar com clareza — arquivo baixado, mas WhatsApp não abriu —
+           em vez de dizer que abriu quando não abriu. */
+        function openWhatsAppWithText(text){
+          var w = null;
+          try { w = window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); } catch(e){ w = null; }
+          return !!w;
+        }
         var fpSaveBtn = $("fpSave");
         if (fpSaveBtn) fpSaveBtn.addEventListener("click", function(){
           var cfg = fpCfg; if (!cfg) return;
@@ -4631,17 +4807,25 @@
                   toast("Arquivo compartilhado.");
                 }, function(err){
                   if (err && err.name === "AbortError") return;
+                  /* (V69) Rejeição do compartilhamento: antes só baixava.
+                     Agora baixa E abre o WhatsApp com o resumo, como no
+                     caminho sem Web Share — e confere se abriu. */
                   downloadBlobFile(blob, cfg.fileName);
                   if (cfg.onSaved) cfg.onSaved();
-                  toast("Não foi possível compartilhar neste aparelho — o arquivo foi baixado, anexe ele na conversa.");
+                  var openedR = openWhatsAppWithText(shareText + " (arquivo baixado neste aparelho: " + cfg.fileName + " — é só anexar o arquivo baixado na conversa)");
+                  toast(openedR
+                    ? "Não foi possível compartilhar direto: o arquivo foi baixado e o WhatsApp abriu com o resumo — é só anexar o arquivo baixado na conversa."
+                    : "O arquivo foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o arquivo baixado (" + cfg.fileName + ") na conversa.");
                 });
                 return;
               }
             }
             downloadBlobFile(blob, cfg.fileName);
             if (cfg.onSaved) cfg.onSaved();
-            try { window.open("https://wa.me/?text=" + encodeURIComponent(shareText + " (arquivo baixado neste aparelho: " + cfg.fileName + " — é só anexar o arquivo baixado na conversa)"), "_blank"); } catch(e){}
-            toast("Este aparelho não compartilha o arquivo direto: o arquivo foi baixado e o WhatsApp abriu com o resumo — é só anexar o arquivo baixado na conversa.");
+            var opened = openWhatsAppWithText(shareText + " (arquivo baixado neste aparelho: " + cfg.fileName + " — é só anexar o arquivo baixado na conversa)");
+            toast(opened
+              ? "Este aparelho não compartilha o arquivo direto: o arquivo foi baixado e o WhatsApp abriu com o resumo — é só anexar o arquivo baixado na conversa."
+              : "O arquivo foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o arquivo baixado (" + cfg.fileName + ") na conversa.");
           });
         });
         var fpCopyBtn = $("fpCopy");
@@ -4678,7 +4862,8 @@
            metas vão no arquivo — mostrado na prévia antes de baixar. */
         function backupShareText(fileName){
           var teamGoals = Object.keys(goalSettings.byTeam || {}).length;
-          return "Backup da Calculadora de Produtividade (" + APP_VERSION + ") — " +
+          var genTeam = backupTeamLatest();
+          return "Backup da Calculadora de Produtividade (" + APP_VERSION + ")" + (genTeam ? " — equipe que gerou: " + genTeam : "") + " — " +
             history.length + (history.length === 1 ? " dia salvo" : " dias salvos") + ", " +
             teams.length + " equipes, " + authorizers.length + " autorizadores, " + services.length + " serviços na Tabela UPS, meta geral de " + fmtGoal(goalSettings.general) + " UPS" +
             (teamGoals ? ", " + teamGoals + (teamGoals === 1 ? " meta por equipe" : " metas por equipe") : "") +
@@ -4703,6 +4888,11 @@
             '<div class="chip"><span>Metas por equipe</span><b>' + teamGoals + "</b></div>" +
             "</div>" +
             infoRow("Arquivo", fileName) +
+            /* (V69) Quem gerou o backup, na prévia: a equipe do dia mais
+               recente e, havendo mais de uma, todas as equipes do
+               histórico — as mesmas que vão no nome do arquivo e no JSON. */
+            infoRow("Equipe que gerou", backupTeamLatest() || "— nenhum dia salvo ainda —") +
+            (backupTeamsList().length > 1 ? infoRow("Equipes incluídas", backupTeamsList().join(", ")) : "") +
             infoRow("Tamanho aproximado", sizeTxt) +
             infoRow("Gerado em", gen) +
             '<p style="font-size:.85rem;color:#5c6a63;margin:12px 0 0">O arquivo traz o banco inteiro: os dias salvos no histórico, as equipes com os líderes, os autorizadores, a Tabela UPS com as suas edições e as metas. Salve o arquivo ou envie por WhatsApp — o envio compartilha o arquivo quando o aparelho permite; senão, o arquivo é baixado e o WhatsApp abre com o resumo, para anexar o arquivo baixado na conversa.</p>' +
@@ -4758,7 +4948,33 @@
           a.download = filename; document.body.appendChild(a); a.click();
           setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
         }
-        function backupFileName(){ return "backup-calculadora-" + todayStr() + "-" + APP_VERSION_FILE + ".json"; }
+        /* (V69) Equipe que gerou o backup: a do dia salvo mais recente.
+           Com várias equipes no histórico, todas são listadas. O prefixo
+           vai no nome do arquivo e dentro do JSON, para achar o backup
+           certo na pasta de downloads só pelo nome. */
+        function backupTeamsList(){
+          var seen = {}, list = [];
+          history.forEach(function(d){
+            var t = String((d && d.team) || "").trim();
+            if (t && !seen[t]){ seen[t] = true; list.push(t); }
+          });
+          return list;
+        }
+        function backupTeamLatest(){
+          /* A equipe do dia de data mais recente do histórico (em empate
+             de data, vale o último salvo naquela data). */
+          var best = "", bestDate = "";
+          history.forEach(function(d){
+            var t = String((d && d.team) || "").trim();
+            var dt = String((d && d.date) || "");
+            if (t && dt >= bestDate){ best = t; bestDate = dt; }
+          });
+          return best;
+        }
+        function backupFileName(){
+          var t = backupTeamLatest();
+          return "backup-calculadora-" + (t ? t + "-" : "") + todayStr() + "-" + APP_VERSION_FILE + ".json";
+        }
         function weekdayOf(dateStr){
           if (!dateStr) return "";
           var d = new Date(dateStr + "T12:00:00");
@@ -4808,7 +5024,8 @@
                          days: history.map(dayToMainFormat),
                          defaultGoal: goalSettings.general,
                          teamGoals: goalSettings.byTeam };
-          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(), data: data,
+          return JSON.stringify({ app:"calculadora-de-produtividade", version: APP_VERSION, exportedAt: new Date().toISOString(),
+                                  backupTeam: backupTeamLatest(), backupTeams: backupTeamsList(), data: data,
                                   services: mirror.services, teams: mirror.teams, authorizers: mirror.authorizers,
                                   days: mirror.days, defaultGoal: mirror.defaultGoal, teamGoals: mirror.teamGoals }, null, 2);
         }
@@ -5124,15 +5341,23 @@
                 toast("Relatório compartilhado.");
               }, function(err){
                 if (err && err.name === "AbortError") return;
-                toast("Não foi possível compartilhar neste aparelho — o PDF foi baixado, anexe ele na conversa.");
+                /* (V69) Rejeição do compartilhamento: baixa o PDF E abre
+                   o WhatsApp com o resumo (antes só baixava), conferindo
+                   se a aba do WhatsApp abriu de verdade. */
                 downloadBlobFile(blob, fileName, "application/pdf");
+                var openedR = openWhatsAppWithText(shareText + " (PDF baixado neste aparelho: " + fileName + " — é só anexar o PDF baixado na conversa)");
+                toast(openedR
+                  ? "Não foi possível compartilhar direto: o PDF foi baixado e o WhatsApp abriu com o resumo — é só anexar o PDF baixado na conversa."
+                  : "O PDF foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o PDF baixado (" + fileName + ") na conversa.");
               });
               return;
             }
           }
           downloadBlobFile(blob, fileName, "application/pdf");
-          try { window.open("https://wa.me/?text=" + encodeURIComponent(shareText + " (PDF baixado neste aparelho: " + fileName + ")"), "_blank"); } catch(e){}
-          toast("Este aparelho não compartilha o arquivo direto: o PDF foi baixado e o WhatsApp abriu com o resumo — é só anexar o PDF baixado na conversa.");
+          var opened = openWhatsAppWithText(shareText + " (PDF baixado neste aparelho: " + fileName + ")");
+          toast(opened
+            ? "Este aparelho não compartilha o arquivo direto: o PDF foi baixado e o WhatsApp abriu com o resumo — é só anexar o PDF baixado na conversa."
+            : "O PDF foi baixado, mas o WhatsApp não abriu neste aparelho — anexe o PDF baixado (" + fileName + ") na conversa.");
         });
 
         /* ---------- baixar o aplicativo (arquivo único) ---------- */
@@ -5668,70 +5893,30 @@
         (function centralizeRelatorios(){
           function moveEl(el, slot){ if (el && slot) slot.appendChild(el); }
           moveEl($("dayReportCard"), $("relDaySlot"));
-          /* (V64, correção) Histórico só para ver: o gráfico e o relatório
-             mensal continuam no Histórico, mas os botões de ação deles —
-             PDF do gráfico, imagem do gráfico (em "Mais ações"), PDF do
-             relatório mensal e CSV mensal (em "Mais ações") — moram aqui,
-             em Relatórios e ajustes. Mover o elemento mantém o botão
-             funcionando igual; o modo e o mês escolhidos no Histórico é
-             que valem na hora de gerar. */
-          moveEl($("chartActions"), $("relChartSlot"));
-          moveEl($("chartMoreWrap"), $("relChartSlot"));
-          moveEl($("chartActionsNote"), $("relChartSlot"));
-          var relMonthSlot = $("relMonthSlot");
-          var monthPdfEl = $("monthPdf"), monthToggleEl = $("monthMoreToggle"), monthMenuEl = $("monthMore");
-          if (relMonthSlot && monthPdfEl){
-            var monthActions = document.createElement("div"); monthActions.className = "actions";
-            monthActions.appendChild(monthPdfEl); relMonthSlot.appendChild(monthActions);
-          }
-          if (relMonthSlot && monthToggleEl && monthMenuEl){
-            var monthWrap = document.createElement("div"); monthWrap.className = "more-wrap";
-            monthWrap.appendChild(monthToggleEl); monthWrap.appendChild(monthMenuEl); relMonthSlot.appendChild(monthWrap);
-          }
+          /* (V69) Reorganização: o Histórico fica só com os dias salvos.
+             O gráfico de evolução inteiro (cartão com controles, barras,
+             legenda, totais e botões) e o relatório mensal inteiro moram
+             agora na aba Relatórios — gráfico no grupo “Relatório do dia
+             com gráficos”, mensal no grupo “Relatório mensal com
+             gráficos” — e o backup no grupo “Arquivo e restauração”.
+             Mover o elemento mantém botões e campos funcionando igual. */
+          moveEl($("chartCard"), $("relChartSlot"));
+          moveEl($("monthReportCard"), $("relMonthSlot"));
           moveEl($("backupCard"), $("relBackupSlot"));
           moveEl($("factoryCard"), $("relFactorySlot"));
           moveEl(document.querySelector(".goal-edit"), $("relGoalSlot"));
           moveEl(document.querySelector(".theme-bar"), $("relThemeSlot"));
         })();
 
-        /* ---------- (V66) Relatórios enxuto: avançado recolhido, prévia
-           embutida e busca nas abas Relatórios e Ajustes ---------- */
-        /* Avançado recolhido por padrão: backup, CSV e compartilhar só
-           abrem no toque em “Mostrar mais”. */
-        function openRelAdvanced(){
-          var box = $("relAdvanced"), btn = $("relAdvancedToggle");
-          if (box && box.hidden){
-            box.hidden = false;
-            if (btn){ btn.setAttribute("aria-expanded", "true"); btn.textContent = "Mostrar menos ▴"; }
-          }
-        }
-        var relAdvToggle = $("relAdvancedToggle");
-        if (relAdvToggle) relAdvToggle.addEventListener("click", function(){
-          var box = $("relAdvanced"); if (!box) return;
-          if (box.hidden){ openRelAdvanced(); }
-          else { box.hidden = true; relAdvToggle.setAttribute("aria-expanded", "false"); relAdvToggle.textContent = "Mostrar mais ▾"; }
-        });
+        /* ---------- (V69) Relatórios sem “Mostrar mais”: tudo visível,
+           cada coisa no seu lugar; busca só na aba Ajustes ---------- */
         /* Lembrete de backup da aba Relatórios: leva direto ao cartão de
-           backup, abrindo o avançado. */
+           backup, que está sempre visível em “Arquivo e restauração”. */
         var relReminderBtn = $("relBackupReminderBtn");
         if (relReminderBtn) relReminderBtn.addEventListener("click", function(){
-          openRelAdvanced();
           var bc = $("backupCard");
           if (bc){ bc.scrollIntoView({ behavior:"smooth", block:"start" }); bc.classList.add("rel-flash"); setTimeout(function(){ bc.classList.remove("rel-flash"); }, 1800); }
         });
-        /* Prévia embutida do relatório mensal (V66-10): a prévia da aba
-           Relatórios espelha o relatório montado na aba Histórico — mês e
-           modo escolhidos lá valem aqui, sem trocar de tela para ver. A
-           prévia do dia já é o próprio cartão “Relatório do dia” acima. */
-        var relMonthPreviewEl = $("relMonthPreview"), monthReportEl = $("monthReport");
-        if (relMonthPreviewEl && monthReportEl){
-          var syncRelMonthPreview = function(){
-            relMonthPreviewEl.innerHTML = monthReportEl.innerHTML;
-            wireSaveFirstButtons(relMonthPreviewEl);
-          };
-          syncRelMonthPreview();
-          if (window.MutationObserver) new MutationObserver(syncRelMonthPreview).observe(monthReportEl, { childList:true, subtree:true, attributes:true });
-        }
         /* Busca dentro das abas (V66-9): digitar “backup”, “meta”, “cor”…
            leva direto ao item, trocando de aba quando o item é dos Ajustes. */
         function relNormalizeTxt(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -5743,8 +5928,7 @@
             setTimeout(function(){ el.classList.remove("rel-flash"); }, 1800);
           }, 60);
         }
-        function relGoTo(view, el, openAdv){
-          if (openAdv) openRelAdvanced();
+        function relGoTo(view, el){
           var tab = document.querySelector('.tab[data-view="' + view + '"]');
           if (tab) tab.click();
           relFlashEl(el);
@@ -5758,11 +5942,11 @@
           }
           if (!q){ fail(); return; }
           var targets = [
-            { k:["backup","importar","restaurar","somar","exportar"], view:"relatorios", el:function(){ return $("backupCard"); }, adv:true },
-            { k:["compartilhar","salvar tudo","arquivo unico"], view:"relatorios", el:function(){ return $("relShareBlock"); }, adv:true },
-            { k:["csv"], view:"relatorios", el:function(){ return $("relAdvancedCard"); }, adv:true },
-            { k:["grafico","evolucao","imagem","png"], view:"relatorios", el:function(){ return $("relChartCard"); } },
-            { k:["mensal","mes"], view:"relatorios", el:function(){ return $("relMonthCard"); } },
+            { k:["backup","importar","restaurar","somar","exportar"], view:"relatorios", el:function(){ return $("backupCard"); } },
+            { k:["compartilhar","salvar tudo","arquivo unico"], view:"relatorios", el:function(){ return $("relFilesCard"); } },
+            { k:["csv"], view:"relatorios", el:function(){ return $("relFilesCard"); } },
+            { k:["grafico","evolucao","imagem","png"], view:"relatorios", el:function(){ return $("chartCard"); } },
+            { k:["mensal","mes"], view:"relatorios", el:function(){ return $("monthReportCard"); } },
             { k:["meta"], view:"ajustes", el:function(){ return $("ajGoalBlock"); } },
             { k:["cor","layout","tema"], view:"ajustes", el:function(){ return $("ajThemeBlock"); } },
             { k:["esconder","barra"], view:"ajustes", el:function(){ return $("ajDayBarRow"); } },
@@ -5772,7 +5956,7 @@
           for (var i = 0; i < targets.length; i++){
             var t = targets[i];
             for (var j = 0; j < t.k.length; j++){
-              if (q.indexOf(t.k[j]) > -1){ if (msg) msg.hidden = true; relGoTo(t.view, t.el(), t.adv); return; }
+              if (q.indexOf(t.k[j]) > -1){ if (msg) msg.hidden = true; relGoTo(t.view, t.el()); return; }
             }
           }
           fail();
