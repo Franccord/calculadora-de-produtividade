@@ -648,6 +648,9 @@
       .save-status{ font-size:.92rem; font-weight:600; padding:11px 14px; border-radius:10px; background:var(--teal-soft); margin:0 0 14px; }
       .save-status.pending{ background:#fdf0dd; color:#7c3f06; border:1px solid var(--warn); }
       @media (prefers-color-scheme: dark){ .save-status.pending{ background:#3a2a12; color:#f5c98a; } }
+      /* (V73) Indicador discreto do salvamento automático do dia: uma
+         linha pequena, sem caixa, logo abaixo do status do banco. */
+      .auto-save-status{ font-size:.85rem; font-weight:600; color:var(--muted); margin:-8px 0 14px; padding:0 2px; }
       .csv-panel{ margin-top:14px; border:1px dashed var(--line); border-radius:12px; padding:14px; background:var(--surface2); }
       .csv-panel p{ margin:0 0 10px; font-size:.9rem; color:var(--muted); }
       .csv-panel textarea{ width:100%; min-height:150px; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.76rem; line-height:1.5; }
@@ -972,8 +975,9 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V72</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v72.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v72.csv</code>.</p></details>
+          <p class="sub">Salvar dia e Gerar PDF em destaque. Copiar resumo, CSV e backup ficam em “Ver mais”, na ordem: copiar, gerar arquivo, backup. Versão atual: <strong>V73</strong>.</p><details class="more-info"><summary>Ver detalhes</summary><p>Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. Desde a V73 o dia também é salvo automaticamente, sem precisar tocar em “Salvar dia”: sempre que houver lançamentos (serviços ou minutos de plano de manobra) e a equipe estiver preenchida, cada mudança grava o dia no histórico após uma breve pausa — mesma data e mesma equipe substituem o dia salvo só quando os valores mudam, sem duplicar. A linha “Dia salvo automaticamente” logo abaixo confirma a gravação, com a hora. A equipe é campo obrigatório para salvar: sem equipe selecionada na aba Turno, o dia não é salvo no histórico e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Relatórios e backup ficam na aba “Relatórios” e os ajustes na aba “Ajustes”, em “Mais abas”. Todo relatório e todo backup abre uma prévia de visualização antes de salvar, com a opção de enviar por WhatsApp na própria prévia. O botão “Salvar tudo no arquivo” abre a prévia do backup e baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v73.html</code>. O CSV do dia sai como <code class="file">produtividade-AAAA-MM-DD-v73.csv</code>.</p></details>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
+          <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
             <button class="btn teal big-close" id="closeDayPdf" type="button">🧾 Gerar PDF</button>
@@ -1029,7 +1033,7 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
-          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v72.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
+          <details class="more-info"><summary>Ver detalhes</summary><p>O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — ela já vem com “Apenas os serviços lançados” marcada, e nela você pode trocar para a tabela UPS completa, com todos os serviços, se quiser; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v73.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p></details>
         </div>
 
         <div class="card">
@@ -1106,7 +1110,7 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v72.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v72.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v72.csv</code>), sempre com a versão V72 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
+          <p class="sub">Os dias fechados, guardados neste navegador.</p><details class="more-info"><summary>Ver detalhes</summary><p>Feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado — <code class="file">calculadora-de-produtividade-v73.html</code> —, o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v73.csv</code>) ou o de todo o histórico (<code class="file">historico-produtividade-v73.csv</code>), sempre com a versão V73 no nome. Cada arquivo abre uma prévia antes de salvar, com a opção de enviar por WhatsApp. Backup completo fica na aba “Relatórios”, em “Arquivo e restauração”.</p></details>
           <div class="backup-reminder" id="backupReminder" hidden><span id="backupReminderText"></span></div>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
@@ -1186,10 +1190,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v72.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v72.csv</code> e <code class="file">historico-produtividade-v72.csv</code>.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v72.html (V72)</button>
+          <p class="sub">Arquivo único <code class="file">calculadora-de-produtividade-v73.html</code> — funciona sem internet depois de aberto, fontes incluídas.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: antes de baixar, abre a prévia do backup com o resumo do que vai no arquivo e a opção de enviar por WhatsApp; a cópia baixada já abre com tudo salvo, do jeito que você deixou, e com as fontes Archivo e IBM Plex Mono embutidas. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v73.csv</code> e <code class="file">historico-produtividade-v73.csv</code>.</p></details>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v73.html (V73)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V72</b></div>
+            <div class="chip"><span>Versão</span><b>V73</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1211,7 +1215,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v72.html (V72)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v73.html (V73)</button>
           </div>
         </div>
 
@@ -1329,7 +1333,7 @@
         <div id="relFactorySlot" style="margin-top:14px"></div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V72 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v72.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V73 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v73.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1575,8 +1579,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V72";
-        var APP_VERSION_FILE = "v72";
+        var APP_VERSION = "V73";
+        var APP_VERSION_FILE = "v73";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1910,6 +1914,7 @@
           updateTeamHint();
           syncLeader();
           scheduleSyncSeed();
+          scheduleAutoSaveDay();
         }
         function renderAuthSelect(keep){
           var current = keep != null ? keep : authSel.value;
@@ -1919,6 +1924,7 @@
           updateAuthHint();
           renderReport();
           scheduleSyncSeed();
+          scheduleAutoSaveDay();
         }
         var rememberedAuth = (stored && stored.lastAuth) || (history.length ? (history[history.length-1].auth || "") : "");
         var rememberedTeam = (stored && stored.lastTeam) || (history.length ? (history[history.length-1].team || "") : "");
@@ -2015,6 +2021,7 @@
           t.leader = v || null;
           leaderJustSaved = true;
           syncSeed();
+          scheduleAutoSaveDay();
           syncLeader();
           renderTeamList();
           updateTeamHint();
@@ -2215,6 +2222,7 @@
           updateGroupBadges(gname);
           renderTotals();
           scheduleSyncSeed();
+          scheduleAutoSaveDay();
           /* (V53) Lançar serviço nunca tira o botão flutuante da tela. */
           if (fabEnsureVisible) fabEnsureVisible();
         }
@@ -2357,7 +2365,7 @@
           var inp = document.createElement("input"); inp.type="number"; inp.min="0"; inp.inputMode="numeric"; inp.value=""; inp.placeholder="Minutos do plano (ex.: 45)";
           inp.setAttribute("aria-label", "Plano de manobra " + (i+1) + " — tempo em minutos");
           inp.enterKeyHint = "done";
-          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; refreshManobraUi(); renderTotals(); });
+          inp.addEventListener("input", function(){ var v=parseFloat(inp.value); maneuvers[i] = isNaN(v)||v<0 ? 0 : v; refreshManobraUi(); renderTotals(); scheduleAutoSaveDay(); });
           inp.addEventListener("change", function(){ refreshManobraUi(); });
           /* (V53 — listener de Enter, confirmado nesta revisão) Enter
              conclui o lançamento do plano de manobra: confirma os
@@ -2375,6 +2383,7 @@
               inp.blur();
               refreshManobraUi();
               renderTotals();
+              scheduleAutoSaveDay();
               if (fabEnsureVisible) fabEnsureVisible();
             }
           });
@@ -2625,13 +2634,13 @@
           });
         }
         ["fIn","fOut","fBreakIn","fBreakOut","fLastEnd"].forEach(function(id){
-          $(id).addEventListener("input", renderTotals);
+          $(id).addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); });
           /* Horários automáticos (V32): ao mudar um horário, ele fica
              guardado como o horário do último dia e já abre preenchido
              na próxima vez — só muda se precisar. */
-          $(id).addEventListener("change", function(){ scheduleSyncSeed(); });
+          $(id).addEventListener("change", function(){ scheduleSyncSeed(); scheduleAutoSaveDay(); });
         });
-        dateInput.addEventListener("input", renderTotals);
+        dateInput.addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); });
         function renderAll(){ renderServices(); renderTotals(); }
 
         /* ---------- tabela UPS editável ---------- */
@@ -2788,7 +2797,7 @@
             inp.addEventListener("change", function(){
               var v = parseFloat(String(inp.value).replace(",","."));
               if (isNaN(v) || v<0){ inp.value = Math.round(s.ups*10000)/10000; return; }
-              s.ups = v; syncSeed(); renderAll(); renderUps(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
+              s.ups = v; syncSeed(); renderAll(); renderUps(); scheduleAutoSaveDay(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
             });
             var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
             edit.appendChild(inp); edit.appendChild(unit);
@@ -2803,7 +2812,7 @@
             rst.setAttribute("aria-label", "Restaurar UPS de " + s.name + " para o valor da planilha (" + fmt(s.originalUps) + " UPS)");
             rst.addEventListener("click", function(){
               askConfirm("Restaurar UPS deste serviço?", s.name + " volta para " + fmt(s.originalUps) + " UPS, o valor original da planilha.", "Restaurar UPS", function(){
-                s.ups = s.originalUps; syncSeed(); renderAll(); renderUps();
+                s.ups = s.originalUps; syncSeed(); renderAll(); renderUps(); scheduleAutoSaveDay();
                 toast("UPS de " + s.name + " restaurada para " + fmt(s.originalUps) + " (valor da planilha).");
               });
             });
@@ -2815,7 +2824,7 @@
         $("upsSearch").addEventListener("input", renderUps);
         $("resetUps").addEventListener("click", function(){
           askConfirm("Restaurar valores da planilha?", "Todos os valores editados da Tabela UPS voltam aos valores originais da planilha. As quantidades lançadas não mudam.", "Restaurar valores", function(){
-            services.forEach(function(s){ s.ups = s.originalUps; }); syncSeed(); renderAll(); renderUps();
+            services.forEach(function(s){ s.ups = s.originalUps; }); syncSeed(); renderAll(); renderUps(); scheduleAutoSaveDay();
             toast("Tabela UPS restaurada com os valores da planilha.");
           });
         });
@@ -2926,6 +2935,64 @@
           if (idx < 0){ history.push(d); return "saved"; }
           if (daySignature(history[idx]) === daySignature(d)) return "unchanged";
           history[idx] = d; return "replaced";
+        }
+        /* ---------- (V73) Salvamento automático do dia ----------
+           O dia é salvo sozinho no histórico, sem precisar tocar em
+           "Salvar dia", para não perder o trabalho — do mesmo jeito que
+           as edições e o rascunho já salvam sozinhos. Regras:
+           - só salva quando o dia tem lançamentos (algum serviço com
+             quantidade ou minutos de plano de manobra) E a equipe está
+             preenchida — sem equipe, não salva nada (regra V51), sem
+             aviso e sem destacar o campo: é um salvamento de fundo;
+           - dispara após cada mudança do dia (quantidades, manobras,
+             horários, data, equipe, autorizador, líder e Tabela UPS),
+             com uma pausa curta de 900 ms (debounce), para não salvar
+             a cada tecla nem a cada toque;
+           - usa a MESMA lógica do botão "Salvar dia"
+             (saveDayToHistory): mesma data + mesma equipe substitui o
+             dia salvo só se os valores forem diferentes; com valores
+             iguais, não duplica nem sobrescreve;
+           - ao gravar, persiste na hora (syncSeed) e atualiza o
+             histórico, e mostra a linha discreta "Dia salvo
+             automaticamente às HH:MM" no bloco Fechar o dia.
+           O botão manual "Salvar dia" e o salvamento ao gerar o PDF
+           continuam funcionando exatamente como antes. */
+        var autoSaveTimer = null;
+        function showAutoSaveStatus(res){
+          var el = $("autoSaveStatus");
+          if (!el) return;
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          el.textContent = "✓ Dia salvo automaticamente às " + hh + ":" + mm +
+            (res === "replaced" ? " — dia atualizado no histórico, sem duplicar." : " — já está no histórico.");
+          el.hidden = false;
+        }
+        function runAutoSaveDay(){
+          autoSaveTimer = null;
+          if (!booted) return;
+          /* Sem equipe preenchida: não salva (V51) e não mostra erro —
+             o salvamento automático é silencioso. */
+          if (!hasTeamSelected()) return;
+          var d = dayData();
+          /* Sem lançamentos (nenhum serviço e nenhum plano de manobra
+             com minutos): nada a salvar. Zerar o dia NÃO apaga o dia
+             já salvo no histórico — igual ao comportamento manual. */
+          if (!(d.totalQty > 0)) return;
+          var res = saveDayToHistory(d);
+          if (res === "saved" || res === "replaced"){
+            syncSeed();
+            renderHistory();
+            showAutoSaveStatus(res);
+          }
+          /* "unchanged": o dia já está no histórico com exatamente os
+             mesmos valores (ex.: salvo pelo botão ou pelo PDF) — nada
+             a gravar e nada a duplicar. */
+        }
+        function scheduleAutoSaveDay(){
+          if (!booted) return;
+          clearTimeout(autoSaveTimer);
+          autoSaveTimer = setTimeout(runAutoSaveDay, 900);
         }
         function renderHistory(){
           renderDbStatus();
