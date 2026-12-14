@@ -423,6 +423,17 @@
       .ups-edit input{ width:104px; text-align:right; font-weight:700; }
       .ups-ref{ color:var(--warn); font-size:.8rem; font-weight:600; }
       .changed-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-left:6px; vertical-align:middle; }
+      /* Ícone de restaurar UPS individual (V47): botão redondo com ↺ ao lado
+         de cada serviço da Tabela UPS. Apagado quando o serviço já está no
+         valor original da planilha; aceso quando há valor alterado. */
+      .ups-restore-btn{ flex:0 0 auto; width:44px; height:44px; min-width:44px; min-height:44px; border-radius:50%;
+        border:2px solid var(--sky-border); background:var(--sky-soft); color:var(--sky-dark);
+        font-size:1.3rem; font-weight:800; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+      .ups-restore-btn:active{ transform:scale(.92); }
+      .ups-restore-btn:disabled{ opacity:.32; cursor:default; }
+      .ups-restore-btn:disabled:active{ transform:none; }
+      /* Ícone ↺ do botão de restaurar UPS geral, no topo da Tabela UPS */
+      .restore-ico{ font-size:1.15em; line-height:1; }
 
       /* ---------- Autorizadores e equipes ---------- */
       .auth-row{ display:grid; grid-template-columns:1fr auto; gap:8px 12px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center; }
@@ -692,13 +703,13 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v46.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v46.csv</code> — ou copiar o resumo. Versão atual: <strong>V46</strong>.</p>
+          <p class="sub">Salvar o dia grava o fechamento no banco de dados da calculadora (aba Histórico), guardado automaticamente no armazenamento deste navegador: pode fechar e reabrir que os dias continuam aqui. O botão “Salvar tudo no arquivo” baixa uma cópia de segurança com o histórico e as suas edições dentro, já com a versão no nome: <code class="file">calculadora-de-produtividade-v47.html</code>. Também dá para baixar o CSV do dia — <code class="file">produtividade-AAAA-MM-DD-v47.csv</code> — ou copiar o resumo. Versão atual: <strong>V47</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <div class="actions">
             <button class="btn primary" id="saveDay" type="button">Salvar dia no histórico</button>
-            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V46)</button>
+            <button class="btn teal" id="exportCsv" type="button">Baixar CSV do dia (V47)</button>
             <button class="btn" id="copySummary" type="button">Copiar resumo</button>
-            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V46)</button>
+            <button class="btn" id="saveAllFile" type="button">Salvar tudo no arquivo (V47)</button>
             <button class="btn" id="resetDay" type="button">Limpar o dia</button>
           </div>
           <div class="csv-panel" id="csvPanel" hidden>
@@ -737,12 +748,12 @@
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF A4 — visualizar comprovante</button>
             <button class="btn teal" id="copyReportUps" type="button">Copiar relatório</button>
           </div>
-          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v46.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
+          <p class="sub" style="margin:10px 0 0">O botão do PDF monta um comprovante em papel A4, no estilo de um comprovante de pagamento PIX de banco, com todas as informações desta aba: o cabeçalho traz o nome da equipe em destaque, exatamente como está cadastrada, e o dia e a hora exatamente como lançados no turno (dia da semana, data do turno e horários de entrada e saída, sem mudar o formato), junto com os dados do dia, serviços executados, totais e a meta de UPS do dia (a geral ou a da equipe, conforme a aba Tabela UPS). A equipe é campo obrigatório: sem equipe selecionada na aba Turno, o relatório não é gerado e aparece o aviso “Falta preencher campo obrigatório: Equipe”. Ele abre a pré-visualização primeiro — nela você escolhe se o relatório traz a tabela UPS completa, com todos os serviços, ou apenas os serviços lançados; você confere o comprovante na tela e só depois toca em “Salvar PDF” para baixar o arquivo com a equipe, a data e a hora do turno no nome, no formato <code class="file">relatorio-ups-EQUIPE-DD-MM-AAAA-HHMM-HHMM-v47.pdf</code> — a data em dia-mês-ano, como na calculadora e na planilha, e as horas sem os dois-pontos, para o nome do arquivo funcionar também no Windows.</p>
         </div>
 
         <div class="card">
           <h2>Tabela UPS editável</h2>
-          <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. As alterações salvam automaticamente neste navegador assim que você muda um valor.</p>
+          <p class="sub">Mude a pontuação de qualquer serviço e a calculadora usa o novo valor na hora. O valor em laranja é o da aba TABELA UPS da planilha, quando ele era diferente do peso usado no cálculo. O ponto laranja marca o que você alterou. Para voltar um serviço só ao valor original, toque no ícone ↺ ao lado dele (restaurar UPS individual); para voltar a tabela inteira de uma vez, toque em “↺ Restaurar valores da planilha” logo abaixo (restaurar UPS geral). As alterações salvam automaticamente neste navegador assim que você muda um valor.</p>
           <div class="meta-ups-box" aria-live="polite">
             <div class="meta-ups-head"><span id="upsMetaGoalLabel">Meta do dia · 42 UPS</span><strong id="upsMetaPct">0,0% realizado</strong></div>
             <div class="meta-ups-bar" id="upsMetaBarWrap"><div id="upsMetaBar"></div></div>
@@ -764,7 +775,7 @@
           </div>
           <div class="search-row">
             <input type="search" id="upsSearch" placeholder="Buscar na tabela…" aria-label="Buscar na tabela UPS" />
-            <button class="btn" id="resetUps" type="button">Restaurar valores da planilha</button>
+            <button class="btn" id="resetUps" type="button"><span class="restore-ico" aria-hidden="true">↺</span> Restaurar valores da planilha</button>
             <button class="btn primary" id="previewPdfUps2" type="button">📑 PDF A4 do menu UPS</button>
           </div>
           <div id="upsList"></div>
@@ -807,13 +818,13 @@
       <section class="view" id="view-hist">
         <div class="card">
           <h2>Histórico de dias salvos</h2>
-          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v46.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v46.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v46.csv</code>), sempre com a versão V46 no nome.</p>
+          <p class="sub">Este é o banco de dados dos dias fechados, guardado automaticamente no armazenamento deste navegador: feche e reabra a calculadora que os dias continuam aqui. Para uma cópia fora do navegador, baixe o arquivo atualizado pelo botão abaixo — <code class="file">calculadora-de-produtividade-v47.html</code> —, ou o CSV de um dia (<code class="file">produtividade-AAAA-MM-DD-v47.csv</code>) ou de todo o histórico (<code class="file">historico-produtividade-v47.csv</code>), sempre com a versão V47 no nome.</p>
           <p class="save-status" id="histSummary">Nenhum dia salvo ainda.</p>
           <div id="monthSummary"></div>
           <div id="histList"><p class="empty">Nenhum dia salvo ainda.</p></div>
           <div class="actions">
-            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V46)</button>
-            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V46)</button>
+            <button class="btn primary" id="exportAllCsv" type="button">Baixar CSV de todo o histórico (V47)</button>
+            <button class="btn teal" id="saveHistFile" type="button">Salvar tudo no arquivo (V47)</button>
           </div>
         </div>
 
@@ -838,8 +849,8 @@
           <p class="month-mode-note" id="monthModeNote">Modo atual: Por equipe — totais do mês somados por equipe, em ranking.</p>
           <div class="search-row">
             <input type="month" id="monthPick" aria-label="Mês do relatório mensal de UPS" />
-            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V46)</button>
-            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V46)</button>
+            <button class="btn teal" id="monthCsv" type="button">Baixar CSV do mês (V47)</button>
+            <button class="btn primary" id="monthPdf" type="button">📆 Gerar PDF do mês (V47)</button>
           </div>
           <div id="monthReport" style="margin-top:12px"><p class="empty">Nenhum dia salvo ainda. Salve dias no histórico para gerar o relatório mensal.</p></div>
         </div>
@@ -849,7 +860,7 @@
           <p class="sub">Exporte todos os dados num arquivo só — equipes e líderes, Tabela UPS, autorizadores, metas de UPS e todo o histórico de dias salvos — e importe esse arquivo depois para restaurar tudo, se limpar o navegador ou trocar de celular. Importar um backup substitui os dados atuais pelos dados do arquivo. O backup desta versão e o da versão principal da calculadora (a do Muse) usam o mesmo arquivo: dá para exportar numa e restaurar na outra.</p>
           <p class="save-status" id="backupStatus">Nenhum backup exportado nesta sessão ainda.</p>
           <div class="actions">
-            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V46)</button>
+            <button class="btn primary" id="exportBackup" type="button">💾 Exportar backup completo (V47)</button>
             <button class="btn teal" id="importBackupBtn" type="button">⬆ Importar backup…</button>
             <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Escolher arquivo de backup para importar" />
           </div>
@@ -860,10 +871,10 @@
       <section class="view" id="view-install">
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
-          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v46.html</code> — o nome do arquivo já traz a versão <strong>V46</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v46.csv</code> e <code class="file">historico-produtividade-v46.csv</code>.</p>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v46.html (V46)</button>
+          <p class="sub">Esta calculadora é um arquivo único: <code class="file">calculadora-de-produtividade-v47.html</code> — o nome do arquivo já traz a versão <strong>V47</strong>. Ele já traz todos os serviços, equipes e autorizadores da planilha embutidos e funciona sem internet depois de aberto. As suas alterações da Tabela UPS, dos autorizadores, das equipes e o histórico de dias salvos ficam guardados automaticamente no armazenamento do navegador neste aparelho — feche e reabra que continua tudo aqui. Baixar o arquivo de novo é a cópia de segurança: a cópia baixada já abre com tudo salvo, do jeito que você deixou. Os CSVs gerados também trazem a versão no nome: <code class="file">produtividade-AAAA-MM-DD-v47.csv</code> e <code class="file">historico-produtividade-v47.csv</code>.</p>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v47.html (V47)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V46</b></div>
+            <div class="chip"><span>Versão</span><b>V47</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -885,7 +896,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v46.html (V46)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v47.html (V47)</button>
           </div>
         </div>
 
@@ -903,7 +914,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V46 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v46.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V47 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v47.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Botão flutuante de UPS: sempre visível, arrastável para qualquer área da tela;
@@ -920,7 +931,7 @@
       <div class="pdf-toolbar">
         <div><b>Pré-visualização — papel A4</b><small>Confira o comprovante abaixo. Se estiver tudo certo, toque em Salvar PDF.</small><small id="pdfFileNamePreview" style="margin-top:3px;color:var(--sky-dark);font-weight:800"></small></div>
         <div class="actions">
-          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V46)</button>
+          <button class="btn primary" id="savePdfUps" type="button">⬇ Salvar PDF (V47)</button>
           <button class="btn teal" id="sharePdfWhats" type="button">📲 Compartilhar no WhatsApp</button>
           <button class="btn" id="closePdfUps" type="button">Fechar</button>
         </div>
@@ -1106,8 +1117,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V46";
-        var APP_VERSION_FILE = "v46";
+        var APP_VERSION = "V47";
+        var APP_VERSION_FILE = "v47";
         function appFileName(){ return "calculadora-de-produtividade-" + APP_VERSION_FILE + ".html"; }
         function dayCsvName(dateStr){ return "produtividade-" + (dateStr || "dia") + "-" + APP_VERSION_FILE + ".csv"; }
         function historyCsvName(){ return "historico-produtividade-" + APP_VERSION_FILE + ".csv"; }
@@ -1915,6 +1926,20 @@
             });
             var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
             edit.appendChild(inp); edit.appendChild(unit);
+            /* Ícone de restaurar UPS individual (V47): volta só este serviço
+               ao valor original da planilha. Fica apagado (desativado) quando
+               o serviço já está no valor original. */
+            var isChanged = Math.abs(s.ups - s.originalUps) > 1e-12;
+            var rst = document.createElement("button"); rst.type="button"; rst.className="ups-restore-btn";
+            rst.textContent = "↺";
+            rst.disabled = !isChanged;
+            rst.title = isChanged ? ("Restaurar UPS de " + s.name + " para o valor da planilha: " + fmt(s.originalUps) + " UPS") : ("UPS de " + s.name + " já está no valor da planilha");
+            rst.setAttribute("aria-label", "Restaurar UPS de " + s.name + " para o valor da planilha (" + fmt(s.originalUps) + " UPS)");
+            rst.addEventListener("click", function(){
+              s.ups = s.originalUps; syncSeed(); renderAll(); renderUps();
+              toast("UPS de " + s.name + " restaurada para " + fmt(s.originalUps) + " (valor da planilha).");
+            });
+            edit.appendChild(rst);
             row.appendChild(left); row.appendChild(edit);
             upsList.appendChild(row);
           });
@@ -2025,7 +2050,7 @@
             head.appendChild(left); head.appendChild(ups);
             el.appendChild(head);
             var dayActions = document.createElement("div"); dayActions.className="actions";
-            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V46)";
+            var csvDay = document.createElement("button"); csvDay.type="button"; csvDay.className="btn teal"; csvDay.textContent="Baixar CSV deste dia (V47)";
             csvDay.setAttribute("aria-label","Baixar CSV do dia " + (d.date || "") + " como " + dayCsvName(d.date));
             csvDay.addEventListener("click", function(){
               downloadTextFile(buildDayCsv(d), dayCsvName(d.date));
