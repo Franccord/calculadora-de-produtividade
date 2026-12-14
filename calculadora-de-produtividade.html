@@ -210,9 +210,22 @@
       .more-tabs-btn.has-active{ background:var(--sky-soft); border-color:var(--sky-strong); }
       .more-tabs-btn .more-active-dot{ display:none; width:9px; height:9px; border-radius:50%; background:var(--sky-strong); flex:0 0 auto; }
       .more-tabs-btn.has-active .more-active-dot{ display:inline-block; }
+      /* (V122) Item 9: o botao flutuante (55px visuais, a 16px da borda
+         direita) so ameaca o botao da ponta direita da ultima fileira
+         ("Instalar no Android"), quando o menu e rolado para perto do
+         rodape — subir o FAB nao resolvia: a 73px ele cobria 47% do
+         "Historico" e a 185px, 29% da aba "Calculadora". A reserva de
+         64px fica SO nesse botao (margin-right): a 1a fileira volta a
+         preencher a largura toda e as abas voltam ao tamanho original
+         (.tab: .88rem, 9px 8px, min-height 48px; no celular, .82rem e
+         9px 4px pela regra de max-width:620px). O nowrap impede o
+         "Instalar no Android" de quebrar em 2 linhas a 360px: sem ele
+         a aba teria ~131px para um texto de ~131px (+ padding e borda)
+         e o minimo automatico do flex estica a aba para caber o texto. */
       .tabs-more{ display:flex; flex-wrap:wrap; gap:6px; }
       .tabs-more[hidden]{ display:none !important; }
-      .tabs-more .tab{ flex:1 1 30%; font-size:.84rem; min-height:46px; }
+      .tabs-more .tab{ flex:1 1 30%; }
+      .tabs-more .tab[data-view="install"]{ margin-right:64px; white-space:nowrap; }
 
       section.view{ display:none; margin-top:14px; }
       section.view.active{ display:block; }
@@ -255,6 +268,9 @@
       .leader-add-row .btn{ flex:0 0 auto; }
       .leader-add-row .btn:disabled{ opacity:.55; cursor:not-allowed; }
       @media (max-width:620px){ .leader-add-row .btn{ flex:1 1 100%; } }
+      /* (V122-12) O combo do autorizador divide a linha com o botao
+         "Adicionar autorizador", como o campo do lider. */
+      .leader-add-row .combo{ flex:1 1 180px; min-width:0; }
       /* Caixa única de equipe / autorizador: pesquisar e escolher na mesma caixa, como nos serviços */
       .combo{ position:relative; }
       .combo-field{ margin-bottom:0; }
@@ -284,9 +300,11 @@
       @media (prefers-color-scheme: dark){ .time-card input{ background:var(--surface); color:var(--ink); } }
       .time-full{ margin-top:10px; }
       .night-note{ margin:8px 2px 0; font-size:13px; }
-      /* (V117) Turnos extras do dia: linhas com os 4 horarios e o × para tirar. */
+      /* (V117) Turnos extras do dia: linhas com os 4 horarios e o × para tirar.
+         (V122) Cada linha ganhou o campo "Data" (o dia em que o turno
+         comecou): 5 campos + o × — a data leva a coluna mais larga. */
       .extra-shifts{ margin-top:12px; border:1px solid var(--line); border-left:4px solid #08395c; border-radius:10px; padding:10px 12px; background:var(--surface); }
-      .extra-shift-row{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)) auto; gap:6px; align-items:end; padding:8px 0; border-top:1px solid var(--line); }
+      .extra-shift-row{ display:grid; grid-template-columns:1.3fr repeat(4, minmax(0, 1fr)) auto; gap:6px; align-items:end; padding:8px 0; border-top:1px solid var(--line); }
       .extra-shift-row:first-of-type{ border-top:0; }
       .extra-shift-field{ display:flex; flex-direction:column; min-width:0; }
       .extra-shift-field span{ font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
@@ -295,7 +313,9 @@
       /* (V117) No celular (390px) 4 colunas + o × espremiam cada horario
          para ~55px: o "10:00" saia cortado e os rotulos se sobrepunham
          (e a coluna auto do × roubava a largura das 2 colunas 1fr).
-         Em tela estreita a linha vira 2x2 e o × fica em linha propria. */
+         Em tela estreita a linha vira 2x2 e o × fica em linha propria.
+         (V122) Com o campo "Data" sao 5 campos: no celular eles se
+         distribuem nas 2 colunas e o × continua em linha propria. */
       @media (max-width: 520px){
         .extra-shift-row{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .extra-shift-remove{ grid-column: 1 / -1; }
@@ -444,7 +464,12 @@
         border:2px solid var(--sky); background:var(--score-bg); color:var(--score-ink);
         font:inherit; cursor:grab; box-shadow:0 4px 12px rgba(2,32,54,.35);
         touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
-        transition:opacity .25s ease, visibility .25s ease, transform .25s ease; }
+        transition:opacity .25s ease, visibility .25s ease, transform .25s ease;
+        /* (V122) Item 9: FAB menor por padrão (55px visuais), como já era
+           em Relatórios — na posição padrão ele mordia o botão-aba
+           "Instalar no Android" (22,7%) e o "Trocar no Turno" (14,8%).
+           A regra de Relatórios abaixo fica redundante, mas inofensiva. */
+        transform:scale(.62); transform-origin:bottom right; }
       .ups-fab:active{ cursor:grabbing; }
       .ups-fab.dragging{ box-shadow:0 16px 34px rgba(2,32,54,.5); }
       .ups-fab-label{ font-size:.64rem; font-weight:800; letter-spacing:.05em; white-space:nowrap; text-align:center; color:var(--score-muted); line-height:1.1; }
@@ -808,7 +833,13 @@
       #closeDayMore .actions .btn{ flex:1 1 190px; }
       #csvPanel .actions .btn{ flex:1 1 220px; }
       .goal-row .btn{ flex:1 1 190px; }
-      @media (max-width:620px){ .calc-team-pin .btn{ flex:1 1 100%; margin-left:0; } }
+      /* (V122) Item 9, ajuste: a reserva no "Trocar no Turno" era 64px
+         e deixava uma faixa vazia visivel dentro do cartao. O minimo
+         geometrico e 43px (borda direita interna do cartao a W-28px,
+         FAB a W-71px) — 48px deixa 5px de folga e 0% de cobertura. Sem
+         reserva nao da: com o cartao no fim da pagina o FAB cobria
+         ~15% do botao; so CSS nao tira a faixa sem cobrir o botao. */
+      @media (max-width:620px){ .calc-team-pin .btn{ flex:1 1 100%; margin-left:0; margin-right:48px; } }
       .danger-zone{ margin-top:12px; border:2px solid #b91c1c; background:rgba(185,28,28,.07); border-radius:12px; padding:10px 12px; }
       .edit-banner{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; background:var(--sky-soft); border:1px solid var(--sky-border); border-radius:12px; padding:10px 12px; margin:0 0 14px; }
       .edit-banner[hidden]{ display:none; }
@@ -984,6 +1015,7 @@
           <div class="score-who-item"><span>Autorizador TAC</span><b id="scoreAuth" class="missing">—</b></div>
           </div>
           <button type="button" class="score-pdf-btn" id="previewPdfScore" aria-label="Gerar relatório em PDF — visualizar comprovante A4"><span class="pdf-ico" aria-hidden="true">📄</span> Gerar PDF</button>
+          <button type="button" class="score-pdf-btn" id="previewImgScore" aria-label="Gerar imagem do relatório do dia — PNG estilo comprovante"><span class="pdf-ico" aria-hidden="true">🖼</span> Gerar imagem</button>
           <button type="button" class="score-fs-btn" id="fsToggle" aria-label="Entrar em tela cheia" title="Tela cheia"><svg class="fs-ico-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="fs-ico-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
         </div>
         <div class="score-top">
@@ -1078,9 +1110,12 @@
 
           <div class="picker-block">
             <span>Autorizador TAC</span>
-            <div class="combo" id="authCombo">
+            <div class="leader-add-row">
+              <div class="combo" id="authCombo">
               <div class="search-field combo-field"><span class="lens" aria-hidden="true">🔎</span><input type="text" id="authPick" placeholder="Escolher ou pesquisar autorizador… ex.: Felipe, Álvaro Junior" aria-label="Escolher ou pesquisar autorizador TAC" autocomplete="off" /><button type="button" class="combo-clear" id="authPickClear" aria-label="Limpar autorizador" hidden>×</button></div>
               <div class="combo-list" id="authComboList" role="listbox" aria-label="Autorizadores TAC" hidden></div>
+              </div>
+              <button type="button" class="btn teal" id="saveAuth" disabled>Adicionar autorizador</button>
             </div>
             <p class="picker-hint" id="authPickHint"></p>
             <input type="hidden" id="fAuth" />
@@ -1104,7 +1139,7 @@
           </div>
           <div class="extra-shifts" id="extraShiftsBox">
             <div class="tac-vio-title">Turnos extras do dia</div>
-            <p class="sub">Se a equipe voltar mais de uma vez no mesmo dia, adicione outro turno. O TAC líquido soma todos os turnos.</p>
+            <p class="sub">Se a equipe voltar mais de uma vez no mesmo dia, adicione outro turno. O TAC líquido soma todos os turnos. Se o turno começou no dia anterior, mude a data dele — o trabalho conta no dia em que começou.</p>
             <div id="extraShiftsList"></div>
             <button class="btn" id="addExtraShift" type="button">＋ Adicionar turno</button>
           </div>
@@ -1185,7 +1220,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V121</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V122</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1195,6 +1230,7 @@
           <div class="actions">
             <button class="btn primary big-close" id="saveDay" type="button">💾 Salvar dia</button>
             <button class="btn teal big-close" id="closeDayPdf" type="button">🧾 Gerar PDF</button>
+            <button class="btn teal big-close" id="closeDayImg" type="button">🖼 Gerar imagem</button>
             <button class="btn teal big-close" id="saveDayBackup" type="button">💾 Salvar dia e backup</button>
           </div>
           <div class="more-wrap">
@@ -1453,7 +1489,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V121</b></div>
+            <div class="chip"><span>Versão</span><b>V122</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1526,6 +1562,7 @@
           </div>
           <div class="actions" style="margin-top:14px">
             <button class="btn primary" id="previewPdfUps" type="button">🧾 Gerar PDF</button>
+            <button class="btn teal" id="previewImgUps" type="button">🖼 Gerar imagem</button>
             <button class="btn teal needs-launch" id="copyReportUps" type="button">📋 Copiar relatório</button>
           </div>
           <details class="more-info"><summary>Ver detalhes</summary><p>O PDF sai em A4, estilo comprovante, com equipe, data, horários, serviços, totais e meta — confira na prévia antes de baixar.</p></details>
@@ -1605,7 +1642,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V121 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v121.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V122 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v122.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1858,8 +1895,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V121";
-        var APP_VERSION_FILE = "v121";
+        var APP_VERSION = "V122";
+        var APP_VERSION_FILE = "v122";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2089,13 +2126,73 @@
         var extraShifts = [];
         function validExtraShifts(list){
           return (list || []).filter(function(x){ return x && x.inTime && x.outTime; }).map(function(x){
-            return { inTime:x.inTime, outTime:x.outTime, breakIn:x.breakIn || "", breakOut:x.breakOut || "" };
+            /* (V122) Data propria do extra (o dia em que o turno
+               comecou): so viaja quando e uma data ISO valida — sem
+               ela, o extra vale para a data da tela, como nas versoes
+               anteriores (dias salvos e backups antigos nao tem o
+               campo). Nao gravar "date:''" mantem a assinatura do dia
+               (daySignature) identica a da V121 para os dias antigos. */
+            var o = { inTime:x.inTime, outTime:x.outTime, breakIn:x.breakIn || "", breakOut:x.breakOut || "" };
+            if (/^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) o.date = x.date;
+            return o;
           });
         }
-        function buildShiftSegments(list){
+        /* ---------- (V122) Data propria de cada turno extra ----------
+           Cada extra guarda a data em que o turno COMECOU ("AAAA-MM-DD");
+           sem ela, vale a data da tela. O trabalho do extra conta no dia
+           em que comecou — nunca no dia da tela quando a data e outra —
+           mas o fim dele alimenta o descanso do dia da tela (o "fim do
+           ultimo turno" para a interjornada). */
+        function extraStartDate(x, baseDate){ return (x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "")) ? x.date : baseDate; }
+        /* Fim de um turno extra em ISO "AAAA-MM-DDTHH:MM", usando a data
+           propria do extra (a saida de um extra da noite cai no dia
+           seguinte AO DIA EM QUE ELE COMECOU, nao ao dia da tela). */
+        function extraEndIso(x, baseDate){ return shiftEndIso(extraStartDate(x, baseDate), x.inTime, x.outTime); }
+        /* Fim de um extra para o "fim do ultimo turno": so vale o extra
+           que comecou ate a data de referencia — um extra com data
+           FUTURA (erro de digitacao) nao pode envenenar o fim do ultimo
+           turno dos dias seguintes. */
+        function extraEndForLast(x, baseDate){
+          if (extraStartDate(x, baseDate) > baseDate) return "";
+          return extraEndIso(x, baseDate);
+        }
+        /* Fins dos extras que comecaram ANTES da data da tela: o trabalho
+           deles pertence ao dia em que comecaram, mas o fim deles e o
+           "fim do ultimo turno" para o descanso do dia da tela. */
+        function priorExtraEnds(list, baseDate){
+          var ends = [];
+          validExtraShifts(list || []).forEach(function(x){
+            if (extraStartDate(x, baseDate) < baseDate){ var e = extraEndIso(x, baseDate); if (e) ends.push(e); }
+          });
+          return ends;
+        }
+        /* Maior fim entre ISOs "AAAA-MM-DDTHH:MM" ("" quando nao ha). */
+        function maxEndIso(list){ var best = ""; (list || []).forEach(function(e){ if (e && (!best || e > best)) best = e; }); return best; }
+        /* Extras do rascunho (lastTimes) para a tela no boot, na
+           restauracao de backup e no Desfazer da fabrica: so valem
+           quando sao DO DIA DA TELA. (V122, item 1) O extra de ontem
+           nao vaza para hoje: com data no rascunho, so carrega se for
+           a data da tela; sem data (rascunho antigo), so carrega se o
+           ultimo dia salvo for o dia da tela; senao, vale o extra do
+           ultimo dia salvo quando ele for o dia da tela — e nada quando
+           nao for. "Editar dia" e "Repetir o dia anterior" nao usam
+           isto: carregam os extras do MESMO dia, com a data. */
+        function bootExtrasFrom(ltObj, lastDayObj, screenDate){
+          var d = (ltObj && /^\d{4}-\d{2}-\d{2}$/.test(ltObj.date || "")) ? ltObj.date : "";
+          if (ltObj && d === screenDate) return ltObj.extraShifts || [];
+          if (ltObj && !d && lastDayObj && lastDayObj.date === screenDate) return ltObj.extraShifts || [];
+          if (lastDayObj && lastDayObj.date === screenDate) return lastDayObj.extraShifts || [];
+          return [];
+        }
+        function buildShiftSegments(list, baseDate){
           var segs = [];
           (list || []).forEach(function(t){
             if (!t || !t.inTime || !t.outTime) return;
+            /* (V122) Extra com data propria: so o turno que COMECA na
+               data da tela entra no TAC do dia — o extra de outro dia
+               nao soma trabalho aqui (o fim dele alimenta o descanso,
+               via priorExtraEnds). Sem data, vale a data da tela. */
+            if (baseDate && extraStartDate(t, baseDate) !== baseDate) return;
             var sh = shiftTimes(timeToMin(t.inTime), timeToMin(t.outTime), timeToMin(t.breakIn), timeToMin(t.breakOut));
             /* (V121) T-E1: o intervalo so vale a parte que cai DENTRO do
                turno — a intersecao do intervalo com o proprio segmento.
@@ -2508,6 +2605,7 @@
           if (authPick) authPick.value = authSel.value;
           if (authDrop) authDrop.hidden = true;
           updateAuthHint();
+          updateSaveAuthBtn();
           renderReport();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
@@ -2580,12 +2678,49 @@
         $("addAuth").addEventListener("click", function(){
           var inp = $("newAuthName"); var v = inp.value.trim();
           if (!v){ toast("Digite o nome do autorizador para adicionar."); inp.focus(); return; }
-          if (authorizers.some(function(x){ return x.toLowerCase()===v.toLowerCase(); })){ toast("Esse autorizador já está na lista."); return; }
+          if (authorizers.some(function(x){ return authNorm(x)===authNorm(v); })){ toast("Esse autorizador já está na lista."); return; }
           authorizers.push(v); inp.value=""; syncSeed();
           renderAuthSelect(v); renderAuthList();
           toast("Autorizador adicionado: " + v + ".");
         });
         $("newAuthName").addEventListener("keydown", function(e){ if (e.key==="Enter"){ e.preventDefault(); $("addAuth").click(); } });
+        /* (V122-12) Adicionar autorizador direto na aba Turno, espelhando
+           o botao "Adicionar lider"/"Salvar lider": o nome digitado na
+           caixa do autorizador entra na lista, fica selecionado como
+           autorizador do dia e e persistido (syncSeed). Nome ja cadastrado
+           so seleciona; campo vazio nao faz nada. O autorizador continua
+           geral (lastAuth): trocar de equipe nao o muda. A deduplicacao
+           normaliza caixa e acentos (authNorm), como o tablesNorm da
+           importacao de tabelas — mais forte que o toLowerCase() do
+           "Adicionar autorizador" da aba Tabelas, que nao dobra acentos. */
+        function authNorm(s){ return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+        function updateSaveAuthBtn(){
+          var btn = $("saveAuth");
+          if (!btn) return;
+          var v = authPick ? authPick.value.trim() : "";
+          var exists = !!v && authorizers.some(function(x){ return authNorm(x) === authNorm(v); });
+          btn.disabled = !v;
+          btn.textContent = exists ? "Selecionar autorizador" : "Adicionar autorizador";
+        }
+        function saveAuthFromBox(){
+          var v = authPick ? authPick.value.trim() : "";
+          if (!v){ toast("Digite o nome do autorizador para adicionar."); if (authPick) authPick.focus(); return; }
+          var existing = null;
+          authorizers.forEach(function(x){ if (authNorm(x) === authNorm(v)) existing = x; });
+          if (existing){
+            renderAuthSelect(existing);
+            toast("Autorizador selecionado: " + existing + ".");
+            return;
+          }
+          authorizers.push(v);
+          syncSeed();
+          renderAuthSelect(v);
+          renderAuthList();
+          toast("Autorizador adicionado: " + v + ".");
+        }
+        var saveAuthBtn = $("saveAuth");
+        if (saveAuthBtn) saveAuthBtn.addEventListener("click", saveAuthFromBox);
+        updateSaveAuthBtn();
         function syncLeader(){
           var t = teams.filter(function(x){ return x.prefix===teamSel.value; })[0];
           var fl = $("fLeader");
@@ -2663,10 +2798,10 @@
           authPick.addEventListener("input", function(){
             if (authSel.value && authPick.value.trim()!==authSel.value){ authSel.value=""; }
             if (authClear) authClear.hidden = !authPick.value;
-            renderAuthDropdown(); authDrop.hidden=false;
+            renderAuthDropdown(); authDrop.hidden=false; updateSaveAuthBtn();
           });
           authPick.addEventListener("keydown", function(e){
-            if (e.key==="Enter"){ e.preventDefault(); var raw=authPick.value.trim(); var q=(authSel.value && raw===authSel.value)?"":raw.toLowerCase(); var list=authMatches(q); if (list.length===1){ renderAuthSelect(list[0]); authPick.blur(); } }
+            if (e.key==="Enter"){ e.preventDefault(); var raw=authPick.value.trim(); var q=(authSel.value && raw===authSel.value)?"":raw.toLowerCase(); var list=authMatches(q); if (list.length===1){ renderAuthSelect(list[0]); authPick.blur(); } else if (!list.length){ saveAuthFromBox(); authPick.blur(); } }
             else if (e.key==="Escape"){ authDrop.hidden=true; authPick.blur(); }
           });
           authPick.addEventListener("blur", function(){ setTimeout(function(){ if (authDrop) authDrop.hidden=true; updateAuthHint(); scheduleSyncSeed(); }, 180); });
@@ -2691,8 +2826,8 @@
             var inpP=document.createElement("input"); inpP.type="text"; inpP.value=t.prefix;
             inpP.setAttribute("aria-label","Prefixo da equipe " + (i+1));
             inpP.addEventListener("change", function(){
-              var v = teamKey(inpP.value);
-              if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(v)){ inpP.value = t.prefix; toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); return; }
+              var v = validTeamPrefix(inpP.value);
+              if (!v){ inpP.value = t.prefix; toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); return; }
               var dup = teams.some(function(x, j){ return j!==i && x.prefix.toLowerCase()===v.toLowerCase(); });
               if (dup){ inpP.value = t.prefix; toast("Já existe uma equipe com esse prefixo."); return; }
               var wasSelected = teamSel.value === t.prefix;
@@ -2741,8 +2876,8 @@
         $("addTeam").addEventListener("click", function(){
           var pInp = $("newTeamPrefix"), lInp = $("newTeamLeader");
           if (!pInp.value.trim()){ toast("Digite o prefixo da nova equipe."); pInp.focus(); return; }
-          var v = teamKey(pInp.value);
-          if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(v)){ toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); pInp.focus(); return; }
+          var v = validTeamPrefix(pInp.value);
+          if (!v){ toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); pInp.focus(); return; }
           if (teams.some(function(x){ return x.prefix.toLowerCase()===v.toLowerCase(); })){ toast("Essa equipe já está na lista."); return; }
           teams.push({ prefix:v, leader: lInp.value.trim() || null });
           pInp.value=""; lInp.value=""; syncSeed();
@@ -2763,7 +2898,20 @@
           var w = d.toLocaleDateString("pt-BR",{weekday:"long"});
           $("fWeekday").value = w.charAt(0).toUpperCase()+w.slice(1);
         }
-        dateInput.addEventListener("change", syncWeekday); syncWeekday();
+        /* (V122) Item 4: trocar a data na mao recalcula o "Fim do
+           ultimo turno" — o mesmo recalculo do boot e do "Voltar para
+           hoje" (lastShiftEndBefore): vale o fim do dia salvo mais
+           recente ANTES da data da tela; o proprio dia nunca conta.
+           O renderTotals() alimenta na hora o descanso/interjornada
+           da data exibida. Data vazia ou invalida nao mexe no campo. */
+        function refreshLastEndForDate(){
+          var ds = dateInput.value;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(ds || "")) return;
+          $("fLastEnd").value = lastShiftEndBefore(ds) || "";
+          renderTotals();
+        }
+        dateInput.addEventListener("change", syncWeekday);
+        dateInput.addEventListener("change", refreshLastEndForDate); syncWeekday();
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
@@ -2811,6 +2959,12 @@
         }
         var openGroups = {};
         var lastGroup = "";
+        /* (V122) Item 8: grupos do backup para mostrar UMA VEZ na próxima
+           abertura da Calculadora — o restore guarda aqui a cópia dos
+           grupos marcados (o collapseAllSections da abertura de aba zera
+           openGroups antes de o usuário ver). Sem restore é null e a V120
+           ("tudo reabre fechado") vale como antes. */
+        var restoredOpenGroups = null;
         (function restoreGroups(){
           var src = (stored && stored.openGroups) || (seed && seed.openGroups) || null;
           if (src && typeof src === "object") Object.keys(src).forEach(function(k){ if (SVC_GROUPS.indexOf(k) > -1) openGroups[k] = !!src[k]; });
@@ -3311,8 +3465,13 @@
           var manUps = manMin/10;
           var totalUps = svcUps + manUps;
           var totalQty = qty + manCount;
-          var segs = buildShiftSegments([{ inTime:$("fIn").value, outTime:$("fOut").value, breakIn:$("fBreakIn").value, breakOut:$("fBreakOut").value }].concat(validExtraShifts(extraShifts)));
-          var tacParts = tacFromSegments(segs, $("fLastEnd").value, dateInput.value);
+          var segs = buildShiftSegments([{ inTime:$("fIn").value, outTime:$("fOut").value, breakIn:$("fBreakIn").value, breakOut:$("fBreakOut").value }].concat(validExtraShifts(extraShifts)), dateInput.value);
+          /* (V122) O descanso do dia conta tambem o fim dos extras que
+             comecaram antes da data da tela (ex.: o extra da noite de
+             ontem, que terminou hoje as 02:00): o maior fim entre o
+             campo "Fim do ultimo turno" e esses fins. */
+          var effLastEnd = maxEndIso([$("fLastEnd").value].concat(priorExtraEnds(extraShifts, dateInput.value)));
+          var tacParts = tacFromSegments(segs, effLastEnd, dateInput.value);
           /* (V119) Chip "Intervalo": total da uniao dos intervalos
              (tacParts.breakMin). A intrajornada usa o MENOR intervalo
              (tacParts.intraBreakMin) e sabe se TODOS os turnos tem
@@ -3423,8 +3582,9 @@
           return out;
         }
         function tacViolationsFromDay(d){
-          var segs = buildShiftSegments([{ inTime:d.inTime, outTime:d.outTime, breakIn:d.breakIn, breakOut:d.breakOut }].concat(validExtraShifts(d.extraShifts || [])));
-          var p = tacFromSegments(segs, d.lastEnd || "", d.date || "");
+          var segs = buildShiftSegments([{ inTime:d.inTime, outTime:d.outTime, breakIn:d.breakIn, breakOut:d.breakOut }].concat(validExtraShifts(d.extraShifts || [])), d.date || "");
+          var effLastEnd = maxEndIso([d.lastEnd || ""].concat(priorExtraEnds(d.extraShifts || [], d.date || "")));
+          var p = tacFromSegments(segs, effLastEnd, d.date || "");
           return tacViolationsFor({ breakMin:p.breakMin, breakKnown:p.breakKnown, restMin:p.restMin, tac:p.tac, tacKnown:p.tacKnown,
             intraBreakMin:p.intraBreakMin, intraAllKnown:p.intraAllKnown, intraSegCount:p.intraSegCount,
             inMin:p.inMin, outMin:p.outMin, breakInMin:p.breakInMin, breakOutMin:p.breakOutMin, overnight:p.overnight, dateStr:d.date || "", lastEndStr:d.lastEnd || "",
@@ -3521,20 +3681,24 @@
           box.innerHTML = "";
           extraShifts.forEach(function(x, idx){
             var row = document.createElement("div"); row.className = "extra-shift-row";
-            [["Entrada", "inTime"], ["Saída", "outTime"], ["Intervalo começa", "breakIn"], ["Intervalo termina", "breakOut"]].forEach(function(pair){
+            /* (V122) Cada extra tem a DATA em que o turno comecou
+               (primeiro campo): padrao = data da tela; sem data
+               guardada, mostra a data da tela e vale ela. Mudar so a
+               data ja marca o dia como alterado (vai na assinatura). */
+            [["Data", "date"], ["Entrada", "inTime"], ["Saída", "outTime"], ["Intervalo começa", "breakIn"], ["Intervalo termina", "breakOut"]].forEach(function(pair){
               var lab = document.createElement("label"); lab.className = "extra-shift-field";
               var sp = document.createElement("span"); sp.textContent = pair[0]; lab.appendChild(sp);
-              var inp = document.createElement("input"); inp.type = "text"; inp.lang = "pt-BR"; inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.placeholder = "hh:mm";
+              var inp = document.createElement("input"); inp.type = "text"; inp.lang = "pt-BR"; inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.placeholder = pair[1] === "date" ? "dd/mm/aaaa" : "hh:mm";
               inp.setAttribute("aria-label", "Turno extra " + (idx + 1) + " - " + pair[0]);
-              installPtBrField(inp, "time");
+              installPtBrField(inp, pair[1] === "date" ? "date" : "time");
               /* O valor so pode ir DEPOIS do installPtBrField: a mascara
                  redefine .value e inicializa o horario interno pelo
                  atributo value (vazio aqui) — atribuir antes apagava o
                  horario na tela, embora o array extraShifts (e o TAC)
                  continuasse certo. */
-              inp.value = x[pair[1]] || "";
+              inp.value = pair[1] === "date" ? (x.date || dateInput.value) : (x[pair[1]] || "");
               inp.addEventListener("input", function(){ x[pair[1]] = inp.value; renderTotals(); scheduleAutoSaveDay(); checkCloseReminder(); });
-              inp.addEventListener("change", function(){ x[pair[1]] = inp.value; scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder(); });
+              inp.addEventListener("change", function(){ x[pair[1]] = inp.value; if (pair[1] === "date" && !x.date) inp.value = dateInput.value; scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder(); });
               lab.appendChild(inp); row.appendChild(lab);
             });
             var rm = document.createElement("button"); rm.type = "button"; rm.className = "btn extra-shift-remove"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover turno extra " + (idx + 1));
@@ -3784,7 +3948,21 @@
              na próxima vez — só muda se precisar. */
           $(id).addEventListener("change", function(){ scheduleSyncSeed(); scheduleAutoSaveDay(); checkCloseReminder(); });
         });
-        dateInput.addEventListener("input", function(){ renderTotals(); scheduleAutoSaveDay(); });
+        /* (V122) A data mostrada nos extras sem data propria acompanha
+           a data da tela: se a data da tela mudar na mao, o campo do
+           extra mostra a nova data (o extra sem data vale a data da
+           tela). Extras com data propria nao sao tocados. */
+        function syncExtraDateInputs(){
+          var box = $("extraShiftsList"); if (!box) return;
+          var rows = box.querySelectorAll(".extra-shift-row");
+          extraShifts.forEach(function(x, idx){
+            if (x.date) return;
+            var row = rows[idx]; if (!row) return;
+            var inp = row.querySelector('input[aria-label="Turno extra ' + (idx + 1) + ' - Data"]');
+            if (inp && document.activeElement !== inp) inp.value = dateInput.value;
+          });
+        }
+        dateInput.addEventListener("input", function(){ renderTotals(); syncExtraDateInputs(); scheduleAutoSaveDay(); });
         function renderAll(){ renderServices(); renderTotals(); }
 
         /* ---------- tabela UPS editável ---------- */
@@ -3822,7 +4000,7 @@
           var ends = [];
           var mainEnd = shiftEndIso(dt, $("fIn").value, $("fOut").value);
           if (mainEnd) ends.push(mainEnd);
-          validExtraShifts(extraShifts).forEach(function(x){ var e = shiftEndIso(dt, x.inTime, x.outTime); if (e) ends.push(e); });
+          validExtraShifts(extraShifts).forEach(function(x){ var e = extraEndForLast(x, dt); if (e) ends.push(e); });
           var auto = "";
           ends.forEach(function(e){ if (!auto || e > auto) auto = e; });
           if (auto && (!prev || auto >= prev)) return auto;
@@ -3833,7 +4011,7 @@
         function syncSeed(){
           var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: history, lastTeam: teamSel.value, lastAuth: authSel.value,
-                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
+                       lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
                        openGroups: openGroups, lastGroup: lastGroup,
@@ -4273,6 +4451,20 @@
              reabririam fechadas, então fechar antes não muda nada visível);
              cada aba mantém abaixo só o seu redesenho próprio. */
           collapseAllSections();
+          /* (V122) Item 8: na próxima abertura da Calculadora depois de
+             um restore, o grupo restaurado aparece aberto UMA vez — a
+             sanfona (V121) continua valendo (normalizeOpenGroups deixa
+             só um aberto) e, consumido o flag, as aberturas seguintes
+             voltam a reabrir tudo fechado (V120). O toque no botão
+             flutuante chama collapseAllSections direto e não passa por
+             aqui: não mostra o grupo restaurado. */
+          if (name === "calc" && restoredOpenGroups){
+            var showGroups = restoredOpenGroups;
+            restoredOpenGroups = null;
+            SVC_GROUPS.forEach(function(g){ openGroups[g] = (showGroups.indexOf(g) > -1); });
+            normalizeOpenGroups();
+            renderServices();
+          }
           if (name === "tabelas"){
             if (!viewRendered.tabelas){ viewRendered.tabelas = true; renderUps(); renderCatManager(); renderTeamList(); renderAuthList(); }
           }
@@ -4574,7 +4766,7 @@
             var repEnds = [];
             var repMainEnd = shiftEndIso(d.date, d.inTime, d.outTime);
             if (repMainEnd) repEnds.push(repMainEnd);
-            validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = shiftEndIso(d.date, x.inTime, x.outTime); if (e) repEnds.push(e); });
+            validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = extraEndForLast(x, d.date); if (e) repEnds.push(e); });
             var repEnd = "";
             repEnds.forEach(function(e){ if (!repEnd || e > repEnd) repEnd = e; });
             $("fLastEnd").value = repEnd || d.lastEnd || lastShiftEndBefore(dateStr) || "";
@@ -4585,8 +4777,11 @@
           $("occMotive").value = d.occMotive || "";
           $("occJustification").value = d.occJustification || "";
           occCollabs = (d.occCollaborators || []).slice(); renderOccCollabs();
-          extraShifts = validExtraShifts(d.extraShifts || []); renderExtraShifts();
+          /* (V122) A data da tela vai ANTES de desenhar os extras: o
+             campo "Data" dos extras sem data propria mostra a data da
+             tela — desenhando antes, mostrava a data antiga da tela. */
           dateInput.value = dateStr; syncWeekday();
+          extraShifts = validExtraShifts(d.extraShifts || []); renderExtraShifts();
           syncSeed(); renderAll();
           return unmatched;
         }
@@ -4608,8 +4803,11 @@
         function hideEditBanner(){ editingDay = null; var b = $("editDayBanner"); if (b) b.hidden = true; }
         dateInput.addEventListener("change", function(){ if (editingDay && dateInput.value !== editingDay.date) hideEditBanner(); });
         teamSel.addEventListener("change", function(){ if (editingDay && teamKey(teamSel.value) !== editingDay.team) hideEditBanner(); });
-        var editBackBtn = $("editDayBackToday");
-        if (editBackBtn) editBackBtn.addEventListener("click", function(){
+        /* (V122) Item 3: "Voltar para hoje" pede confirmacao quando ha
+           lancamentos nao salvos na tela — o mesmo currentDayUnsaved()/
+           askConfirm do "Editar dia" (o Cancelar preserva a tela).
+           Sem nada nao salvo, volta direto como antes. */
+        function backToToday(){
           var today = todayStr();
           var todayDay = null;
           for (var i = history.length - 1; i >= 0; i--){ if ((history[i].date || "") === today){ todayDay = history[i]; break; } }
@@ -4626,6 +4824,12 @@
           }
           hideEditBanner();
           toast("De volta ao dia de hoje.");
+        }
+        var editBackBtn = $("editDayBackToday");
+        if (editBackBtn) editBackBtn.addEventListener("click", function(){
+          if (currentDayUnsaved()){
+            askConfirm("Voltar para hoje?", "Você tem lançamentos na tela que ainda não estão salvos. Voltar para hoje vai substituir a tela pelo dia de hoje. Salve o dia atual antes, se quiser guardar esses lançamentos.", "Voltar para hoje", backToToday);
+          } else backToToday();
         });
         /* (V93) A tela atual tem lançamentos que ainda não estão salvos
            no histórico? Serve para avisar antes de carregar um dia
@@ -5163,6 +5367,26 @@
           if (hasTeamSelected()){ clearTeamRequiredError(); return true; }
           return showTeamRequiredError("para salvar o dia no histórico");
         }
+        /* (V122) Salvar o dia no histórico ao gerar um relatório (PDF ou
+           imagem): mesma regra do Salvar dia — só substitui o dia salvo
+           para a mesma data e equipe quando os valores forem diferentes
+           (regra V50). Devolve false quando o salvamento é barrado
+           (sem equipe), e o chamador desiste. */
+        function saveDayForReport(dPdf, label){
+          if (dPdf.totalUps > 0){
+            var resPdf = saveDayToHistory(dPdf);
+            if (resPdf === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return false; }
+            if (resPdf !== "unchanged"){ syncSeed(); renderHistory(); }
+            if (resPdf === "saved"){
+              toast("Dia salvo no histórico ao gerar " + label + ": " + fmt(dPdf.totalUps) + " UPS. Guardado automaticamente neste navegador.");
+            } else if (resPdf === "replaced"){
+              toast("Dia atualizado no histórico ao gerar " + label + ": já havia um dia salvo nesta data para esta equipe com valores diferentes, então ele foi substituído (" + fmt(dPdf.totalUps) + " UPS).");
+            } else {
+              toast("Dia já estava no histórico com os mesmos valores — nada foi alterado ao gerar " + label + ".");
+            }
+          }
+          return true;
+        }
         function openPdfPreview(){
           pdfSavedDay = null;
           if (!requireTeamForPdf()) return;
@@ -5188,18 +5412,7 @@
              dia de hoje ainda não foi fechado com Salvar dia, a faixa
              do lembrete aparece. */
           pdfWasToday = (dPdf.date === todayStr());
-          if (dPdf.totalUps > 0){
-            var resPdf = saveDayToHistory(dPdf);
-            if (resPdf === "noteam"){ showTeamRequiredError("para salvar o dia no histórico"); return; }
-            if (resPdf !== "unchanged"){ syncSeed(); renderHistory(); }
-            if (resPdf === "saved"){
-              toast("Dia salvo no histórico ao gerar o PDF: " + fmt(dPdf.totalUps) + " UPS. Guardado automaticamente neste navegador.");
-            } else if (resPdf === "replaced"){
-              toast("Dia atualizado no histórico ao gerar o PDF: já havia um dia salvo nesta data para esta equipe com valores diferentes, então ele foi substituído (" + fmt(dPdf.totalUps) + " UPS).");
-            } else {
-              toast("Dia já estava no histórico com os mesmos valores — nada foi alterado ao gerar o PDF.");
-            }
-          }
+          if (!saveDayForReport(dPdf, "o PDF")) return;
           /* (V60) Toda abertura da prévia começa em "Apenas os serviços
              lançados", mesmo que numa prévia anterior a pessoa tenha
              trocado para a tabela UPS completa. */
@@ -5266,6 +5479,265 @@
         if (previewPdfBtn2) previewPdfBtn2.addEventListener("click", openPdfPreview);
         var previewPdfBtnScore = $("previewPdfScore");
         if (previewPdfBtnScore) previewPdfBtnScore.addEventListener("click", openPdfPreview);
+        /* ---------- (V122) Relatório do dia como imagem PNG ----------
+           Mesmo conteúdo do comprovante A4 do dia, desenhado num canvas
+           estreito (480 px lógicos, estilo comprovante de banco, tipo
+           print da tela) para enviar no WhatsApp como foto. A imagem
+           abre a prévia genérica (#filePreviewModal), com "Salvar
+           imagem" e "Enviar por WhatsApp" — o mesmo fluxo do PNG do
+           gráfico. Gerar a imagem também salva o dia no histórico,
+           igual ao "Gerar PDF" (regra V50, via saveDayForReport).
+           A tabela UPS completa não entra na imagem: o PDF padrão
+           ("apenas os serviços lançados") também não a traz. */
+        function dayImageName(day){
+          var d = day || {};
+          return "relatorio-dia-" + (d.date || todayStr()) + "-" + APP_VERSION_FILE + ".png";
+        }
+        function requireTeamForImage(){
+          if (hasTeamSelected()){ clearTeamRequiredError(); return true; }
+          return showTeamRequiredError("para gerar a imagem do relatório do dia");
+        }
+        function openDayImagePreview(){
+          if (!requireTeamForImage()) return;
+          /* Sem nenhum lançamento, em vez de abrir uma imagem vazia, a
+             calculadora explica o que falta — igual ao "Gerar PDF". */
+          if (!(calc().totalQty > 0)){ toast("Nenhum serviço lançado ainda: lance um serviço ou um plano de manobra na aba Calculadora para gerar a imagem do relatório do dia."); return; }
+          var dImg = dayData();
+          if (!saveDayForReport(dImg, "a imagem")) return;
+          drawDayImage(receiptData());
+        }
+        function drawDayImage(r){
+          var W = 480, PAD = 22, CW = W - 2 * PAD, SCALE = 2;
+          var d = r.d, c = r.c;
+          var metaDone = c.totalUps >= c.metaUps;
+          var metaLine = fmt(c.metaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS · " +
+            (metaDone ? "meta atingida" : "faltam " + fmt(c.metaRemaining) + " UPS");
+          var dateTxt = d.date || "—";
+          var teamName = d.team || "— não selecionada —";
+          var headDay = d.date ? ("Dia: " + (d.weekday ? d.weekday + " · " : "") + dateTxt +
+            ((d.inTime || d.outTime) ? " · " + (d.inTime || "—") + " às " + (d.outTime || "—") : "")) : "Dia: data não informada";
+          var canvas = document.createElement("canvas");
+          canvas.width = W * SCALE;
+          var ctx = canvas.getContext("2d");
+          if (!ctx){ toast("Não foi possível gerar a imagem do relatório do dia neste aparelho."); return; }
+          ctx.scale(SCALE, SCALE);
+          function imgFont(size, bold, mono){ return (bold ? "bold " : "") + size + "px " + (mono ? "monospace" : "sans-serif"); }
+          function imgTextW(s, size, bold, mono){ ctx.font = imgFont(size, bold, mono); return ctx.measureText(String(s)).width; }
+          function imgWrap(s, maxW, size, bold){
+            var words = String(s == null ? "" : s).split(/\s+/).filter(function(wd){ return wd.length; });
+            var lines = [], line = "";
+            words.forEach(function(wd){
+              var test = line ? line + " " + wd : wd;
+              if (line && imgTextW(test, size, bold) > maxW){ lines.push(line); line = wd; }
+              else line = test;
+            });
+            if (line) lines.push(line);
+            return lines.length ? lines : [""];
+          }
+          var items = [];
+          var y = 0;
+          function T(t, x, yy, size, bold, color, align, mono){
+            items.push({ op:"text", t:String(t), x:x, y:yy, size:size, bold:!!bold, color:color, align:align || "left", mono:!!mono });
+          }
+          function R(x, yy, w, h, fill, stroke, lw){
+            items.push({ op:"rect", x:x, y:yy, w:w, h:h, fill:fill || null, stroke:stroke || null, lw:lw || 1 });
+          }
+          function HLINE(yy, color, dashed){
+            items.push({ op:"hline", y:yy, color:color, dashed:!!dashed });
+          }
+          function textLine(t, size, bold, color, align, mono){
+            var x = align === "center" ? W / 2 : (align === "right" ? W - PAD : PAD);
+            T(t, x, y, size, bold, color, align, mono);
+            y += Math.ceil(size * 1.45);
+          }
+          function rule(dashed){ y += 7; HLINE(y, "#cbd5e1", dashed); y += 7; }
+          function section(title){
+            y += 4;
+            T(title.toUpperCase(), PAD, y, 12, true, "#082f49", "left");
+            y += 17;
+            HLINE(y, "#082f49", false);
+            y += 10;
+          }
+          function infoRow(label, value, valueColor){
+            var lv = imgTextW(label, 12, true);
+            var maxV = Math.max(140, CW - lv - 18);
+            var vlines = imgWrap(value, maxV, 14, true);
+            T(label, PAD, y + 1, 12, true, "#5c6a63", "left");
+            vlines.forEach(function(ln, i){ T(ln, W - PAD, y + i * 19, 14, true, valueColor || "#16222b", "right"); });
+            y += Math.max(17, vlines.length * 19) + 4;
+          }
+          function occRow(label, value){
+            T(label, PAD, y, 12, true, "#5c6a63", "left");
+            y += 17;
+            imgWrap(value, CW, 14, true).forEach(function(ln){ T(ln, PAD, y, 14, true, "#16222b", "left"); y += 19; });
+            y += 5;
+          }
+          function svcHead(){
+            T("SERVIÇO", PAD, y, 11, true, "#5c6a63", "left");
+            T("QTD.", W - PAD - 152, y, 11, true, "#5c6a63", "right");
+            T("TEMPO", W - PAD - 90, y, 11, true, "#5c6a63", "right");
+            T("UPS", W - PAD, y, 11, true, "#5c6a63", "right");
+            y += 16;
+            HLINE(y, "#d5dee3", false);
+            y += 10;
+          }
+          function svcRow(name, sub, qty, time, ups){
+            var nlines = imgWrap(name, CW - 200, 13, true);
+            var topY = y;
+            nlines.forEach(function(ln, i){ T(ln, PAD, topY + i * 17, 13, i === 0, "#16222b", "left"); });
+            T(sub, PAD, topY + nlines.length * 17, 11, false, "#5c6a63", "left");
+            T(String(qty), W - PAD - 152, topY, 13, false, "#16222b", "right");
+            T(time, W - PAD - 90, topY, 13, false, "#16222b", "right");
+            T(ups, W - PAD, topY, 13, true, "#16222b", "right");
+            y += Math.max(nlines.length * 17 + 15, 32) + 4;
+            HLINE(y, "#e6ebee", false);
+            y += 8;
+          }
+          function totalBox(){
+            y += 6;
+            R(PAD, y, CW, 34, "#e0f2fe", "#7dd3fc", 1);
+            T("Total do dia", PAD + 12, y + 9, 14, true, "#082f49", "left");
+            T(fmt(c.totalUps) + " UPS · " + fmtMin(c.totalMin), W - PAD - 12, y + 9, 14, true, "#082f49", "right");
+            y += 34 + 10;
+          }
+          function metaBar(){
+            var pct = Math.min(100, c.metaPct);
+            y += 4;
+            R(PAD, y, CW, 12, null, "#0284c7", 1);
+            if (pct > 0) R(PAD, y, CW * pct / 100, 12, metaDone ? "#16a34a" : "#0284c7", null);
+            y += 12 + 8;
+          }
+          /* Cabeçalho: faixa verde-escura com marca, título, equipe e dia */
+          (function header(){
+            var teamLines = imgWrap(teamName, CW - 30, 18, true);
+            var bandH = 18 + 16 + 34 + 18 + 15 + teamLines.length * 24 + 4 + 18 + 16;
+            var top = y;
+            R(0, top, W, bandH, "#082f49", null);
+            var yy = top + 18;
+            T("CALCULADORA DE PRODUTIVIDADE", W / 2, yy, 11, true, "#7dd3fc", "center"); yy += 16;
+            T("Comprovante do dia", W / 2, yy, 26, true, "#ffffff", "center"); yy += 34;
+            T("Relatório UPS · Versão " + APP_VERSION, W / 2, yy, 12, false, "#bae6fd", "center"); yy += 18;
+            T("EQUIPE", W / 2, yy, 10, true, "#7dd3fc", "center"); yy += 15;
+            teamLines.forEach(function(ln){ T(ln, W / 2, yy, 18, true, "#ffffff", "center"); yy += 24; });
+            yy += 4;
+            T(headDay, W / 2, yy, 13, true, "#ffffff", "center"); yy += 18;
+            y = top + bandH;
+          })();
+          /* Selo OK, como nos comprovantes */
+          y += 14;
+          R(W / 2 - 30, y, 60, 34, "#f0fdf4", "#16a34a", 1.6);
+          T("OK", W / 2, y + 9, 15, true, "#16a34a", "center");
+          y += 34 + 12;
+          textLine("TOTAL DE PRODUTIVIDADE DO DIA", 11, true, "#5c6a63", "center");
+          textLine(fmt(c.totalUps) + " UPS", 34, true, "#082f49", "center");
+          textLine(metaLine, 13, true, "#0369a1", "center");
+          y += 4;
+          rule(true);
+          section("Dados do dia");
+          infoRow("Data", dateTxt + (d.weekday ? " · " + d.weekday : ""));
+          infoRow("Equipe", teamName);
+          infoRow("Líder da equipe", d.leader || "—");
+          infoRow("Autorizador TAC", d.auth || "—");
+          infoRow("Turno", dayTurnoText(d, " às ", "—"));
+          infoRow("Intervalo", fmtMin(d.breakMin));
+          infoRow("TAC líquido", fmtMin(d.tacMin));
+          infoRow("Tempo produzido", fmtMin(c.totalMin));
+          infoRow("Serviços lançados", String(c.totalQty));
+          if (goalSettings.showTacInReport){
+            rule(true);
+            section("Tipos de Violação de TAC");
+            tacViolationsFromDay(d).forEach(function(v){
+              infoRow(v.name, v.pdfText);
+              if (v.hePdfRow) infoRow(v.hePdfRow.label, v.hePdfRow.value);
+            });
+            occRowsFrom(d).forEach(function(rr){ occRow(rr.label, rr.value); });
+          }
+          rule(true);
+          section("Serviços executados");
+          svcHead();
+          if (!r.launched.length && !(c.manUps > 0)){
+            textLine("Nenhum serviço lançado ainda.", 13, false, "#5c6a63", "center");
+            y += 6;
+          } else {
+            r.launched.forEach(function(it){
+              svcRow(it.name, it.qty + " × " + fmt(it.unit) + " UPS cada", it.qty, fmtMin(it.total * 10), fmt(it.total) + " UPS");
+            });
+            if (c.manUps > 0){
+              svcRow("Planos de manobra", c.manCount + (c.manCount === 1 ? " plano" : " planos") + " · " + fmtMin(c.manMin) + " ÷ 10", c.manCount, fmtMin(c.manMin), fmt(c.manUps) + " UPS");
+            }
+          }
+          totalBox();
+          rule(true);
+          section("Meta UPS " + fmtGoal(c.metaUps));
+          infoRow("Realizado", fmt(c.totalUps) + " de " + fmtGoal(c.metaUps) + " UPS");
+          metaBar();
+          infoRow("Percentual da meta", fmt(c.metaPct, 1) + "%" + (metaDone ? " · meta atingida" : " · faltam " + fmt(c.metaRemaining) + " UPS"));
+          y += 6;
+          textLine("Código de controle", 11, true, "#5c6a63", "center");
+          textLine(r.code, 15, true, "#16222b", "center", true);
+          textLine("Gerado em " + r.generated, 11, false, "#5c6a63", "center");
+          y += 10;
+          imgWrap(SIGNATURE, CW, 10, false).forEach(function(ln){ textLine(ln, 10, false, "#5c6a63", "center"); });
+          var totalH = Math.ceil(y + PAD);
+          /* Segunda passada: com a altura total conhecida, fixa o canvas
+             (o que zera o contexto) e desenha tudo. */
+          canvas.height = totalH * SCALE;
+          ctx = canvas.getContext("2d");
+          if (!ctx){ toast("Não foi possível gerar a imagem do relatório do dia neste aparelho."); return; }
+          ctx.scale(SCALE, SCALE);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, totalH);
+          ctx.textBaseline = "top";
+          items.forEach(function(it){
+            if (it.op === "text"){
+              ctx.font = imgFont(it.size, it.bold, it.mono);
+              ctx.fillStyle = it.color;
+              ctx.textAlign = it.align;
+              ctx.fillText(it.t, it.x, it.y);
+            } else if (it.op === "rect"){
+              if (it.fill){ ctx.fillStyle = it.fill; ctx.fillRect(it.x, it.y, it.w, it.h); }
+              if (it.stroke){ ctx.strokeStyle = it.stroke; ctx.lineWidth = it.lw; ctx.strokeRect(it.x, it.y, it.w, it.h); }
+            } else if (it.op === "hline"){
+              ctx.fillStyle = it.color;
+              if (it.dashed){ for (var xx = PAD; xx < W - PAD; xx += 9){ ctx.fillRect(xx, it.y, Math.min(5, W - PAD - xx), 1); } }
+              else ctx.fillRect(PAD, it.y, CW, 1);
+            }
+          });
+          var fileName = dayImageName(d);
+          function openDayImagePreviewModal(blob){
+            var imgUrl = URL.createObjectURL(blob);
+            openFilePreview({
+              title: "Prévia — Imagem do relatório do dia",
+              sub: "Confira a imagem do relatório abaixo. Salve o PNG ou envie por WhatsApp.",
+              fileName: fileName,
+              saveLabel: "⬇ Salvar imagem",
+              blob: blob,
+              shareText: "Relatório do dia — " + (d.date || "") + " · " + teamName + " · " + fmt(c.totalUps) + " UPS (" + fmt(c.metaPct, 1) + "% da meta de " + fmtGoal(c.metaUps) + " UPS). Imagem: " + fileName + ".",
+              render: function(el){
+                var img = document.createElement("img");
+                img.className = "fp-img"; img.src = imgUrl; img.alt = "Imagem do relatório do dia";
+                el.appendChild(img);
+              },
+              onClose: function(){ URL.revokeObjectURL(imgUrl); },
+              savedMsg: "Imagem do relatório do dia salva: " + fileName + ". É só anexar no WhatsApp."
+            });
+          }
+          if (canvas.toBlob){
+            canvas.toBlob(function(blob){
+              if (!blob){ toast("Não foi possível gerar a imagem do relatório do dia."); return; }
+              openDayImagePreviewModal(blob);
+            }, "image/png");
+          } else {
+            var dlA = document.createElement("a");
+            dlA.href = canvas.toDataURL("image/png"); dlA.download = fileName;
+            document.body.appendChild(dlA); dlA.click(); dlA.remove();
+            toast("Imagem do relatório do dia salva. É só anexar no WhatsApp.");
+          }
+        }
+        var previewImgBtn = $("previewImgUps");
+        if (previewImgBtn) previewImgBtn.addEventListener("click", openDayImagePreview);
+        var previewImgBtnScore = $("previewImgScore");
+        if (previewImgBtnScore) previewImgBtnScore.addEventListener("click", openDayImagePreview);
         var closePdfBtn = $("closePdfUps");
         if (closePdfBtn) closePdfBtn.addEventListener("click", closePdfPreview);
         var pdfScopeSelect = $("pdfServiceScope");
@@ -5747,6 +6219,19 @@
           var m = t.match(/[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]/);
           return m ? m[0] : t;
         }
+        /* (V122) Item 5: prefixo válido SÓ quando a string inteira é o
+           prefixo — a mesma normalização do teamKey (caixa alta, espaços
+           ao redor dos traços removidos) com o teste ANCORADO. O teamKey
+           continua extraindo o trecho válido do meio do texto (blindagem
+           V75/V76 para dias antigos e backups), mas na entrada de prefixo
+           NOVO (importação CSV, "Adicionar equipe" e edição inline) o
+           lixo ao redor ("XXPA-ZZZ-E999MYY", "XX", "PA-ZZZ-E999") é
+           recusado em vez de virar uma equipe. Devolve o prefixo
+           normalizado ou "". */
+        function validTeamPrefix(raw){
+          var t = String(raw == null ? "" : raw).trim().replace(/\s+/g, " ").toUpperCase().replace(/\s*-\s*/g, "-");
+          return /^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(t) ? t : "";
+        }
         /* (V80) Localidade da equipe: Estado + localidade (ex.: PA-XIN),
            extraída do prefixo completo normalizado. Sem prefixo
            reconhecível, vale a própria chave da equipe. */
@@ -6051,6 +6536,48 @@
           });
           return { svg: svg, maxVal: maxVal };
         }
+        /* (V122) Item 7: funde os rótulos de topo do mesmo dia com o
+           mesmo texto ("61,35" = "61,35") num só, no meio das barras
+           empatadas — em vez de dois impressos um sobre o outro. */
+        function chartMergeTopLabels(dayLabels){
+          var byTxt = {};
+          dayLabels.forEach(function(lb){ (byTxt[lb.txt] = byTxt[lb.txt] || []).push(lb); });
+          var out = [];
+          Object.keys(byTxt).forEach(function(t){
+            var arr = byTxt[t];
+            if (arr.length === 1){ out.push(arr[0]); return; }
+            var mx = 0, my = 0;
+            arr.forEach(function(lb){ mx += lb.x; my += lb.y; });
+            out.push({ x: mx / arr.length, y: my / arr.length, txt: t, size: arr[0].size });
+          });
+          return out;
+        }
+        /* (V122) Item 7: desloca para cima (dir = -1 no SVG, onde y
+           cresce para baixo; +1 no PDF, onde y cresce para cima) os
+           rótulos que se sobreporiam na mesma fileira — no mês cheio o
+           vão entre dias (19,8 no SVG, 15,7 pt no PDF) é menor que a
+           largura do rótulo ("61,35" ≈ 23), então fundir o dia não
+           basta: os dias vizinhos também se encostam. Cada rótulo fica
+           na fileira mais baixa em que não encosta em nenhum já
+           colocado; a largura usa o fator 0,58 do chartFitPrefix
+           (conservador: dígito ≈ 0,58em). No máximo 3 fileiras. */
+        function chartTopLabelRows(labels, dir){
+          var placed = [];
+          labels.slice().sort(function(a, b){ return a.x - b.x; }).forEach(function(lb){
+            var w = lb.txt.length * lb.size * 0.58 + 1;
+            var lvl = 0, done = false;
+            while (lvl <= 3 && !done){
+              var y = lb.y + dir * lvl * (lb.size + 3);
+              var clash = placed.some(function(p){
+                return Math.abs(p.y - y) < lb.size + 2 && Math.abs(p.x - lb.x) < (p.w + w) / 2;
+              });
+              if (!clash){ placed.push({ x: lb.x, y: y, txt: lb.txt, size: lb.size, w: w }); done = true; }
+              lvl++;
+            }
+            if (!done) placed.push({ x: lb.x, y: lb.y + dir * 3 * (lb.size + 3), txt: lb.txt, size: lb.size, w: w });
+          });
+          return placed;
+        }
         function chartDrawTeams(cx){
           /* (V79) Por equipe: uma barra por LOCALIDADE em cada dia — as
              equipes da mesma localidade empilham e somam no mesmo bloco
@@ -6077,8 +6604,10 @@
           maxVal = Math.max(10, maxVal * 1.18);
           var slot = cx.plotW / cx.dates.length;
           var svg = chartSvgHead(cx, maxVal);
+          var allTopLabels = [];
           cx.dates.forEach(function(k, idx){
             var cxx = cx.mL + slot * idx + slot / 2;
+            var dayLabels = [];
             var dt2 = new Date(k + "T12:00:00");
             var locs = [];
             cx.groups.groups.forEach(function(g){
@@ -6106,20 +6635,30 @@
                   svg += '<text x="' + (bx + barW / 2) + '" y="' + (yCursor + segH / 2 + 3) + '" font-size="7.5" font-weight="700" text-anchor="middle" fill="#ffffff" pointer-events="none">' + escHtml(chartFitPrefix(g, barW - 3, 7.5)) + "</text>";
                 }
               });
-              /* (V121) R-E1/R-E2: o rótulo do total da localidade sai no
-                 topo mesmo com a barra estreita do modo Mês, e com 2
-                 casas decimais (61,35, não 61,4). */
+              /* (V122) Item 7: o rótulo NÃO é desenhado aqui — vai para
+                 dayLabels e só sai no fim do gráfico, depois de fundir
+                 os empatados do dia e deslocar os que se sobreporiam
+                 (chartMergeTopLabels/chartTopLabelRows). O texto e o
+                 tamanho são os do R-E1/R-E2 (2 casas decimais). */
               if (locTot > 0){
                 var topY = cx.mT + cx.plotH - Math.max(2, cx.plotH * locTot / maxVal);
-                svg += '<text x="' + (bx + barW / 2) + '" y="' + (topY - 4) + '" font-size="' + (chartMode === "month" ? "8" : (nP > 1 ? "9" : "10.5")) + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + fmt(locTot, locTot % 1 ? 2 : 0) + "</text>";
+                dayLabels.push({ x: bx + barW / 2, y: topY - 4, txt: fmt(locTot, locTot % 1 ? 2 : 0),
+                                 size: (chartMode === "month" ? 8 : (nP > 1 ? 9 : 10.5)) });
               }
             });
+            /* (V122) Item 7: um só rótulo por dia quando os totais
+               empatam — ver chartMergeTopLabels. */
+            chartMergeTopLabels(dayLabels).forEach(function(lb){ allTopLabels.push(lb); });
             if (chartMode === "week"){
               svg += '<text x="' + cxx + '" y="' + (cx.mT + cx.plotH + 14) + '" font-size="10" text-anchor="middle" fill="' + cx.muted + '">' + escHtml(dt2.toLocaleDateString("pt-BR", { weekday:"short" }).replace(".","")) + "</text>";
               svg += '<text x="' + cxx + '" y="' + (cx.mT + cx.plotH + 27) + '" font-size="9" text-anchor="middle" fill="' + cx.muted + '">' + String(dt2.getDate()).padStart(2,"0") + "/" + String(dt2.getMonth()+1).padStart(2,"0") + "</text>";
             } else {
               svg += '<text x="' + cxx + '" y="' + (cx.mT + cx.plotH + 14) + '" font-size="8" text-anchor="middle" fill="' + cx.muted + '">' + String(dt2.getDate()) + "</text>";
             }
+          });
+          /* (V122) Item 7: rótulos de topo fundidos e deslocados. */
+          chartTopLabelRows(allTopLabels, -1).forEach(function(lb){
+            svg += '<text x="' + lb.x + '" y="' + lb.y + '" font-size="' + lb.size + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + lb.txt + "</text>";
           });
           return { svg: svg, maxVal: maxVal };
         }
@@ -6330,9 +6869,11 @@
               });
               var dates = chartLast.dates;
               var slotT = plotW / dates.length;
+              var allTopLabelsPdf = [];
               var gapT = 3;
               dates.forEach(function(k, idx){
                 var cx = x0 + slotT * idx + slotT / 2;
+                var dayLabelsPdf = [];
                 var locs = [];
                 groups.groups.forEach(function(g){
                   var loc = localityOf(g);
@@ -6356,11 +6897,18 @@
                     api.cmd(bx.toFixed(2) + " " + yCur.toFixed(2) + " " + barW.toFixed(2) + " " + segH.toFixed(2) + " re f");
                     yCur += segH;
                   });
-                  /* (V121) R-E1/R-E2: mesmo acerto do gráfico na tela. */
-                  if (locTot > 0) api.text(fmt(locTot, locTot % 1 ? 2 : 0), bx + barW / 2, yCur + 4, 8, "bold", "center", 22, 34, 43);
+                  /* (V122) Item 7: o rótulo vai para dayLabelsPdf — sai
+                     no fim, fundido e deslocado, como no SVG. */
+                  if (locTot > 0) dayLabelsPdf.push({ x: bx + barW / 2, y: yCur + 4, txt: fmt(locTot, locTot % 1 ? 2 : 0), size: 8 });
                 });
+                /* (V122) Item 7: um só rótulo por dia quando os totais empatam. */
+                chartMergeTopLabels(dayLabelsPdf).forEach(function(lb){ allTopLabelsPdf.push(lb); });
                 var dtT = new Date(k + "T12:00:00");
                 api.text(chartMode === "week" ? String(dtT.getDate()).padStart(2, "0") + "/" + String(dtT.getMonth() + 1).padStart(2, "0") : String(dtT.getDate()), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
+              });
+              /* (V122) Item 7: rótulos de topo fundidos e deslocados (mesmo acerto do SVG). */
+              chartTopLabelRows(allTopLabelsPdf, 1).forEach(function(lb){
+                api.text(lb.txt, lb.x, lb.y, 8, "bold", "center", 22, 34, 43);
               });
             }
             var goalY = baseY + plotH * pdfGoal / maxV;
@@ -7279,14 +7827,25 @@
                      return { name: it.name, qty: Math.round(Number(it.qty) || 0), upsUnit: unit,
                               ups: Number(it.ups) || 0, minutes: Math.round((Number(it.qty) || 0) * unit * 10) };
                    }),
-                   maneuvers: manMin > 0 ? [manMin] : [] };
+                   maneuvers: manMin > 0 ? [manMin] : [],
+                   /* (V122) Item 6: ocorrência e turnos extras viajam no
+                      espelho "days" — antes só iam no "history": um backup
+                      com APENAS "days" (formato da versão principal)
+                      perdia os quatro campos da ocorrência e os turnos
+                      extras ao restaurar. Backup antigo sem os campos
+                      abre normal (convertMainDay preenche vazio). */
+                   occNumber: d.occNumber || null,
+                   occMotive: d.occMotive || null,
+                   occJustification: d.occJustification || null,
+                   occCollaborators: Array.isArray(d.occCollaborators) ? d.occCollaborators.slice() : [],
+                   extraShifts: validExtraShifts(d.extraShifts || []) };
         }
         function buildBackupText(histDays){
           var hist = histDays || history;
           var data = { categories: categories.slice(), services: services.map(function(s){ return { name:s.name, ups:s.ups, tabelaUps:s.tabelaUps, cat:s.cat || null }; }),
                        teams: teams, authorizers: authorizers, history: hist,
                        lastTeam: teamSel.value, lastAuth: authSel.value,
-                       lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
+                       lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
                        fab: { x: fabState.x, y: fabState.y, op: fabState.op },
                        hideDayBar: hideDayBar,
                        theme: document.documentElement.getAttribute("data-theme") === "original" ? "original" : "azul",
@@ -7391,7 +7950,16 @@
                    goal: (isFinite(defaultGoal) && defaultGoal > 0) ? Number(defaultGoal) : META_UPS,
                    totalUps: num(d.totalUps), totalMin: num(d.totalMinutes),
                    manMin: manMin, manCount: manArr.filter(function(v){ return v > 0; }).length, manUps: manMin / 10,
-                   totalQty: num(d.totalServices), items: items };
+                   totalQty: num(d.totalServices), items: items,
+                   /* (V122) Item 6: lê de volta a ocorrência e os turnos
+                      extras do espelho "days" (ver dayToMainFormat) — o
+                      mesmo tratamento do normalizeDay: motivo aparado e
+                      colaboradores sem repetir (sem diferenciar
+                      maiúscula/minúscula). */
+                   extraShifts: validExtraShifts(d.extraShifts || []),
+                   occNumber: String(d.occNumber || "").trim(), occMotive: String(d.occMotive || "").trim(),
+                   occJustification: String(d.occJustification || "").trim(),
+                   occCollaborators: (function(list){ var out = []; list.forEach(function(n){ if (typeof n === "string" && n.trim()){ var t = n.trim(); if (!out.some(function(x){ return x.toLowerCase() === t.toLowerCase(); })) out.push(t); } }); return out; })(Array.isArray(d.occCollaborators) ? d.occCollaborators : []) };
         }
         var backupReminderBtn = $("backupReminderBtn");
         if (backupReminderBtn && exportBackupBtn) backupReminderBtn.addEventListener("click", function(){ exportBackupBtn.click(); });
@@ -7520,6 +8088,13 @@
               }
               if (typeof src.lastGroup === "string" && SVC_GROUPS.indexOf(src.lastGroup) > -1){ lastGroup = src.lastGroup; if (!(lastGroup in openGroups)) openGroups[lastGroup] = true; }
               normalizeOpenGroups();
+              /* (V122) Item 8: guarda os grupos que o backup trouxe
+                 marcados, para a próxima abertura da Calculadora mostrar
+                 o grupo restaurado uma vez (ver ensureView). Backup real
+                 traz openGroups zerado (decisão V120) — aí não há nada
+                 para mostrar e o comportamento não muda. */
+              restoredOpenGroups = SVC_GROUPS.filter(function(g){ return openGroups[g]; });
+              if (!restoredOpenGroups.length) restoredOpenGroups = null;
               if (src.backupInfo && typeof src.backupInfo === "object"){
                 if (isFinite(src.backupInfo.days) && src.backupInfo.days >= 0) backupState.days = Math.floor(src.backupInfo.days);
                 if (src.backupInfo.at) backupState.at = src.backupInfo.at;
@@ -7536,7 +8111,11 @@
                 $("fBreakIn").value = src.lastTimes.breakIn || "";
                 $("fBreakOut").value = src.lastTimes.breakOut || "";
                 $("fLastEnd").value = src.lastTimes.lastEnd || "";
-                if (src.lastTimes.extraShifts){ extraShifts = validExtraShifts(src.lastTimes.extraShifts); renderExtraShifts(); }
+                /* (V122, item 1) Os extras do rascunho do backup so
+                   entram na tela quando sao DO DIA DA TELA — restaurar
+                   um backup de ontem nao pode pre-preencher o extra de
+                   ontem na tela de hoje. */
+                if (src.lastTimes.extraShifts){ extraShifts = validExtraShifts(bootExtrasFrom(src.lastTimes, history.length ? history[history.length - 1] : null, dateInput.value)); renderExtraShifts(); }
               }
               if (src.fab && typeof src.fab.x === "number" && typeof src.fab.y === "number"){
                 fabState.x = src.fab.x; fabState.y = src.fab.y;
@@ -7857,8 +8436,8 @@
             var raw = String(r[0] == null ? "" : r[0]).trim();
             var leader = String(r[1] == null ? "" : r[1]).trim();
             if (!raw){ pv.teams.invalid.push("(linha sem equipe)"); return; }
-            var prefix = teamKey(raw);
-            if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(prefix)){ pv.teams.invalid.push(raw); return; }
+            var prefix = validTeamPrefix(raw);
+            if (!prefix){ pv.teams.invalid.push(raw); return; }
             if (hasOwn(knownTeams, prefix) || hasOwn(seenTeams, prefix)){ pv.teams.dup.push(prefix); return; }
             seenTeams[prefix] = true;
             pv.teams.add.push({ prefix:prefix, leader: leader || null });
@@ -8092,7 +8671,7 @@
                favoritos. */
             favorites: favorites.slice(), favOnly: favOnly,
             lastTeam: teamSel.value, lastAuth: authSel.value,
-            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
+            lastTimes: { date: dateInput.value, inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
             /* (V121) A-E4: a ocorrencia da tela viaja no Desfazer — sem
                isso, Restaurar fabrica + Desfazer perdia a ocorrencia. */
             occNumber: $("occNumber").value, occMotive: $("occMotive").value, occJustification: $("occJustification").value, occCollaborators: occCollabs.slice()
@@ -8155,7 +8734,7 @@
             /* (V121) A-E4: Desfazer devolve a ocorrencia da tela. */
             $("occNumber").value = s.occNumber || ""; $("occMotive").value = s.occMotive || ""; $("occJustification").value = s.occJustification || "";
             occCollabs = (s.occCollaborators || []).slice(); renderOccCollabs(); updateTacOccWarn();
-            extraShifts = validExtraShifts(s.lastTimes.extraShifts || []); renderExtraShifts();
+            extraShifts = validExtraShifts(bootExtrasFrom(s.lastTimes, history.length ? history[history.length - 1] : null, dateInput.value)); renderExtraShifts();
             syncSeed();
             renderTeamSelect(s.lastTeam || "");
             renderAuthSelect(s.lastAuth || "");
@@ -8388,6 +8967,17 @@
             fabState.x = p.x; fabState.y = p.y;
             if (save) syncSeed();
           }
+          /* (V122) Item 9: posição da CAIXA DE LAYOUT do FAB (style.left/
+             style.top), que é o que fabPlace/fabClamp usam. O retângulo
+             visual (getBoundingClientRect) é menor por causa da escala
+             .62 e fica no canto inferior direito da caixa: medir o
+             visual aqui faria o botão pular (88-55 = 33px) ao começar o
+             arrasto e a cada resize. Sem escala a correção é zero. */
+          function fabLayoutPos(){
+            var r = upsFab.getBoundingClientRect();
+            return { x: r.left - (upsFab.offsetWidth - r.width),
+                     y: r.top - (upsFab.offsetHeight - r.height) };
+          }
           /* (V52-7, corrigido) Âncora no canto inferior direito, com
              margem segura de 16px (posição do CSS). A posição guardada
              de outra sessão só volta se o botão inteiro couber na tela
@@ -8404,8 +8994,8 @@
           }
           fabApplyOpacity();
           upsFab.addEventListener("pointerdown", function(e){
-            var r = upsFab.getBoundingClientRect();
-            fabDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, moved: false };
+            var lp = fabLayoutPos();
+            fabDrag = { dx: e.clientX - lp.x, dy: e.clientY - lp.y, sx: e.clientX, sy: e.clientY, ox: lp.x, oy: lp.y, moved: false };
             try { upsFab.setPointerCapture(e.pointerId); } catch(err){}
           });
           /* (V89) O arrasto só engata depois de 24px: o toque de polegar
@@ -8488,8 +9078,8 @@
               /* Arrasto de verdade: fica exatamente onde a pessoa soltou,
                  em qualquer área da tela — e o clique que vem depois dele
                  é ignorado, para não disparar o toque. */
-              var r = upsFab.getBoundingClientRect();
-              fabPlace(r.left, r.top, true);
+              var lp = fabLayoutPos();
+              fabPlace(lp.x, lp.y, true);
               fabSuppressClick = true;
               setTimeout(function(){ fabSuppressClick = false; }, 350);
             }
@@ -8538,7 +9128,7 @@
             }
             if (!upsFab.style.left) return;
             var r = upsFab.getBoundingClientRect();
-            if (r.width) fabPlace(r.left, r.top, false);
+            if (r.width){ var lp = fabLayoutPos(); fabPlace(lp.x, lp.y, false); }
           }
           fabEnsureVisible = fabEnsure;
           /* Girar o aparelho dispara resize e orientationchange: os dois
@@ -8601,7 +9191,7 @@
               var ends = [];
               var mainEnd = shiftEndIso(d.date, d.inTime, d.outTime);
               if (mainEnd) ends.push(mainEnd);
-              validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = shiftEndIso(d.date, x.inTime, x.outTime); if (e) ends.push(e); });
+              validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = extraEndForLast(x, d.date); if (e) ends.push(e); });
               var v = "";
               ends.forEach(function(e){ if (!v || e > v) v = e; });
               if (v && (!best || d.date > bestDate)){ best = v; bestDate = d.date; }
@@ -8625,7 +9215,13 @@
           if (vOut) $("fOut").value = vOut;
           if (vBIn) $("fBreakIn").value = vBIn;
           if (vBOut) $("fBreakOut").value = vBOut;
-          extraShifts = validExtraShifts((lt && lt.extraShifts) || (lastDay && lastDay.extraShifts) || []);
+          /* (V122, item 1) Os extras do rascunho / do ultimo dia salvo
+             so entram na tela quando sao DO DIA DA TELA — o extra de
+             ontem nao vaza para hoje (o autosave gravaria o extra no
+             dia seguinte, com TAC inflado e selo falso). Os horarios do
+             turno principal continuam vindo do rascunho / ultimo dia,
+             como antes. */
+          extraShifts = validExtraShifts(bootExtrasFrom(lt, lastDay, todayStr()));
           renderExtraShifts();
           var vLastEnd = lastShiftEndBefore(todayStr());
           if (vLastEnd && !$("fLastEnd").value) $("fLastEnd").value = vLastEnd;
@@ -8786,6 +9382,8 @@
            o backup completo moram no mesmo bloco do Salvar dia. */
         var closeDayPdfBtn = $("closeDayPdf");
         if (closeDayPdfBtn) closeDayPdfBtn.addEventListener("click", openPdfPreview);
+        var closeDayImgBtn = $("closeDayImg");
+        if (closeDayImgBtn) closeDayImgBtn.addEventListener("click", openDayImagePreview);
         var closeDayBackupBtn = $("closeDayBackup");
         if (closeDayBackupBtn) closeDayBackupBtn.addEventListener("click", function(){
           var eb = $("exportBackup");
