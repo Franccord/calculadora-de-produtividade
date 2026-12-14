@@ -1017,7 +1017,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V91</strong>.</p>
+          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V92</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1251,9 +1251,9 @@
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v91.html (V86)</button>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V91</b></div>
+            <div class="chip"><span>Versão</span><b>V92</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1275,7 +1275,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v91.html (V86)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v92.html (V86)</button>
           </div>
         </div>
 
@@ -1401,7 +1401,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V91 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v91.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V92 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v92.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1648,8 +1648,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V91";
-        var APP_VERSION_FILE = "v91";
+        var APP_VERSION = "V92";
+        var APP_VERSION_FILE = "v92";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2300,7 +2300,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V91) ---------- */
+        /* ---------- serviços por grupo (V32, V92) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2316,7 +2316,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V91: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V92: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -4801,9 +4801,15 @@
             if (chartViewMode === "individual"){
               entries.forEach(function(d){ if ((d.totalUps || 0) > maxV) maxV = d.totalUps || 0; });
             } else {
-              var dTot = {};
-              entries.forEach(function(d){ dTot[d.date] = (dTot[d.date] || 0) + (d.totalUps || 0); });
-              Object.keys(dTot).forEach(function(k){ if (dTot[k] > maxV) maxV = dTot[k]; });
+              /* (V92) A escala usa o maior total por LOCALIDADE no dia,
+                 como o SVG — antes usava o total do dia inteiro: as
+                 barras saíam achatadas e a linha da meta no lugar errado. */
+              var locTotByDate = {};
+              entries.forEach(function(d){
+                var lk = d.date + "|" + localityOf(d.team);
+                locTotByDate[lk] = (locTotByDate[lk] || 0) + (d.totalUps || 0);
+              });
+              Object.keys(locTotByDate).forEach(function(k){ if (locTotByDate[k] > maxV) maxV = locTotByDate[k]; });
             }
             maxV = Math.max(10, maxV * 1.18);
             api.setStroke(213, 222, 227);
@@ -4829,29 +4835,48 @@
                 api.text(String(dtI.getDate()).padStart(2, "0") + "/" + String(dtI.getMonth() + 1).padStart(2, "0"), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
               });
             } else {
-              var byDG = {};
+              /* (V92) Uma barra por LOCALIDADE em cada dia, como o SVG
+                 da tela (V79): antes, todas as equipes empilhavam numa
+                 barra só por dia e a escala usava o total do dia — o
+                 PDF saía diferente da imagem, que usa o SVG de verdade. */
+              var byDL = {};
               entries.forEach(function(d){
                 var g = groups.groupOf[teamKey(d.team)];
-                if (!byDG[d.date]) byDG[d.date] = {};
-                byDG[d.date][g] = (byDG[d.date][g] || 0) + (d.totalUps || 0);
+                var loc = localityOf(d.team);
+                if (!byDL[d.date]) byDL[d.date] = {};
+                if (!byDL[d.date][loc]) byDL[d.date][loc] = {};
+                byDL[d.date][loc][g] = (byDL[d.date][loc][g] || 0) + (d.totalUps || 0);
               });
               var dates = chartLast.dates;
               var slotT = plotW / dates.length;
-              var bwT = Math.max(3, Math.min(28, slotT * 0.62));
+              var gapT = 3;
               dates.forEach(function(k, idx){
                 var cx = x0 + slotT * idx + slotT / 2;
-                var yCur = baseY, tot = 0;
+                var locs = [];
                 groups.groups.forEach(function(g){
-                  var v = (byDG[k] && byDG[k][g]) || 0;
-                  if (v <= 0) return;
-                  tot += v;
-                  var segH = Math.max(1.5, plotH * v / maxV);
-                  var cT = hexRgb(groups.colorOf[g] || CHART_OTHER);
-                  api.setFill(cT[0], cT[1], cT[2]);
-                  api.cmd((cx - bwT / 2).toFixed(2) + " " + yCur.toFixed(2) + " " + bwT.toFixed(2) + " " + segH.toFixed(2) + " re f");
-                  yCur += segH;
+                  var loc = localityOf(g);
+                  if (byDL[k] && byDL[k][loc] && locs.indexOf(loc) === -1) locs.push(loc);
                 });
-                if (tot > 0) api.text(fmt(tot, tot % 1 ? 1 : 0), cx, yCur + 4, 8, "bold", "center", 22, 34, 43);
+                var nP = locs.length || 1;
+                var barW = Math.max(3, Math.min(28, (slotT * 0.78 - gapT * (nP - 1)) / nP));
+                var groupW = nP * barW + (nP - 1) * gapT;
+                var startX = cx - groupW / 2;
+                locs.forEach(function(loc, li){
+                  var bx = startX + li * (barW + gapT);
+                  var locTot = 0;
+                  Object.keys(byDL[k][loc]).forEach(function(g){ locTot += byDL[k][loc][g]; });
+                  var yCur = baseY;
+                  groups.groups.forEach(function(g){
+                    var v = (byDL[k][loc] && byDL[k][loc][g]) || 0;
+                    if (v <= 0) return;
+                    var segH = Math.max(1.5, plotH * v / maxV);
+                    var cT = hexRgb(groups.colorOf[g] || CHART_OTHER);
+                    api.setFill(cT[0], cT[1], cT[2]);
+                    api.cmd(bx.toFixed(2) + " " + yCur.toFixed(2) + " " + barW.toFixed(2) + " " + segH.toFixed(2) + " re f");
+                    yCur += segH;
+                  });
+                  if (locTot > 0 && barW >= 12) api.text(fmt(locTot, locTot % 1 ? 1 : 0), bx + barW / 2, yCur + 4, 8, "bold", "center", 22, 34, 43);
+                });
                 var dtT = new Date(k + "T12:00:00");
                 api.text(chartMode === "week" ? String(dtT.getDate()).padStart(2, "0") + "/" + String(dtT.getMonth() + 1).padStart(2, "0") : String(dtT.getDate()), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
               });
