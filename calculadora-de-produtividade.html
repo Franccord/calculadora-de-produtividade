@@ -1185,7 +1185,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V120</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V121</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1453,7 +1453,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V120</b></div>
+            <div class="chip"><span>Versão</span><b>V121</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1605,7 +1605,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V120 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v120.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V121 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v121.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1858,8 +1858,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V120";
-        var APP_VERSION_FILE = "v120";
+        var APP_VERSION = "V121";
+        var APP_VERSION_FILE = "v121";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2097,9 +2097,30 @@
           (list || []).forEach(function(t){
             if (!t || !t.inTime || !t.outTime) return;
             var sh = shiftTimes(timeToMin(t.inTime), timeToMin(t.outTime), timeToMin(t.breakIn), timeToMin(t.breakOut));
-            var bKnown = sh.breakInMin != null && sh.breakOutMin != null;
-            var bMin = bKnown ? Math.max(0, sh.breakOutMin - sh.breakInMin) : 0;
-            segs.push({ inAbs:sh.inMin, outAbs:sh.outMin, breakInAbs:sh.breakInMin, breakOutAbs:sh.breakOutMin,
+            /* (V121) T-E1: o intervalo so vale a parte que cai DENTRO do
+               turno — a intersecao do intervalo com o proprio segmento.
+               Antes, a duracao BRUTA contava: intervalo 17:30-18:30 num
+               turno 08:00-18:00 mostrava "Intervalo 1h00" e intrajornada
+               OK, quando o correto e 30 min (violacao). O TAC liquido ja
+               recortava certo (a uniao dos intervalos so subtrai o que
+               cai dentro dos segmentos fundidos), entao o TAC nao muda:
+               so o "Intervalo" exibido/guardado (breakMin) e a
+               intrajornada passam a usar o intervalo recortado. Um
+               intervalo totalmente fora do turno recorta para 0 e vira
+               "sem dados de intervalo" naquele turno (precedencia do
+               "Sem dados" da V119/M4: nao e violacao de 0 min nem OK).
+               O breakInAbs/breakOutAbs guardados ja sao os recortados,
+               entao a uniao dos intervalos em tacFromSegments (breakMin)
+               e a intrajornada por segmento saem certas sozinhas, para o
+               turno principal e para cada turno extra, na tela e no
+               relatorio/PDF (que usam os mesmos valores). */
+            var bKnown = false, bMin = 0, brIn = null, brOut = null;
+            if (sh.breakInMin != null && sh.breakOutMin != null){
+              var clipA = Math.max(sh.inMin, sh.breakInMin);
+              var clipB = Math.min(sh.outMin, sh.breakOutMin);
+              if (clipB > clipA){ bKnown = true; bMin = clipB - clipA; brIn = clipA; brOut = clipB; }
+            }
+            segs.push({ inAbs:sh.inMin, outAbs:sh.outMin, breakInAbs:brIn, breakOutAbs:brOut,
               breakMin:bMin, breakKnown:bKnown, netMin:Math.max(0, sh.outMin - sh.inMin - bMin), overnight:sh.overnight,
               inTime:t.inTime, outTime:t.outTime });
           });
@@ -2474,6 +2495,10 @@
           if (teamSel.value) clearTeamRequiredError();
           updateTeamHint();
           syncLeader();
+          /* (V121) C-E1: trocar de equipe muda a meta em uso (geral ou
+             própria da equipe); sem redesenhar o placar aqui, ele ficava
+             com a meta da equipe anterior até o próximo lançamento. */
+          if (typeof dateInput !== "undefined" && dateInput) renderTotals();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
         }
@@ -2666,8 +2691,8 @@
             var inpP=document.createElement("input"); inpP.type="text"; inpP.value=t.prefix;
             inpP.setAttribute("aria-label","Prefixo da equipe " + (i+1));
             inpP.addEventListener("change", function(){
-              var v = inpP.value.trim().toUpperCase();
-              if (!v){ inpP.value = t.prefix; return; }
+              var v = teamKey(inpP.value);
+              if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(v)){ inpP.value = t.prefix; toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); return; }
               var dup = teams.some(function(x, j){ return j!==i && x.prefix.toLowerCase()===v.toLowerCase(); });
               if (dup){ inpP.value = t.prefix; toast("Já existe uma equipe com esse prefixo."); return; }
               var wasSelected = teamSel.value === t.prefix;
@@ -2715,8 +2740,9 @@
         $("teamSearch").addEventListener("input", renderTeamList);
         $("addTeam").addEventListener("click", function(){
           var pInp = $("newTeamPrefix"), lInp = $("newTeamLeader");
-          var v = pInp.value.trim().toUpperCase();
-          if (!v){ toast("Digite o prefixo da nova equipe."); pInp.focus(); return; }
+          if (!pInp.value.trim()){ toast("Digite o prefixo da nova equipe."); pInp.focus(); return; }
+          var v = teamKey(pInp.value);
+          if (!/^[A-Z]{2}-[A-Z]{3}-[A-Z][0-9]{3}[A-Z]$/.test(v)){ toast("Prefixo inválido. Use o formato UF-LOC-E000M, por exemplo PA-MAB-E201M."); pInp.focus(); return; }
           if (teams.some(function(x){ return x.prefix.toLowerCase()===v.toLowerCase(); })){ toast("Essa equipe já está na lista."); return; }
           teams.push({ prefix:v, leader: lInp.value.trim() || null });
           pInp.value=""; lInp.value=""; syncSeed();
@@ -2790,7 +2816,27 @@
           if (src && typeof src === "object") Object.keys(src).forEach(function(k){ if (SVC_GROUPS.indexOf(k) > -1) openGroups[k] = !!src[k]; });
           var lg = (stored && stored.lastGroup) || (seed && seed.lastGroup) || "";
           if (lg && SVC_GROUPS.indexOf(lg) > -1){ lastGroup = lg; if (!(lg in openGroups)) openGroups[lg] = true; }
+          normalizeOpenGroups();
         })();
+        /* (Sanfona) Uma so secao aberta por vez. Abre o grupo indicado e
+           fecha todos os outros no estado (openGroups) e grava o grupo
+           como ultimo usado; usada pelo toque no titulo do grupo e pelo
+           lancamento de servico. */
+        function accordionOpenGroup(gname){
+          SVC_GROUPS.forEach(function(g){ openGroups[g] = (g === gname); });
+          if (gname) lastGroup = gname;
+        }
+        /* (Sanfona) Garante no maximo um grupo aberto no estado: se mais
+           de um estiver marcado (backup antigo, estado guardado antes da
+           sanfona), mantem o ultimo grupo usado e fecha os outros. */
+        function normalizeOpenGroups(){
+          var open = SVC_GROUPS.filter(function(g){ return openGroups[g]; });
+          if (open.length > 1){
+            var keep = (lastGroup && openGroups[lastGroup]) ? lastGroup : open[open.length - 1];
+            SVC_GROUPS.forEach(function(g){ openGroups[g] = (g === keep); });
+            if (keep) lastGroup = keep;
+          }
+        }
         var svcList = $("svcList");
         /* (V52-10) Em vez de redesenhar a lista inteira a cada toque
            (renderAll), cada linha registra aqui a sua função de
@@ -2808,10 +2854,21 @@
             var badge = g.querySelector(".svc-group-count");
             if (badge) badge.textContent = launchedQty > 0 ? (launchedQty + (launchedQty === 1 ? " lançado" : " lançados")) : "";
             /* (V52-5) O grupo do último serviço lançado abre sozinho. */
-            if (openGroupName && gname === openGroupName && !g.classList.contains("open")){
-              g.classList.add("open");
-              var head = g.querySelector(".svc-group-head");
-              if (head) head.setAttribute("aria-expanded", "true");
+            /* (Sanfona) O grupo do ultimo servico lancado abre sozinho e
+               os outros fecham na tela — exceto durante a busca, que
+               mantem abertos todos os grupos com resultado. */
+            if (openGroupName){
+              var sq = ($("svcSearch").value || "").trim();
+              if (!sq && gname !== openGroupName && g.classList.contains("open")){
+                g.classList.remove("open");
+                var head0 = g.querySelector(".svc-group-head");
+                if (head0) head0.setAttribute("aria-expanded", "false");
+              }
+              if (gname === openGroupName && !g.classList.contains("open")){
+                g.classList.add("open");
+                var head = g.querySelector(".svc-group-head");
+                if (head) head.setAttribute("aria-expanded", "true");
+              }
             }
           });
         }
@@ -2820,13 +2877,17 @@
              usado: ele abre sozinho na hora. (V120) Na próxima abertura
              da aba, os grupos começam fechados de novo. */
           var gname = svcGroupOf(s);
-          lastGroup = gname; openGroups[gname] = true;
+          accordionOpenGroup(gname);
           var ups = svcRowUpdaters[s.name] || [];
           ups.forEach(function(fn){ fn(); });
           updateGroupBadges(gname);
           renderTotals();
           scheduleSyncSeed();
           scheduleAutoSaveDay();
+          /* (V121) A-E2: lançar um serviço reavalia o lembrete — antes a
+             faixa só aparecia no boot, no visibilitychange ou ao editar
+             o horário, então lançar depois do horário não mostrava nada. */
+          checkCloseReminder();
           /* (V53) Lançar serviço nunca tira o botão flutuante da tela. */
           if (fabEnsureVisible) fabEnsureVisible();
         }
@@ -2942,8 +3003,22 @@
               var nowOpen = !group.classList.contains("open");
               group.classList.toggle("open", nowOpen);
               head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
-              openGroups[gname] = nowOpen;
-              if (nowOpen) lastGroup = gname;
+              if (nowOpen){
+                accordionOpenGroup(gname);
+                /* (Sanfona) Fecha os outros grupos na tela. Durante a
+                   busca nao mexe na tela: a busca mantem abertos todos os
+                   grupos com resultado e, ao limpar, so o grupo da sanfona
+                   continua aberto. */
+                var sq = ($("svcSearch").value || "").trim();
+                if (!sq){
+                  document.querySelectorAll(".svc-group.open").forEach(function(other){
+                    if (other === group) return;
+                    other.classList.remove("open");
+                    var oh = other.querySelector(".svc-group-head");
+                    if (oh) oh.setAttribute("aria-expanded", "false");
+                  });
+                }
+              } else openGroups[gname] = false;
               scheduleSyncSeed();
             });
             group.appendChild(head);
@@ -3973,7 +4048,12 @@
             row.addEventListener("click", function(e){
               if (e.target.closest("input,select,button")) return;
               if (row.classList.contains("expanded")){ row.classList.remove("expanded"); delete expandedUps[s.name]; }
-              else { row.classList.add("expanded"); expandedUps[s.name] = true; }
+              else {
+                /* (Sanfona) Abrir uma linha fecha as outras da Tabela UPS. */
+                document.querySelectorAll("#upsList .ups-row.expanded").forEach(function(r){ if (r !== row) r.classList.remove("expanded"); });
+                expandedUps = {};
+                row.classList.add("expanded"); expandedUps[s.name] = true;
+              }
             });
             var left = document.createElement("div");
             var name = document.createElement("div"); name.className="svc-name"; name.textContent = s.name;
@@ -3994,10 +4074,10 @@
             left.appendChild(catRow);
             var edit = document.createElement("div"); edit.className="ups-edit";
             var inp = document.createElement("input"); inp.type="number"; inp.step="0.01"; inp.min="0"; inp.inputMode="decimal";
-            inp.value = Math.round(s.ups*10000)/10000; inp.setAttribute("aria-label","UPS de " + s.name);
+            inp.value = s.ups; inp.setAttribute("aria-label","UPS de " + s.name);
             inp.addEventListener("change", function(){
               var v = parseFloat(String(inp.value).replace(",","."));
-              if (isNaN(v) || v<0){ inp.value = Math.round(s.ups*10000)/10000; return; }
+              if (isNaN(v) || v<0){ inp.value = s.ups; return; }
               s.ups = v; syncSeed(); renderAll(); renderUps(); scheduleAutoSaveDay(); toast("UPS de " + s.name + " agora é " + fmt(v) + ".");
             });
             var unit = document.createElement("span"); unit.className="svc-meta"; unit.textContent="UPS";
@@ -4117,18 +4197,48 @@
         /* ---------- (V88) Tabelas recolhíveis: tocar no título do cartão
            abre ou fecha; os 3 cartões da aba Tabelas nascem fechados,
            mostrando só o título. ---------- */
+        /* (Sanfona) Cartoes da aba Tabelas: abrir um fecha os outros;
+           tocar no cartao aberto fecha so ele e deixa todos fechados. */
         document.querySelectorAll(".card.collapsible > h2").forEach(function(h){
           h.addEventListener("click", function(){
             var card = h.parentElement;
             var body = card.querySelector(".card-body");
             if (!body) return;
-            body.hidden = !body.hidden;
-            card.classList.toggle("open", !body.hidden);
+            var willOpen = body.hidden;
+            if (willOpen){
+              var view = card.closest("section.view");
+              if (view){
+                view.querySelectorAll(".card.collapsible").forEach(function(other){
+                  if (other === card) return;
+                  var ob = other.querySelector(".card-body");
+                  if (ob) ob.hidden = true;
+                  other.classList.remove("open");
+                });
+              }
+            }
+            body.hidden = !willOpen;
+            card.classList.toggle("open", willOpen);
           });
         });
+        /* (Sanfona) "Ver detalhes"/"?" (<details class="more-info">):
+           abrir um fecha os outros da MESMA aba (mesma section.view); os
+           de outras abas nao sao afetados. O evento "toggle" dispara ao
+           abrir e ao fechar — so age na abertura, entao fechar um detalhe
+           deixa os outros como estao. Ouve em captura no documento porque
+           o "toggle" nao borbulha. */
+        document.addEventListener("toggle", function(e){
+          var d = e.target;
+          if (!d || d.tagName !== "DETAILS" || !d.classList.contains("more-info")) return;
+          if (!d.open) return;
+          var view = d.closest("section.view");
+          if (!view) return;
+          view.querySelectorAll("details.more-info[open]").forEach(function(other){
+            if (other !== d) other.removeAttribute("open");
+          });
+        }, true);
         /* (V120, refinamento do flutuante) Fecha TODAS as seções
            recolhíveis abertas, em TODAS as abas — é o mesmo reset que a
-           V120 criou para a abertura de abas, extraído para cá para ser
+           V121 criou para a abertura de abas, extraído para cá para ser
            reutilizado pelo toque no botão flutuante (fabTap) sem duplicar
            código. Só mexe no estado de abertura na tela: fecha os "Ver
            detalhes"/"?" (<details class="more-info">), os grupos de
@@ -4322,11 +4432,17 @@
               var days = months[k];
               var tot = days.reduce(function(a, d){ return a + (d.totalUps || 0); }, 0);
               var totMin = days.reduce(function(a, d){ return a + (d.totalMin || 0); }, 0);
+              /* (V121) H-E2: "Dias salvos" e "Média por dia" contam DATAS
+                 distintas, não registros — mesma classe do M5, que já
+                 contava datas distintas no relatório mensal. */
+              var distinctDates = [];
+              days.forEach(function(d){ if (d.date && distinctDates.indexOf(d.date) === -1) distinctDates.push(d.date); });
+              var dayCount = distinctDates.length || days.length;
               var label = new Date(k + "-15T12:00:00").toLocaleDateString("pt-BR", { month:"long", year:"numeric" });
               var mb = document.createElement("div"); mb.className = "month-box";
               var h = document.createElement("h3"); h.textContent = "Total de " + label; mb.appendChild(h);
               var nums = document.createElement("div"); nums.className = "month-nums";
-              [["Total do mês", fmt(tot) + " UPS"], ["Dias salvos", String(days.length)], ["Média por dia", fmt(tot / days.length) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
+              [["Total do mês", fmt(tot) + " UPS"], ["Dias salvos", String(dayCount)], ["Média por dia", fmt(tot / dayCount) + " UPS"], ["Tempo produzido", fmtMin(totMin)]].forEach(function(pair){
                 var chip = document.createElement("div"); chip.className = "chip";
                 var sp = document.createElement("span"); sp.textContent = pair[0];
                 var b = document.createElement("b"); b.className = "mono"; b.textContent = pair[1];
@@ -4444,10 +4560,13 @@
              equipe, que nao e necessariamente quem liderou o dia. */
           if (typeof d.leader === "string" && d.leader && d.leader !== "—") $("fLeader").value = d.leader;
           if (d.auth) renderAuthSelect(d.auth);
-          if (d.inTime) $("fIn").value = d.inTime;
-          if (d.outTime) $("fOut").value = d.outTime;
-          if (d.breakIn) $("fBreakIn").value = d.breakIn;
-          if (d.breakOut) $("fBreakOut").value = d.breakOut;
+          /* (V121) H-E1: o dia sem horário tem que deixar o campo vazio —
+             antes o campo ficava com o horário velho da tela e o autosave
+             gravava 08:00–18:00 (tacMin 480) num dia sem horários. */
+          $("fIn").value = d.inTime || "";
+          $("fOut").value = d.outTime || "";
+          $("fBreakIn").value = d.breakIn || "";
+          $("fBreakOut").value = d.breakOut || "";
           if (useDayEndAsLastEnd){
             /* (V119) Repetir: o "fim do ultimo turno" e o fim do dia
                repetido (maior fim entre os turnos dele, com overnight),
@@ -4540,17 +4659,23 @@
           renderCalendar();
           var dtTxt = new Date(ds + "T12:00:00").toLocaleDateString("pt-BR");
           var cards = document.querySelectorAll("#histList .day");
+          /* (V121) H-E3: um dia pode ter mais de um cartão (um por
+             equipe); piscar só o primeiro deixava o segundo inalcançável
+             pelo calendário — agora piscam todos os cartões do dia e a
+             rolagem vai para o primeiro deles. */
+          var found = 0;
           for (var j = 0; j < cards.length; j++){
             var b = cards[j].querySelector("b");
             if (b && b.textContent.indexOf(dtTxt) === 0){
-              var card = cards[j];
-              card.scrollIntoView({ behavior:"smooth", block:"start" });
-              card.classList.add("rel-flash");
-              setTimeout(function(){ card.classList.remove("rel-flash"); }, 1800);
-              return;
+              (function(card, first){
+                if (first) card.scrollIntoView({ behavior:"smooth", block:"start" });
+                card.classList.add("rel-flash");
+                setTimeout(function(){ card.classList.remove("rel-flash"); }, 1800);
+              })(cards[j], found === 0);
+              found++;
             }
           }
-          toast("Sem lançamentos em " + dtTxt + ".");
+          if (!found) toast("Sem lançamentos em " + dtTxt + ".");
         }
         function renderCalendar(){
           var grid = $("calGrid"); if (!grid) return;
@@ -5512,6 +5637,10 @@
           askConfirm("Limpar meta da equipe?", "A meta própria de " + team + " será apagada e a equipe volta a usar a meta geral de " + fmtGoal(goalSettings.general) + " UPS.", "Usar meta geral", function(){
             delete goalSettings.byTeam[teamKey(team)];
             syncSeed(); renderTotals();
+            /* (V121) A-E3: agenda o salvamento automático, como os botões
+               Salvar meta — sem isso o goal do dia salvo continuava com
+               a meta da equipe até o próximo lançamento. */
+            scheduleAutoSaveDay();
             toast("Equipe " + team + " voltou a usar a meta geral de " + fmtGoal(goalSettings.general) + " UPS.");
           });
         });
@@ -5977,9 +6106,12 @@
                   svg += '<text x="' + (bx + barW / 2) + '" y="' + (yCursor + segH / 2 + 3) + '" font-size="7.5" font-weight="700" text-anchor="middle" fill="#ffffff" pointer-events="none">' + escHtml(chartFitPrefix(g, barW - 3, 7.5)) + "</text>";
                 }
               });
-              if (locTot > 0 && barW >= 12){
+              /* (V121) R-E1/R-E2: o rótulo do total da localidade sai no
+                 topo mesmo com a barra estreita do modo Mês, e com 2
+                 casas decimais (61,35, não 61,4). */
+              if (locTot > 0){
                 var topY = cx.mT + cx.plotH - Math.max(2, cx.plotH * locTot / maxVal);
-                svg += '<text x="' + (bx + barW / 2) + '" y="' + (topY - 4) + '" font-size="' + (chartMode === "month" ? "8" : (nP > 1 ? "9" : "10.5")) + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + fmt(locTot, locTot % 1 ? 1 : 0) + "</text>";
+                svg += '<text x="' + (bx + barW / 2) + '" y="' + (topY - 4) + '" font-size="' + (chartMode === "month" ? "8" : (nP > 1 ? "9" : "10.5")) + '" font-weight="700" text-anchor="middle" fill="' + cx.ink + '">' + fmt(locTot, locTot % 1 ? 2 : 0) + "</text>";
               }
             });
             if (chartMode === "week"){
@@ -6224,7 +6356,8 @@
                     api.cmd(bx.toFixed(2) + " " + yCur.toFixed(2) + " " + barW.toFixed(2) + " " + segH.toFixed(2) + " re f");
                     yCur += segH;
                   });
-                  if (locTot > 0 && barW >= 12) api.text(fmt(locTot, locTot % 1 ? 1 : 0), bx + barW / 2, yCur + 4, 8, "bold", "center", 22, 34, 43);
+                  /* (V121) R-E1/R-E2: mesmo acerto do gráfico na tela. */
+                  if (locTot > 0) api.text(fmt(locTot, locTot % 1 ? 2 : 0), bx + barW / 2, yCur + 4, 8, "bold", "center", 22, 34, 43);
                 });
                 var dtT = new Date(k + "T12:00:00");
                 api.text(chartMode === "week" ? String(dtT.getDate()).padStart(2, "0") + "/" + String(dtT.getMonth() + 1).padStart(2, "0") : String(dtT.getDate()), cx, baseY - 11, 7.5, "regular", "center", 92, 106, 99);
@@ -7386,6 +7519,7 @@
                 Object.keys(src.openGroups).forEach(function(k){ if (SVC_GROUPS.indexOf(k) > -1) openGroups[k] = !!src.openGroups[k]; });
               }
               if (typeof src.lastGroup === "string" && SVC_GROUPS.indexOf(src.lastGroup) > -1){ lastGroup = src.lastGroup; if (!(lastGroup in openGroups)) openGroups[lastGroup] = true; }
+              normalizeOpenGroups();
               if (src.backupInfo && typeof src.backupInfo === "object"){
                 if (isFinite(src.backupInfo.days) && src.backupInfo.days >= 0) backupState.days = Math.floor(src.backupInfo.days);
                 if (src.backupInfo.at) backupState.at = src.backupInfo.at;
@@ -7639,9 +7773,15 @@
            que for novo e válido — duplicado e inválido é ignorado e nada
            é apagado. A prévia mostra o que vai entrar e o que foi
            ignorado; nada muda até "Aplicar importação". */
+        /* Numero com precisao total para o CSV da Tabela UPS: String(n)
+           devolve a representacao mais curta que volta ao mesmo valor
+           (ex.: 1.55483333333333), com virgula decimal no lugar do
+           ponto; fmt() arredondaria para 2 casas e a importacao do
+           proprio arquivo exportado mudaria as UPSs guardadas. */
+        function fmtCsvNum(n){ return String(n).replace(".", ","); }
         function buildUpsTableCsv(){
           var lines = [csvRow(["Serviço","UPS","Categoria"])];
-          services.forEach(function(s){ lines.push(csvRow([s.name, fmt(s.ups), svcGroupOf(s)])); });
+          services.forEach(function(s){ lines.push(csvRow([s.name, fmtCsvNum(s.ups), svcGroupOf(s)])); });
           return "\ufeff" + lines.join("\r\n");
         }
         function buildTeamsTableCsv(){
@@ -7920,6 +8060,14 @@
         /* (V67) Os botões de baixar a calculadora abrem antes a prévia do
            backup em arquivo completo, com o resumo do que vai no arquivo
            e a opção de enviar por WhatsApp. */
+        /* (V121) A-E1: o rótulo dos botões de baixar era um texto fixo
+           e defasado; agora ele é montado da versão corrente, então o
+           bump das próximas versões atualiza o rótulo sozinho. */
+        function renderDownloadAppLabels(){
+          var lbl = "Baixar " + appFileName() + " (" + APP_VERSION + ")";
+          var b1 = $("downloadApp"); if (b1) b1.textContent = "📥 " + lbl;
+          var b2 = $("downloadApp2"); if (b2) b2.textContent = lbl;
+        }
         $("downloadApp").addEventListener("click", openAppBackupPreview);
         $("downloadApp2").addEventListener("click", openAppBackupPreview);
         $("saveAllFile").addEventListener("click", openAppBackupPreview);
@@ -7944,7 +8092,10 @@
                favoritos. */
             favorites: favorites.slice(), favOnly: favOnly,
             lastTeam: teamSel.value, lastAuth: authSel.value,
-            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) }
+            lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) },
+            /* (V121) A-E4: a ocorrencia da tela viaja no Desfazer — sem
+               isso, Restaurar fabrica + Desfazer perdia a ocorrencia. */
+            occNumber: $("occNumber").value, occMotive: $("occMotive").value, occJustification: $("occJustification").value, occCollaborators: occCollabs.slice()
           });
           downloadBlobFile(buildBackupText(), "backup-antes-de-restaurar-fabrica-" + todayStr() + "-" + APP_VERSION_FILE + ".json", "application/json");
           services.forEach(function(s){ s.ups = s.originalUps; s.cat = null; s.qty = 0; });
@@ -7966,7 +8117,13 @@
           history = [];
           maneuvers = [0,0,0,0,0];
           refreshManobraUi();
+          /* (V121) A-E4: Restaurar fabrica limpa os horarios do turno e
+             a ocorrencia da tela — sem isso eles vazavam para o proximo
+             dia salvo. O Desfazer devolve tudo (snapshot acima). */
+          $("fIn").value = ""; $("fOut").value = ""; $("fBreakIn").value = ""; $("fBreakOut").value = "";
           $("fLastEnd").value = "";
+          $("occNumber").value = ""; $("occMotive").value = ""; $("occJustification").value = "";
+          occCollabs = []; renderOccCollabs(); updateTacOccWarn();
           extraShifts = []; renderExtraShifts();
           syncSeed();
           renderTeamSelect("");
@@ -7995,6 +8152,9 @@
             $("fIn").value = s.lastTimes.inTime; $("fOut").value = s.lastTimes.outTime;
             $("fBreakIn").value = s.lastTimes.breakIn; $("fBreakOut").value = s.lastTimes.breakOut;
             $("fLastEnd").value = s.lastTimes.lastEnd;
+            /* (V121) A-E4: Desfazer devolve a ocorrencia da tela. */
+            $("occNumber").value = s.occNumber || ""; $("occMotive").value = s.occMotive || ""; $("occJustification").value = s.occJustification || "";
+            occCollabs = (s.occCollaborators || []).slice(); renderOccCollabs(); updateTacOccWarn();
             extraShifts = validExtraShifts(s.lastTimes.extraShifts || []); renderExtraShifts();
             syncSeed();
             renderTeamSelect(s.lastTeam || "");
@@ -8493,7 +8653,7 @@
         function setFieldMode(on){
           document.body.classList.toggle("field-mode", on);
           if (on){ openGroupsBeforeField = {}; SVC_GROUPS.forEach(function(g){ openGroupsBeforeField[g] = !!openGroups[g]; openGroups[g] = false; }); }
-          else if (openGroupsBeforeField){ SVC_GROUPS.forEach(function(g){ openGroups[g] = !!openGroups[g] || !!openGroupsBeforeField[g]; }); openGroupsBeforeField = null; }
+          else if (openGroupsBeforeField){ SVC_GROUPS.forEach(function(g){ openGroups[g] = !!openGroups[g] || !!openGroupsBeforeField[g]; }); openGroupsBeforeField = null; normalizeOpenGroups(); }
           renderServices();
           window.scrollTo(0, 0);
           toast(on ? "Modo campo ligado: botões grandes e contraste alto, só lançamento." : "Modo campo desligado.");
@@ -8554,7 +8714,23 @@
           /* (V88) Se o destino está num cartão recolhido, abre o cartão. */
           if (el && el.closest){
             var card = el.closest(".card.collapsible");
-            if (card){ var body = card.querySelector(".card-body"); if (body){ body.hidden = false; card.classList.add("open"); } }
+            if (card){
+              var body = card.querySelector(".card-body");
+              if (body){
+                /* (Sanfona) A busca central abre o cartao do destino e
+                   fecha os outros cartoes da mesma aba. */
+                var view = card.closest("section.view");
+                if (view){
+                  view.querySelectorAll(".card.collapsible").forEach(function(other){
+                    if (other === card) return;
+                    var ob = other.querySelector(".card-body");
+                    if (ob) ob.hidden = true;
+                    other.classList.remove("open");
+                  });
+                }
+                body.hidden = false; card.classList.add("open");
+              }
+            }
           }
           relFlashEl(el);
         }
@@ -8591,7 +8767,7 @@
           }
           fail();
         }
-        [["relSearch", "relSearchBtn", "relSearchMsg"], ["ajSearch", "ajSearchBtn", "ajSearchMsg"]].forEach(function(cfg){
+        [["ajSearch", "ajSearchBtn", "ajSearchMsg"]].forEach(function(cfg){
           var btn = $(cfg[1]), inp = $(cfg[0]);
           if (btn) btn.addEventListener("click", function(){ relSearchGo(cfg[0], cfg[2]); });
           if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); relSearchGo(cfg[0], cfg[2]); } });
@@ -8633,11 +8809,15 @@
            agora; Tabela UPS, Autorizador, Equipes, Histórico e Relatórios
            montam na primeira abertura de cada aba (ensureView). */
         renderAll();
+        renderDownloadAppLabels();
         booted = true; renderDbStatus();
-        /* (V107) Lembrete para fechar o dia: checa na abertura, de minuto
-           em minuto e quando a aba volta a aparecer. */
+        /* (V107) Lembrete para fechar o dia: checa na abertura, a cada segundo
+           e quando a aba volta a aparecer. */
         checkCloseReminder();
-        setInterval(checkCloseReminder, 60000);
+        /* (V121) A-E2: o intervalo era de 1 minuto, então a faixa não
+           aparecia sozinha quando o horário do lembrete passava com o
+           programa aberto. */
+        setInterval(checkCloseReminder, 1000);
         document.addEventListener("visibilitychange", function(){ if (!document.hidden) checkCloseReminder(); });
       })();
     </script>
