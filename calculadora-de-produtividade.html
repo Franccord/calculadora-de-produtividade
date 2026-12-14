@@ -1185,7 +1185,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V118</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V119</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -1453,7 +1453,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V118</b></div>
+            <div class="chip"><span>Versão</span><b>V119</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1605,7 +1605,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V118 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v118.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V119 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v119.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1858,8 +1858,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V118";
-        var APP_VERSION_FILE = "v118";
+        var APP_VERSION = "V119";
+        var APP_VERSION_FILE = "v119";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -1919,6 +1919,7 @@
           if (i > -1){ favorites.splice(i, 1); toast("Removido dos favoritos: " + name + "."); }
           else { favorites.push(name); toast("Favorito: " + name + "."); }
           syncSeed();
+          syncFavFilterUi();
           renderServices();
           if (typeof renderFavList === "function") renderFavList();
         }
@@ -2105,32 +2106,94 @@
           segs.sort(function(a, b){ return a.inAbs - b.inAbs; });
           return segs;
         }
+        /* (V119) Junta intervalos absolutos [a, b] que se sobrepoem ou
+           se encostam (o proximo comeca antes ou exatamente no fim do
+           atual). Usado para fundir segmentos e para unir intervalos. */
+        function mergeAbsRanges(ranges){
+          var out = [];
+          (ranges || []).forEach(function(r){
+            if (!out.length){ out.push({ a:r.a, b:r.b }); return; }
+            var last = out[out.length - 1];
+            if (r.a <= last.b){ if (r.b > last.b) last.b = r.b; }
+            else out.push({ a:r.a, b:r.b });
+          });
+          return out;
+        }
         function tacFromSegments(segs, lastEndStr, dateStr){
-          var p = { breakMin:0, breakKnown:false, restMin:null, retIso:null, tac:0, tacKnown:false,
-            inMin:null, outMin:null, breakInMin:null, breakOutMin:null, overnight:false, heStartAbs:null, heEndAbs:null };
+          /* (V119) Modelo de calculo por intervalos de trabalho (G1/M1/M2/M4):
+             1) os segmentos (principal + extras validos) ja vem em minutos
+             absolutos desde as 00:00 da data da tela (regra de overnight
+             da V116, em buildShiftSegments); segmentos que se sobrepoem OU
+             se encostam fundem-se num so (proximo.inAbs <= atual.outAbs);
+             2) os intervalos de trabalho sao os segmentos fundidos MENOS a
+             uniao dos intervalos (breaks) de todos os segmentos;
+             3) o TAC liquido e a soma dos intervalos de trabalho — o tempo
+             sobreposto entre dois turnos nao conta duas vezes;
+             4) os descansos sao do fim do ultimo turno ate o 1o segmento
+             fundido e entre os segmentos fundidos (disjuntos, >= 0);
+             5) a HE caminha os intervalos de trabalho ate 8h liquidas; se
+             as 8h caem EXATAMENTE no fim de um intervalo, a HE comeca no
+             inicio do proximo intervalo (M2). Com UM segmento so, o
+             resultado e identico ao da V118. */
+          var p = { breakMin:0, breakKnown:false, intraBreakMin:null, intraAllKnown:false, intraSegCount:0,
+            restMin:null, retIso:null, tac:0, tacKnown:false,
+            inMin:null, outMin:null, breakInMin:null, breakOutMin:null, overnight:false, heStartAbs:null, heEndAbs:null, nightOut:"" };
           if (!segs.length) return p;
           p.tacKnown = true;
-          p.inMin = segs[0].inAbs; p.outMin = segs[segs.length - 1].outAbs;
-          p.breakInMin = segs[0].breakInAbs; p.breakOutMin = segs[0].breakOutAbs;
+          p.intraSegCount = segs.length;
           p.overnight = segs.some(function(s){ return s.overnight; });
-          var minBreak = null;
-          segs.forEach(function(s){
-            p.tac += s.netMin;
-            if (s.breakKnown){ p.breakKnown = true; if (minBreak == null || s.breakMin < minBreak) minBreak = s.breakMin; }
+          /* Segmentos fundidos: sobreposicao ou emenda exata viram um
+             periodo continuo (G1/M1). */
+          var merged = mergeAbsRanges(segs.map(function(s){ return { a:s.inAbs, b:s.outAbs }; }));
+          /* Uniao dos intervalos (breaks) de todos os segmentos, em
+             minutos absolutos. */
+          var breaks = [];
+          segs.forEach(function(s){ if (s.breakKnown) breaks.push({ a:s.breakInAbs, b:s.breakOutAbs }); });
+          breaks.sort(function(a, b){ return a.a - b.a; });
+          var breakUnion = mergeAbsRanges(breaks);
+          /* Chip "Intervalo" e campo do dia: total da uniao dos intervalos. */
+          breakUnion.forEach(function(r){ p.breakMin += Math.max(0, r.b - r.a); });
+          /* Intervalos de trabalho = segmentos fundidos menos a uniao dos
+             intervalos. */
+          var work = [];
+          merged.forEach(function(m){
+            var cur = m.a;
+            breakUnion.forEach(function(br){
+              if (br.b <= cur || br.a >= m.b) return;
+              if (br.a > cur) work.push({ a:cur, b:br.a });
+              cur = Math.max(cur, br.b);
+            });
+            if (cur < m.b) work.push({ a:cur, b:m.b });
           });
-          p.breakMin = minBreak == null ? 0 : minBreak;
-          /* Descansos: do fim do ultimo turno ate o 1o segmento, e entre
-             segmentos. Turnos sobrepostos valem 0 de descanso. O "pode
-             voltar" e o fim do turno anterior ao menor descanso + 11h. */
+          work.forEach(function(w){ p.tac += w.b - w.a; });
+          /* Intrajornada por segmento ORIGINAL: violacao se algum intervalo
+             conhecido < 1h (mostra o menor); "Sem dados" se ALGUM segmento
+             nao tem intervalo preenchido. */
+          var minBreak = null, allKnown = true;
+          segs.forEach(function(s){
+            if (s.breakKnown){ p.breakKnown = true; if (minBreak == null || s.breakMin < minBreak) minBreak = s.breakMin; }
+            else allKnown = false;
+          });
+          p.intraBreakMin = minBreak;
+          p.intraAllKnown = allKnown;
+          /* Extremos do dia (caminho antigo da HE, so para quem chama sem
+             heStartAbs/heEndAbs) e fim do ultimo segmento, para o aviso
+             "Turno da noite". */
+          p.inMin = merged[0].a; p.outMin = merged[merged.length - 1].b;
+          if (breakUnion.length){ p.breakInMin = breakUnion[0].a; p.breakOutMin = breakUnion[0].b; }
+          if (p.overnight) p.nightOut = fmtClock(merged[merged.length - 1].b % 1440);
+          /* Descansos: do fim do ultimo turno ate o 1o segmento fundido,
+             e entre segmentos fundidos. O "pode voltar" e o fim do turno
+             anterior ao menor descanso + 11h. */
           var rests = [];
           if (lastEndStr && dateStr){
-            var start = new Date(dateStr + "T" + fmtClock(segs[0].inAbs) + ":00");
+            var start = new Date(dateStr + "T" + fmtClock(merged[0].a) + ":00");
             var last = new Date(lastEndStr);
             var diff = Math.round((start - last) / 60000);
             if (!isNaN(diff) && diff >= 0) rests.push({ min:diff, retMs:last.getTime() + TAC_INTER_MIN * 60000 });
           }
-          for (var i = 1; i < segs.length; i++){
-            rests.push({ min:Math.max(0, segs[i].inAbs - segs[i - 1].outAbs), retAbs:segs[i - 1].outAbs + TAC_INTER_MIN });
+          for (var i = 1; i < merged.length; i++){
+            rests.push({ min:merged[i].a - merged[i - 1].b, retAbs:merged[i - 1].b + TAC_INTER_MIN });
           }
           if (rests.length){
             var best = rests[0];
@@ -2139,22 +2202,21 @@
             if (best.retMs != null) p.retIso = isoFromMs(best.retMs);
             else if (best.retAbs != null) p.retIso = isoFromAbs(dateStr, best.retAbs);
           }
-          /* Periodo da HE: caminha os segmentos acumulando o liquido;
-             quando chega a 8h, marca o instante — antes do intervalo do
-             segmento, ou depois dele. Termina no fim do ultimo segmento. */
+          /* Periodo da HE: caminha os intervalos de trabalho acumulando o
+             liquido; quando chega a 8h, marca o instante dentro do
+             intervalo — ou, se as 8h caem exatamente no fim de um
+             intervalo, no inicio do proximo intervalo (M2). Termina no
+             fim do ultimo segmento fundido. */
           if (p.tac > TAC_HE_MIN){
             var acc = 0;
-            for (var j = 0; j < segs.length; j++){
-              var s = segs[j];
-              if (acc + s.netMin >= TAC_STD_MIN){
-                var need = TAC_STD_MIN - acc;
-                var beforeBreak = (s.breakInAbs != null && s.breakOutAbs != null) ? Math.max(0, s.breakInAbs - s.inAbs) : s.netMin;
-                p.heStartAbs = (need <= beforeBreak) ? s.inAbs + need : s.breakOutAbs + (need - beforeBreak);
-                break;
-              }
-              acc += s.netMin;
+            for (var j = 0; j < work.length; j++){
+              var w = work[j];
+              var len = w.b - w.a;
+              if (acc + len > TAC_STD_MIN){ p.heStartAbs = w.a + (TAC_STD_MIN - acc); break; }
+              if (acc + len === TAC_STD_MIN && j + 1 < work.length){ p.heStartAbs = work[j + 1].a; break; }
+              acc += len;
             }
-            if (p.heStartAbs != null) p.heEndAbs = segs[segs.length - 1].outAbs;
+            if (p.heStartAbs != null) p.heEndAbs = merged[merged.length - 1].b;
           }
           return p;
         }
@@ -2182,6 +2244,7 @@
           var desc = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");
           if (!desc || !desc.get || !desc.set) return;
           var iso = "";
+          var lastGood = "";
           function rawText(){ return desc.get.call(el); }
           function setText(t){ desc.set.call(el, t); }
           function p2(n){ return String(n).padStart(2, "0"); }
@@ -2224,20 +2287,41 @@
             hh = +d.slice(8, 10); mi = +d.slice(10, 12);
             return okTime(hh, mi) ? base + "T" + p2(hh) + ":" + p2(mi) : null;
           }
+          /* (V119) Valor valido anterior: um valor invalido confirmado
+             ("25:99", "ab:cd", "24:00", "12:60") restaura o que estava
+             antes, em vez de apagar o campo; "9:00" vira "09:00" na
+             confirmacao. Vale tambem para o "Fim do ultimo turno". */
+          function validIso(v){
+            var m;
+            if (kind === "time") return /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+            if (kind === "month") return /^(\d{4})-(0[1-9]|1[0-2])$/.test(v);
+            if (kind === "date" && (m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v))) return okDate(+m[1], +m[2], +m[3]);
+            if (kind === "datetime" && (m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v))) return okDate(+m[1], +m[2], +m[3]) && okTime(+m[4], +m[5]);
+            return false;
+          }
+          function parseLoose(d){
+            if (kind === "time" && /^\d{3}$/.test(d)){
+              var hh = +d.slice(0, 1), mi = +d.slice(1, 3);
+              return okTime(hh, mi) ? p2(hh) + ":" + p2(mi) : null;
+            }
+            return parseDigits(d);
+          }
           var maxDigits = kind === "datetime" ? 12 : kind === "date" ? 8 : kind === "month" ? 6 : 4;
           Object.defineProperty(el, "value", {
             configurable: true, enumerable: true,
             get: function(){ return iso; },
-            set: function(v){ iso = (v == null ? "" : String(v)); setText(toDisplay(iso)); }
+            set: function(v){ iso = (v == null ? "" : String(v)); if (iso === "" || validIso(iso)) lastGood = iso; setText(toDisplay(iso)); }
           });
           iso = el.getAttribute("value") || "";
+          if (iso === "" || validIso(iso)) lastGood = iso;
           setText(toDisplay(iso));
           el.addEventListener("input", function(){
-            var d = rawText().replace(/\D/g, "").slice(0, maxDigits);
-            setText(mask(d));
+            var raw = rawText();
+            var d = raw.replace(/\D/g, "").slice(0, maxDigits);
+            if (d || !raw) setText(mask(d));
             var parsed = parseDigits(d);
-            iso = parsed || "";
             if (parsed){
+              iso = parsed; lastGood = parsed;
               /* Valor completo e válido: avisa os ouvintes de "change"
                  (dia da semana, relatório do mês, salvamento) já na
                  digitação, como o campo nativo fazia ao escolher. */
@@ -2246,9 +2330,12 @@
             try { var end = rawText().length; el.setSelectionRange(end, end); } catch(e){}
           });
           el.addEventListener("change", function(){
-            var parsed = parseDigits(rawText().replace(/\D/g, ""));
-            if (parsed){ iso = parsed; setText(toDisplay(parsed)); }
-            else setText(iso ? toDisplay(iso) : "");
+            var raw = rawText();
+            var d = raw.replace(/\D/g, "");
+            if (!d && !raw){ iso = ""; lastGood = ""; setText(""); return; }
+            var parsed = parseLoose(d);
+            if (parsed){ iso = parsed; lastGood = parsed; setText(toDisplay(parsed)); }
+            else { iso = lastGood; setText(lastGood ? toDisplay(lastGood) : ""); }
           });
         }
         installPtBrField($("fDate"), "date");
@@ -3150,19 +3237,21 @@
           var totalQty = qty + manCount;
           var segs = buildShiftSegments([{ inTime:$("fIn").value, outTime:$("fOut").value, breakIn:$("fBreakIn").value, breakOut:$("fBreakOut").value }].concat(validExtraShifts(extraShifts)));
           var tacParts = tacFromSegments(segs, $("fLastEnd").value, dateInput.value);
-          /* Chip "Intervalo": soma dos intervalos de todos os turnos.
-             A intrajornada usa o MENOR intervalo (tacParts.breakMin),
-             que vai em intraBreakMin para o tacViolationsFor. */
-          var breakMin = 0;
-          segs.forEach(function(s){ breakMin += s.breakMin; });
+          /* (V119) Chip "Intervalo": total da uniao dos intervalos
+             (tacParts.breakMin). A intrajornada usa o MENOR intervalo
+             (tacParts.intraBreakMin) e sabe se TODOS os turnos tem
+             intervalo (tacParts.intraAllKnown). O aviso "Turno da noite"
+             mostra o fim do ULTIMO segmento fundido (tacParts.nightOut),
+             nao a saida do turno principal. */
+          var breakMin = tacParts.breakMin;
           var tac = tacParts.tac;
           var restMin = tacParts.restMin;
-          var nightOut = "";
-          segs.forEach(function(s){ if (s.overnight) nightOut = s.outTime; });
+          var nightOut = tacParts.nightOut;
           var goal = currentGoal();
           return { svcUps:svcUps, qty:qty, manMin:manMin, manCount:manCount, manUps:manUps, totalUps:totalUps, totalQty:totalQty,
                    totalMin: totalUps*10, breakMin:breakMin, tac:tac, restMin:restMin,
-                   breakKnown:tacParts.breakKnown, tacKnown:tacParts.tacKnown, intraBreakMin:tacParts.breakMin,
+                   breakKnown:tacParts.breakKnown, tacKnown:tacParts.tacKnown, intraBreakMin:tacParts.intraBreakMin,
+                   intraAllKnown:tacParts.intraAllKnown, intraSegCount:tacParts.intraSegCount,
                    heStartAbs:tacParts.heStartAbs, heEndAbs:tacParts.heEndAbs, retIso:tacParts.retIso, nightOut:nightOut,
                    inMin:tacParts.inMin, outMin:tacParts.outMin, breakInMin:tacParts.breakInMin, breakOutMin:tacParts.breakOutMin, overnight:tacParts.overnight, dateStr:dateInput.value, lastEndStr:$("fLastEnd").value,
                    metaUps: goal, metaPct: totalUps/goal*100, metaRemaining: goal-totalUps };
@@ -3183,14 +3272,27 @@
         function tacBrDate(iso){ var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; }
         function tacViolationsFor(o){
           var out = [];
-          var b = (o.intraBreakMin != null ? o.intraBreakMin : o.breakMin), r = o.restMin, t = o.tac;
+          /* (V119) Intrajornada por segmento original: "Sem dados" se
+             ALGUM turno nao tem intervalo preenchido — o turno sem
+             intervalo nao some da conta (M4): nao se julga o dia so
+             pelo intervalo do outro turno. So com todos os intervalos
+             conhecidos e que vale a comparacao: violacao se o menor < 1h,
+             senao OK (mostra o menor). Com um segmento so, os textos sao
+             os da V118; com varios turnos e algum sem intervalo, o texto
+             pede o intervalo de todos os turnos. */
+          var b = o.intraBreakMin, r = o.restMin, t = o.tac;
+          var segCount = (o.intraSegCount != null ? o.intraSegCount : 1);
+          var allKnown = (o.intraAllKnown != null ? o.intraAllKnown : o.breakKnown);
+          var intraBad = allKnown && (b != null && b < TAC_INTRA_MIN);
+          var intraNaText = segCount > 1 ? "— Sem dados: preencha o intervalo de todos os turnos." : "— Sem dados: preencha o intervalo.";
+          var intraNaPdf = segCount > 1 ? "SEM DADOS - preencha o intervalo de todos os turnos" : "SEM DADOS - preencha o intervalo";
           out.push({ key:"intra", name:"TAC Intrajornada",
-            status: !o.breakKnown ? "na" : (b < TAC_INTRA_MIN ? "bad" : "ok"),
-            hl: (!o.breakKnown || b >= TAC_INTRA_MIN) ? null : fmtMin(b),
-            text: !o.breakKnown ? "— Sem dados: preencha o intervalo." :
-              (b < TAC_INTRA_MIN ? "⚠ Violação — intervalo de " + fmtMin(b) + " (menos de 1h)." : "✓ OK — intervalo de " + fmtMin(b) + "."),
-            pdfText: !o.breakKnown ? "SEM DADOS - preencha o intervalo" :
-              (b < TAC_INTRA_MIN ? "VIOLACAO - intervalo de " + fmtMin(b) + " (menos de 1h)" : "OK - intervalo de " + fmtMin(b)) });
+            status: !allKnown ? "na" : (intraBad ? "bad" : "ok"),
+            hl: !intraBad ? null : fmtMin(b),
+            text: !allKnown ? intraNaText :
+              (intraBad ? "⚠ Violação — intervalo de " + fmtMin(b) + " (menos de 1h)." : "✓ OK — intervalo de " + fmtMin(b) + "."),
+            pdfText: !allKnown ? intraNaPdf :
+              (intraBad ? "VIOLACAO - intervalo de " + fmtMin(b) + " (menos de 1h)" : "OK - intervalo de " + fmtMin(b)) });
           /* (V110) Horário de voltar: fim do último turno + 11h de
              descanso. Na tela, só a hora quando a volta cai no mesmo dia
              do turno; no PDF, sempre com a data. */
@@ -3248,6 +3350,7 @@
           var segs = buildShiftSegments([{ inTime:d.inTime, outTime:d.outTime, breakIn:d.breakIn, breakOut:d.breakOut }].concat(validExtraShifts(d.extraShifts || [])));
           var p = tacFromSegments(segs, d.lastEnd || "", d.date || "");
           return tacViolationsFor({ breakMin:p.breakMin, breakKnown:p.breakKnown, restMin:p.restMin, tac:p.tac, tacKnown:p.tacKnown,
+            intraBreakMin:p.intraBreakMin, intraAllKnown:p.intraAllKnown, intraSegCount:p.intraSegCount,
             inMin:p.inMin, outMin:p.outMin, breakInMin:p.breakInMin, breakOutMin:p.breakOutMin, overnight:p.overnight, dateStr:d.date || "", lastEndStr:d.lastEnd || "",
             heStartAbs:p.heStartAbs, heEndAbs:p.heEndAbs, retIso:p.retIso });
         }
@@ -3857,8 +3960,10 @@
           if (!viewRendered.tabelas) return;
           var q = $("upsSearch").value.trim().toLowerCase();
           upsList.innerHTML = "";
+          var shown = 0;
           services.forEach(function(s, i){
             if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+            shown++;
             var row = document.createElement("div"); row.className="ups-row";
             /* (V87, ideia 3) Linha recolhida por padrão: tocar nela abre
                os botões (restaurar, remover) e a categoria; tocar de novo
@@ -3938,6 +4043,11 @@
             row.appendChild(left); row.appendChild(edit);
             upsList.appendChild(row);
           });
+          if (q && !shown){
+            var ep = document.createElement("p"); ep.className = "empty";
+            ep.textContent = "Nenhum serviço encontrado para essa busca.";
+            upsList.appendChild(ep);
+          }
         }
         $("upsSearch").addEventListener("input", renderUps);
         $("resetUps").addEventListener("click", function(){
@@ -4069,7 +4179,9 @@
                    }) };
         }
         /* Assinatura dos valores de um dia salvo: serviços e quantidades,
-           UPS, planos de manobra, horários, equipe, líder e autorizador.
+           UPS, planos de manobra, horários, equipe, líder, autorizador
+           e meta de UPS (V119: sem a meta, mudar só a meta não marcava
+           o dia como alterado e o dia salvo ficava com a meta velha).
            Serve para comparar o dia que está sendo salvo com o dia que já
            está no histórico para a mesma data e equipe. */
         function daySignature(d){
@@ -4082,7 +4194,7 @@
             d.date || "", d.team || "", d.leader || "", d.auth || "",
             d.inTime || "", d.outTime || "", d.breakIn || "", d.breakOut || "", d.lastEnd || "", JSON.stringify(d.extraShifts || []),
             d.occNumber || "", d.occMotive || "", d.occJustification || "", JSON.stringify(d.occCollaborators || []),
-            r2(d.tacMin), r2(d.breakMin), r4(d.totalUps), r2(d.totalMin),
+            r2(d.tacMin), r2(d.breakMin), r2(d.goal), r4(d.totalUps), r2(d.totalMin),
             d.manMin || 0, d.manCount || 0, r4(d.manUps), d.totalQty || 0,
             items
           ]);
@@ -4285,7 +4397,7 @@
            anterior” fazia, agora reutilizado por ele, pela edição de
            um dia salvo e pelo “Voltar para hoje”. Serviços do dia que
            não existem mais na Tabela UPS são contados e não entram. */
-        function loadDayToScreen(d, dateStr){
+        function loadDayToScreen(d, dateStr, useDayEndAsLastEnd){
           var unmatched = 0;
           services.forEach(function(s){ s.qty = 0; });
           (d.items || []).forEach(function(it){
@@ -4296,12 +4408,29 @@
           if (d.manMin > 0) maneuvers[0] = d.manMin;
           refreshManobraUi();
           if (d.team) renderTeamSelect(d.team);
+          /* (V119) O lider do dia salvo volta para a caixa: o
+             renderTeamSelect acima (via syncLeader) poe o lider da
+             equipe, que nao e necessariamente quem liderou o dia. */
+          if (typeof d.leader === "string" && d.leader && d.leader !== "—") $("fLeader").value = d.leader;
           if (d.auth) renderAuthSelect(d.auth);
           if (d.inTime) $("fIn").value = d.inTime;
           if (d.outTime) $("fOut").value = d.outTime;
           if (d.breakIn) $("fBreakIn").value = d.breakIn;
           if (d.breakOut) $("fBreakOut").value = d.breakOut;
-          $("fLastEnd").value = d.lastEnd || lastShiftEndBefore(dateStr) || "";
+          if (useDayEndAsLastEnd){
+            /* (V119) Repetir: o "fim do ultimo turno" e o fim do dia
+               repetido (maior fim entre os turnos dele, com overnight),
+               nao o lastEnd guardado nele (fim do turno anterior). */
+            var repEnds = [];
+            var repMainEnd = shiftEndIso(d.date, d.inTime, d.outTime);
+            if (repMainEnd) repEnds.push(repMainEnd);
+            validExtraShifts(d.extraShifts || []).forEach(function(x){ var e = shiftEndIso(d.date, x.inTime, x.outTime); if (e) repEnds.push(e); });
+            var repEnd = "";
+            repEnds.forEach(function(e){ if (!repEnd || e > repEnd) repEnd = e; });
+            $("fLastEnd").value = repEnd || d.lastEnd || lastShiftEndBefore(dateStr) || "";
+          } else {
+            $("fLastEnd").value = d.lastEnd || lastShiftEndBefore(dateStr) || "";
+          }
           $("occNumber").value = d.occNumber || "";
           $("occMotive").value = d.occMotive || "";
           $("occJustification").value = d.occJustification || "";
@@ -4442,9 +4571,15 @@
         if (calJumpInp) calJumpInp.addEventListener("change", function(){ if (calJumpInp.value) calGoToDate(calJumpInp.value); });
         $("repeatDay").addEventListener("click", function(){
           if (!history.length){ toast("Nenhum dia salvo ainda para repetir. Salve um dia primeiro."); return; }
-          var d = history[history.length-1];
-          loadDayToScreen(d, todayStr());
-          toast("Dia anterior repetido (" + fmt(d.totalUps) + " UPS). Ajuste os serviços na aba Calculadora e salve o dia de hoje.");
+          /* (V119) O dia repetido e o mais recente POR DATA, nao o
+             ultimo da lista (o historico nem sempre vem ordenado). */
+          var d = history[0];
+          history.forEach(function(x){ if ((x.date || "") > (d.date || "")) d = x; });
+          var unmatched = loadDayToScreen(d, todayStr(), true);
+          /* (V119) O toast anuncia a UPS carregada (sem os servicos
+             extintos) e avisa dos descartados, como o Editar ja faz. */
+          var loadedUps = calc().totalUps;
+          toast("Dia anterior repetido (" + fmt(loadedUps) + " UPS). Ajuste os serviços na aba Calculadora e salve o dia de hoje." + (unmatched > 0 ? " Atenção: " + unmatched + (unmatched === 1 ? " serviço do dia não existe mais na Tabela UPS e não foi carregado." : " serviços do dia não existem mais na Tabela UPS e não foram carregados.") : ""));
         });
         /* ---------- (V107) Lembrete para fechar o dia ----------
            O dia só conta como fechado quando a pessoa toca em Salvar dia
@@ -5281,6 +5416,10 @@
           if (v == null){ toast("Digite uma meta geral maior que zero."); return; }
           goalSettings.general = v;
           syncSeed(); renderTotals();
+          /* (V119) A meta mudou: agenda o salvamento automático para
+             o dia salvo atualizar a meta sem precisar mexer em outro
+             campo (a assinatura do dia passa a incluir a meta). */
+          scheduleAutoSaveDay();
           toast("Meta geral salva: " + fmtGoal(v) + " UPS por dia.");
         });
         var saveGoalMonthBtn = $("saveGoalMonth");
@@ -5296,6 +5435,9 @@
           if (v == null){ toast("Digite uma meta do mês maior que zero."); return; }
           goalSettings.month = v;
           syncSeed(); renderGoalUi(); renderMonthlyReport();
+          /* (V119) Agenda o salvamento automático, como os demais
+             botões de salvar meta. */
+          scheduleAutoSaveDay();
           toast("Meta do mês salva: " + fmtGoal(v) + " UPS.");
         });
         var saveCloseReminderBtn = $("saveCloseReminderTime");
@@ -5326,6 +5468,10 @@
           if (v == null){ toast("Digite a meta da equipe (maior que zero) ou toque em “Usar a meta geral”."); return; }
           goalSettings.byTeam[teamKey(team)] = v;
           syncSeed(); renderTotals();
+          /* (V119) A meta mudou: agenda o salvamento automático para
+             o dia salvo atualizar a meta sem precisar mexer em outro
+             campo (a assinatura do dia passa a incluir a meta). */
+          scheduleAutoSaveDay();
           toast("Meta da equipe " + team + " salva: " + fmtGoal(v) + " UPS por dia.");
         });
         var clearGoalTeamBtn = $("clearGoalTeam");
@@ -6278,7 +6424,12 @@
         /* (V113) Violações de TAC no mês: quantos dias tiveram violação
            e de qual tipo, na tela, no CSV e no PDF do relatório mensal. */
         function monthTacData(key){
-          var intra = 0, inter = 0, he = 0, recs = 0, dates = [];
+          /* (V119) O título do bloco conta DATAS distintas com
+             violação (dates.length): antes contava registros (recs),
+             então 4 registros em 3 datas diziam "4 dias com
+             violação" mas listavam só 3 datas. Os contadores por
+             tipo continuam contando registros. */
+          var intra = 0, inter = 0, he = 0, dates = [];
           history.forEach(function(d){
             if ((d.date || "").slice(0, 7) !== key) return;
             var bad = { intra:false, inter:false, he:false };
@@ -6287,12 +6438,11 @@
             if (bad.inter) inter++;
             if (bad.he) he++;
             if (bad.intra || bad.inter || bad.he){
-              recs++;
               if (dates.indexOf(d.date) === -1) dates.push(d.date);
             }
           });
           dates.sort();
-          return { days: recs, intra: intra, inter: inter, he: he, dates: dates };
+          return { days: dates.length, intra: intra, inter: inter, he: he, dates: dates };
         }
         function appendMonthTacBlock(box, key){
           var p = monthTacData(key);
@@ -6976,7 +7126,15 @@
                        /* (V107) Dia fechado: viaja no backup para a
                           restauração não mostrar o aviso de novo no
                           mesmo dia. */
-                       closedDay: closedDay };
+                       closedDay: closedDay,
+                       /* (V119) Favoritos, grupos abertos e informação
+                          de último backup: viajavam no "Salvar tudo no
+                          arquivo" (syncSeed), mas não no backup — a
+                          restauração zerava os favoritos e perdia os
+                          grupos e o último backup. */
+                       favorites: favorites.slice(), favOnly: favOnly,
+                       openGroups: openGroups, lastGroup: lastGroup,
+                       backupInfo: { days: backupState.days, at: backupState.at } };
           /* Espelho no formato da versão principal do Muse (campos no
              nível de cima do arquivo): o mesmo backup exportado aqui
              também é aceito na restauração de lá, e o de lá é aceito aqui. */
@@ -7011,10 +7169,16 @@
           var num = function(v){ var n = Number(v); return isFinite(n) ? n : 0; };
           var items = (Array.isArray(d.items) ? d.items : []).filter(function(it){ return it && it.name; }).map(function(it){
             return { name: String(it.name), qty: num(it.qty),
-                     upsUnit: isFinite(it.upsUnit) ? Number(it.upsUnit) : (num(it.qty) ? num(it.ups) / num(it.qty) : 0),
+                     /* (V119) "null" é ausência: isFinite(null) é
+                        true em JS e virava 0 — agora calcula ups/qty,
+                        como quando o campo não existe. */
+                     upsUnit: (it.upsUnit == null || !isFinite(it.upsUnit)) ? (num(it.qty) ? num(it.ups) / num(it.qty) : 0) : Number(it.upsUnit),
                      ups: num(it.ups) };
           });
-          return { date: String(d.date || ""), weekday: d.weekday || weekdayOf(d.date),
+          /* (V119) O dia da semana é sempre recalculado da data:
+             o backup podia trazer um dia da semana errado e a
+             restauração o preservava. */
+          return { date: String(d.date || ""), weekday: weekdayOf(d.date),
                    team: String(d.team || ""), leader: d.leader || "—", auth: d.auth || "—",
                    inTime: d.inTime || "", outTime: d.outTime || "",
                    breakIn: d.breakIn || "", breakOut: d.breakOut || "", lastEnd: d.lastEnd || "",
@@ -7025,9 +7189,13 @@
                       backup / Importar e somar perdiam numero, motivo,
                       justificativa e colaboradores. Mesmo defeito que os
                       turnos extras tinham na versao anterior. */
-                   occNumber: String(d.occNumber || "").trim(), occMotive: String(d.occMotive || ""),
+                   /* (V119) Motivo aparado e colaboradores sem repetir
+                      (sem diferenciar maiúscula/minúscula, como a tela
+                      já faz ao adicionar): o backup podia trazer o
+                      motivo com espaços e o mesmo nome duas vezes. */
+                   occNumber: String(d.occNumber || "").trim(), occMotive: String(d.occMotive || "").trim(),
                    occJustification: String(d.occJustification || "").trim(),
-                   occCollaborators: (Array.isArray(d.occCollaborators) ? d.occCollaborators : []).filter(function(n){ return typeof n === "string" && n.trim(); }).map(function(n){ return n.trim(); }),
+                   occCollaborators: (function(list){ var out = []; list.forEach(function(n){ if (typeof n === "string" && n.trim()){ var t = n.trim(); if (!out.some(function(x){ return x.toLowerCase() === t.toLowerCase(); })) out.push(t); } }); return out; })(Array.isArray(d.occCollaborators) ? d.occCollaborators : []),
                    tacMin: num(d.tacMin), breakMin: num(d.breakMin),
                    goal: (isFinite(d.goal) && d.goal > 0) ? Number(d.goal) : META_UPS,
                    totalUps: num(d.totalUps), totalMin: num(d.totalMin),
@@ -7160,15 +7328,44 @@
               goalSettings.closeReminderTime = newGoals.closeReminderTime;
               goalSettings.useShiftEndReminder = newGoals.useShiftEndReminder;
               goalSettings.showTacInReport = newGoals.showTacInReport;
-              if (typeof src.closedDay === "string") closedDay = src.closedDay;
-              favorites.length = 0; (src.favorites || []).forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
-              favOnly = (src.favOnly === true);
+              /* (V119) Backup sem "closedDay": limpa o dia fechado,
+                 em vez de manter o do destino (que deixava o lembrete
+                 de fechar o dia desligado para sempre). */
+              closedDay = (typeof src.closedDay === "string") ? src.closedDay : "";
+              /* (V119) Só substitui os favoritos quando o backup
+                 REALMENTE traz o campo (array presente): backup antigo
+                 sem "favorites" mantém os favoritos do destino, em
+                 vez de apagá-los. O "Importar e somar" já juntava os
+                 favoritos quando o dado existia. */
+              if (Array.isArray(src.favorites)){
+                favorites.length = 0; src.favorites.forEach(function(n){ if (typeof n === "string" && n.trim() && favorites.indexOf(n.trim()) === -1) favorites.push(n.trim()); });
+                favOnly = (src.favOnly === true);
+              }
+              /* (V119) Grupos abertos, último grupo e informação de
+                 último backup: viajam no backup desde esta versão e
+                 voltam na restauração, como já faziam no "Salvar tudo
+                 no arquivo". Backup antigo sem os campos mantém os do
+                 destino. */
+              if (src.openGroups && typeof src.openGroups === "object"){
+                Object.keys(openGroups).forEach(function(k){ delete openGroups[k]; });
+                Object.keys(src.openGroups).forEach(function(k){ if (SVC_GROUPS.indexOf(k) > -1) openGroups[k] = !!src.openGroups[k]; });
+              }
+              if (typeof src.lastGroup === "string" && SVC_GROUPS.indexOf(src.lastGroup) > -1){ lastGroup = src.lastGroup; if (!(lastGroup in openGroups)) openGroups[lastGroup] = true; }
+              if (src.backupInfo && typeof src.backupInfo === "object"){
+                if (isFinite(src.backupInfo.days) && src.backupInfo.days >= 0) backupState.days = Math.floor(src.backupInfo.days);
+                if (src.backupInfo.at) backupState.at = src.backupInfo.at;
+              }
               maneuvers = [0,0,0,0,0];
+              /* (V119) Quando o backup TRAZ "lastTimes", aplica os
+                 horários mesmo vazios (limpando a tela): antes, o
+                 teste de cada campo pulava as strings vazias e os
+                 horários antigos do destino ficavam na tela. Sem
+                 "lastTimes" no backup, os do destino continuam. */
               if (src.lastTimes){
-                if (src.lastTimes.inTime) $("fIn").value = src.lastTimes.inTime;
-                if (src.lastTimes.outTime) $("fOut").value = src.lastTimes.outTime;
-                if (src.lastTimes.breakIn) $("fBreakIn").value = src.lastTimes.breakIn;
-                if (src.lastTimes.breakOut) $("fBreakOut").value = src.lastTimes.breakOut;
+                $("fIn").value = src.lastTimes.inTime || "";
+                $("fOut").value = src.lastTimes.outTime || "";
+                $("fBreakIn").value = src.lastTimes.breakIn || "";
+                $("fBreakOut").value = src.lastTimes.breakOut || "";
                 $("fLastEnd").value = src.lastTimes.lastEnd || "";
                 if (src.lastTimes.extraShifts){ extraShifts = validExtraShifts(src.lastTimes.extraShifts); renderExtraShifts(); }
               }
@@ -7706,6 +7903,11 @@
             services: services, teams: teams, authorizers: authorizers,
             categories: categories, history: history,
             goalSettings: goalSettings, maneuvers: maneuvers, closedDay: closedDay,
+            /* (V119) Favoritos e filtro: o Desfazer já os devolvia
+               (lê s.favorites/s.favOnly), mas o snapshot não os
+               guardava — Restaurar fábrica + Desfazer apagava os
+               favoritos. */
+            favorites: favorites.slice(), favOnly: favOnly,
             lastTeam: teamSel.value, lastAuth: authSel.value,
             lastTimes: { inTime: $("fIn").value, outTime: $("fOut").value, breakIn: $("fBreakIn").value, breakOut: $("fBreakOut").value, lastEnd: autoLastEnd(), extraShifts: validExtraShifts(extraShifts) }
           });
@@ -7734,7 +7936,7 @@
           syncSeed();
           renderTeamSelect("");
           renderAuthSelect("");
-          renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
+          renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory(); syncFavFilterUi();
           if (typeof renderGoalUi === "function") renderGoalUi();
           showUndo("Formato de fábrica restaurado. Cópia de segurança baixada.", function(){
             var s = JSON.parse(factorySnap);
@@ -7763,6 +7965,10 @@
             renderTeamSelect(s.lastTeam || "");
             renderAuthSelect(s.lastAuth || "");
             renderAuthList(); renderTeamList(); renderUps(); renderCatManager(); renderAll(); renderHistory();
+            /* (V119) Atualiza o botão "★ Favoritos (N)" e o filtro com
+               os favoritos devolvidos pelo Desfazer (o botão só muda
+               por esta função). */
+            syncFavFilterUi();
             if (typeof renderGoalUi === "function") renderGoalUi();
             toast("Tudo de volta: edições, histórico e metas restaurados.");
           });
