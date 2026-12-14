@@ -140,7 +140,7 @@
       details.more-info.qmark summary::-webkit-details-marker, .setting-block .goal-edit-title,
       .close-reminder[hidden], .basic-missing[hidden], .basic-tac-warn[hidden], #repTotalMinChip[hidden],
       .basic-keypad[hidden], .basic-undo-bar[hidden],
-      .basic-resume[hidden], .basic-continue[hidden], .v146-ask-overlay[hidden]{ display:none; }
+      .basic-resume[hidden], .basic-continue[hidden], .v147-ask-overlay[hidden]{ display:none; }
       body.is-fullscreen .score-fs-btn .fs-ico-exit, section.view.active, label.field,
       body[data-view="calc"]:not(.field-mode) .day-bar, .svc-group.open .svc-group-body{ display:block; }
       /* Resumo dos serviços executados dentro do placar — como no print do usuário */
@@ -1085,6 +1085,110 @@
       .basic-score-row b{ font-size:1.55rem; font-weight:800; color:var(--ink); }
       .basic-score-row .basic-remain{ color:#b45309; font-size:1.35rem; }
       .basic-score-time{ margin-top:6px; color:var(--muted); font-weight:700; }
+      /* (V147) Item 2: botao "Servicos lancados (N)" dentro do placar
+         do Passo 2; tocando abre a TELA CHEIA editavel (linhas
+         empilhadas do item 1), que substitui a secao "Lancados hoje"
+         do Passo 2. */
+      .basic-launched-toggle{ width:100%; height:40px; min-height:40px; margin-top:6px; padding:6px 2px;
+        display:flex; align-items:center; justify-content:flex-start; gap:6px;
+        font-size:.95rem; border:0; border-radius:0; box-shadow:none;
+        background:transparent; color:#14532d; font:inherit; font-weight:800; cursor:pointer;
+        text-align:left; }
+      .basic-launched-toggle-arrow{ color:#16a34a; font-size:.85em; }
+      .basic-launched-screen{ position:fixed; inset:0; z-index:55; display:flex;
+        flex-direction:column; background:var(--bg); color:var(--ink); }
+      .basic-launched-screen[hidden]{ display:none; }
+      body.basic-launched-open{ overflow:hidden; }
+      .basic-launched-head{ padding:14px 16px 12px; border-bottom:1px solid var(--line);
+        background:var(--bg); }
+      .basic-launched-head-row{ display:flex; align-items:center; gap:12px;
+        max-width:760px; margin:0 auto; }
+      .basic-launched-back{ flex:0 0 auto; width:48px; height:48px; border-radius:12px;
+        border:2px solid var(--sky-border); background:var(--surface); color:#15803d;
+        font:inherit; font-size:1.3rem; font-weight:800; cursor:pointer; }
+      .basic-launched-title{ margin:0; font-size:1.35rem; font-weight:800; color:var(--ink); white-space:nowrap; }
+      .basic-launched-summary{ max-width:760px; margin:8px auto 0; color:var(--muted);
+        font-weight:700; }
+      .basic-launched-summary b{ color:#15803d; }
+      .basic-launched-body{ flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain;
+        padding:14px 16px; }
+      .basic-launched-body-inner{ max-width:760px; margin:0 auto; }
+      #basicLaunchedScreen #basicLaunchedList{ display:grid; gap:12px;
+        max-height:none; overflow:visible; overscroll-behavior:auto; }
+      #basicLaunchedScreen #basicLaunchedList .svc{ border:1px solid var(--line);
+        border-radius:16px; background:var(--surface); padding:14px; }
+      #basicLaunchedScreen #basicLaunchedList .svc:last-child{ border-bottom:1px solid var(--line); }
+      .basic-launched-manobra{ display:grid; grid-template-columns:minmax(0,1fr) auto;
+        gap:12px; align-items:center; margin-top:12px; padding:14px;
+        border:1px solid var(--line); border-radius:16px; background:var(--surface);
+        color:var(--ink); font-weight:800; }
+      .basic-launched-manobra[hidden]{ display:none; }
+      .basic-launched-preview-ups{ color:#15803d; white-space:nowrap; }
+      .basic-launched-foot{ padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+        border-top:1px solid var(--line); background:var(--bg); }
+      .basic-launched-foot-inner{ max-width:760px; margin:0 auto; }
+      .basic-launched-foot-line{ margin:0 0 10px; color:var(--ink); font-weight:700; }
+      .basic-launched-foot-line b{ color:#15803d; }
+      .basic-launched-foot-remain{ color:#b45309; font-weight:800; }
+      .basic-launched-done{ width:100%; min-height:54px; border:0; border-radius:14px;
+        background:#16a34a; color:#fff; font:inherit; font-size:1.1rem;
+        font-weight:800; cursor:pointer; }
+      html.basic-big-font .basic-launched-title{ font-size:1.45rem; }
+      html.basic-big-font .basic-launched-summary,
+      html.basic-big-font .basic-launched-foot-line{ font-size:1.05rem; }
+      /* (V147) Item 2, placar compacto: textos menores e linhas curtas
+         no Passo 2, para a busca e os primeiros servicos aparecerem
+         na tela sem rolar. Vale claro/escuro; letra grande cresce so
+         um pouco e a linha da meta pode quebrar, sem cortar. */
+      #basicStep2 .basic-score{ padding:10px 12px; }
+      #basicStep2 .basic-yesterday-row{ font-size:.85rem; margin-bottom:0; }
+      #basicStep2 .basic-yesterday-row b{ font-size:.85rem; }
+      .basic-score-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+      .basic-score-left{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+      .basic-score-saved{ color:var(--muted); font-size:.8rem; font-weight:700;
+        white-space:nowrap; }
+      .basic-score-saved[hidden]{ display:none; }
+      .basic-score-today{ display:flex; align-items:baseline; gap:6px; margin-left:auto; min-width:0; }
+      .basic-score-today-label{ color:var(--ink); font-weight:800; }
+      .basic-score-today b{ font-size:1.65rem; line-height:1.15; font-weight:800; color:var(--ink);
+        white-space:nowrap; }
+      .basic-score-today .basic-today-diff{ font-size:.95rem; }
+      .basic-score-pct{ color:#15803d; font-size:.9rem; font-weight:800;
+        white-space:nowrap; }
+      body.basic-mode .basic-score-pct{ color:#4ade80; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-score-pct{ color:#15803d; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-score-pct{ color:#4ade80; }
+      .basic-score-meta-line{ display:flex; flex-wrap:wrap; align-items:baseline;
+        gap:4px 6px; margin-top:4px; color:var(--muted); font-size:.88rem; font-weight:700;
+        line-height:1.3; }
+      .basic-score-meta-line .basic-score-line{ margin-top:0; font-size:.88rem; }
+      .basic-score-meta-line .basic-remain{ color:#b45309; font-size:.92rem; font-weight:800; }
+      .basic-score-meta-line .basic-remain.meta-done{ color:#15803d; font-size:.92rem; text-align:left; }
+      body.basic-mode .basic-score-meta-line .basic-remain{ color:#fbbf24; }
+      body.basic-mode .basic-score-meta-line .basic-remain.meta-done{ color:#4ade80; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-score-meta-line .basic-remain{ color:#b45309; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-score-meta-line .basic-remain.meta-done{ color:#15803d; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-score-meta-line .basic-remain{ color:#fbbf24; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-score-meta-line .basic-remain.meta-done{ color:#4ade80; }
+      .basic-score-meta-line .basic-score-time{ margin-top:0; font-size:.88rem; }
+      .basic-score-pct-row{ text-align:right; margin-top:2px; line-height:1.2; }
+      .basic-score-bar{ height:6px; margin-top:3px; border-radius:999px;
+        background:rgba(127,127,127,.35); overflow:hidden; }
+      .basic-score-bar-fill{ height:100%; width:0; border-radius:999px; background:#22c55e; }
+      #basicStep2 .basic-resume{ flex-wrap:nowrap; padding:7px 10px; margin-bottom:10px; font-size:.85rem; }
+      #basicStep2 .basic-resume > span{ min-width:0; }
+      #basicStep2 .basic-resume-btn{ min-height:36px; padding:5px 12px; }
+      html.basic-big-font #basicStep2 .basic-yesterday-row,
+      html.basic-big-font #basicStep2 .basic-yesterday-row b{ font-size:.92rem; }
+      html.basic-big-font .basic-score-today b{ font-size:1.22rem; }
+      html.basic-big-font .basic-score-today-label{ font-size:.9rem; }
+      html.basic-big-font .basic-score-today .basic-today-diff{ font-size:.78rem; }
+      html.basic-big-font .basic-score-pct{ font-size:.82rem; }
+      html.basic-big-font .basic-score-meta-line,
+      html.basic-big-font .basic-score-meta-line .basic-score-line,
+      html.basic-big-font .basic-score-meta-line .basic-score-time{ font-size:.88rem; }
+      html.basic-big-font .basic-score-meta-line .basic-remain{ font-size:.92rem; }
+      html.basic-big-font .basic-launched-toggle{ font-size:1rem; }
       /* (Frente D, itens 10 e 15) Linhas pequenas do placar do Passo 2:
          "Hoje x ontem" e "✓ Salvo às HH:MM" — sem cartão novo. */
       .basic-score-line{ margin-top:4px; color:var(--muted); font-weight:700; font-size:.95rem; }
@@ -1168,9 +1272,10 @@
          para a ultima linha rolar para cima do teclado. */
       body.basic-keypad-open #svcList, body.basic-keypad-open #launchedList{ padding-bottom:380px; }
       .basic-keypad{ position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--surface); border-top:2px solid var(--sky-border); box-shadow:0 -6px 24px rgba(0,0,0,.25); padding:10px 12px calc(12px + env(safe-area-inset-bottom)); }
-      .basic-keypad-display{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:2px 4px 10px; }
+      .basic-keypad-display{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:2px 4px 10px; }
       .basic-keypad-prev{ font-size:.92rem; }
-      .basic-keypad-display span{ font-weight:700; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .basic-keypad-display span{ font-weight:700; color:var(--muted); overflow:visible; text-overflow:clip; white-space:normal; }
+      #basicKeypadName{ color:var(--ink); font-size:1rem; line-height:1.25; overflow-wrap:normal; word-break:normal; }
       .basic-keypad-display b{ font-size:1.6rem; color:var(--ink); }
       .basic-keypad-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
       .basic-keypad-grid button{ min-height:56px; font-size:1.5rem; font-weight:800; border-radius:12px; border:2px solid var(--sky-border); background:var(--surface2, var(--surface)); color:var(--ink); cursor:pointer; }
@@ -1306,9 +1411,9 @@
          .basic-close-actions, .basic-sum-row, .basic-search, .basic-combo
          e .basic-drop — nada aqui toca o avançado. */
       .basic-continue{ background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:14px; margin-bottom:14px; color:#14532d; font-size:1.05rem; }
-      .v146-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
-      .v146-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
-      .v146-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+      .v147-ask-overlay{ position:fixed; inset:0; background:rgba(4,20,32,.78); display:flex; align-items:center; justify-content:center; padding:18px; z-index:92; box-sizing:border-box; }
+      .v147-ask-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-sizing:border-box; }
+      .v147-ask-btns{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
       @media (prefers-color-scheme: dark){
         /* (V140) Item 2: o escuro automatico do avancado copia o escuro
            do basico (preto, cinza e verde) — antes era azul escuro
@@ -1358,6 +1463,12 @@
         body.basic-mode .basic-resume{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
         body.basic-mode .basic-resume-btn{ background:#26262c; color:#bbf7d0; border-color:#22c55e; }
         body.basic-mode .basic-score-row .basic-remain{ color:#fbbf24; }
+        body.basic-mode .basic-launched-toggle{ color:#bbf7d0; }
+        body.basic-mode .basic-launched-toggle-arrow, body.basic-mode .basic-launched-back,
+        body.basic-mode .basic-launched-summary b, body.basic-mode .basic-launched-preview-ups,
+        body.basic-mode .basic-launched-foot-line b{ color:#4ade80; }
+        body.basic-mode .basic-launched-foot-remain{ color:#fbbf24; }
+        body.basic-mode .basic-launched-done{ background:#22c55e; color:#052e12; }
         body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
         body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
         body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
@@ -1442,6 +1553,14 @@
       html[data-basic-theme="escuro"] body.basic-mode .basic-resume{ background:#17351f; color:#bbf7d0; border-color:#22c55e; }
       html[data-basic-theme="escuro"] body.basic-mode .basic-resume-btn{ background:#26262c; color:#bbf7d0; border-color:#22c55e; }
       html[data-basic-theme="escuro"] body.basic-mode .basic-score-row .basic-remain{ color:#fbbf24; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-toggle{ color:#bbf7d0; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-toggle-arrow,
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-back,
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-summary b,
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-preview-ups,
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-foot-line b{ color:#4ade80; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-foot-remain{ color:#fbbf24; }
+      html[data-basic-theme="escuro"] body.basic-mode .basic-launched-done{ background:#22c55e; color:#052e12; }
       html[data-basic-theme="escuro"] body.basic-mode .basic-sum-row b.meta-done{ color:#4ade80; }
       html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-warn{ color:#fbbf24; }
       html[data-basic-theme="escuro"] body.basic-mode .bcal-day .bcal-ok{ color:#4ade80; }
@@ -1460,6 +1579,14 @@
       html[data-basic-theme="claro"] body.basic-mode .basic-resume{ background:#dcfce7; color:#14532d; border:2px solid #16a34a; }
       html[data-basic-theme="claro"] body.basic-mode .basic-resume-btn{ border:2px solid #16a34a; background:#fff; color:#14532d; }
       html[data-basic-theme="claro"] body.basic-mode .basic-score-row .basic-remain{ color:#b45309; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-toggle{ color:#14532d; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-toggle-arrow,
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-back,
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-summary b,
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-preview-ups,
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-foot-line b{ color:#15803d; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-foot-remain{ color:#b45309; }
+      html[data-basic-theme="claro"] body.basic-mode .basic-launched-done{ background:#16a34a; color:#fff; }
       html[data-basic-theme="claro"] body.basic-mode .basic-sum-row b.meta-done{ color:#16a34a; }
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-warn{ color:var(--warn); }
       html[data-basic-theme="claro"] body.basic-mode .bcal-day .bcal-ok{ color:#16a34a; }
@@ -1775,11 +1902,20 @@
       #basicStep2 .basic-search{ min-height:46px; padding:10px 12px; font-size:15px; }
       #basicStep2 .basic-svc-list{ padding:4px; margin-top:8px; }
       #basicStep2 .basic-launched-list{ padding:0; }
+      /* (V147) Linhas de servico empilhadas, sem nome cortado, nos
+         dois modos: descricao na largura toda do cartao e, embaixo,
+         UPS/minutos a esquerda com o grupo -/quantidade/+ a direita.
+         O .svc-left vira display:contents para nome e meta entrarem
+         nas areas da grade sem mudar o DOM nem os eventos. */
       body:not(.field-mode) #basicSvcList .svc, body:not(.field-mode) #basicLaunchedList .svc,
       body:not(.field-mode) #svcList .svc, body:not(.field-mode) #launchedList .svc{
-        display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px;
-        min-height:72px; box-sizing:border-box; margin:0 0 8px; padding:9px 11px;
+        display:grid; grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"svc-name svc-name" "svc-meta svc-stepper";
+        align-items:center; gap:7px 10px;
+        box-sizing:border-box; margin:0 0 8px; padding:11px 12px;
         border:1px solid var(--line); border-radius:14px; background:var(--surface); opacity:1; }
+      body:not(.field-mode) #basicSvcList .svc-left, body:not(.field-mode) #basicLaunchedList .svc-left,
+      body:not(.field-mode) #svcList .svc-left, body:not(.field-mode) #launchedList .svc-left{ display:contents; }
       body:not(.field-mode) #basicSvcList .svc:last-child, body:not(.field-mode) #basicLaunchedList .svc:last-child,
       body:not(.field-mode) #svcList .svc:last-child, body:not(.field-mode) #launchedList .svc:last-child{ margin-bottom:0; border-bottom:1px solid var(--line); }
       body:not(.field-mode) #basicSvcList .svc.has, body:not(.field-mode) #basicLaunchedList .svc.has,
@@ -1789,22 +1925,25 @@
       body:not(.field-mode) #svcList .svc > div, body:not(.field-mode) #launchedList .svc > div{ min-width:0; overflow-wrap:normal; }
       body:not(.field-mode) #basicSvcList .svc-name, body:not(.field-mode) #basicLaunchedList .svc-name,
       body:not(.field-mode) #svcList .svc-name, body:not(.field-mode) #launchedList .svc-name{
-        display:flex; align-items:center; gap:2px; font-size:15px; line-height:1.16; font-weight:800; }
+        grid-area:svc-name; min-width:0;
+        display:flex; align-items:flex-start; gap:2px; font-size:16px; line-height:1.18; font-weight:800; }
       body:not(.field-mode) #basicSvcList .svc-name-text, body:not(.field-mode) #basicLaunchedList .svc-name-text,
       body:not(.field-mode) #svcList .svc-name-text, body:not(.field-mode) #launchedList .svc-name-text{
-        flex:1 1 auto; min-width:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-        overflow:hidden; overflow-wrap:normal; word-break:normal; hyphens:none; }
+        flex:1 1 auto; min-width:0; display:block;
+        overflow:visible; overflow-wrap:normal; word-break:normal; hyphens:none; }
       body:not(.field-mode) #basicSvcList .svc-name-text b, body:not(.field-mode) #basicLaunchedList .svc-name-text b{
         color:#15803d; text-decoration:underline; text-underline-offset:2px; }
       body:not(.field-mode) #basicSvcList .svc-meta, body:not(.field-mode) #basicLaunchedList .svc-meta,
       body:not(.field-mode) #svcList .svc-meta, body:not(.field-mode) #launchedList .svc-meta{
-        margin-top:2px; font-size:12px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        grid-area:svc-meta; min-width:0; align-self:center;
+        margin-top:0; font-size:12.5px; line-height:1.25; white-space:normal; overflow:visible; }
       body:not(.field-mode) #basicSvcList .svc-meta b, body:not(.field-mode) #basicLaunchedList .svc-meta b,
       body:not(.field-mode) #svcList .svc-meta b, body:not(.field-mode) #launchedList .svc-meta b{ color:#15803d; }
       body:not(.field-mode) #basicSvcList .svc-total, body:not(.field-mode) #basicLaunchedList .svc-total,
       body:not(.field-mode) #svcList .svc-total, body:not(.field-mode) #launchedList .svc-total{ display:none; }
       body:not(.field-mode) #basicSvcList .stepper, body:not(.field-mode) #basicLaunchedList .stepper,
-      body:not(.field-mode) #svcList .stepper, body:not(.field-mode) #launchedList .stepper{ grid-row:auto; gap:6px; }
+      body:not(.field-mode) #svcList .stepper, body:not(.field-mode) #launchedList .stepper{
+        grid-area:svc-stepper; grid-row:auto; justify-self:end; gap:6px; }
       body:not(.field-mode) #basicSvcList .stepper button, body:not(.field-mode) #basicLaunchedList .stepper button,
       body:not(.field-mode) #svcList .stepper button, body:not(.field-mode) #launchedList .stepper button{
         width:44px; height:44px; min-width:44px; min-height:44px; border-radius:12px; font-size:24px; }
@@ -1823,9 +1962,12 @@
       body:not(.field-mode) #basicSvcList .svc.has .stepper input, body:not(.field-mode) #basicLaunchedList .svc.has .stepper input,
       body:not(.field-mode) #svcList .svc.has .stepper input, body:not(.field-mode) #launchedList .svc.has .stepper input{
         border-color:#16a34a; color:#15803d; }
-      body:not(.field-mode) #svcList .fav-star{ flex:0 0 auto; width:34px; height:40px; min-height:40px; margin:-8px -4px -8px 0; padding:0; font-size:20px; }
-      body:not(.field-mode) #svcList .svc .fav-handle{ flex:0 0 auto; display:flex; align-items:center; justify-content:center;
-        width:26px; min-height:40px; margin:-8px 0 -8px -4px; padding:6px 2px; font-size:20px; }
+      body:not(.field-mode) #svcList .fav-star{ flex:0 0 auto; width:34px; height:34px; min-height:34px; margin:-6px -4px -6px 0; padding:0; font-size:20px; }
+      body:not(.field-mode) #svcList .svc:has(.fav-handle){ position:relative; }
+      body:not(.field-mode) #svcList .svc:has(.fav-handle) .svc-meta{ margin-left:30px; }
+      body:not(.field-mode) #svcList .svc .fav-handle{ position:absolute; left:4px; bottom:8px;
+        display:flex; align-items:center; justify-content:center;
+        width:26px; min-height:34px; margin:0; padding:6px 2px; font-size:20px; }
       body:not(.field-mode) #basicSvcList .svc.dragging, body:not(.field-mode) #basicLaunchedList .svc.dragging,
       body:not(.field-mode) #svcList .svc.dragging, body:not(.field-mode) #launchedList .svc.dragging{
         background:#fef3c7; color:#451a03; }
@@ -1942,7 +2084,7 @@
       @media (orientation: landscape) and (min-width:560px) and (max-width:767px){
         body:not(.field-mode) #basicSvcList .svc, body:not(.field-mode) #basicLaunchedList .svc,
         body:not(.field-mode) #svcList .svc, body:not(.field-mode) #launchedList .svc{
-          grid-template-columns:1fr; min-height:0; }
+          grid-template-columns:minmax(0,1fr) auto; }
         body:not(.field-mode) #basicSvcList .stepper, body:not(.field-mode) #basicLaunchedList .stepper,
         body:not(.field-mode) #svcList .stepper, body:not(.field-mode) #launchedList .stepper{ justify-content:flex-end; }
         #view-turno .leader-add-row{ flex-wrap:wrap; }
@@ -1959,14 +2101,10 @@
       html.basic-big-font #basicStep1 .search-field input,
       html.basic-big-font #basicStep1 .basic-field > input[type="text"],
       html.basic-big-font #basicStep1 .basic-field-row > input[type="text"]{ font-size:16px; }
-      html.basic-big-font body:not(.field-mode) #basicSvcList .svc,
-      html.basic-big-font body:not(.field-mode) #basicLaunchedList .svc,
-      html.basic-big-font body:not(.field-mode) #svcList .svc,
-      html.basic-big-font body:not(.field-mode) #launchedList .svc{ min-height:78px; }
       html.basic-big-font body:not(.field-mode) #basicSvcList .svc-name,
       html.basic-big-font body:not(.field-mode) #basicLaunchedList .svc-name,
       html.basic-big-font body:not(.field-mode) #svcList .svc-name,
-      html.basic-big-font body:not(.field-mode) #launchedList .svc-name{ font-size:16px; }
+      html.basic-big-font body:not(.field-mode) #launchedList .svc-name{ font-size:17px; }
       html.basic-big-font body:not(.field-mode) #basicSvcList .svc-meta,
       html.basic-big-font body:not(.field-mode) #basicLaunchedList .svc-meta,
       html.basic-big-font body:not(.field-mode) #svcList .svc-meta,
@@ -1995,6 +2133,20 @@
       html.basic-big-font #view-turno .leader-add-row .btn{ font-size:14px; }
       html.basic-big-font #view-turno .time-card input{ font-size:19px; }
       html.basic-big-font #view-turno .night-note{ font-size:14px; }
+      body.field-mode #svcList .svc, body.field-mode #launchedList .svc{
+        grid-template-columns:1fr; gap:10px; }
+      body.field-mode #svcList .svc.has, body.field-mode #launchedList .svc.has{ background:#10251a; }
+      body.field-mode #svcList .svc-left, body.field-mode #launchedList .svc-left{
+        min-width:0; overflow-wrap:normal; }
+      body.field-mode #svcList .svc-name, body.field-mode #launchedList .svc-name{
+        display:flex; align-items:flex-start; gap:2px; }
+      body.field-mode #svcList .svc-name-text, body.field-mode #launchedList .svc-name-text{
+        flex:1 1 auto; min-width:0; overflow:visible; overflow-wrap:normal; word-break:normal; }
+      body.field-mode #svcList .svc-meta, body.field-mode #launchedList .svc-meta{
+        white-space:normal; overflow:visible; }
+      body.field-mode #svcList .svc-total, body.field-mode #launchedList .svc-total{ color:#ffd60a; }
+      body.field-mode #svcList .stepper, body.field-mode #launchedList .stepper{
+        grid-row:auto; width:100%; justify-content:flex-end; }
       /* (V145) Item 6: busca compacta no topo do Historico. */
       /* (V146) Durante a busca, calendario/totais/resumo somem e os
          cartoes encontrados ficam logo abaixo da contagem, como na
@@ -2234,23 +2386,51 @@
           <button class="basic-btn basic-btn-primary is-off" id="bContinue" type="button" aria-disabled="true">Continuar →</button>
         </section>
         <section id="basicStep2" class="basic-step" hidden>
-          <!-- (V124) Frente C: Passo 2 — Calculadora. "Lançados hoje" fica
-               no topo, antes da busca (decisão dele): os serviços de hoje
-               ficam sempre visíveis, com −/+ em cada um, sem abrir nada. -->
+          <!-- (V124) Frente C: Passo 2 — Calculadora. (V147) Item 2:
+               os servicos lancados moram na tela cheia aberta pelo
+               botao do placar; a secao "Lancados hoje" do Passo 2
+               saiu, sem perder funcao. -->
           <div id="basicResume" class="basic-resume" hidden><span>✓ <b>Continuando de onde você parou ✓</b></span><button type="button" class="basic-resume-btn" id="basicResumeGoTurno">Ver turno</button></div>
           <div class="basic-card basic-score" id="basicScore" aria-live="polite">
             <!-- (V145) Item 9: ontem acima do hoje; sem dados de ontem,
                  a linha some e fica so o hoje. -->
-            <div class="basic-yesterday-row" id="basicYesterdayLine" hidden><span>Ontem:</span> <b id="basicYesterdayUps"></b></div>
-            <div class="basic-score-row"><span>Hoje:</span><b><span id="basicTotalUps">0,00 UPS</span> <span class="basic-today-diff" id="basicTodayDiff" hidden></span></b></div><div class="basic-shifts" id="basicShifts" hidden></div>
-            <div class="basic-score-line" id="basicSavedLine" hidden></div>
-            <div class="basic-score-line" id="basicSvcQtyLine" hidden></div>
-            <div class="basic-score-row"><span id="basicMetaLabel">Meta: 42 UPS</span><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b></div>
-            <div class="basic-score-time" id="basicTimeLine">≈ 0 min de produção para a meta</div>
+            <div class="basic-score-top">
+              <div class="basic-score-left">
+                <div class="basic-yesterday-row" id="basicYesterdayLine" hidden><span>Ontem:</span> <b id="basicYesterdayUps"></b></div>
+              </div>
+              <div class="basic-score-today"><span class="basic-score-today-label">Hoje:</span><b><span id="basicTotalUps">0,00 UPS</span> <span class="basic-today-diff" id="basicTodayDiff" hidden></span></b></div>
+            </div><div class="basic-shifts" id="basicShifts" hidden></div>
+            <div class="basic-score-meta-line"><span id="basicMetaLabel">Meta: 42</span><span aria-hidden="true">·</span><b class="basic-remain" id="basicMetaRemain">faltam 42,00 UPS</b><span class="basic-score-time" id="basicTimeLine">≈ 0 min</span><span class="basic-score-saved" id="basicSavedLine" hidden></span></div>
+            <div class="basic-score-pct-row"><span class="basic-score-pct" id="basicMetaPct"></span></div>
+            <div class="basic-score-bar" aria-hidden="true"><div class="basic-score-bar-fill" id="basicMetaBarFill"></div></div>
+            <!-- (V147) Item 2: botao que abre a tela cheia editavel dos
+                 servicos lancados (previa aprovada). -->
+            <button type="button" class="basic-launched-toggle" id="basicLaunchedToggle" aria-haspopup="dialog" aria-controls="basicLaunchedScreen"><span id="basicLaunchedToggleLabel">Serviços lançados (0)</span><span class="basic-launched-toggle-arrow" aria-hidden="true">▾</span></button>
           </div>
-          <div class="basic-card">
-            <h2 class="basic-h">Lançados hoje</h2>
-            <div id="basicLaunchedList" class="basic-launched-list"></div>
+          <!-- (V147) Item 2: tela cheia "Servicos lancados" — cada linha
+               e a mesma linha empilhada do item 1, com -/quantidade/+ e
+               teclado grande; zerar tira da lista com Desfazer. Voltar
+               ou Pronto retorna ao Passo 2 no mesmo ponto. -->
+          <div class="basic-launched-screen" id="basicLaunchedScreen" role="dialog" aria-modal="true" aria-labelledby="basicLaunchedTitle" hidden>
+            <div class="basic-launched-head">
+              <div class="basic-launched-head-row">
+                <button type="button" class="basic-launched-back" id="basicLaunchedBack" aria-label="Voltar">←</button>
+                <h2 class="basic-launched-title" id="basicLaunchedTitle">Serviços lançados</h2>
+              </div>
+              <p class="basic-launched-summary" id="basicLaunchedSummary"></p>
+            </div>
+            <div class="basic-launched-body" id="basicLaunchedBody">
+              <div class="basic-launched-body-inner">
+                <div id="basicLaunchedList" class="basic-launched-list"></div>
+                <div class="basic-launched-manobra" id="basicLaunchedManobra" hidden><span>Planos de manobra</span><span id="basicLaunchedManobraValue"></span></div>
+              </div>
+            </div>
+            <div class="basic-launched-foot">
+              <div class="basic-launched-foot-inner">
+                <p class="basic-launched-foot-line" id="basicLaunchedFootLine"></p>
+                <button type="button" class="basic-launched-done" id="basicLaunchedDone">Pronto</button>
+              </div>
+            </div>
           </div>
           <!-- (V145) Item 3: sem cartao/pergunta "Fim de turno" no
                Passo 2. So o formulario de novo turno, escondido,
@@ -2345,8 +2525,8 @@
              só pergunta o que falta para finalizar; fechar sem preencher
              NÃO finaliza (o diálogo só fecha o fluxo ao confirmar com
              tudo preenchido). -->
-        <div id="basicAskMissing" class="v146-ask-overlay" hidden>
-          <div class="v146-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
+        <div id="basicAskMissing" class="v147-ask-overlay" hidden>
+          <div class="v147-ask-card" role="dialog" aria-modal="true" aria-labelledby="basicAskTitle">
             <h2 class="basic-h" id="basicAskTitle">Falta o autorizador</h2>
             <p class="basic-p">Para finalizar o turno, falta preencher:</p>
             <div id="basicAskLeaderField" hidden>
@@ -2364,7 +2544,7 @@
               </div>
             </div>
             <p class="basic-sub">O líder fica salvo na equipe. O autorizador aparece como “Autorizado por” no relatório do dia.</p>
-            <div class="v146-ask-btns">
+            <div class="v147-ask-btns">
               <button type="button" class="basic-btn basic-btn-primary" id="basicAskConfirm">Continuar e finalizar</button>
               <button type="button" class="basic-btn" id="basicAskCancel">Cancelar</button>
             </div>
@@ -2660,7 +2840,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V146</strong>.</p>
+          <p class="sub">Salvar dia, Gerar PDF e Salvar dia e backup em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V147</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="tac-warn" id="tacOccWarn" hidden>
@@ -2936,7 +3116,7 @@
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
           <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v92.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V146</b></div>
+            <div class="chip"><span>Versão</span><b>V147</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -3116,7 +3296,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V146 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v146.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V147 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v147.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -3354,8 +3534,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V146";
-        var APP_VERSION_FILE = "v146";
+        var APP_VERSION = "V147";
+        var APP_VERSION_FILE = "v147";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -12168,17 +12348,86 @@
           out += '<div class="rc-row"><span>Total do dia</span><b>' + fmtTot(sec.totalUps) + ' UPS</b></div>';
           return out;
         }
+        /* (V147) Item 2: tela cheia editavel dos servicos lancados,
+           aberta pelo botao do placar do basico. N = totalQty (soma
+           das quantidades, igual a linha "N servicos" do placar;
+           plano de manobra conta 1). Aqui rotulo, resumo, rodape,
+           linha da manobra e abrir/fechar; as linhas editaveis sao
+           as de renderBasicLaunched(). Com zero, abre com a mensagem
+           simples da lista vazia. So no basico: no avancado nao
+           entra botao novo e o "Lancados hoje" de la continua. */
+        var basicLaunchedScreenOpen = false;
+        function renderBasicLaunchedScreen(c){
+          var btn = $("basicLaunchedToggle"), screen = $("basicLaunchedScreen");
+          if (!btn || !screen) return;
+          var label = $("basicLaunchedToggleLabel");
+          if (label) label.textContent = "Serviços lançados (" + c.totalQty + ")";
+          screen.hidden = !basicLaunchedScreenOpen;
+          document.body.classList.toggle("basic-launched-open", basicLaunchedScreenOpen);
+          var summary = $("basicLaunchedSummary");
+          if (summary){
+            summary.textContent = "";
+            summary.appendChild(document.createTextNode(
+              c.totalQty + (c.totalQty === 1 ? " serviço" : " serviços") + " · "));
+            var sb = document.createElement("b");
+            sb.textContent = fmtTot(c.totalUps) + " UPS";
+            summary.appendChild(sb);
+          }
+          var man = $("basicLaunchedManobra"), manValue = $("basicLaunchedManobraValue");
+          if (man && manValue){
+            man.hidden = !(c.manUps > 0);
+            manValue.textContent = "";
+            if (c.manUps > 0){
+              manValue.appendChild(document.createTextNode("×" + c.manCount + " · "));
+              var mups = document.createElement("span");
+              mups.className = "basic-launched-preview-ups";
+              mups.textContent = fmt(c.manUps) + " UPS";
+              manValue.appendChild(mups);
+            }
+          }
+          var foot = $("basicLaunchedFootLine");
+          if (foot){
+            foot.textContent = "";
+            foot.appendChild(document.createTextNode("Total: "));
+            var fb = document.createElement("b");
+            fb.textContent = fmtTot(c.totalUps) + " UPS";
+            foot.appendChild(fb);
+            foot.appendChild(document.createTextNode(" · "));
+            var remain = document.createElement("span");
+            remain.className = "basic-launched-foot-remain";
+            remain.textContent = c.dispMetaDone ? metaDoneText(c)
+              : ("faltam " + fmt(c.dispMetaRemaining) + " UPS pra meta");
+            foot.appendChild(remain);
+          }
+        }
+        function basicLaunchedOpen(){
+          basicLaunchedScreenOpen = true;
+          renderBasicScore();
+          var body = $("basicLaunchedBody"); if (body) body.scrollTop = 0;
+          var back = $("basicLaunchedBack"); if (back) back.focus();
+        }
+        function basicLaunchedClose(){
+          basicLaunchedScreenOpen = false;
+          renderBasicScore();
+          var btn = $("basicLaunchedToggle"); if (btn) btn.focus();
+        }
         function renderBasicScore(){
           var c = calc();
           basicSyncSearchTop();
           var t = $("basicTotalUps"); if (t) t.textContent = fmtTot(c.totalUps) + " UPS";
-          var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps) + " UPS";
+          var ml = $("basicMetaLabel"); if (ml) ml.textContent = "Meta: " + fmtGoal(c.metaUps);
+          /* (V147) Item 2, placar compacto: % da meta ao lado do hoje
+             e barrinha de progresso. */
+          var mp = $("basicMetaPct");
+          if (mp) mp.textContent = fmt(c.dispMetaPct, 1) + "% da meta";
+          var mbar = $("basicMetaBarFill");
+          if (mbar) mbar.style.width = Math.min(100, Math.max(0, c.dispMetaPct)) + "%";
           var done = c.dispMetaDone;
           var mr = $("basicMetaRemain");
           if (mr){ mr.textContent = done ? metaDoneText(c) : "faltam " + fmt(c.dispMetaRemaining) + " UPS"; mr.classList.toggle("meta-done", done); }
           var tl = $("basicTimeLine");
           if (tl) tl.textContent = done ? ("≈ " + fmtMin(c.totalMin) + " de produção")
-                                         : ("≈ " + fmtMin(c.dispMetaRemaining * 10) + " de produção para a meta");
+                                         : ("≈ " + fmtMin(c.dispMetaRemaining * 10));
           /* (V145) Item 9: ontem acima do hoje. O "ontem" soma todas
              as equipes do dia anterior a data da tela; sem dados de
              ontem, a linha some e a diferenca tambem. */
@@ -12209,6 +12458,9 @@
              um turno; o total continua o "Hoje" de sempre. */
           var bs = $("basicShifts");
           if (bs) bs.hidden = !renderShiftsInto(bs, dayData(), c.totalUps, " · ");
+          /* (V147) Item 2: botao e tela cheia acompanham o placar a
+             cada lancamento, dentro ou fora dela. */
+          renderBasicLaunchedScreen(c);
         }
 
         /* ----- Passo 2: linha de serviço com −/+ (lista e Lançados hoje) -----
@@ -12281,21 +12533,29 @@
                                         : (services.length + " serviços — toque em + para lançar");
           syncBasicListScroll(box); /* (V130) Item 5 */
         }
-        /* "Lançados hoje" NO TOPO do Passo 2 (decisão dele): sempre
-           visível, antes da busca, com −/+ em cada serviço lançado.
-           A lista é reconstruída a cada mudança (o campo é só leitura,
-           então nada perde o foco); a zero, o serviço sai da lista. */
+        /* (V147) Item 2: os servicos lancados moram na tela cheia
+           aberta pelo placar (antes era a secao "Lancados hoje" do
+           Passo 2). A lista e reconstruida a cada mudanca (o campo e
+           so leitura, entao nada perde o foco); a zero, o servico sai
+           da lista com Desfazer, como antes. A rolagem do corpo da
+           tela cheia e preservada para editar la embaixo sem voltar
+           ao topo. */
         function renderBasicLaunched(){
           var box = $("basicLaunchedList"); if (!box) return;
+          var body = $("basicLaunchedBody");
+          var bodyScroll = body ? body.scrollTop : 0;
           box.innerHTML = "";
           var launched = services.filter(function(s){ return s.qty > 0; });
           if (!launched.length){
-            emptyPara(box, "Nenhum serviço lançado ainda. Busque abaixo e toque em + para lançar.");
+            if (!(calc().manUps > 0))
+              emptyPara(box, "Nenhum serviço lançado ainda. Volte e toque em + para lançar.");
             syncBasicListScroll(box); /* (V130) Item 5: vazia — o gesto rola a pagina */
+            if (body) body.scrollTop = bodyScroll;
             return;
           }
           launched.forEach(function(s){ box.appendChild(basicBuildSvcRow(s, false)); });
           syncBasicListScroll(box); /* (V130) Item 5 */
+          if (body) body.scrollTop = bodyScroll;
         }
 
         /* ----- Passo 2: novo turno (formulário explícito) ----- */
@@ -12733,6 +12993,15 @@
              confirma a quantidade antes (o teclado do aparelho não abre
              junto com o teclado numérico — os dois brigavam e a tela pulava). */
           if (basicKeypadOpen) basicConfirmKeypad();
+        });
+        var basicLaunchedToggleEl = $("basicLaunchedToggle");
+        if (basicLaunchedToggleEl) basicLaunchedToggleEl.addEventListener("click", basicLaunchedOpen);
+        var basicLaunchedBackEl = $("basicLaunchedBack");
+        if (basicLaunchedBackEl) basicLaunchedBackEl.addEventListener("click", basicLaunchedClose);
+        var basicLaunchedDoneEl = $("basicLaunchedDone");
+        if (basicLaunchedDoneEl) basicLaunchedDoneEl.addEventListener("click", basicLaunchedClose);
+        document.addEventListener("keydown", function(e){
+          if (e.key === "Escape" && basicLaunchedScreenOpen && !basicKeypadOpen) basicLaunchedClose();
         });
         window.addEventListener("resize", basicSyncSearchTop);
         window.addEventListener("resize", syncBasicListsScroll); /* (V130) Item 5: girar/redimensionar pode fazer a lista caber ou nao */
