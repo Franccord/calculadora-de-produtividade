@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14231d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Calculadora de Produtividade · V1</title>
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef1ee;color:#14231d;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:1.35rem;margin:2px 0 12px}h2{font-size:1.1rem;margin:0 0 4px}h3{font-size:1rem;margin:16px 0 8px}
+.sub{color:#5c6a63;font-size:.9rem;margin:0 0 14px}
+.score{background:#14231d;color:#f7faf7;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(20,35,29,.28)}
+.score-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a7bcb0}
+.score-big{font-size:clamp(2.8rem,11vw,4.2rem);font-weight:800;line-height:1;margin-top:4px}
+.score-big small{font-size:1.05rem;color:#a7bcb0}
+.score-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 22px;margin-top:14px}
+.score-side .k{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a7bcb0}
+.score-side .v{font-size:1.2rem;font-weight:700}
+.bar{margin-top:16px;height:14px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar>div{height:100%;width:0%;border-radius:99px;background:#e4570b;transition:width .3s}
+.bar-row{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:.85rem;color:#a7bcb0;flex-wrap:wrap}
+.bar-row strong{color:#f7faf7}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.tab{flex:1 1 120px;border:2px solid #eebd97;background:#fff;color:#b23e04;border-radius:12px;padding:10px 8px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;min-height:48px}
+.tab[aria-selected=true]{background:#e4570b;color:#fff;border-color:#e4570b}
+section.view{display:none;margin-top:14px}section.view.active{display:block}
+.card{background:#fff;border:1px solid #d8ded8;border-radius:14px;box-shadow:0 1px 2px rgba(20,35,29,.08),0 6px 18px rgba(20,35,29,.08);padding:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label.f{display:block;font-size:.82rem;font-weight:700;color:#5c6a63}
+label.f input,label.f select{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:#14231d;background:#fff;border:1.5px solid #c9d2c9;border-radius:10px;min-height:46px}
+.derived{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:.92rem}
+.derived b{font-size:1.05rem}
+.btn{font:inherit;font-weight:800;border-radius:12px;border:2px solid #e4570b;background:#fff;color:#b23e04;padding:11px 18px;cursor:pointer;min-height:48px}
+.btn.primary{background:#e4570b;color:#fff}
+.btn.small{padding:7px 12px;min-height:40px;font-size:.88rem}
+.btn.danger{border-color:#b91c1c;color:#b91c1c}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.search{width:100%;padding:11px 14px;font:inherit;border:1.5px solid #c9d2c9;border-radius:12px;margin-bottom:12px;min-height:48px}
+.svc{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e3e8e3}
+.svc:last-child{border-bottom:none}
+.svc-info{flex:1;min-width:0}.svc-name{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.svc-ups{color:#5c6a63;font-size:.83rem}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:12px;border:2px solid #e4570b;background:#fdeee2;color:#b23e04;font-size:1.3rem;font-weight:800;cursor:pointer}
+.stepper input{width:58px;height:44px;text-align:center;font:inherit;font-weight:800;border:1.5px solid #c9d2c9;border-radius:10px}
+.svc-total{min-width:86px;text-align:right;font-weight:800}
+.rank-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0;border-bottom:1px solid #e3e8e3}
+.rank-bar{grid-column:1/-1;height:10px;background:#f0f2f0;border-radius:99px;overflow:hidden}
+.rank-bar>div{height:100%;background:#e4570b;border-radius:99px}
+.man-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.row-edit{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #e3e8e3;flex-wrap:wrap}
+.row-edit input{flex:1;min-width:130px;padding:9px 11px;font:inherit;border:1.5px solid #c9d2c9;border-radius:10px;min-height:44px}
+.row-edit .grow{flex:2}.ref{color:#b45309;font-size:.82rem;font-weight:700;width:100%}
+.empty{color:#5c6a63;padding:10px 0}
+details.day{border:1px solid #d8ded8;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fbfcfb}
+details.day summary{cursor:pointer;font-weight:800}
+details.day ul{margin:8px 0;padding-left:20px}
+footer{color:#5c6a63;font-size:.85rem;text-align:center;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14231d;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;display:none;z-index:50;max-width:92vw;text-align:center}
+@media(max-width:560px){.svc-total{display:none}.stepper input{width:50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Calculadora de Produtividade</h1>
+<div class="score" id="score">
+  <div class="score-label">Resultado do dia · total de UPS</div>
+  <div class="score-big"><span id="totalUps">0,00</span> <small>UPS</small></div>
+  <div class="score-side">
+    <div><div class="k">Tempo produtivo</div><div class="v" id="totalMin">0 min</div></div>
+    <div><div class="k">TAC líquido</div><div class="v" id="tacMin">0 min</div></div>
+    <div><div class="k">Aproveitamento do TAC</div><div class="v" id="aproveitamento">0,0%</div></div>
+    <div><div class="k">Serviços executados</div><div class="v" id="totalQty">0</div></div>
+  </div>
+  <div class="bar"><div id="tacBar"></div></div>
+  <div class="bar-row"><span>Aproveitamento do TAC</span><strong id="tacBarDetail"></strong></div>
+</div>
+<nav class="tabs"><button type="button" class="tab" data-view="view-calc" aria-selected="true">Calculadora</button><button type="button" class="tab" data-view="view-ups" aria-selected="false">Tabela UPS</button><button type="button" class="tab" data-view="view-equipes" aria-selected="false">Equipes</button><button type="button" class="tab" data-view="view-hist" aria-selected="false">Histórico</button></nav>
+
+<section class="view active" id="view-calc">
+<div class="card"><h2>Turno e TAC</h2>
+<p class="sub">Data, equipe, autorizador e horários do turno.</p>
+<div class="grid">
+<label class="f">Data<input type="date" id="fDate"></label>
+<label class="f">Equipe<select id="fTeam"></select></label>
+<label class="f">Líder<span id="fLeader" style="display:block;padding:10px 0;font-size:1rem;color:#14231d">—</span></label>
+<label class="f">Autorizador TAC<select id="fAuth"></select></label>
+<label class="f">Entrada<input type="time" id="fIn" value="08:00"></label>
+<label class="f">Saída<input type="time" id="fOut" value="18:00"></label>
+<label class="f">Intervalo — início<input type="time" id="fBreakIn" value="12:00"></label>
+<label class="f">Intervalo — fim<input type="time" id="fBreakOut" value="14:00"></label>
+</div>
+<div class="derived"><span>Intervalo: <b id="dBreak">—</b></span><span>TAC líquido: <b id="dTac">—</b></span><span>Planos de manobra: <b id="dManobra">—</b></span></div>
+
+</div>
+<div class="card"><h2>Serviços do dia</h2>
+<p class="sub">Quantidade de cada serviço executado, com botões de + e − ou digitando a quantidade. Pesos de UPS da tabela oculta BO:BP da planilha; 1 UPS = 10 minutos.</p>
+<input class="search" id="svcSearch" type="search" placeholder="Buscar serviço" aria-label="Buscar serviço">
+<div id="svcList"></div>
+</div>
+<div class="card"><h2>Planos de manobra</h2>
+<p class="sub">Minutos de cada plano de manobra (1 a 5). UPS do plano = minutos ÷ 10.</p>
+<div class="man-grid" id="manobraInputs"></div>
+</div>
+<div class="card"><h2>Maiores contribuições do dia</h2>
+<div id="ranking"></div>
+<div class="actions">
+<button type="button" class="btn primary" id="saveDay">Salvar dia</button>
+<button type="button" class="btn" id="exportCsv">Baixar CSV do dia</button>
+</div></div>
+</section>
+
+<section class="view" id="view-ups">
+<div class="card"><h2>Tabela UPS editável</h2>
+<p class="sub">Peso de UPS de cada serviço, vindo da tabela oculta BO:BP da planilha. Edite o valor para ajustar o cálculo. Quando a aba TABELA UPS trazia um valor diferente do usado no cálculo, ele aparece como referência.</p>
+<div id="upsList"></div>
+</div></section>
+
+<section class="view" id="view-equipes">
+<div class="card"><h2>Equipes</h2>
+<p class="sub"><span id="teamCount"></span> · prefixo e líder de cada equipe.</p>
+<div id="teamList"></div>
+<h3>Adicionar equipe</h3>
+<div class="row-edit"><input id="newTeamPrefix" placeholder="Prefixo (ex.: PA-MAB-E201M)" aria-label="Prefixo da nova equipe">
+<input id="newTeamLeader" placeholder="Líder" aria-label="Líder da nova equipe">
+<button type="button" class="btn primary small" id="addTeam">Adicionar</button></div>
+</div>
+<div class="card" id="authCard"><h2>Autorizadores de TAC</h2>
+<p class="sub">Autorizadores de TAC da planilha de junho de 2026.</p>
+<div id="authList"></div></div>
+</section>
+
+<section class="view" id="view-hist">
+<div class="card"><h2>Histórico de dias salvos</h2>
+<p class="sub">Dias salvos nesta sessão, com o detalhe de cada dia. O CSV é o registro permanente.</p>
+<div id="histList"></div>
+<div class="actions"><button type="button" class="btn" id="exportAllCsv">Baixar CSV do histórico</button></div>
+</div></section>
+
+<footer>Calculadora de Produtividade · Versão V1 · Recriação fiel ao registro histórico (o arquivo original não foi guardado) · Base: planilha de junho de 2026</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="seedData">{"services":[{"name":"5S/TPM/MAN AUTÔNOMA","ups":2.2,"tabelaUps":null},{"name":"ALVO DE FISCALIZAÇÃO DO ATENDIMENTO EMERGENCIAL","ups":2.2,"tabelaUps":null},{"name":"ASSISTENCIA NR AL","ups":16.84838709677419,"tabelaUps":null},{"name":"ASSISTENCIA NR BT","ups":8.460714285714285,"tabelaUps":null},{"name":"ASSISTENCIA NR INDIVIDUAL","ups":3.8693877551020424,"tabelaUps":null},{"name":"ASSISTENCIA NR MT","ups":9.985416666666664,"tabelaUps":null},{"name":"CHAVE RELIGADORA  DESARMADA","ups":2.2,"tabelaUps":null},{"name":"COLETA DE DADOS GERAIS","ups":2.2,"tabelaUps":null},{"name":"CORTE IMPRODUTIVO","ups":0.9247542735042741,"tabelaUps":null},{"name":"CORTE NO DISJUNTOR","ups":1.2763690476190444,"tabelaUps":1.0628333333333333},{"name":"CORTE NO MEDIDOR","ups":1.55483333333333,"tabelaUps":1.0628333333333333},{"name":"CORTE NO POSTE","ups":2.1548644067796596,"tabelaUps":1.862},{"name":"DEBITO PAGO","ups":2.062125,"tabelaUps":1.862},{"name":"DESLIGAMENTO DE UC","ups":3.038132716049376,"tabelaUps":2.9368333333333334},{"name":"DESLOCAMENTO DE RAMAL","ups":4.108,"tabelaUps":4.036},{"name":"EMERGENCIA COLETIVA AL","ups":16.827272727272735,"tabelaUps":null},{"name":"EMERGENCIA COLETIVA BT","ups":8.454712041884802,"tabelaUps":8.3},{"name":"EMERGENCIA COLETIVA MT","ups":9.987337057728105,"tabelaUps":9.8},{"name":"EMERGENCIA IMPRODUTIVA","ups":2.0392465004374505,"tabelaUps":1.900138888888889},{"name":"EMERGENCIA INDIVIDUAL","ups":3.856103896103839,"tabelaUps":3.7},{"name":"INSPECAO DE ALIMENTADOR","ups":4.128428571428571,"tabelaUps":null},{"name":"INSPECAO DE UC","ups":4.003136071887006,"tabelaUps":null},{"name":"LN COM MONTAGEM DO PADRAO","ups":6.137244444444446,"tabelaUps":6.037111111111111},{"name":"LN SEM MONTAGEM DO PADRAO","ups":4.319463888888893,"tabelaUps":4.236138888888889},{"name":"MISCELANEA TECNICA","ups":2.2,"tabelaUps":2.2},{"name":"MT IMPRODUTIVA","ups":0.5,"tabelaUps":0.5},{"name":"MUDANCA DE MEDIDOR","ups":4.98643333333333,"tabelaUps":4.936833333333333},{"name":"NIVEL DE TENSAO","ups":3.8574660633484066,"tabelaUps":3.7},{"name":"PENDÊNCIA DE CONEXÃO","ups":2.2,"tabelaUps":null},{"name":"PENDENCIA DE PODA BT","ups":4.0897,"tabelaUps":null},{"name":"PENDENCIA DE PODA MT","ups":4.0658813559322065,"tabelaUps":null},{"name":"PODA DE ARVORE","ups":2.2,"tabelaUps":2.2},{"name":"PODA DIA \"D\"","ups":2.2,"tabelaUps":null},{"name":"POSTE ADERNADO/MAU ESTADO","ups":4.037,"tabelaUps":null},{"name":"RAMAL RETIRADO","ups":2.9491328006088224,"tabelaUps":null},{"name":"RELIGACAO COM REPOSICAO DE RAMAL","ups":4.09811111111111,"tabelaUps":3.673111111111111},{"name":"RELIGACAO IMPRODUTIVA","ups":1.6804546783625742,"tabelaUps":1.572138888888889},{"name":"RELIGACAO NO MEDIDOR","ups":2.1677682841068955,"tabelaUps":1.9735277777777778},{"name":"RELIGACAO NO POSTE","ups":2.8938793103448286,"tabelaUps":null},{"name":"VERIFICACAO DE EQUIPAMENTO","ups":2.2,"tabelaUps":null},{"name":"VISTORIA DE LIGACAO NOVA","ups":3.583425,"tabelaUps":3.536},{"name":"EMERGENCIA COLETIVA AL / MISCELANEA DE MANOBRA","ups":16.7,"tabelaUps":16.7},{"name":"INSPEÇÃO","ups":4.04,"tabelaUps":4.04},{"name":"INSTALACAO DE ANALISADOR DE QUALIDADE","ups":3.300277777777778,"tabelaUps":3.300277777777778},{"name":"INSTALAÇÃO DE PARA RAIO","ups":3.7,"tabelaUps":3.7},{"name":"LIGACAO PROVISORIA","ups":4.536,"tabelaUps":4.536},{"name":"RETIRADA DE ANALISADOR DE QUALIDADE","ups":3.100138888888889,"tabelaUps":3.100138888888889},{"name":"SUBSTITUICAO DE RAMAL","ups":1.7,"tabelaUps":1.7},{"name":"TROCA DE PADRAO COM AUMENTO DE CARGA","ups":5.536,"tabelaUps":5.536},{"name":"TROCA DE PADRAO SEM AUMENTO DE CARGA","ups":4.937388888888888,"tabelaUps":4.937388888888888}],"teams":[{"prefix":"PA-MAB-E201M","leader":"ANCELMO"},{"prefix":"PA-MAB-E202M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203M","leader":"ANCELMO"},{"prefix":"PA-MAB-E203N","leader":"ANCELMO"},{"prefix":"PA-MAB-E204M","leader":"ANCELMO"},{"prefix":"PA-MAB-E204N","leader":"ANCELMO"},{"prefix":"PA-MAB-E205T","leader":"ANCELMO"},{"prefix":"PA-MAB-S201M","leader":"ANCELMO"},{"prefix":"PA-MNV-E201T","leader":"ANCELMO"},{"prefix":"PA-TUR-E201M","leader":"FELIPE"},{"prefix":"PA-TUR-E201N","leader":"FELIPE"},{"prefix":"PA-TUR-S201M","leader":"FELIPE"},{"prefix":"PA-AAZ-E200M","leader":null},{"prefix":"PA-CDC-E200M","leader":null},{"prefix":"PA-CDC-E200N","leader":null},{"prefix":"PA-CDC-E201M","leader":null},{"prefix":"PA-CDC-E202N","leader":null},{"prefix":"PA-SFX-E200T","leader":null},{"prefix":"PA-TBC-E200T","leader":null},{"prefix":"PA-TUM-E200T","leader":null},{"prefix":"PA-TUM-E201M","leader":null},{"prefix":"PA-SDO-E200M","leader":null},{"prefix":"PA-XIN-E200M","leader":null},{"prefix":"PA-XIN-E200N","leader":null},{"prefix":"PA-XIN-E201M","leader":null},{"prefix":"PA-BJT-E200M","leader":null},{"prefix":"PA-BGA-E200M","leader":null},{"prefix":"PA-DEC-E200T","leader":null},{"prefix":"PA-ITU-E200M","leader":null},{"prefix":"PA-JAC-E200M","leader":null},{"prefix":"PA-JAC-E200N","leader":null},{"prefix":"PA-NIP-E201M","leader":null},{"prefix":"PA-ROP-E200M","leader":null},{"prefix":"PA-ROP-E200N","leader":null},{"prefix":"PA-SDA-E200T","leader":null},{"prefix":"PA-SFE-E200M","leader":null},{"prefix":"PA-ELC-E200M","leader":null},{"prefix":"PA-ELC-E200N","leader":null},{"prefix":"PA-PAP-E200M","leader":null},{"prefix":"PA-PAP-E200N","leader":null},{"prefix":"PA-PAP-E201M","leader":null},{"prefix":"PA-PAP-E201N","leader":null},{"prefix":"PA-PAP-E202M","leader":null},{"prefix":"PA-PAP-E203T","leader":null},{"prefix":"PA-PAP-E204T","leader":null},{"prefix":"PA-PIC-E200M","leader":null},{"prefix":"PA-RIV-E200M","leader":null},{"prefix":"PA-SGA-E200T","leader":null},{"prefix":"PA-CZS-E200M","leader":null},{"prefix":"PA-CST-E200T","leader":null},{"prefix":"PA-COA-E200M","leader":null},{"prefix":"PA-COA-E200N","leader":null},{"prefix":"PA-CUM-E200M","leader":null},{"prefix":"PA-FLA-E200T","leader":null},{"prefix":"PA-RED-E200M","leader":null},{"prefix":"PA-RED-E200N","leader":null},{"prefix":"PA-RED-E201M","leader":null},{"prefix":"PA-RED-E202T","leader":null},{"prefix":"PA-RIM-E200M","leader":null},{"prefix":"PA-SAA-E200M","leader":null},{"prefix":"PA-SAA-E201T","leader":null},{"prefix":"PA-BRB-E200T","leader":null},{"prefix":"PA-GOI-E200M","leader":null},{"prefix":"PA-NOR-E200M","leader":null},{"prefix":"PA-NOR-E200N","leader":null}],"authorizers":["Ancelmo bosco","Felipe Novaes","Matheus Bastos","Francineide Coelho","Misael Costa","Antônio Costa","Celio Cruz","Larrisa Estumano","Pablo Igo","Sebastião Oliveira","Leonardo Nascimento"]}</script>
+<script>
+var seed=JSON.parse(document.getElementById('seedData').textContent);
+var services=seed.services.map(function(s){return{name:s.name,ups:s.ups,tabelaUps:s.tabelaUps,qty:0};});
+var teams=seed.teams.map(function(t){return{prefix:t.prefix,leader:t.leader||''};});
+var authorizers=seed.authorizers.slice();
+var historyDays=(seed.history||[]).slice();
+var maneuvers=[0,0,0,0,0];
+function $(id){return document.getElementById(id);}
+function fmt(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
+function fmtMin(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h>0?(h+'h'+(r?String(r).padStart(2,'0'):'00')):(r+' min');}
+function timeToMin(v){if(!v)return null;var p=v.split(':');return (+p[0])*60+(+p[1]);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(msg){var t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2600);}
+/* abas */
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click',function(){showTab(tab.getAttribute('data-view'));});
+});
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-view')===id?'true':'false');});
+  document.querySelectorAll('section.view').forEach(function(v){v.classList.toggle('active',v.id===id);});
+}
+/* equipe e autorizador (seleção simples, sem pesquisa) */
+function renderTeamOptions(){
+  var sel=$('fTeam'),cur=sel.value;
+  sel.innerHTML='<option value="">Selecione a equipe</option>'+teams.map(function(t,i){
+    return '<option value="'+i+'">'+esc(t.prefix)+(t.leader?' · '+esc(t.leader):'')+'</option>';}).join('');
+  if(cur!==''&&teams[+cur])sel.value=cur;
+  renderLeader();
+}
+function renderLeader(){
+  var i=$('fTeam').value;
+  $('fLeader').textContent=(i!==''&&teams[+i]&&teams[+i].leader)?teams[+i].leader:'—';
+}
+function renderAuthOptions(){
+  var sel=$('fAuth'),cur=sel.value;
+  sel.innerHTML='<option value="">Selecione o autorizador</option>'+authorizers.map(function(a){
+    return '<option value="'+esc(a)+'">'+esc(a)+'</option>';}).join('');
+  if(authorizers.indexOf(cur)>=0)sel.value=cur;
+}
+/* serviços */
+function renderServices(){
+  var q=($('svcSearch').value||'').toLowerCase();
+  var html='';
+  services.forEach(function(s,i){
+    if(q&&s.name.toLowerCase().indexOf(q)<0)return;
+    html+='<div class="svc"><div class="svc-info"><div class="svc-name">'+esc(s.name)+'</div>'
+      +'<div class="svc-ups">'+fmt(s.ups)+' UPS por serviço · '+fmt(s.ups*10,0)+' min</div></div>'
+      +'<div class="stepper"><button type="button" data-dec="'+i+'" aria-label="Diminuir">−</button>'
+      +'<input type="number" min="0" inputmode="numeric" value="'+(s.qty||'')+'" placeholder="0" data-qty="'+i+'" aria-label="Quantidade">'
+      +'<button type="button" data-inc="'+i+'" aria-label="Aumentar">+</button></div>'
+      +'<div class="svc-total">'+(s.qty?fmt(s.qty*s.ups)+' UPS':'')+'</div></div>';
+  });
+  $('svcList').innerHTML=html||'<p class="empty">Nenhum serviço encontrado.</p>';
+  $('svcList').querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){services[+b.getAttribute('data-inc')].qty++;renderServices();renderTotals();});});
+  $('svcList').querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){var s=services[+b.getAttribute('data-dec')];s.qty=Math.max(0,s.qty-1);renderServices();renderTotals();});});
+  $('svcList').querySelectorAll('[data-qty]').forEach(function(inp){inp.addEventListener('input',function(){var v=parseInt(inp.value,10);services[+inp.getAttribute('data-qty')].qty=isNaN(v)||v<0?0:v;renderTotals();});});
+  $('svcList').querySelectorAll('[data-qty]').forEach(function(inp){inp.addEventListener('change',renderServices);});
+}
+function renderManeuvers(){
+  $('manobraInputs').innerHTML=maneuvers.map(function(m,i){
+    return '<label class="f">Plano de manobra '+(i+1)+' (min)<input type="number" min="0" inputmode="numeric" placeholder="0" value="'+(m||'')+'" data-man="'+i+'"></label>';
+  }).join('');
+  $('manobraInputs').querySelectorAll('[data-man]').forEach(function(inp){
+    inp.addEventListener('input',function(){var v=parseFloat(inp.value);maneuvers[+inp.getAttribute('data-man')]=isNaN(v)||v<0?0:v;renderTotals();});
+  });
+}
+/* cálculo: pesos da tabela oculta BO:BP, 1 UPS = 10 min, manobra em minutos.
+   Nesta época o plano de manobra ainda NAO conta como serviço (isso muda na V6). */
+function calc(){
+  var svcUps=0,qty=0;
+  services.forEach(function(s){svcUps+=s.qty*s.ups;qty+=s.qty;});
+  var manMin=maneuvers.reduce(function(a,b){return a+b;},0);
+  var manUps=manMin/10;
+  var totalUps=svcUps+manUps;
+  var inM=timeToMin($('fIn').value),outM=timeToMin($('fOut').value);
+  var bIn=timeToMin($('fBreakIn').value),bOut=timeToMin($('fBreakOut').value);
+  var breakMin=(bIn!=null&&bOut!=null)?Math.max(0,bOut-bIn):0;
+  var tac=(inM!=null&&outM!=null)?Math.max(0,outM-inM-breakMin):0;
+  return{svcUps:svcUps,qty:qty,manMin:manMin,manUps:manUps,totalUps:totalUps,totalMin:totalUps*10,breakMin:breakMin,tac:tac,
+    aproveitamento:tac>0?totalUps*10/tac*100:0};
+}
+function renderTotals(){
+  var c=calc();
+  $('totalUps').textContent=fmt(c.totalUps);
+  $('totalMin').textContent=fmtMin(c.totalMin);
+  $('tacMin').textContent=c.tac?fmtMin(c.tac):'0 min';
+  $('totalQty').textContent=c.qty;
+  $('aproveitamento').textContent=fmt(c.aproveitamento,1)+'%';
+  $('tacBar').style.width=Math.min(100,c.aproveitamento)+'%';
+  $('tacBarDetail').textContent=fmtMin(c.totalMin)+' produzidos de '+fmtMin(c.tac)+' de TAC';
+  $('dBreak').textContent=fmtMin(c.breakMin);
+  $('dTac').textContent=fmtMin(c.tac);
+  $('dManobra').textContent=fmtMin(c.manMin)+' · '+fmt(c.manUps)+' UPS';
+  renderRanking();
+}
+function renderRanking(){
+  var launched=services.filter(function(s){return s.qty>0;})
+    .map(function(s){return{name:s.name,qty:s.qty,ups:s.qty*s.ups};})
+    .sort(function(a,b){return b.ups-a.ups;}).slice(0,5);
+  if(!launched.length){$('ranking').innerHTML='<p class="empty">Lance serviços para ver as maiores contribuições do dia.</p>';return;}
+  var max=launched[0].ups||1;
+  $('ranking').innerHTML=launched.map(function(r){
+    return '<div class="rank-row"><span><strong>'+esc(r.name)+'</strong> × '+r.qty+'</span><strong>'+fmt(r.ups)+' UPS</strong>'
+      +'<div class="rank-bar"><div style="width:'+Math.round(r.ups/max*100)+'%"></div></div></div>';
+  }).join('');
+}
+/* tabela UPS editável, com referencia divergente da TABELA UPS */
+function renderUpsTable(){
+  $('upsList').innerHTML=services.map(function(s,i){
+    var ref='';
+    if(s.tabelaUps!=null&&Math.abs(s.tabelaUps-s.ups)>0.000001){
+      ref='<div class="ref">Referência da aba TABELA UPS: '+fmt(s.tabelaUps)+' UPS (o cálculo usa o peso da tabela oculta BO:BP)</div>';
+    }
+    return '<div class="row-edit"><span class="grow"><strong>'+esc(s.name)+'</strong></span>'
+      +'<input type="number" step="any" min="0" inputmode="decimal" value="'+s.ups+'" data-ups="'+i+'" aria-label="UPS de '+esc(s.name)+'"><span>UPS</span>'+ref+'</div>';
+  }).join('');
+  $('upsList').querySelectorAll('[data-ups]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var v=parseFloat(String(inp.value).replace(',','.'));
+      if(isNaN(v)||v<0){inp.value=services[+inp.getAttribute('data-ups')].ups;return;}
+      services[+inp.getAttribute('data-ups')].ups=v;renderServices();renderTotals();toast('UPS atualizado.');
+    });
+  });
+}
+/* equipes: prefixo e líder */
+function renderTeams(){
+  $('teamCount').textContent=teams.length+' equipes';
+  $('teamList').innerHTML=teams.map(function(t,i){
+    return '<div class="row-edit"><input value="'+esc(t.prefix)+'" data-team-prefix="'+i+'" aria-label="Prefixo da equipe">'
+      +'<input value="'+esc(t.leader)+'" placeholder="Líder" data-team-leader="'+i+'" aria-label="Líder da equipe">'
+      +'<button type="button" class="btn small danger" data-team-remove="'+i+'">Remover</button></div>';
+  }).join('');
+  $('teamList').querySelectorAll('[data-team-prefix]').forEach(function(inp){
+    inp.addEventListener('change',function(){var v=inp.value.trim();if(v){teams[+inp.getAttribute('data-team-prefix')].prefix=v;renderTeamOptions();}else inp.value=teams[+inp.getAttribute('data-team-prefix')].prefix;});
+  });
+  $('teamList').querySelectorAll('[data-team-leader]').forEach(function(inp){
+    inp.addEventListener('change',function(){teams[+inp.getAttribute('data-team-leader')].leader=inp.value.trim();renderTeamOptions();});
+  });
+  $('teamList').querySelectorAll('[data-team-remove]').forEach(function(b){
+    b.addEventListener('click',function(){var i=+b.getAttribute('data-team-remove');
+      if(confirm('Remover a equipe '+teams[i].prefix+'?')){teams.splice(i,1);renderTeams();renderTeamOptions();}});
+  });
+}
+$('addTeam').addEventListener('click',function(){
+  var p=$('newTeamPrefix').value.trim();if(!p){toast('Informe o prefixo da equipe.');return;}
+  teams.push({prefix:p,leader:$('newTeamLeader').value.trim()});
+  $('newTeamPrefix').value='';$('newTeamLeader').value='';
+  renderTeams();renderTeamOptions();toast('Equipe adicionada.');
+});
+/* histórico de dias salvos (nesta época, vale para a sessao aberta) */
+function daySnapshot(){
+  var c=calc();var ti=$('fTeam').value;
+  return{date:$('fDate').value,team:ti!==''&&teams[+ti]?teams[+ti].prefix:'',
+    leader:ti!==''&&teams[+ti]?teams[+ti].leader:'',authorizer:$('fAuth').value,
+    in:$('fIn').value,out:$('fOut').value,breakIn:$('fBreakIn').value,breakOut:$('fBreakOut').value,
+    tac:c.tac,totalUps:c.totalUps,totalMin:c.totalMin,qty:c.qty,aproveitamento:c.aproveitamento,
+    maneuvers:maneuvers.slice(),
+    items:services.filter(function(s){return s.qty>0;}).map(function(s){return{name:s.name,qty:s.qty,ups:s.qty*s.ups};})};
+}
+function renderHistory(){
+  if(!historyDays.length){$('histList').innerHTML='<p class="empty">Nenhum dia salvo ainda. Preencha o dia na Calculadora e toque em Salvar dia.</p>';return;}
+  $('histList').innerHTML=historyDays.map(function(d,i){
+    var items=d.items.map(function(it){return '<li>'+esc(it.name)+' × '+it.qty+' — '+fmt(it.ups)+' UPS</li>';}).join('');
+    var man=d.maneuvers.map(function(m,j){return m>0?'<li>Plano de manobra '+(j+1)+': '+m+' min — '+fmt(m/10)+' UPS</li>':'';}).join('');
+    return '<details class="day"><summary>'+esc(d.date)+' · '+esc(d.team||'sem equipe')+' · '+fmt(d.totalUps)+' UPS · '+d.qty+' serviços</summary>'
+      +'<p>Líder: '+esc(d.leader||'—')+' · Autorizador TAC: '+esc(d.authorizer||'—')+'<br>'
+      +'Turno '+esc(d.in)+'–'+esc(d.out)+' · TAC '+fmtMin(d.tac)+' · Tempo produtivo '+fmtMin(d.totalMin)
+      +' · Aproveitamento do TAC '+fmt(d.aproveitamento,1)+'%</p><ul>'+items+man+'</ul>'
+      +'<button type="button" class="btn small danger" data-day-remove="'+i+'">Remover dia</button></details>';
+  }).join('');
+  $('histList').querySelectorAll('[data-day-remove]').forEach(function(b){
+    b.addEventListener('click',function(){if(confirm('Remover este dia do histórico?')){historyDays.splice(+b.getAttribute('data-day-remove'),1);renderHistory();}});
+  });
+}
+$('saveDay').addEventListener('click',function(){
+  var d=daySnapshot();
+  if(!d.items.length&&!d.maneuvers.some(function(m){return m>0;})){toast('Lance ao menos um serviço ou plano de manobra.');return;}
+  historyDays.unshift(d);renderHistory();toast('Dia salvo no histórico.');
+});
+/* CSV: registro permanente da época */
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function dayCsv(d){
+  var lines=[['Data','Equipe','Líder','Autorizador TAC','Entrada','Saída','Intervalo início','Intervalo fim','TAC (min)','Total UPS','Tempo produtivo (min)','Serviços','Aproveitamento do TAC (%)'].map(csvCell).join(';')];
+  lines.push([d.date,d.team,d.leader,d.authorizer,d.in,d.out,d.breakIn,d.breakOut,d.tac,fmt(d.totalUps),Math.round(d.totalMin),d.qty,fmt(d.aproveitamento,1)].map(csvCell).join(';'));
+  lines.push(['Serviço','Quantidade','UPS'].map(csvCell).join(';'));
+  d.items.forEach(function(it){lines.push([it.name,it.qty,fmt(it.ups)].map(csvCell).join(';'));});
+  d.maneuvers.forEach(function(m,j){if(m>0)lines.push(['Plano de manobra '+(j+1)+' (min)',m,fmt(m/10)].map(csvCell).join(';'));});
+  return '\uFEFF'+lines.join('\r\n');
+}
+$('exportCsv').addEventListener('click',function(){download('calculadora-de-produtividade-dia.csv',dayCsv(daySnapshot()),'text/csv;charset=utf-8');});
+$('exportAllCsv').addEventListener('click',function(){
+  if(!historyDays.length){toast('Nenhum dia salvo para exportar.');return;}
+  download('calculadora-de-produtividade-histórico.csv',historyDays.map(dayCsv).join('\r\n\r\n'),'text/csv;charset=utf-8');
+});
+/* inicialização */
+(function(){
+  var now=new Date();
+  $('fDate').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  renderTeamOptions();renderAuthOptions();renderServices();renderManeuvers();renderUpsTable();renderTeams();renderHistory();renderTotals();
+  $('fTeam').addEventListener('change',renderLeader);
+  ['fIn','fOut','fBreakIn','fBreakOut'].forEach(function(id){$(id).addEventListener('input',renderTotals);});
+  $('svcSearch').addEventListener('input',renderServices);
+})();
+
+/* autorizadores da planilha (nesta época ainda não editáveis; edicao chega na V3) */
+$('authList').innerHTML=authorizers.map(function(a){
+  return '<div class="row-edit"><span class="grow"><strong>'+esc(a)+'</strong></span></div>';
+}).join('');
+</script>
+</body>
+</html>
