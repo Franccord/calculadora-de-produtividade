@@ -656,7 +656,7 @@
       .cat-row-item b{ flex:1; }
       .cat-row{ margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
       .cat-select{ max-width:230px; }
-      @media (min-width:621px){ .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; } }
+      @media (min-width:1100px){ .cat-card + .add-grid{ grid-template-columns:1fr 1fr 1fr auto; } }
       /* (V87, ideia 3) Linhas da Tabela UPS nascem recolhidas: só nome e UPS à vista; restaurar, remover e categoria só aparecem na linha aberta. */
       .ups-row{ cursor:pointer; }
       /* (V88) Cartões da aba Tabelas recolhíveis: só o título à vista;
@@ -1003,7 +1003,7 @@
 
         <div class="card">
           <h2>Fechar o dia</h2>
-          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V88</strong>.</p>
+          <p class="sub">Salvar dia e Gerar PDF em destaque; o resto fica em “Ver mais”. Versão atual: <strong>V89</strong>.</p>
           <p class="save-status" id="dbStatus">Banco de dados: nenhum dia salvo ainda.</p>
           <p class="auto-save-status" id="autoSaveStatus" role="status" aria-live="polite" hidden></p>
           <div class="actions">
@@ -1237,9 +1237,9 @@
         <div class="card">
           <h2>Arquivo para baixar e usar no Android</h2>
           <p class="sub">Arquivo único — funciona sem internet depois de aberto.</p><details class="more-info"><summary>Ver detalhes</summary><p>Ele já traz serviços, equipes e autorizadores embutidos; as suas edições e o histórico ficam guardados neste navegador. Baixar de novo é a cópia de segurança.</p></details>
-          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v88.html (V86)</button>
+          <button class="btn primary big-download" id="downloadApp" type="button">📥 Baixar calculadora-de-produtividade-v89.html (V86)</button>
           <div class="derived">
-            <div class="chip"><span>Versão</span><b>V88</b></div>
+            <div class="chip"><span>Versão</span><b>V89</b></div>
             <div class="chip"><span>Formato</span><b>HTML (arquivo único)</b></div>
             <div class="chip"><span>Precisa de internet?</span><b>Só para baixar</b></div>
             <div class="chip"><span>Funciona em</span><b>Chrome do Android</b></div>
@@ -1261,7 +1261,7 @@
           <h2>Abrir pelo navegador (HTTPS)</h2>
           <p class="sub">Você já está na versão HTTPS: é esta página. Para usar sempre por ela, instale pela tela inicial (passos acima) ou adicione aos favoritos do Chrome. O arquivo baixado é a cópia offline, para quando estiver sem sinal em campo.</p>
           <div class="actions">
-            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v88.html (V86)</button>
+            <button class="btn teal" id="downloadApp2" type="button">Baixar calculadora-de-produtividade-v89.html (V86)</button>
           </div>
         </div>
 
@@ -1387,7 +1387,7 @@
         </div>
       </section>
 
-      <footer>Calculadora de Produtividade · Versão V88 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v88.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
+      <footer>Calculadora de Produtividade · Versão V89 · Reconstruída a partir da planilha CALCULADORA — DEZEMBRO 2026 · 1 UPS = 10 minutos · Pesos originais da tabela oculta da aba CALCULADORA, com a TABELA UPS como referência. Arquivos gerados para baixar trazem a versão no nome (ex.: calculadora-de-produtividade-v89.html).<br>Programa gerado por IA com supervisão de Francélio Furtado.</footer>
     </div>
 
     <!-- Barra fixa inferior da Calculadora (V48): atalhos de fechar o dia,
@@ -1634,8 +1634,8 @@
           return goalSettings.general;
         }
         function fmtGoal(g){ return fmt(g, (Math.round(g * 100) % 100 === 0) ? 0 : 2); }
-        var APP_VERSION = "V88";
-        var APP_VERSION_FILE = "v88";
+        var APP_VERSION = "V89";
+        var APP_VERSION_FILE = "v89";
         /* (V81) Assinatura do programa num lugar só (antes estava
            escrita 11 vezes no arquivo). O rodapé do PDF continua sem
            acento, porque o PDF usa fonte sem acento, e o rodapé HTML
@@ -2286,7 +2286,7 @@
         /* Na planilha de dezembro o "fim do último turno" vem em branco:
            o campo abre vazio e o descanso mostra "—" até ser preenchido. */
 
-        /* ---------- serviços por grupo (V32, V88) ---------- */
+        /* ---------- serviços por grupo (V32, V89) ---------- */
         /* Cada serviço cai num grupo pela sua categoria — escolhida na aba Tabelas ou automática pela palavra-chave do nome (autoGroupOf).
            As seções abrem e fecham e começam todas fechadas — na
            calculadora e ao entrar no modo campo (V34) —, mesmo com
@@ -2302,7 +2302,7 @@
            V44: a equipe virou campo obrigatório para gerar o
            relatório PDF — sem equipe, aparece o aviso de campo
            obrigatório e o PDF não é gerado.
-           V88: as 5 categorias da fábrica (Emergência, Corte, Ligação,
+           V89: as 5 categorias da fábrica (Emergência, Corte, Ligação,
            Vistoria, Manobra) deixaram de ser fixas: a lista vive no
            banco local, pode ganhar e perder categorias, e cada serviço
            guarda a sua (s.cat). */
@@ -3176,7 +3176,17 @@
           });
         });
         function ensureView(name){
-          if (name === "tabelas" && !viewRendered.tabelas){ viewRendered.tabelas = true; renderUps(); renderCatManager(); renderTeamList(); renderAuthList(); }
+          if (name === "tabelas"){
+            /* (V89) Toda vez que a aba Tabelas abre, os 3 cartões nascem
+               recolhidos, mostrando só o título — mesmo que antes
+               estivessem abertos. (A busca abre o cartão do item depois.) */
+            document.querySelectorAll("#view-tabelas .card.collapsible").forEach(function(card){
+              var body = card.querySelector(".card-body");
+              if (body) body.hidden = true;
+              card.classList.remove("open");
+            });
+            if (!viewRendered.tabelas){ viewRendered.tabelas = true; renderUps(); renderCatManager(); renderTeamList(); renderAuthList(); }
+          }
           /* (V69) Histórico e Relatórios redesenham a CADA abertura, não
              só na primeira: dias salvos depois da primeira visita têm de
              aparecer no histórico, no gráfico e no mensal sem recarregar
@@ -6496,9 +6506,14 @@
             fabDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, moved: false };
             try { upsFab.setPointerCapture(e.pointerId); } catch(err){}
           });
+          /* (V89) O arrasto só engata depois de 24px: o toque de polegar
+             desliza alguns pixels sem querer — sobretudo com o celular
+             deitado — e esse deslize não pode virar arrasto nem comer o
+             toque. Abaixo de 24px o botão nem se mexe. */
+          var fabSuppressClick = false;
           upsFab.addEventListener("pointermove", function(e){
             if (!fabDrag) return;
-            if (Math.abs(e.clientX - fabDrag.sx) > 6 || Math.abs(e.clientY - fabDrag.sy) > 6){
+            if (Math.abs(e.clientX - fabDrag.sx) > 24 || Math.abs(e.clientY - fabDrag.sy) > 24){
               fabDrag.moved = true; upsFab.classList.add("dragging");
             }
             if (fabDrag.moved) fabPlace(e.clientX - fabDrag.dx, e.clientY - fabDrag.dy, false);
@@ -6547,47 +6562,49 @@
               surfaces.forEach(function(el){ if (el.scrollTop > 2) el.scrollTop = 0; });
             }, 600);
           }
+          /* (V89) Toque no botão flutuante: volta ao início da tela
+             principal (página inteira, os dois painéis na horizontal),
+             avança o ciclo de transparência, fecha o menu "Mais abas" e
+             abre a aba Calculadora — um toque só faz as três coisas. A
+             troca de aba reaproveita o clique normal da aba Calculadora;
+             como esse clique mantém a posição de rolagem da tela (V23),
+             a rolagem ao topo vem depois dele, e a passada de confirmação
+             de fabScrollAllToTop finca tudo no início. Fechar o "Mais
+             abas" depois do clique garante o menu recolhido mesmo se a
+             aba ativa era uma das escondidas. */
+          function fabTap(){
+            fabState.op = (fabState.op + 1) % FAB_OPACITY.length;
+            fabApplyOpacity();
+            syncSeed();
+            var calcTabBtn = document.querySelector('.tab[data-view="calc"]');
+            if (calcTabBtn) calcTabBtn.click();
+            setMoreTabs(false);
+            fabScrollAllToTop();
+          }
           function fabEnd(e){
             if (!fabDrag) return;
             var drag = fabDrag; fabDrag = null;
             upsFab.classList.remove("dragging");
-            /* Toque de polegar quase sempre desliza alguns pixels,
-               sobretudo com o celular deitado: deslize de até 14px
-               continua sendo toque (volta ao início), não arrasto —
-               e o botão volta ao ponto exato onde estava. */
-            var disp = 0;
-            if (e && typeof e.clientX === "number" && typeof drag.sx === "number"){
-              disp = Math.max(Math.abs(e.clientX - drag.sx), Math.abs(e.clientY - drag.sy));
-            }
-            var wasDrag = drag.moved && disp > 14;
-            if (drag.moved && !wasDrag) fabPlace(drag.ox, drag.oy, false);
-            if (wasDrag){
-              /* Fica exatamente onde a pessoa soltou, em qualquer área da tela. */
+            if (drag.moved){
+              /* Arrasto de verdade: fica exatamente onde a pessoa soltou,
+                 em qualquer área da tela — e o clique que vem depois dele
+                 é ignorado, para não disparar o toque. */
               var r = upsFab.getBoundingClientRect();
               fabPlace(r.left, r.top, true);
-            } else {
-              /* Toque (V56): volta ao início (página inteira, os dois
-                 painéis na horizontal), avança o ciclo de transparência,
-                 fecha o menu "Mais abas" e abre a aba Calculadora — um
-                 toque só faz as três coisas. A troca de aba reaproveita
-                 o clique normal da aba Calculadora; como esse clique
-                 mantém a posição de rolagem da tela (V23), a rolagem ao
-                 topo vem depois dele, e a passada de confirmação de
-                 fabScrollAllToTop finca tudo no início. Fechar o "Mais
-                 abas" depois do clique garante o menu recolhido mesmo
-                 se a aba ativa era uma das escondidas. */
-              fabState.op = (fabState.op + 1) % FAB_OPACITY.length;
-              fabApplyOpacity();
-              syncSeed();
-              var calcTabBtn = document.querySelector('.tab[data-view="calc"]');
-              if (calcTabBtn) calcTabBtn.click();
-              setMoreTabs(false);
-              fabScrollAllToTop();
+              fabSuppressClick = true;
+              setTimeout(function(){ fabSuppressClick = false; }, 350);
             }
+            /* Sem arrasto, é toque: a ação fica com o clique (abaixo),
+               que o navegador só dispara para toque de verdade — mesmo
+               que o dedo tenha deslizado alguns pixels. */
           }
           upsFab.addEventListener("pointerup", fabEnd);
           upsFab.addEventListener("pointercancel", fabEnd);
-          upsFab.addEventListener("click", function(e){ e.preventDefault(); });
+          upsFab.addEventListener("click", function(e){
+            e.preventDefault();
+            if (fabSuppressClick){ fabSuppressClick = false; return; }
+            fabTap();
+          });
           /* (V53) O botão flutuante nunca sai da tela — nem ao girar o
              aparelho, nem ao rolar, nem ao lançar serviços. Sem posição
              arrastada, a âncora do CSS (canto inferior direito, com
